@@ -1,0 +1,61 @@
+name: Publish site
+
+# The site plus /ai/<product>/: each product's latest release, checked against its SHA256SUMS.txt.
+# Runs on every push, every hour (publishing only when a release has moved past the site), and by hand.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 _ai/pack.py --check >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    if: github.event_name != 'schedule' || needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the AI packs from the latest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 _ai/pack.py --out "$RUNNER_TEMP/packs"
+      - name: Assemble the site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a --exclude .git --exclude .github --exclude _ai ./ "$RUNNER_TEMP/site/"
+          cp -R "$RUNNER_TEMP/packs/ai" "$RUNNER_TEMP/site/ai"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
