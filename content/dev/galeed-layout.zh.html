@@ -11,7 +11,6 @@ title: 仓库结构与分层
 <tr><td><code>crates/</code></td><td>Rust 工作区的各个包，见下文</td></tr>
 <tr><td><code>vendor/zikaron-crates/</code></td><td>Zikaron 核心包的只读快照，读身份的面、签身份同意书、读 Zikaron 记录包与核验更新时用</td></tr>
 <tr><td><code>docs/manual/</code></td><td>用户手册，中英两版</td></tr>
-<tr><td><code>docs/referral-v1.md</code></td><td>中间人分成与会费声明的规则正文，属产品自己的规则</td></tr>
 <tr><td><code>CLI-SCHEMA.md</code></td><td>命令行的完整契约：输出形状、退出码、拒因、参数、环境变量、经桌面、经凭据、用口令文件与 MCP</td></tr>
 <tr><td><code>packaging/</code></td><td>图标、macOS 与 Linux 的打包脚本(含服务器包的 <code>linux/build-server.sh</code> 与核对成品的 <code>linux/check-packages.sh</code>)，以及 Windows 安装包的源(<code>windows/installer.wxs</code>、<code>en-US.wxl</code> 与 <code>zh-CN.wxl</code>)</td></tr><tr><td><code>flake.nix</code>、<code>flake.lock</code></td><td>用 Nix 在 Linux 上构建和安装的做法与钉住的输入</td></tr><tr><td><code>LICENSE-NOTICE</code>、<code>LICENSE</code>、<code>LICENSE-CC0</code></td><td>许可：<code>base/</code> 下版权属 Kaptonia 的部分以 CC0 1.0 归入公有领域，其余代码与文档为 MIT</td></tr>
 <tr><td><code>settings.template.json</code></td><td>新身份的初始设置，编进程序</td></tr>

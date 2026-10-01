@@ -25,7 +25,7 @@ title: 校验
 <p>链上锚定的是这十三条条目的条目 ID(条目全部字节的 SHA-256)，条目里记着上面这些指纹。各条的条目 ID：</p>
 <div class="kv"><div><span class="k">#230</span><span class="hash">0xedf2b10febf31f70f842c24f473868603b76067c1c5fda90479c703192ee1f6c</span></div><div><span class="k">#231</span><span class="hash">0x3a340206164e8a69fe627bfe265d4e15d44913865a814dab2f3ed1077d73f4ed</span></div><div><span class="k">#232</span><span class="hash">0x9e7c7011f428f01df1cf259b906ebfa27bb67767049b2a834db13be7288f5063</span></div><div><span class="k">#233</span><span class="hash">0xb0809040eb2ee3e865c4917afff04bc62f5dbc124f677ed0927485d5e91677a8</span></div><div><span class="k">#234</span><span class="hash">0xe2ee65f6e330676ca04498134d9c605fd5ef2f3566a25d9a5a713e0119f921cb</span></div><div><span class="k">#235</span><span class="hash">0x7c93f966220324e75596af57e5a98bbaccc5f05fb08bb9e9c307468f23cb68e2</span></div><div><span class="k">#236</span><span class="hash">0xe3fec4a60fbcc879cfbf8dac08a0a974a39d4326f814cc476a1a33bd53fe63ed</span></div><div><span class="k">#237</span><span class="hash">0x5434511398e5f48965617d5847ae58f6fdfab5f16ec9df97abb9e41a3d65c3e0</span></div><div><span class="k">#238</span><span class="hash">0xd296fb69284fda0045e1e1b22c7621ad1d2787a85d48023074c6a2e3262ab6e3</span></div><div><span class="k">#239</span><span class="hash">0x9a8b1f9d81bc049f52697e7b78b3347e5a69855707cadd1f739cedfa76ae3216</span></div><div><span class="k">#240</span><span class="hash">0x10381746c4d00c085ea074d2ab7ed7ef56765a46dd051bdeec814cf8a24a3e69</span></div><div><span class="k">#241</span><span class="hash">0xb03de9de64fadca862f670ceed9e3766b2d96971f9f6f053ef3422010fa43f8a</span></div><div><span class="k">#242</span><span class="hash">0x1d39276fdc9a621b1df983fa2c4187695bf9b32b3f2172fea47f27624eb21a62</span></div></div>
 <h2 id="law">法的摘要</h2>
-<p>五部法的冻结核与场所接口的身份，在仓库的克隆里运行即可复算，结果应与下表一致(一致性套件随仓库与源码包提供)：</p>
+<p>六部法的冻结核与场所接口的身份，在仓库的克隆里运行即可复算，结果应与下表一致(一致性套件随仓库与源码包提供)：</p>
 {{code:
 cd base/galeed-conformance
 sh criterion-digest.sh
@@ -33,16 +33,17 @@ sh criterion-digest-roster.sh
 sh criterion-digest-papers.sh
 sh criterion-digest-evidence.sh
 sh criterion-digest-evidence2.sh
+sh criterion-digest-payout.sh
 sh venue-digest.sh
 }}
-<div class="kv"><div><span class="k">galeed/1 · §12.5</span><span class="hash">{{G_CORE}}</span></div><div><span class="k">galeed.roster/1 · §10.5</span><span class="hash">{{G_ROSTER}}</span></div><div><span class="k">galeed.papers/1 · §13.5</span><span class="hash">{{G_PAPERS}}</span></div><div><span class="k">courtevidence/1 · §8.5</span><span class="hash">{{G_EVIDENCE}}</span></div><div><span class="k">courtevidence/2 · §8.5</span><span class="hash">{{G_EVIDENCE2}}</span></div><div><span class="k">galeed.venue/1 · §10</span><span class="hash">{{G_VENUE}}</span></div></div>
-<p>前五个脚本各读几个 Python 源文件，另外四部法再添一行所依的 galeed/1 核的摘要，算出一个摘要；第六个是场所接口文件的 SHA-256。其中任一字节改动，摘要随之改变。详见<a href="galeed-law.html">法文与一致性套件</a>。</p>
+<div class="kv"><div><span class="k">galeed/1 · §12.5</span><span class="hash">{{G_CORE}}</span></div><div><span class="k">galeed.roster/1 · §10.5</span><span class="hash">{{G_ROSTER}}</span></div><div><span class="k">galeed.papers/1 · §13.5</span><span class="hash">{{G_PAPERS}}</span></div><div><span class="k">courtevidence/1 · §8.5</span><span class="hash">{{G_EVIDENCE}}</span></div><div><span class="k">courtevidence/2 · §8.5</span><span class="hash">{{G_EVIDENCE2}}</span></div><div><span class="k">galeed.payout/1 · §14.5</span><span class="hash">{{G_PAYOUT}}</span></div><div><span class="k">galeed.venue/1 · §10</span><span class="hash">{{G_VENUE}}</span></div></div>
+<p>前六个脚本各读几个 Python 源文件，另外五部法再添一行所依的 galeed/1 核的摘要，收款法另添一行名单法核的摘要，算出一个摘要；最后一个是场所接口文件的 SHA-256。其中任一字节改动，摘要随之改变。详见<a href="galeed-law.html">法文与一致性套件</a>。</p>
 <p>仓库根的 <code>BASE-LOCK.json</code> 逐项记着 <code>base/</code> 下每个文件的 SHA-256(共 8203 个)，连同七个判据身份与四份合约的代码哈希。在仓库根运行下面这条，全部相符即答 <code>True</code>：</p>
 {{cmd:python3 -c "import json,hashlib;d=json.load(open('BASE-LOCK.json'));print(all(hashlib.sha256(open('base/'+p,'rb').read()).hexdigest()==h for p,h in d['files'].items()))"}}
 <h2 id="contract">合约</h2>
 <p>读取链上代码并算 keccak256，结果应等于下表的代码哈希：</p>
 {{cmd:cast keccak $(cast code <合约地址> --rpc-url <节点>)}}
-<div class="kv"><div><span class="k">登记合约代码哈希</span><span class="hash">{{G_REGISTRY_HASH}}</span></div><div><span class="k">登记合约 · 以太坊主网、Sepolia 测试网、OP Mainnet、Base</span><span class="hash">{{G_REGISTRY}}</span></div><div><span class="k">继任簿代码哈希</span><span class="hash">{{BOOK_HASH}}</span></div><div><span class="k">继任簿 · 主网、Sepolia、OP Mainnet、Base</span><span class="hash">{{BOOK}}</span></div><div><span class="k">标准路由器运行码哈希</span><span class="hash">{{G_ROUTER_HASH}}</span></div></div>
+<div class="kv"><div><span class="k">登记合约代码哈希</span><span class="hash">{{G_REGISTRY_HASH}}</span></div><div><span class="k">登记合约 · 以太坊主网、Sepolia 测试网、OP Mainnet、Base</span><span class="hash">{{G_REGISTRY}}</span></div><div><span class="k">继任簿代码哈希</span><span class="hash">{{BOOK_HASH}}</span></div><div><span class="k">继任簿 · 主网、Sepolia、OP Mainnet、Base</span><span class="hash">{{BOOK}}</span></div><div><span class="k">标准路由器运行码哈希</span><span class="hash">{{G_ROUTER_HASH}}</span></div><div><span class="k">公共分账合约代码哈希</span><span class="hash">0xca4ff74f4caca2c377ee1e6122ae83940a87ee31f5447aa1f3c0675ec32b456c</span></div><div><span class="k">公共分账合约 · 以太坊主网、Base、OP Mainnet、Sepolia、Base Sepolia、OP Sepolia</span><span class="hash">0xefcbf02574be70dbe44d03bcb68317589a48b7bf</span></div></div>
 <p>以太坊主网、Sepolia 测试网、OP Mainnet 与 Base 用同样的两份合约，地址相同。路由器由各个行会自己部署，地址各不相同，运行码哈希都相同。见<a href="galeed-contract.html">登记合约与上链</a>。</p>
 <h2 id="ledger">一本账</h2>
 <p>任何一位判官的账本都可以自己审计：给出他的根地址与扫描范围，从链上读出全部锚，按账本法审一遍。同样两项输入，在每个合规实现里得到逐字节相同的报告。</p>

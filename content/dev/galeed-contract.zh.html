@@ -1,11 +1,11 @@
 <!--
 title: 登记合约与上链
 -->
-<p class="lede">Galeed 用到三份公共合约：登记合约负责广播与锚定，继任簿记着每条记录此刻的现任钥，标准路由器替行会抽选判官。三份都零存储或只存最少的状态，没有所有者，也不可升级。</p>
+<p class="lede">Galeed 用到四份公共合约：登记合约负责广播与锚定，继任簿记着每条记录此刻的现任钥，标准路由器替行会抽选判官，公共分账合约把席位的费用按声明的比例付给各方。四份都零存储或只存最少的状态，没有所有者，也不可升级。</p>
 <h2 id="registry">登记合约</h2>
 <p><code>GaleedRegistry</code> 只做广播：它把收到的字节原样放进一条事件日志，内部空无一物。四个函数：</p>
 <dl>
-<div><dt><code>publish(bytes)</code></dt><dd>发布一份文档，发出 <code>Published(publisher, word, document)</code>，<code>word</code> 是合约算的 <code>keccak256(document)</code>。行会名单、行会名片、判官文件、行会约法、验证人服务记录、分成与会费声明都整份经它发布。</dd></div>
+<div><dt><code>publish(bytes)</code></dt><dd>发布一份文档，发出 <code>Published(publisher, word, document)</code>，<code>word</code> 是合约算的 <code>keccak256(document)</code>。行会名单、行会名片、判官文件、行会约法、验证人服务记录、行会的分成与会费声明、中间人的同意都整份经它发布；判官的分成声明是账本条目，经锚定上链。</dd></div>
 <div><dt><code>setStatus(bool)</code></dt><dd>发布者宣布自己停用或恢复，发出 <code>StatusChanged(who, active)</code>。</dd></div>
 <div><dt><code>anchorCarried(bytes32, bytes)</code></dt><dd>锚定一条账本条目并在日志里带上它的全部字节，发出 <code>Anchored(sender, hash, entry)</code>；条目的 SHA-256 对不上 <code>hash</code> 即拒。</dd></div>
 <div><dt><code>anchorCarriedMany(bytes32[], bytes[])</code></dt><dd>一笔交易锚定多条，每条一个日志。</dd></div>
@@ -30,8 +30,8 @@ title: 登记合约与上链
 <p><code>GaleedRouter</code> 替行会在合议名单里抽选判官，规则表在构造时写定：均匀、加权或轮转。它没有固定地址：每个行会用自己的钥经公共 CREATE2 部署器部署一台，盐为 <code>keccak256("galeed/router" ‖ 发送者地址)</code>，规则表附在创建码后面。任何规则表的部署都带同一个运行码哈希，场所每次抽选都核对它未变。</p>
 <div class="kv"><div><span class="k">运行码哈希</span><span class="hash">{{G_ROUTER_HASH}}</span></div><div><span class="k">创建码哈希</span><span class="hash">{{G_ROUTER_INIT}}</span></div></div>
 <p>行会席「承接一览」里的「部署路由器」与命令行的 <code>router-deploy</code> 做的就是这件事：先比对创建码哈希，同址已有合约时核对代码哈希后直接用它。路由器服务它所在的那条链，添加网络时不随着照搬。</p>
-<h2 id="build">编译设置</h2>
-<p>三份合约用同一套设置编译：solc 0.8.28，EVM 版本 cancun，开优化器(200 轮)与 via-IR，不带元数据哈希与 CBOR 元数据。这些设置钉住代码哈希，源码或设置改动任何一处，代码哈希都随之改变。cancun 构建产出 <code>PUSH0</code>，只能部署在完成上海升级及以后的链上；路由器的构造函数用到 <code>MCOPY</code>，部署路由器要坎昆升级及以后的链。合约源码与设置在 <code>base/galeed-core/contracts/</code>，各自带 forge 测试。</p>
+<h2 id="split">公共分账合约</h2><p><code>GaleedSplit</code> 是 <code>galeed.payout/1</code> §8 的公共分账合约。一份标准合约在每条链上同一个地址；一组条款(一至八行收款人与基点，另有一位收余数的)开出一个实例，实例的地址由条款算出。五个函数都是谁都可以调用：</p><dl><div><dt><code>open</code>、<code>addressOf</code>、<code>termsOf</code></dt><dd>在标准合约上：照条款开立实例，算出实例地址，读回一个实例的条款。</dd></div><div><dt><code>release</code>、<code>owed</code></dt><dd>在实例上：把所收的一种代币按比例付给各方，读某位收款人还没付出的数。哪一方收不到，它那一份留在合约里，别的照付，之后再结算一次。</dd></div></dl><div class="kv"><div><span class="k">标准合约 · 以太坊主网、Base、OP Mainnet、Sepolia、Base Sepolia、OP Sepolia</span><span class="hash">0xefcbf02574be70dbe44d03bcb68317589a48b7bf</span></div><div><span class="k">标准合约代码哈希</span><span class="hash">0xca4ff74f4caca2c377ee1e6122ae83940a87ee31f5447aa1f3c0675ec32b456c</span></div><div><span class="k">创建码哈希</span><span class="hash">0x407af368b8d188002feabe03fa69891c540ff178e30cf99e090dd97333b1d752</span></div><div><span class="k">实例代码哈希</span><span class="hash">0x69d0d6d4ac7b1feaf4d1a8a9e670cdc29c552b9691d33412989e32e7ed73f88d</span></div></div><p>它经公共 CREATE2 部署器部署，盐为 <code>keccak256("galeed/split")</code>，任何人在别的链上部署相同的字节，都落在同一个地址。声明选了公共分账合约的案件，应用在首次提取时先开立实例，读回的条款与声明逐行相同才登记为收款地址；提取到账后另发一笔 <code>release</code> 付给各方。</p><p>目前只在本机测试环境里验证过的有：Sepolia 与 OP Sepolia 上的分账，有一方收不到之后再结算，提取成了而结算没成，多段分成，行会另留一份，收款地址是钱包时拒绝发布声明，以及判官把客户加到几条网络。已知的限制：公司模式的行会还不能发布分成与会费的文书，更换用的分成声明只发在首个网络，在主网上核验要读登记合约的全部记录，耗时没有量过。</p><h2 id="build">编译设置</h2>
+<p>四份合约用同一套设置编译：solc 0.8.28，EVM 版本 cancun，开优化器(200 轮)与 via-IR，不带元数据哈希与 CBOR 元数据。这些设置钉住代码哈希，源码或设置改动任何一处，代码哈希都随之改变。cancun 构建产出 <code>PUSH0</code>，只能部署在完成上海升级及以后的链上；路由器的构造函数用到 <code>MCOPY</code>，部署路由器要坎昆升级及以后的链；公共分账合约用到瞬态存储，同样要坎昆升级及以后的链。合约源码与设置在 <code>base/galeed-core/contracts/</code>，各自带 forge 测试。</p>
 <h2 id="verify">核对链上的代码</h2>
 <p>读取链上代码并算 keccak256，结果应等于上面的代码哈希：</p>
 {{cmd:cast keccak $(cast code <合约地址> --rpc-url <节点>)}}

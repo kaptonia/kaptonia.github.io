@@ -18,13 +18,13 @@ title: Forks and independent implementations
 <h2 id="rules">Changing the rules</h2>
 <p>A change of rules must be visible to every reader: start a new spec name and signing-domain literal, so signatures under the two rule sets stay independent.</p>
 <ul>
-<li>Spec names and domain literals must differ entirely from the existing ones; <code>galeed/1</code>, <code>galeed.venue/1</code>, <code>galeed.roster/1</code>, <code>galeed.papers/1</code>, <code>courtevidence/1</code> and <code>courtevidence/2</code> always mean these laws.</li>
+<li>Spec names and domain literals must differ entirely from the existing ones; <code>galeed/1</code>, <code>galeed.venue/1</code>, <code>galeed.roster/1</code>, <code>galeed.papers/1</code>, <code>galeed.payout/1</code>, <code>courtevidence/1</code> and <code>courtevidence/2</code> always mean these laws.</li>
 <li>Publish your law text and core, and state the digest.</li>
 <li>A judge moving to your new law writes a migration entry at the end of the old ledger with the same key and continues it in the new one; a key writes under one ledger law at a time.</li>
 </ul>
 <p>Anyone may propose a new law, and everyone decides whether to adopt it: judges decide which law their ledger follows, guilds which judges’ ledgers they admit, venue authors which law their venues follow, parties which one they accept when signing, and client authors which ones they support. Laws compete by being chosen as well.</p>
 <h2 id="contracts">Contracts</h2>
-<p>The registry contract and the succession book are shared by all. Anyone can deploy the same bytes on an EVM chain past the Shanghai upgrade (past Cancun for the router) and get the same code hash; readers state in their scans which addresses or classes of code they accept. Routers are deployed by each guild for itself to begin with.</p>
+<p>The registry contract, the succession book and the public split are shared by all. Anyone can deploy the same bytes on an EVM chain past the Shanghai upgrade (past Cancun for the router and the public split) and get the same code hash; readers state in their scans which addresses or classes of code they accept. Routers are deployed by each guild for itself to begin with.</p>
 <h2 id="govern">Who decides what</h2>
 <dl>
 <div><dt>The law</dt><dd>The frozen cores. The maintainers, like anyone, can only start a new version.</dd></div>

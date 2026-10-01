@@ -7,7 +7,7 @@ title: 文件与格式
 <h2 id="entry">账本条目</h2>
 <p>一条条目是恰好七个成员的规范对象：<code>spec</code>(<code>galeed/1</code>)、<code>entryType</code>、<code>judge</code>(签名者)、<code>seq</code>、<code>prev</code>(seq 为 0 时为 null，否则是前一条的条目 ID)、<code>body</code> 与 <code>sig</code>。条目 ID 是条目字节的 SHA-256。</p>
 <p>签名：去掉 <code>sig</code> 的六成员对象取规范字节，算 SHA-256 得 <code>presig</code>；消息为 <code>"galeed/1" ‖ 换行 ‖ hex(presig)</code>，共 75 字节，按 EIP-191 加前缀后取 keccak256，用 secp256k1 签名，强制 low-s，<code>v</code> 为 27 或 28，恢复出的地址须等于 <code>judge</code>。生产者用 RFC 6979 确定性随机数，所以两个合规工具对同一条目用同一把钥签出同一个签名。判官钥是裸 secp256k1 外部账户，合约签名(ERC-1271)按构造被拒。</p>
-<p>八种已知条目：<code>genesis</code>、<code>amanah</code>(约法)、<code>judgment</code>(判决)、<code>resignation</code>(退出)、<code>annotation</code>(批注)、<code>succession</code>(继任)、<code>migration</code>(迁移)、<code>keybinding</code>(收件绑定)。条目种类是开放的：派遣写成 <code>galeed.dispatch/1</code> 条目，读者不认识的种类照样保留位置与签名。工作目录里一条条目一个文件，名为 <code>&lt;条目 ID&gt;.entry</code>。</p>
+<p>八种已知条目：<code>genesis</code>、<code>amanah</code>(约法)、<code>judgment</code>(判决)、<code>resignation</code>(退出)、<code>annotation</code>(批注)、<code>succession</code>(继任)、<code>migration</code>(迁移)、<code>keybinding</code>(收件绑定)。条目种类是开放的：派遣写成 <code>galeed.dispatch/1</code> 条目，判官的分成声明与客户注记写成 <code>galeed.payout/1</code> 条目，读者不认识的种类照样保留位置与签名。工作目录里一条条目一个文件，名为 <code>&lt;条目 ID&gt;.entry</code>。</p>
 <h2 id="papers">文书</h2>
 <p>文书法的四种签名文书与账本条目同一种签名构造，只换签名域：</p>
 <div class="tw"><table><thead><tr><th>文书</th><th>谁签</th><th>成员</th></tr></thead><tbody>
@@ -25,7 +25,7 @@ title: 文件与格式
 <li>判官文件 <code>galeed.judge/1</code>：判官地址、发布时刻、所提供的约法条目、账本的根与扫描范围，可选的名称、主页与附注。</li>
 <li>行会约法 <code>galeed.guildamanah/1</code>：版本、正文、场所与报价。抽来的座位冻结的是正文的 SHA-256。</li>
 <li>行会名片 <code>galeed.guildcard/1</code>：名称、主页与附注。</li>
-<li>分成声明 <code>galeed-desk.referral/1</code>、客户注记 <code>galeed-desk.referral-client/1</code>、会费声明 <code>galeed-desk.dues/1</code>：产品自己的文档，规则见 <code>docs/referral-v1.md</code>；各带 <code>chainId</code>，覆盖同一条链上的场所，家添过网络时在各条链各发一份。</li>
+<li>收款文书 <code>galeed.payout/1</code>，由 <code>act</code> 分作四种：分成声明 <code>referral</code>(链号、中间人、合同期、一至八段的基点与天数)、客户注记 <code>client</code>(所归的声明与一位客户)、会费声明 <code>dues</code>(链号、基点与适用期)，以及中间人同意更换的 <code>consent</code>。两种声明的去处二选一：<code>split</code> 为公共分账合约，<code>payout</code> 为发布者自己的合约。声明覆盖同一条链上的场所，家添过网络时，在约法写有场所的各条链各发一份。</li>
 </ul>
 <p>行会指针写作 <code>galeed:guild:&lt;链号&gt;:&lt;行会地址&gt;</code>，名单的内容与位置在使用时从链上读，所以指针永远不会过时。报价的键为 <code>&lt;链号&gt;</code>、<code>&lt;链号&gt;:&lt;场所地址&gt;</code> 或 <code>&lt;链号&gt;:&lt;代码哈希&gt;</code>，后两种可再接 <code>:&lt;结算币地址&gt;</code>，共五种形式；值是按场所报价类型 ABI 编码的字节。</p>
 <h2 id="evidence">证据清单</h2>
