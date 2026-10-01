@@ -400,15 +400,15 @@ EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "59.9 MB", "5950f5c4a7f401323ee20b5
 E_APK_CERT = "e4b071b90a428fd9fefead645897279fb16ac514eafdb8921bf7763252065f5d"   # 安卓 APK 签名证书的 SHA-256(apksigner verify --print-certs 所印;v2 与 v3 签名块里同一张)
 # GALEED 的发布物,照 v0.1.2 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
 # 六个包、zip 里的两个程序、发布清单与公开仓的提交,十条记录同在一笔交易里上链(主网第 26554684 块)
-GVER = "0.1.2"
+GVER = "0.1.3"
 GAPP = "Galeed"                 # macOS 上是 Galeed.app;Linux 的窗口程序是 galeed-desk,命令行是 galeed
-G_ANCHOR_TX = "https://etherscan.io/tx/0x53f9c05d93cf657fc1e3664ed8ac27014f661cb03c6bb685ef87d530486a8099"
-GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "28.6 MB", "ad0aea3d127334871edd11ae471b53da60d0c1df806b9ac807bbc6614dea3721", "dmg", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-macos-arm64.pkg", "35.7 MB", "899bf2c5f8ab43c95bc7f339f9320a610f2682eecdf146f3359e2f33ed566a83", "pkg", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-windows-x86_64.zip", "43.0 MB", "1fea3c0cfbfb25fbdf46bab4b460de838ae2d523e8fd09e4f043fe3fd6f8b627", "zip", G_ANCHOR_TX),
-          (f"galeed-desk_{GVER}_amd64.deb", "35.2 MB", "5b397947ae1d44bb5cd9a80004e2fa0c72cb8aa63ba8200ad171f17a251fb7b2", "deb", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-x86_64.AppImage", "33.8 MB", "9beef408150f49c3f40babdd4b5bfabc532e8cf18f0119bfa4f742e02baa3126", "appimage", G_ANCHOR_TX),
-          (f"galeed-{GVER}-src.tar.gz", "15.7 MB", "67041e9fc7cd3bd87205f2068d229f9eb8287d90f798d7cab7d21251dff76573", "src", G_ANCHOR_TX)]
+G_ANCHOR_TX = "https://etherscan.io/tx/0x3fd8ba927aab0bd61f3d11f7c87b1628f3607d53e93f99cd3f2f17e6bd347cf6"
+GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "28.6 MB", "7a56ede89caee486d77e66bbbe9252b99676319a4434fdc76219d5b18323df91", "dmg", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-macos-arm64.pkg", "35.7 MB", "c1d2ecbdc9020f029247c3559f4abd333fc9835ff39fcddfe9c6c5435bdac430", "pkg", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-windows-x86_64.zip", "43.1 MB", "d92e94225a27326044db2c25c0d5881e4c89ed30f1f87aff7c48ecba8fcfd4f6", "zip", G_ANCHOR_TX),
+          (f"galeed-desk_{GVER}_amd64.deb", "35.5 MB", "ab55c4b197443f2822cd5c3c12031d4e8e56784ed4bd0a55d28411b0126a2b36", "deb", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-x86_64.AppImage", "34.0 MB", "730d29835ac69315f98eabec28a674c269882b975f2afac0b80a046c22c8c78e", "appimage", G_ANCHOR_TX),
+          (f"galeed-{GVER}-src.tar.gz", "15.8 MB", "6fc27faef813fb26bdcedcb6e939110ab5edf73a4a5990f56927aacb1a68c13d", "src", G_ANCHOR_TX)]
 def download(prod):
     rel = f"use/{prod}.html"
     def rd(n): return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", f"{n}.{L}.txt"), encoding="utf-8").read().strip("\n")
@@ -758,8 +758,8 @@ def download(prod):
     </ol>"""
             why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
                     f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
-            up = t("本机数据在 ~/.galeed-desk.d/,与应用分开存放。升级时,用新版覆盖安装即可,0.1.1 与 0.1.0 的数据照用;装过 0.1.0 的,请把「应用程序」里旧的 GALEED.app 删掉。证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次。升级之后请一直用新版打开,旧版认不出新的收件绑定。",
-                   "Local data lives in ~/.galeed-desk.d/, apart from the app. To upgrade, install the new version over the old one; 0.1.1 and 0.1.0 data carries over. If you installed 0.1.0, delete the old GALEED.app from Applications. Evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, and a judge republishes the recipient binding once after upgrading. After upgrading, keep opening your data with the new version, since older versions cannot read the new binding.")
+            up = t("本机数据在 ~/.galeed-desk.d/,与应用分开存放。升级时,用新版覆盖安装即可,0.1.0 至 0.1.2 的数据照用;装过 0.1.0 的,请把「应用程序」里旧的 GALEED.app 删掉。从 0.1.2 升级,判官、验证人与行会各自升级即可,做到一半的添链请在新版上做完。从 0.1.1 或 0.1.0 升级,证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次,之后请一直用新版打开。",
+                   "Local data lives in ~/.galeed-desk.d/, apart from the app. To upgrade, install the new version over the old one; data from 0.1.0 through 0.1.2 carries over. If you installed 0.1.0, delete the old GALEED.app from Applications. From 0.1.2, judges, verifiers and guilds each upgrade on their own schedule; finish any half-done network addition in the new version. From 0.1.1 or 0.1.0, evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, a judge republishes the recipient binding once after upgrading, and from then on keep opening your data with the new version.")
             return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "windows":
@@ -772,8 +772,8 @@ def download(prod):
     </ol>"""
             why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
                     "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
-            up = t("本机数据在 %LOCALAPPDATA%\\galeed-desk\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 galeed,打开应用「设置 › 命令行与 AI 控制」的「启用 galeed 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.1 与 0.1.0 的数据照用。证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次。升级之后请一直用新版打开,旧版认不出新的收件绑定。",
-                   "Local data lives in %LOCALAPPDATA%\\galeed-desk\\, apart from the unzipped folder, so deleting that folder leaves it in place. Start menu entries and desktop shortcuts are up to you; to type galeed in any terminal, turn on “Enable the galeed command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; 0.1.1 and 0.1.0 data carries over. Evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, and a judge republishes the recipient binding once after upgrading. After upgrading, keep opening your data with the new version, since older versions cannot read the new binding.")
+            up = t("本机数据在 %LOCALAPPDATA%\\galeed-desk\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 galeed,打开应用「设置 › 命令行与 AI 控制」的「启用 galeed 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.0 至 0.1.2 的数据照用。从 0.1.2 升级,判官、验证人与行会各自升级即可,做到一半的添链请在新版上做完。从 0.1.1 或 0.1.0 升级,证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次,之后请一直用新版打开。",
+                   "Local data lives in %LOCALAPPDATA%\\galeed-desk\\, apart from the unzipped folder, so deleting that folder leaves it in place. Start menu entries and desktop shortcuts are up to you; to type galeed in any terminal, turn on “Enable the galeed command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; data from 0.1.0 through 0.1.2 carries over. From 0.1.2, judges, verifiers and guilds each upgrade on their own schedule; finish any half-done network addition in the new version. From 0.1.1 or 0.1.0, evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, a judge republishes the recipient binding once after upgrading, and from then on keep opening your data with the new version.")
             return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
         d, a = f["deb"], f["appimage"]
         def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"sha256sum ~/Downloads/{g}")}</li>'
@@ -789,8 +789,8 @@ def download(prod):
     </ol>"""
         why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk,两者都在 .deb 的推荐依赖里;没有门户时,可以把文件直接拖进窗口。只有关掉 XWayland 的 GNOME 上拖放到不了窗口,请用选档框。",
                 "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; the .deb lists both as recommended. Without a portal, drag files straight into the window; only on GNOME with XWayland turned off do drops miss the window, so use the file dialog there.")
-        upl = t("本机数据在 ~/.galeed-desk.d/。升级时,装新版即可,0.1.1 与 0.1.0 的数据照用。证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次。升级之后请一直用新版打开,旧版认不出新的收件绑定。",
-                "Local data lives in ~/.galeed-desk.d/. To upgrade, install the new version; 0.1.1 and 0.1.0 data carries over. Evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, and a judge republishes the recipient binding once after upgrading. After upgrading, keep opening your data with the new version, since older versions cannot read the new binding.")
+        upl = t("本机数据在 ~/.galeed-desk.d/。升级时,装新版即可,0.1.0 至 0.1.2 的数据照用。从 0.1.2 升级,判官、验证人与行会各自升级即可,做到一半的添链请在新版上做完。从 0.1.1 或 0.1.0 升级,证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次,之后请一直用新版打开。",
+                "Local data lives in ~/.galeed-desk.d/. To upgrade, install the new version; data from 0.1.0 through 0.1.2 carries over. From 0.1.2, judges, verifiers and guilds each upgrade on their own schedule; finish any half-done network addition in the new version. From 0.1.1 or 0.1.0, evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, a judge republishes the recipient binding once after upgrading, and from then on keep opening your data with the new version.")
         other = t('别的架构或发行版:按<a href="docs/dev/galeed-build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/galeed-build.html">Developer guide · Building from source</a>.')
         return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')

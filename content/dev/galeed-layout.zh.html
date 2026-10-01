@@ -26,7 +26,7 @@ title: 仓库结构与分层
 <div><dt>法的核</dt><dd><code>galeed</code>(账本法)、<code>galeed-papers</code>(文书法)、<code>galeed-roster</code>(名单法)、<code>galeed-evidence</code>(证据法 <code>courtevidence/2</code>，也读 <code>courtevidence/1</code> 的清单)，以及读 Zikaron 身份的面的 <code>galeed-face</code>。它们是判据的 Rust 实现，与冻结核逐字节一致。</dd></div>
 <div><dt>链与网络</dt><dd><code>galeed-net</code>(传输，PAC 在 QuickJS 沙箱里跑)、<code>galeed-chain</code>(节点读写、多节点对照、扫描、发送)、<code>galeed-anchor</code>(登记合约客户端、锚的两种形式、证明包、代码哈希核对、路由器)、<code>galeed-together</code>(各条链同时读、按链收答)、<code>galeed-scan</code>(按扫描范围读锚、两端判定、回放)、<code>galeed-venue</code>(场所接口的唯一适配器，按代码哈希认部署)、<code>galeed-send</code>(发送、出口闸、批次与已发记录)。</dd></div>
 <div><dt>本机数据</dt><dd><code>galeed-store</code>(数据目录与账本目录)、<code>galeed-glue</code>(单文件容器、本地门协议、身份的面)、<code>galeed-seal</code>(密钥库、本机加密、命令行凭据、交接)。</dd></div>
-<div><dt>命令行</dt><dd><code>galeed-cli</code>：234 个动词的闭表，以及其中 70 个的实现，其余由 <code>app</code> 包实现；契约的唯一真源是其中的 <code>codes.rs</code> 与 <code>verbs.rs</code>。</dd></div>
+<div><dt>命令行</dt><dd><code>galeed-cli</code>：236 个动词的闭表，以及其中 70 个的实现，其余由 <code>app</code> 包实现；契约的唯一真源是其中的 <code>codes.rs</code> 与 <code>verbs.rs</code>。</dd></div>
 <div><dt>桌面</dt><dd><code>galeed-ui</code>(控件库，内嵌 Inter、JetBrains Mono，在非 macOS 上另嵌 Noto Sans SC)与 <code>app</code>(窗口程序 <code>app</code> 与命令行 <code>galeed</code> 两个二进制)。</dd></div>
 <div><dt>工具</dt><dd><code>galeed-pack</code>(打包、路径中性化、第三方许可)。</dd></div>
 </dl>
