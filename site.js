@@ -164,7 +164,7 @@ setTimeout(function(){cur=inF(scrollY)?-1:near(scrollY);settle()},300);
 })();
 // 下载页:三个系统的标志切换整页;macOS 里再在 dmg 与 pkg 之间切换,安装步骤跟着换
 // 使用页:两种用法。地址带 #agent 或 #desktop 选中那一种;带系统名的进桌面客户端;默认通过 AI Agent
-var mm=document.querySelector('main[data-mode]');if(mm)(function(){var mb=mm.querySelectorAll('.modes [data-mode]'),bars=mm.querySelectorAll('.modes'),plat=['macos','windows','linux'];
+var mm=document.querySelector('main[data-mode]');if(mm)(function(){var mb=mm.querySelectorAll('.modes [data-mode]'),bars=mm.querySelectorAll('.modes'),plat=['macos','windows','linux','android'];
 function xin(els){[].forEach.call(els,function(x){x.classList.remove('x-out','x-in');void x.offsetWidth;x.classList.add('x-in')})}
 var busy=0;function setm(m,mark,anim){[].forEach.call(mb,function(b){b.setAttribute('aria-selected',b.getAttribute('data-mode')===m)});[].forEach.call(bars,function(x){x.style.setProperty('--i',m==='desktop'?1:0)});if(mark&&location.hash!=='#'+m)history.replaceState(null,'','#'+m);
 var cur=mm.getAttribute('data-low');mm.setAttribute('data-mode',m);clearTimeout(busy);
@@ -215,8 +215,8 @@ try{var s=localStorage.getItem(k);if(s==='local'||s==='cloud')set(s)}catch(e){}
 m.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pvsw [data-pv]');if(!b)return;e.stopPropagation();set(b.getAttribute('data-pv'));try{localStorage.setItem(k,b.getAttribute('data-pv'))}catch(x){}})})();
 var pb=document.querySelectorAll('.plats [data-plat]');if(pb.length)(function(){
 var have=[].map.call(pb,function(b){return b.getAttribute('data-plat')});
-function guess(){var u=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'')+' '+navigator.userAgent;if(/mac|iphone|ipad/i.test(u))return'macos';if(/win/i.test(u))return'windows';return'linux'}
-var pt=0;function set(p,mark,anim){if(have.indexOf(p)<0)p=have[0];[].forEach.call(pb,function(b){b.setAttribute('aria-selected',b.getAttribute('data-plat')===p)});[].forEach.call(document.querySelectorAll('.plats'),function(bar){var bs=[].map.call(bar.querySelectorAll('[data-plat]'),function(b){return b.getAttribute('data-plat')});bar.style.setProperty('--i',Math.max(0,bs.indexOf(p)))});var all=document.querySelectorAll('.pl[data-plat]');
+function guess(){var u=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'')+' '+navigator.userAgent;if(/android/i.test(u))return'android';if(/mac|iphone|ipad/i.test(u))return'macos';if(/win/i.test(u))return'windows';return'linux'}
+var pt=0;function set(p,mark,anim){if(have.indexOf(p)<0)p=p==='android'&&have.indexOf('linux')>=0?'linux':have[0];[].forEach.call(pb,function(b){b.setAttribute('aria-selected',b.getAttribute('data-plat')===p)});[].forEach.call(document.querySelectorAll('.plats'),function(bar){var bs=[].map.call(bar.querySelectorAll('[data-plat]'),function(b){return b.getAttribute('data-plat')});bar.style.setProperty('--i',Math.max(0,bs.indexOf(p)))});var all=document.querySelectorAll('.pl[data-plat]');
 if(anim){var out=[].filter.call(all,function(x){return !x.hidden&&x.getAttribute('data-plat')!==p});out.forEach(function(x){x.classList.add('x-out')});clearTimeout(pt);pt=setTimeout(function(){[].forEach.call(all,function(x){x.classList.remove('x-out');var s=x.getAttribute('data-plat')===p;if(s&&x.hidden){x.hidden=false;x.classList.remove('x-in');void x.offsetWidth;x.classList.add('x-in')}else if(!s)x.hidden=true})},170)}
 else[].forEach.call(all,function(x){x.hidden=x.getAttribute('data-plat')!==p});if(mark&&location.hash!=='#'+p)history.replaceState(null,'','#'+p)}
 var h=location.hash.slice(1);set(have.indexOf(h)>=0?h:guess(),false);
