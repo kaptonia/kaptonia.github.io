@@ -20,7 +20,7 @@ title: 参与贡献
 <h2 id="flow">流程</h2>
 <ol>
 <li>先开议题，说明要改什么、为什么；小的修正可直接提交合并请求。</li>
-<li>从主干创建分支，一个请求只做一件事。</li>
+<li>从 <code>main</code> 创建分支，一个请求只做一件事；<code>main</code> 是开发中的版本，正式版在 <code>stable</code> 分支。</li>
 <li>在本地跑通全部测试。</li>
 <li>提交说明写清改动内容，以及用户能看到的变化。</li>
 </ol>
@@ -41,7 +41,7 @@ title: 参与贡献
 <dl>
 <div><dt>使用临时目录</dt><dd>每个测试在自己的临时目录中创建机器目录与数据文件夹，结束时清理。要给被测的程序指定本机数据文件夹，在它的子进程上设 <code>ZIKARON_DATA</code>；仓库的 <code>.cargo/config.toml</code> 让 cargo 起的进程里它为空，测试只用自己给的值。</dd></div>
 <div><dt>使用测试密钥</dt><dd>密钥在测试中现场生成，或取自语料；真实的助记词与私钥留在仓库之外。</dd></div>
-<div><dt>使用本地链</dt><dd>涉及上链的测试针对本地 anvil 或录制运行；公共节点留作手动试用。</dd></div>
+<div><dt>使用本地链</dt><dd>涉及上链的测试针对本地 anvil 或录制运行；仓库的 <code>.cargo/config.toml</code> 设了 <code>ZIKARON_LOOPBACK_ONLY</code>，cargo 起的进程只连本机的回环地址。公共节点留作手动试用。</dd></div>
 <div><dt>正反两面都测</dt><dd>每条拒绝规则都配一个应被拒绝的输入和一个应被接受的输入。</dd></div>
 <div><dt>时间由注入给出</dt><dd>需要「当前时刻」的测试，把时刻作为参数传入。</dd></div>
 </dl>

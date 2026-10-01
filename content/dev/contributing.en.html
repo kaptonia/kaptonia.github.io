@@ -20,7 +20,7 @@ title: Contributing
 <h2 id="flow">Process</h2>
 <ol>
 <li>Open an issue first, saying what you want to change and why; small corrections can go straight to a pull request.</li>
-<li>Branch from main, one request per change.</li>
+<li>Branch from <code>main</code>, one request per change; <code>main</code> is in development, and the full release is on the <code>stable</code> branch.</li>
 <li>Run every test locally.</li>
 <li>In the commit message, say what changed and what users will see.</li>
 </ol>
@@ -41,7 +41,7 @@ title: Contributing
 <dl>
 <div><dt>Temporary directories</dt><dd>Every test creates its machine folder and data folder in its own temporary directory and clears it at the end. To name a data folder for a program under test, set <code>ZIKARON_DATA</code> on its child process; the repository’s <code>.cargo/config.toml</code> keeps it empty in processes cargo starts, so tests take only the values they set.</dd></div>
 <div><dt>Test keys</dt><dd>Keys are generated in the test or taken from the corpus; real recovery words and private keys stay outside the repository.</dd></div>
-<div><dt>A local chain</dt><dd>Tests that touch anchoring run against a local anvil or recordings; public nodes are for manual trials.</dd></div>
+<div><dt>A local chain</dt><dd>Tests that touch anchoring run against a local anvil or recordings; the repository’s <code>.cargo/config.toml</code> sets <code>ZIKARON_LOOPBACK_ONLY</code>, so processes cargo starts reach this machine’s loopback addresses alone. Public nodes are for manual trials.</dd></div>
 <div><dt>Both sides</dt><dd>Every refusal rule comes with one input that should be refused and one that should be accepted.</dd></div>
 <div><dt>Injected time</dt><dd>A test that needs “now” passes the moment in as an argument.</dd></div>
 </dl>

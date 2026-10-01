@@ -15,7 +15,7 @@ title: Presenting records
 <li>A deleted record’s entry goes in the kit and its original stays out, marked “Record deleted; its original stays out” before and after export.</li>
 <li>An unencrypted kit is written with a <code>&lt;kit name&gt;.proofs</code> folder beside it, holding each record’s evidence on chain. A recipient who has it checks those anchors on their own computer; one without it asks the nodes, with the same result.</li>
 <li>When the ledger has an old segment written by 0.1.x, the export page shows “Add a package for 0.1.x”, on by default: it writes a <code>&lt;name&gt;-kit1.zkit</code> beside the kit, holding the old segment alone, for people still on 0.1.x.</li>
-<li>Once done with an unencrypted kit, “Clear plain exports” in Settings › Local data deletes it.</li>
+<li>Once done with an unencrypted kit, “Clear plain exports” in Settings › Local data deletes it together with the <code>.proofs</code> folder beside it; a folder that holds other files is kept.</li>
 </ul>
 <h2 id="sealed">For one person’s eyes</h2>
 <p>On the export page, turn on “Encrypt the record package”; on the “Export record kit” card, fill in either “Recipient address” or “Recipient public key” and press “Export”. The .zkit it writes opens for the recipient alone, and anyone else who gets it cannot even verify it. An encrypted kit is always one file, so “Export as a folder” grays out while encryption is on. “Encrypted record package exported” means it is done.</p>

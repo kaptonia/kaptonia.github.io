@@ -20,23 +20,23 @@ function revoke(bytes32 entry, bytes32 grant) external;
 <p><code>revoke</code> 先发一条 <code>Anchored</code>，把撤销条目锚上链；再发一条 <code>Revoked</code>，即撤销告示。核验带撤销成员的授权时，「未被撤销」只看这份告示。合约同样零存储、零所有者、零升级入口，源码在 <code>ZikaronRevocation.sol</code>，许可为 CC0-1.0。</p>
 <p><b>换钥簿。</b>每条链一份，按根记着各身份此刻的在任钥：根钥宣告(<code>declare</code>)下一把钥，那把钥接任(<code>accede</code>)，任何人按根读出现任(<code>current</code>)。签发授权、撤销、加密给一个根、换钥都要读它。它的源码不在这个仓库里，应用只按代码哈希钉住它。</p>
 <h2 id="deployed">已知部署</h2>
-<p>应用内置五处部署，同一份钉定的构建，代码哈希相同；以太坊主网、Arbitrum One、OP Mainnet 三处还是同一个部署者、同一份部署字节、同一个地址，OP Sepolia 也在这个地址上：</p>
+<p>应用内置七处部署，同一份钉定的构建，代码哈希相同；以太坊主网、Arbitrum One、OP Mainnet 三处还是同一个部署者、同一份部署字节、同一个地址，Base、OP Sepolia 与 Base Sepolia 也在这个地址上：</p>
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>链号</th><th>登记合约</th><th>起始区块</th></tr></thead>
 <tbody>
-<tr><td>以太坊主网(向导与新建身份)</td><td>1</td><td><code>{{MAINNET}}</code></td><td>26087229</td></tr>
-<tr><td>Sepolia 测试网(测试模式)</td><td>11155111</td><td><code>{{SEPOLIA}}</code></td><td>11715660</td></tr>
+<tr><td>以太坊主网(向导第一项，写入链)</td><td>1</td><td><code>{{MAINNET}}</code></td><td>26087229</td></tr>
+<tr><td>Sepolia 测试网(测试模式的写入链)</td><td>11155111</td><td><code>{{SEPOLIA}}</code></td><td>11715660</td></tr>
 <tr><td>Arbitrum One(从前选过它的数据目录照用)</td><td>42161</td><td><code>{{MAINNET}}</code></td><td>511445184</td></tr>
-<tr><td>OP Mainnet(「添加网络」的预置)</td><td>10</td><td><code>{{MAINNET}}</code></td><td>157735914</td></tr><tr><td>OP Sepolia 测试网(测试模式的观察链)</td><td>11155420</td><td><code>{{MAINNET}}</code></td><td>52436763</td></tr>
+<tr><td>OP Mainnet(向导第一项的观察链，「添加网络」的预置)</td><td>10</td><td><code>{{MAINNET}}</code></td><td>157735914</td></tr><tr><td>Base(向导第一项的观察链，「添加网络」的预置)</td><td>8453</td><td><code>{{MAINNET}}</code></td><td>52140621</td></tr><tr><td>OP Sepolia 测试网(测试模式的观察链)</td><td>11155420</td><td><code>{{MAINNET}}</code></td><td>52436763</td></tr><tr><td>Base Sepolia 测试网(测试模式的观察链)</td><td>84532</td><td><code>{{MAINNET}}</code></td><td>74004532</td></tr>
 </tbody></table></div>
-<p>起始区块是扫描的起点，早于这个合约上的第一条上链记录。每个数据目录有一组链：写入链、换链之后留下的先前的写入链，与添来看的链。「设为写入链」一键换链，只把换钥、迁移与旧账的收尾继任锚到新链，其余条目留在原链照读，也能换回。Arbitrum One 不再预置，从前选过它的数据目录照旧读写，要新用它就在「添加网络」的「自定义」里填。测试模式以 Sepolia 写入、OP Sepolia 观察，测试模式下这两条链都留着，关闭测试模式时 OP Sepolia 随之移除。撤销合约与换钥簿也内置在应用里，按代码哈希钉住：</p>
+<p>起始区块是扫描的起点，早于这个合约上的第一条上链记录；填得比预置合约的部署块更早时，从部署块读起。每个数据目录有一组链：写入链、换链之后留下的先前的写入链，与添来看的链。「设为写入链」一键换链，只把换钥、迁移与旧账的收尾继任锚到新链，其余条目留在原链照读，也能换回。Arbitrum One 不再预置，从前选过它的数据目录照旧读写，要新用它就在「添加网络」的「自定义」里填。建数据目录时选第一项，以太坊主网作写入链，OP Mainnet 与 Base 作观察链；测试模式以 Sepolia 写入，OP Sepolia 与 Base Sepolia 观察，测试模式下这三条都留着，另可添自己的链来看，关闭测试模式时一起铺下的链随之移除。撤销合约与换钥簿也内置在应用里，按代码哈希钉住：</p>
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>撤销合约</th><th>起始区块</th><th>换钥簿</th><th>起始区块</th></tr></thead>
 <tbody>
 <tr><td>以太坊主网</td><td><code>{{REVOKE}}</code></td><td>26387028</td><td><code>{{BOOK}}</code></td><td>26387027</td></tr>
 <tr><td>Sepolia 测试网</td><td><code>{{REVOKE_SEP}}</code></td><td>12101379</td><td><code>{{BOOK}}</code></td><td>11998635</td></tr>
 <tr><td>Arbitrum One</td><td><code>{{REVOKE}}</code></td><td>523089554</td><td><code>{{BOOK}}</code></td><td>523089291</td></tr>
-<tr><td>OP Mainnet</td><td><code>{{REVOKE}}</code></td><td>159372720</td><td><code>{{BOOK}}</code></td><td>159372716</td></tr><tr><td>OP Sepolia 测试网</td><td><code>{{REVOKE}}</code></td><td>52436769</td><td><code>{{BOOK}}</code></td><td>52436766</td></tr>
+<tr><td>OP Mainnet</td><td><code>{{REVOKE}}</code></td><td>159372720</td><td><code>{{BOOK}}</code></td><td>159372716</td></tr><tr><td>Base</td><td><code>{{REVOKE}}</code></td><td>70877382</td><td><code>{{BOOK}}</code></td><td>70877371</td></tr><tr><td>OP Sepolia 测试网</td><td><code>{{REVOKE}}</code></td><td>52436769</td><td><code>{{BOOK}}</code></td><td>52436766</td></tr><tr><td>Base Sepolia 测试网</td><td><code>{{REVOKE}}</code></td><td>74004553</td><td><code>{{BOOK}}</code></td><td>74004544</td></tr>
 </tbody></table></div>
 <p>预置节点与选取标准见<a href="release.html#contract">发布 · 合约与网络</a>。</p>
 <h2 id="bridges">跨链存入</h2><p>「存入 ETH」只调用两家二层链自己的官方桥。这些合约由 OP 与 Arbitrum 部署与维护，属第三方，应用按地址内置，存入一笔只签一笔交易：</p><div class="tw"><table><thead><tr><th>路线</th><th>调用</th><th>到账怎样认出</th></tr></thead><tbody><tr><td>以太坊主网 → OP Mainnet</td><td>L1StandardBridge <code>0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1</code> 的 <code>bridgeETH(uint32,bytes)</code>，最低 gas 200,000，附言为空</td><td>回执里 OptimismPortal <code>0xbEb5Fc579115071764c7423A4f12eDde41f106Ed</code> 的 <code>TransactionDeposited</code> 算出 OP 上那一笔的哈希；它的回执成功，且 <code>0x4200000000000000000000000000000000000010</code> 发出 <code>ETHBridgeFinalized</code></td></tr><tr><td>以太坊主网 → Arbitrum One</td><td>Inbox <code>0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f</code> 的 <code>depositEth()</code></td><td>回执里同一合约的 <code>InboxMessageDelivered</code> 算出 Arbitrum 上那一笔的哈希，它的回执成功</td></tr><tr><td>Sepolia → OP Sepolia(测试模式)</td><td>L1StandardBridge <code>0xFBb0621E0B23b5478B630BD55a5f21f67730B0F1</code> 的 <code>bridgeETH(uint32,bytes)</code></td><td>OptimismPortal <code>0x16Fc5058F25648194471939df75CF27A2fdC48BC</code>，判法同 OP Mainnet</td></tr></tbody></table></div><p>预计到账 OP 30 分钟、Arbitrum 60 分钟，过时标为到账超时；同一路线上一笔没到账时不收下一笔。只有这三条路线，从二层链提回不在其列。</p><h2 id="forms">上链形式</h2>
@@ -61,7 +61,7 @@ cast keccak $(forge inspect ZikaronRevocation deployedBytecode)
 }}
 <p><code>forge test</code> 跑三组共 75 项测试；forge-std 已随仓库放在 <code>base/contracts/lib</code>。</p>
 <h2 id="deploy">自行部署</h2>
-<p>任何人都可以在任一已完成上海升级的 EVM 链上部署相同的字节。部署后核对链上代码哈希与上表一致，再在应用「设置 › 网络」按「添加网络」，在「自定义」里填名称、链 ID、起始区块、RPC 节点与三枚合约(登记合约、撤销合约、换钥簿)的地址；按「下一步」，应用逐枚按钉定的代码哈希检测，三枚都过才存为添来看的链，要往上写就再在那一组按「设为写入链」。所以一条链要在应用里用，三枚合约都要部署在上面。</p>
+<p>任何人都可以在任一已完成上海升级的 EVM 链上部署相同的字节。部署后核对链上代码哈希与上表一致，再在应用「设置 › 网络」按「添加网络」，在「自定义」里填名称、链 ID、起始区块、RPC 节点、日志索引节点(可以留空)与三枚合约(登记合约、撤销合约、换钥簿)的地址；按「下一步」，应用逐枚按钉定的代码哈希检测，三枚都过才存为添来看的链，要往上写就再在那一组按「设为写入链」。所以一条链要在应用里用，三枚合约都要部署在上面。</p>
 {{code:
 forge create src/ZikaronRegistry.sol:ZikaronRegistry \
   --rpc-url <节点> --private-key <部署用的密钥> --broadcast
@@ -83,9 +83,9 @@ cast keccak $(cast code <新地址> --rpc-url <节点>)
 <tr><td>撤销合约 <code>revoke</code></td><td>3,133</td><td></td></tr>
 </tbody></table></div>
 <p>第二栏是在 forge 里测得的合约执行部分；第三栏是节点对整笔交易的估算，含 21,000 的基础费用与调用数据费用，随哈希的字节略有出入(哈希里每多一个零字节，约少 12 gas)。条数越多，单条分摊越少。</p>
-<p>应用与命令行按同一条规则定 gas：几个节点估数不同时取最大的，交易所带的额度是它的 1.5 倍（向上取整），最多 200,000；估数本身超过 200,000 即拒，整批留在队列里（应用里提示无法估算；命令行直发时答 <code>E_GAS_REFUSED</code>，发数据目录的队列时答 <code>E_SEND_REFUSED</code>，<code>token</code> 为 <code>GAS_REFUSED</code>）。所以在以太坊主网上，一笔交易稳妥装 83 条；84 条的估数贴着 200,000，过不过要看哈希里的零字节。出价上限是基础费的两倍加小费，小费取最近 20 块成交小费中位数的中位数（取中位数大于零的块，块块为零时取零），最高 1 gwei；读不到基础费时按保底 3 gwei 与 1 gwei 计，确认卡上注明「节点未给基础费,上限按保底值」。费率只读答的是这条链的节点。链在 <code>0x420000000000000000000000000000000000000F</code> 有 L1 数据费合约时（如 OP Mainnet），估费再以这一笔未签名的交易问合约的 <code>getL1Fee</code>，费用上限与余额检查都把这笔数据费算进去；那里没有合约的链，数据费为零；读不到即一笔不发。发前的余额检查在先到的两台节点里较低的那一块上问，两台答出同一个数才算数；命令行直发的 <code>anchor --key</code> 签名之前也过这道余额闸，不够即答 <code>E_SEND_REFUSED</code>，<code>token</code> 为 <code>INSUFFICIENT_FUNDS</code>。</p>
+<p>应用与命令行按同一条规则定 gas：几个节点估数不同时取最大的，交易所带的额度是它的 1.5 倍（向上取整），最多 200,000；估数本身超过 200,000 即拒，整批留在队列里（应用里提示无法估算；命令行直发时答 <code>E_GAS_REFUSED</code>，发数据目录的队列时答 <code>E_SEND_REFUSED</code>，<code>token</code> 为 <code>GAS_REFUSED</code>）。所以在以太坊主网上，一笔交易稳妥装 83 条；84 条的估数贴着 200,000，过不过要看哈希里的零字节。出价上限是基础费的两倍加小费，小费取最近 20 块成交小费中位数的中位数（取中位数大于零的块，块块为零时取零），最高 1 gwei；读不到基础费时按保底 3 gwei 与 1 gwei 计，确认卡上注明「节点未给基础费,上限按保底值」。费率只读答的是这条链的节点。链在 <code>0x420000000000000000000000000000000000000F</code> 有 L1 数据费合约时（如 OP Mainnet），估费再以这一笔未签名的交易问合约的 <code>getL1Fee</code>，费用上限与余额检查都把这笔数据费算进去；那里没有合约的链，数据费为零；读不到即一笔不发。发前的余额检查在先到的两台节点里较低的那一块上问，两台答出同一个数才算数，不够时先等节点跟上最新区块再问一次；命令行直发的 <code>anchor --key</code> 签名之前也过这道余额闸，不够即答 <code>E_SEND_REFUSED</code>，<code>token</code> 为 <code>INSUFFICIENT_FUNDS</code>。</p>
 <p><b>链上已有即不发。</b>应用的发送器、经桌面与经凭据的 <code>anchor</code>、以及命令行直发的 <code>anchor --form registry</code>，签名之前都先读这个登记合约的 <code>Anchored</code> 日志(从合约部署块到链头)，问这把钥是否已锚过所给的哈希；有一条即一笔不发(应用提示「这一批里有存证已在链上,这一次一笔也没有发。」，命令行答 <code>E_ON_CHAIN</code>)。各节点一致读到链上已有的条目随后移出待上链队列，下一次只发其余的；只一处节点说有，不移。</p>
-<p><b>卡住的一批。</b>一批交易在节点池里迟迟不入块、而链上现价已高过它发出时的上限时，可以加价重发：以同一个 nonce 重签，两项费率各至少比原来高 10%（节点只在这样时才收替换），原来的与新的都继续盯，先入块的作数。这一批离开了节点池而 nonce 仍空着时，桌面在账本状态行给「按现价重发」由用户按，命令行与 MCP 可用 <code>anchor-resume</code> 接着等、用 <code>anchor-bump</code> 加价重发；经凭据的 <code>anchor --ledger</code> 在「自动发送」时在原 nonce 上照原样重签再发；nonce 已被别的交易用掉时，这一批作废，条目退回队列。一批至多重发 3 次。同一个 nonce 至多一笔能入块，所以一批只付一次费。等回执时同时问各台节点，两处给出同一张回执即算入块，节点表里有一台落后或卡住，发送照样按时结束；已入块的一批不再给加价重发。</p>
+<p><b>卡住的一批。</b>一批交易在节点池里迟迟不入块、而链上现价已高过它发出时的上限时，可以加价重发：以同一个 nonce 重签，两项费率各至少比原来高 10%（节点只在这样时才收替换），原来的与新的都继续盯，先入块的作数。这一批离开了节点池而 nonce 仍空着时，桌面在账本状态行给「按现价重发」由用户按，命令行与 MCP 可用 <code>anchor-resume</code> 接着等、用 <code>anchor-bump</code> 加价重发；经凭据的 <code>anchor --ledger</code> 在「自动发送」时把原来那一笔原样再发，它的费用上限已低于现价或 gas 不够时才在原 nonce 上重签，两项费率各至少高 10%；nonce 已被别的交易用掉时，这一批作废，条目退回队列。一批至多重发 3 次。同一个 nonce 至多一笔能入块，所以一批只付一次费。等回执时同时问各台节点，两处给出同一张回执即算入块，节点表里有一台落后或卡住，发送照样按时结束；已入块的一批不再给加价重发。</p>
 <h2 id="other">经其他合约上链</h2>
 <p>任何合约只要发出同样格式的日志，都可充当登记合约。以下三个条件同时成立，该日志才算上链记录：交易由账本密钥亲自发出；指纹出现在该交易自身的调用数据中，且位置符合上述规定；日志由被调用的合约自身发出。合约在内部转而调用登记合约时，日志记录的是那个合约的地址，对任何账本而言都只是一条普通日志。</p>
 <p>核验方只应把读过源码、代码固定的合约地址写入扫描范围。应用对每条链强制这一条：登记合约的代码哈希不等于钉定的那一个，就不读它。</p>
