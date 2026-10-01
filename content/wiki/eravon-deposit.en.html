@@ -8,11 +8,11 @@ title: Deposit and wallet
 <div><dt>External vault</dt><dd>Turning the switch off moves to an external vault: press “Set the vault” and enter its address. The vault can be any address, a multisig for example, as long as it has bound itself to you on the contract. A new vault means products on sale are signed again.</dd></div>
 </dl>
 <p>The cards at the top follow the two switches under “Deposit and payout”. With both on, two cards side by side: “Available total” on the left, the tokens on the seller key with the deposit in flight left out, the three chains worth the most below and “Transfer in” at its head for the address and a QR code; “Deposit in flight” on the right, what open cases hold and have not paid back, with “Deposit it stands now” in small type. With only the deposit vault on, one “Deposit in flight” card; with only the payout on, one “Available total” card; with both off, no card. All figures are in US dollars by on-chain price feeds; a token with no feed or an unread one is left out, and the line under the card says how many.</p><h2 id="deposit">Deposits by chain</h2>
-<p>Each chain is a group, the chains worth the most first. Its head gives the chain, the vault address and the registration: “No registration needed” for the built-in vault, “Registered for this seller” or “Not registered” for an external vault, which also has “Change”. Each settlement token is a row:</p>
+<p>Each chain is a group, the chains worth the most first. Its head gives the chain, the vault address and the registration: “The built-in vault needs no registration” for the built-in vault, “Registered for this seller” or “Not registered” for an external vault, which also has “Change”. Each settlement token is a row:</p>
 <ul>
 <li>“Deposit it stands now”: the smaller of the vault’s balance and its allowance to the contract;</li>
 <li>with the built-in vault, “Deposit in flight”, the deposit open cases hold and have not paid back; then “Balance” and “Allowance to the contract”, with “Adjust allowance” at the row’s end and, with the built-in vault, “Send”;</li>
-<li>when orders are waiting to open, a card in the group says per token “Stands N orders”, or when short “Stands N of M waiting orders”, with each order’s deposit under “Each waiting order’s deposit”.</li>
+<li>when orders are waiting to open, a card in the group says per token “Covers the deposit for N orders”, or when short “Covers the deposit for only N orders · M orders waiting to open”, with each order’s deposit under “Each waiting order’s deposit”.</li>
 </ul>
 <p>The allowance is shared by every seller the vault has bound itself to; deposits returned at the end refill the balance, and the allowance stays where it was. When an order’s deposit is at least its order amount and buyers may open cases themselves, the card warns that any buyer opening a case pulls that deposit from the vault.</p>
 <h2 id="allow">Adjusting the allowance</h2>
@@ -21,8 +21,8 @@ title: Deposit and wallet
 <h2 id="payout">Payout and seller key</h2>
 <dl>
 <div><dt>Deposit and payout</dt><dd>This block at the foot of the page gives the “Payout address” in force, with “Set address” or “Change”, and two switches below it: “Use the seller key as the deposit vault”, described above, and “Use the seller key as the payout address”, which has the seller key in office take the payout, the new key after a rotation, with “Change” grayed. After the switch is turned or the address changes, products on sale are signed again, with new payment links. A new or imported identity has both switches on. Company mode has neither switch.</dd></div>
-<div><dt>Seller key</dt><dd>The key that signs offers and sends transactions. Each chain has a one-row card with its ETH there and “Send”; with the built-in vault on, the deposit sits on this key too, and with it off, tokens still on the key are listed in that card. A row’s “Send” sends that token on that chain: enter the amount and the destination address twice, the second field refusing paste; for ETH the sheet also gives “Fee kept when sending all”.</dd></div>
-<div><dt>On former keys</dt><dd>After a key rotation, tokens left on old keys are listed here, one row per key and chain; “Move to current key” brings them back.</dd></div>
+<div><dt>Seller key</dt><dd>The key that signs offers and sends transactions. Each chain has a one-row card with its ETH there and “Send”; with the built-in vault on, the deposit sits on this key too, and with it off, tokens still on the key are listed in that card. A row’s “Send” sends that token on that chain: enter the amount and the recipient address: “Saved addresses” at the right end of the address field lists the seats on this device and the address book, and the field takes paste; for an address outside the address book, also fill in “Enter the recipient address again”; for ETH the sheet also gives “Fee kept when sending all”.</dd></div>
+<div><dt>Balances on former keys</dt><dd>After a key rotation, tokens left on old keys are listed here, one row per key and chain; “Transfer to the current key” brings them back.</dd></div>
 </dl>
 <h2 id="where">Where each sum sits</h2>
 <ul>
@@ -32,4 +32,4 @@ title: Deposit and wallet
 <li>Litigation fee: a share sits in the deposit; when the ruling lands on a tier where you bear the litigation fee, that share goes to the buyer, and otherwise it returns to the vault.</li>
 </ul>
 <p>The payout address and the vault are written into the terms, so a change applies only to newly signed versions: links already sent for earlier versions keep taking orders until they expire (90 days by default), and those orders still pay the old payout address and pull the deposit from the old vault; “Take off sale on chain” in the app takes down only the current version.</p>
-<p>The buyer seat’s wallet is in <a href="eravon-buy.html#wallet">After the purchase</a>.</p>
+<p>“Swap”, “Cross-chain” and “More” at the top of the Wallet page, the “In transit” group and the address book are in <a href="eravon-wallet.html">Wallet</a>; the buyer seat’s wallet is in <a href="eravon-buy.html#wallet">After the purchase</a>.</p>

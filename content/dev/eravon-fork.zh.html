@@ -9,17 +9,17 @@ title: 分叉与另起实现
 <h2 id="client">另写客户端</h2>
 <p>Eravon 的应用是照法与标准写的一个参考客户端。任何人都可以写自己的：只做卖家的店面，只做买家的付款，嵌进自己的业务系统，或者专门给 AI 使用。只要合规，它签出的订单与本应用签出的逐字节相同，开出的案件落在同一份标准合约上，判官照同样的方式接案、判决。</p>
 <h2 id="fork">分叉本应用</h2>
-<p>修改界面、增加功能、更换默认设置，都属工具层，尽可自由去做。请注意三点：</p>
+<p>修改界面、增加功能、更换默认设置，都属工具层，尽可自由去做。请注意四点：</p>
 <dl>
 <div><dt>另取名称</dt><dd>让用户能区分两个软件。</dd></div>
-<div><dt>另设机器目录与本机字面</dt><dd>换掉数据文件夹 <code>ERAVON</code> 与 <code>.eravon-desk</code>、本地门的名字前缀(<code>eravon-door-</code>)、程序钥的前缀(<code>evp_</code>)、环境变量(<code>ERAVON_CLI_PASS</code>、<code>ERAVON_DATA</code>)、命令行的链接名，以及 <code>eravon://</code> 链接的登记；安卓上另换应用编号 <code>com.kaptonia.eravon.app</code>，用你自己的钥签名；否则两个软件的钥匣、本地门、命令行、链接与安装会撞在一起。</dd></div>
+<div><dt>另设机器目录与本机字面</dt><dd>换掉数据文件夹 <code>ERAVON</code> 与 <code>.eravon-desk</code>、本地门的名字前缀(<code>eravon-door-</code>)、程序钥的前缀(<code>evp_</code>)、环境变量(<code>ERAVON_CLI_PASS</code>、<code>ERAVON_DATA</code>)、命令行的链接名，以及 <code>eravon://</code> 链接的登记；安卓上另换应用编号 <code>com.kaptonia.eravon.app</code>，用你自己的钥签名；否则两个软件的钥匣、本地门、命令行、链接与安装会撞在一起。</dd></div><div><dt>另设发布源</dt><dd>桌面的「检查更新」读 <code>crates/app/src/own.rs</code> 里的发布仓库(<code>UPDATE_REPO</code>)，按包名表(<code>UPDATE_PACKAGES</code>)取包，再按钉定的发布者的根(<code>UPDATE_PUBLISHER</code>)在以太坊主网上核验；换成你自己的仓库、包名与发布账本的根，你的用户收到的就是你的版本。Windows 安装包的产品名、升级码、组件标识与注册表键在 <code>crates/eravon-pack/src/own.rs</code>，另取一套，两个软件的安装包各装各的。</dd></div>
 <div><dt>保持对法合规</dt><dd>你的分叉签出的订单与文书，原版可以读取；原版签出的，你的分叉也可以读取。</dd></div>
 </dl>
 <h2 id="rules">修改规则</h2>
 <p>规则的改动须让每位读者都看得见：另起新的格式名与签名域，两套规则下的签名相互独立。<code>eravon.terms/1</code>、<code>eravon.link/1</code>、<code>eravon.dossier/1</code> 与签名域名 <code>ERAVON</code> 版本 <code>1</code> 这些字面量永远指这几部法。公开你的法文与核，并写明摘要。</p>
 <p>提出新法与新标准的资格属于任何人，是否采用由每个人决定：卖家决定条款按哪部法写，判官决定声明哪一份标准，当事人决定签约时认哪一部，客户端的作者决定支持哪几部。</p>
 <h2 id="contracts">合约</h2>
-<p>标准合约为所有人共用，谁先用到谁部署。任何人都可以在完成坎昆升级的 EVM 链上经公共 CREATE2 部署器部署相同的字节，得到相同的地址与代码哈希；要让判官在那条链上接案，那条链上也要有 {{G}} 的继任簿。本应用添一条链之前逐枚检测九枚必要合约：公共部署器、Multicall3、逻辑合约、面板簿、验证器、公告板、{{G}} 的继任簿与判官登记簿，各在固定的地址，以及一枚结算币；九枚齐全，这条链即可在「设置 › 网络」或用 <code>chain-add</code> 添上。改动合约即另一份标准：新的地址、新的实例运行码哈希，判官要另行声明。</p>
+<p>标准合约为所有人共用，谁先用到谁部署。任何人都可以在完成坎昆升级的 EVM 链上经公共 CREATE2 部署器部署相同的字节，得到相同的地址与代码哈希；要让判官在那条链上接案，那条链上也要有 {{G}} 的继任簿。本应用添一条交易链之前逐枚检测九枚必要合约：公共部署器、Multicall3、逻辑合约、面板簿、验证器、公告板、{{G}} 的继任簿与判官登记簿，各在固定的地址，以及一枚结算币；九枚齐全，这条链即可作为交易链在「设置 › 网络」或用 <code>chain-add</code> 添上；只做钱包用的链不需要这些合约，作为钱包链添上。改动合约即另一份标准：新的地址、新的实例运行码哈希，判官要另行声明。</p>
 <h2 id="govern">决定权归属</h2>
 <dl>
 <div><dt>法</dt><dd>由冻结核决定。维护者与任何人一样，只能另立新版。</dd></div>

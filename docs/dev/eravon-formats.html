@@ -72,7 +72,7 @@
 <div><dt>二维码</dt><dd><code class="nw">&lt;商品编号&gt;-v&lt;版本&gt;.png</code>，写进你选的文件夹，不覆盖同名文件。</dd></div>
 </dl>
 <h2 id="no">订单号</h2>
-<p>订单号由月份与当月序号组成，形如 <code class="nw">202612-007</code>。以太坊主网之外的链，订单号前带链的简写：Sepolia 为 <code class="nw">SEP-</code>，OP Mainnet 为 <code class="nw">OP-</code>，自定义链为它的链号。</p>
+<p>订单号由链与订单合约（实例）的地址算出：链名、中点，再加地址的前 8 位与末 4 位十六进制，形如 <code class="nw">OP · 0x5e1e5000…00b7</code>。链名为 <code class="nw">Ethereum</code>、<code class="nw">OP</code>、<code class="nw">Base</code>、<code class="nw">Arbitrum</code> 或 <code class="nw">Sepolia</code>，自定义链用它的链号。复制订单号得到完整地址，订单表也按完整地址搜；钱包交易记录、待办队列与卷宗、对账单的 PDF 都用这一形。「在区块浏览器打开」按链去 etherscan.io、optimistic.etherscan.io、basescan.org、arbiscan.io 或 sepolia.etherscan.io。</p>
 <h2 id="refs">商品页面与图片</h2>
 <p>商品说明的末尾可以有一个 <code class="nw">```eravon.goods-refs/1</code> 围栏块：至多一行 <code class="nw">page &lt;网址&gt;</code>，任意行 <code>image &lt;64 位小写十六进制的 SHA-256&gt; &lt;名&gt;</code>。它随说明正文一起算哈希、一起冻结；块不合规矩时当普通文字显示，不拒。这是应用自己的写法。</p>
 <h2 id="local">本机文件</h2>
@@ -83,7 +83,7 @@
 <li>整机备份：<code>eravon-backup-YYYY-MM-DD.eravon</code>，格式 <code class="nw">eravon-backup/1</code>。</li>
 <li>本地门的帧：4 字节大端长度加一个规范 JSON（<code class="nw">eravon-door/1</code>），至多 1 MiB。</li>
 <li>手机的后台守望单 <code class="nw">watch.json</code>：本机加密信封（种类 <code class="nw">eravon/local/reading</code>），用自己的 32 字节钥，这把钥由系统密钥库里一把免用户在场的钥封着；只在「后台守望」开着时存在，关掉即连钥删去。</li>
-<li>每个家的设置用 <code class="nw">chains</code> 成员记着它的链集合：每条链的链号、名称、判官登记簿、起始区块、节点与 REST 行。0.1.1 第一次以可写方式打开一个家时把旧形改写成这一形，0.1.0 读不对。</li>
+<li>每个家的设置用 <code class="nw">chains</code> 成员记着它的链集合：每条链的链号、名称、判官登记簿、起始区块、节点与 REST 行。0.1.1 第一次以可写方式打开一个家时把旧形改写成这一形，0.1.0 读不对。自定义的钱包链另在 <code class="nw">eravonChains</code> 成员里那条链的一格记 <code class="nw">"kind": "wallet"</code>；预置链的类别取自预置表。</li><li>地址簿是这一席的 <code class="nw">order-label</code> 记录，一个地址一条，成员 <code class="nw">address</code> 与 <code class="nw">name</code>；0.1.3 及更早写的条目把地址记在 <code class="nw">buyer</code>，照读。</li><li>在途的兑换、跨链与存入记在身份设置的 <code class="nw">flows</code> 成员里，每条有 <code class="nw">id</code>、<code class="nw">kind</code>（<code class="nw">swap</code>、<code class="nw">eth-deposit</code>、<code class="nw">token-deposit</code>、<code class="nw">cctp</code>）、来去两条链、币种与数额、发出的钥、各步的链与交易，以及等证明时的 <code class="nw">nextAt</code>；换钥时没走完的记录随钥带到新家。</li><li>桌面的更新放在机器目录的 <code class="nw">updates/</code>：下载中的包带 <code class="nw">.part</code> 后缀，下好的包旁边是那一版的 <code class="nw">SHA256SUMS.txt</code> 与记录包，<code class="nw">update.json</code>（<code class="nw">eravon-desk/update/1</code>）记着上次检查的时刻、版本、包名、摘要、核验过没有与锚所在的块。自动检查与自动下载两个开关记在机器设置的 <code class="nw">update_check</code> 与 <code class="nw">update_fetch</code>，取缺省值时不写。</li>
 </ul>
 <div class="pn"><a href="eravon-contract.html"><span>上一页</span>标准合约</a><a class="nx" href="eravon-integrate.html"><span>下一页</span>接入</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#canon">规范 JSON</a><a href="#terms">条款文档</a><a href="#quote">报价</a><a href="#sig">签名</a><a href="#link">随身文书</a><a href="#launch">调起形</a><a href="#export">导出的文件</a><a href="#no">订单号</a><a href="#refs">商品页面与图片</a><a href="#local">本机文件</a></nav></div>
 <script src="../../site.js?v=bf1eb6ff" defer></script>

@@ -1,0 +1,32 @@
+<!--
+title: Wallet
+-->
+<p class="lede">The seller seat and the buyer seat each have a “Wallet” page, using the current key. Deposits and vaults are in <a href="eravon-deposit.html">Deposit and wallet</a>, and the buyer wallet’s cards and balances in <a href="eravon-buy.html#wallet">After the purchase</a>; this page covers what both seats share: sending, swaps, bridging, transfers in transit, wallet chains and the address book.</p>
+<h2 id="send">Sending</h2>
+<p>A row’s “Send” sends that token on that chain: enter the amount and the recipient address. “Saved addresses” at the right end of the address field lists the addresses under “Seats on this device” and “Address book”, and a click fills one in; the field also takes paste. A seller sending to an address outside the address book fills in “Enter the recipient address again” as well. “All” sends the whole balance, and for ETH it first keeps back the fee of that transfer.</p>
+<p>When a transaction sent directly stays off the chain, it is marked “Not on chain” under “Pending” and in the transactions: “Send again” resends it with the same nonce at the current fee, “Give it up” abandons it, and “Open in block explorer” shows it there. A record that kept no raw transaction is given up and then started again.</p>
+<h2 id="swap">Swaps</h2>
+<p>“Swap” at the top of the Wallet page swaps through Uniswap on Ethereum mainnet, OP Mainnet, Base and Arbitrum, the quote coming from your own nodes. The sheet takes the chain, a “Payment” cell and a “You receive” cell, the first with “All”, and “Switch direction” between them; “Max slippage” runs from 0.1% to 1%, 0.5% by default, and “Deadline” is 10, 20 or 30 minutes, 20 by default. Once an amount is entered the sheet asks for a quote and shows “Minimum received”, the approval, the route and the fees, with “Price impact” once it reaches 1%.</p>
+<ul>
+<li>The approval covers this amount only; for a token that supports signed approvals, the approval goes in with the swap.</li>
+<li>Pressing the key asks for the price again: when the new quote falls below the sheet’s “Minimum received”, or one more approval is needed, the sheet stops and shows the new quote for you to review and submit again.</li>
+<li>Each chain runs one swap at a time: finish the earlier one, or revoke its approval, before the next.</li>
+<li>Swaps on Ethereum mainnet are sent through MEV Blocker. When it is missing from the node list, the sheet says so at the top and offers “Add MEV Blocker” or “Send with current nodes”.</li>
+<li>ETH and WETH swap on the same sheet as “Wrap to WETH” or “Unwrap to ETH”, through the WETH contract with no slippage; unwrapping pays its fee in ETH.</li>
+</ul>
+<h2 id="bridge">Bridging</h2>
+<p>“Cross-chain” at the top of the Wallet page opens a sheet: pick the “From” and “To” chains, the token and the amount.</p>
+<dl>
+<div><dt>USDC</dt><dd>Moves through Circle CCTP between any two added chains among Ethereum mainnet, OP Mainnet, Base and Arbitrum, in about 15 to 19 minutes. It is burned on the source chain, and once Circle’s attestation is issued, “Collect” sends one transaction on the destination chain to receive it. The sheet shows the gas the claim needs; when the destination chain is short of gas or cannot be read, it offers “Transfer in ETH”.</dd></div>
+<div><dt>USDT</dt><dd>Goes from Ethereum mainnet into OP Mainnet through the official OP bridge. To bring it back to mainnet, swap it to USDC first and bridge that.</dd></div>
+<div><dt>ETH</dt><dd>Is deposited from Ethereum mainnet into an L2 under Settings › Network; see <a href="eravon-alerts.html#network">Notifications and settings</a>.</dd></div>
+</dl>
+<h2 id="flows">In transit</h2>
+<p>Swaps, bridge transfers and deposits still under way are listed one by one in the “In transit” group of the Wallet page, each saying how far it got and offering “Continue swap”, “Continue”, “Continue deposit”, “Revoke approval” or “Collect” as its state calls for. Where the approval landed and the next step did not, you can carry on or revoke the approval. When a bridge transfer is ready to claim, the home page shows a reminder with “Go to Wallet”, which clears itself once claimed. A chain with a transfer in transit or an unrevoked approval can be removed once those are settled.</p>
+<p>On a new machine, or when a transfer in transit is missing, use “More › Recover by transaction hash”: pick the source chain, enter the hash of the bridge or deposit transaction the current key sent and that has landed, and press “Find”.</p>
+<h2 id="chains">Wallet chains</h2>
+<p>Chains are trade chains or wallet chains. Trade chains carry products and orders; wallet chains serve the wallet alone: balances, sends, swaps and bridging. A new identity comes with Base as a wallet chain, and “Add wallet chain” under Settings › Network also offers the preset Arbitrum and “Custom”. Base comes with USDC, USDT, DAI, EURC and WETH, and Arbitrum with USDC, USDT0, DAI and WETH. A payment link opened on a wallet chain gets “A wallet chain supports wallet features only; you cannot publish items or place orders on it”.</p>
+<h2 id="book">Address book</h2>
+<p>“Address book” in the sidebar keeps one book per seat, each row a saved name and an address, with the order number where there is a related order. Search the top by name, address or order number, and add a row with “Add address”; open a row to “Edit label”, “Change address” or “Delete”. An address in the wrong format is refused, and one already in the book shows the name it has. On an order’s detail, open the other party’s row, enter a name and save to add it to the address book; clear the name and save to remove it. When sending, a click in “Saved addresses” fills in an address from the book.</p>
+<h2 id="phone">On the phone</h2>
+<p>The Wallet tab’s top bar has “Swap” and “Cross-chain”, and “More” recovers a transfer by transaction hash; the transactions list the latest 20, and swaps, bridge transfers and deposits in transit stand in a group of their own, ready to continue. The address book is under Settings › Address book, and the seller row of an order’s detail saves a name directly.</p>

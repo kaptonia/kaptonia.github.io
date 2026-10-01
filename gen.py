@@ -385,21 +385,22 @@ PICON = {"macos": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 
 PNAME = {"macos": "macOS", "windows": "Windows", "linux": "Linux", "android": "Android"}
 def plat(k):   # 每种包属于哪个系统;源码包各系统都列
     return {"dmg": "macos", "pkg": "macos", "msi": "windows", "zip": "windows", "deb": "linux", "appimage": "linux", "apk": "android"}.get(k)
-# ERAVON 的发布物,照 v0.1.2 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 用的是同一张 Kaptonia 自签证书
-# 六个文件连同发布清单的指纹记进项目的 Zikaron 账本,一笔交易上链(主网第 26497715 块)
-EVER = "0.1.3"
+# ERAVON 的发布物,照 v0.1.4 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 用的是同一张 Kaptonia 自签证书
+# 八个包、zip 里的两个程序、发布清单与公开仓的提交,十二条记录同在一笔交易里上链(主网第 26621914 块)
+EVER = "0.1.4"
 EAPP = "Eravon"                 # macOS 上是 Eravon.app;Linux 的窗口程序是 eravon-app,命令行是 eravon;Windows 的命令行是 eravon-cli.exe
 EDIR = "ERAVON"                 # 本机数据目录名照旧
-E_ANCHOR_TX = "https://etherscan.io/tx/0x515d33b0fc366131508a0774abe4a6822d95c05af0e85073bc22302efb626191"
+E_ANCHOR_TX = "https://etherscan.io/tx/0xf98fe577f83d2482d764aa43baf7c58099a9289b0c46f6aeb2b9943b7edb6ad1"
 EAPK = f"ERAVON-{EVER}-android-arm64.apk"
-EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "59.9 MB", "5950f5c4a7f401323ee20b5ead6ca6aa76d0bd9de02b61c112f050f8ae02e1e0", "dmg", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-macos-arm64.pkg", "77.2 MB", "8cc1f48bb7e5791bccecaa9a6c3885b98becc83e1bd52fa734247269ad5ae63f", "pkg", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-windows-x86_64.zip", "74.1 MB", "4750d47e65902a131c9fb76722ba46786a9008b4585be773342a25cf1b13cbd9", "zip", E_ANCHOR_TX),
-          (f"eravon-app_{EVER}_amd64.deb", "59.2 MB", "2c304a5d3c6f1058284d973477b46e82939a019f4f874ea512e4a96df882d3f8", "deb", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-x86_64.AppImage", "56.4 MB", "dba034db1f15a35916b9a95d94b90c76374624e02d93e7b5687256c15ec57acb", "appimage", E_ANCHOR_TX),
-          (EAPK, "82.3 MB", "97c8eeaa0797898b7ecd7bd532363cf67a5df12e3179ae6a5f3338b431126c79", "apk", E_ANCHOR_TX),
-          (f"eravon-{EVER}-src.tar.gz", "19.8 MB", "ff9922ee6c12b5ed76ff4a6fd62f716e4a1b5de6f3ef028a37c3e402f20e011b", "src", E_ANCHOR_TX)]
-E_APK_CERT = "e4b071b90a428fd9fefead645897279fb16ac514eafdb8921bf7763252065f5d"   # 安卓 APK 签名证书的 SHA-256(apksigner verify --print-certs 所印;v2 与 v3 签名块里同一张)
+EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "71.7 MB", "7bad98be53b964fdd988f54688832c2a6fdaac51d51eadd62c237cad83f180d0", "dmg", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-macos-arm64.pkg", "98.5 MB", "617dbd55e5780ad403ec7ed8ecfd93091cf00973de76b0b3e2986d4ce56a70dc", "pkg", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-windows-x86_64.msi", "70.2 MB", "96fcead45a7e4667035946541b09b8bdb2e2ab6e5ec4e1ded185993e3d775ca3", "msi", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-windows-x86_64.zip", "78.0 MB", "02534f50e0c220678fa93cc7ecbd84f6d29dfb586ed0551768934220e8e440b9", "zip", E_ANCHOR_TX),
+          (f"eravon-app_{EVER}_amd64.deb", "71.0 MB", "2158f628895565e36ebb2d99475f7bd66409a7054afc7f97c5e946992b38d0f6", "deb", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-x86_64.AppImage", "67.7 MB", "99d8481cd343723872f2345e50964157ef7aee7d33aef981cecd34fb985f7941", "appimage", E_ANCHOR_TX),
+          (EAPK, "85.6 MB", "b5825465e5f9576a1e96bbaab67be8570d38a96ed59191b6ce509694ce17bee1", "apk", E_ANCHOR_TX),
+          (f"eravon-{EVER}-src.tar.gz", "20.2 MB", "edbbda617391377435f0a734ac2d217a2a7094e0fc5d3f6afdea9e9dc6920481", "src", E_ANCHOR_TX)]
+E_APK_CERT = "e4b071b90a428fd9fefead645897279fb16ac514eafdb8921bf7763252065f5d"   # 安卓 APK 签名证书的 SHA-256(apksigner verify --print-certs 所印)
 # GALEED 的发布物,照 v0.1.2 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
 # 六个包、zip 里的两个程序、发布清单与公开仓的提交,十条记录同在一笔交易里上链(主网第 26554684 块)
 GVER = "0.1.3"
@@ -684,23 +685,33 @@ def download(prod):
     </ol>"""
             why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
                     f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
-            up = t(f"本机数据在 ~/Library/Application Support/{EDIR}/,与应用分开存放。eravon:// 付款链接由 {EAPP}.app 登记,点一下即交给它打开。升级时,用新版覆盖安装即可,0.1.0 至 0.1.2 的数据照用;升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品会丢掉商品自己的开案设置与限制下单次数。",
-                   f"Local data lives in ~/Library/Application Support/{EDIR}/, apart from the app. {EAPP}.app registers eravon:// payment links, so clicking one opens it there. To upgrade, install the new version over the old one; data from 0.1.0 through 0.1.2 carries over. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings and its order limit.")
+            up = t(f"本机数据在 ~/Library/Application Support/{EDIR}/,与应用分开存放。eravon:// 付款链接由 {EAPP}.app 登记,点一下即交给它打开。升级时,用新版覆盖安装即可,0.1.0 至 0.1.3 的数据照用;已有身份的链照旧,要用 OP、Base 或 Arbitrum 时在「设置 › 网络」里添加。升级之后请一直用新版打开:0.1.3 看不见新版写过的地址簿条目,也不认钱包链,改写链表时会抹掉自定义钱包链的类别;更早的版本在保存商品时还会丢掉商品自己的开案设置与限制下单次数。",
+                   f"Local data lives in ~/Library/Application Support/{EDIR}/, apart from the app. {EAPP}.app registers eravon:// payment links, so clicking one opens it there. To upgrade, install the new version over the old one; data from 0.1.0 through 0.1.3 carries over. Existing identities keep their chains; to use OP, Base or Arbitrum, add them under Settings › Network. After upgrading, keep opening your data with the new version: 0.1.3 cannot see address book entries the new version has written and does not know wallet chains, so rewriting the chain list there erases a custom wallet chain’s kind; earlier versions also drop a product’s own open-case settings and its order limit when saving it.")
             return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "windows":
-            z = f["zip"]
-            steps = f"""<ol class="steps">
-      <li><b>{t("在 PowerShell 里核对 SHA-256,结果应与下方「核对」里列出的一致:", "In PowerShell, check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"Get-FileHash ~\\Downloads\\{z} -Algorithm SHA256")}<p class="t">{t("PowerShell 用大写字母显示,比对时不分大小写。", "PowerShell prints the value in capitals; compare it without regard to case.")}</p></li>
+            z, m = f["zip"], f["msi"]
+            def wsum(g): return f'<li><b>{t("在 PowerShell 里核对 SHA-256,结果应与下方「核对」里列出的一致:", "In PowerShell, check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"Get-FileHash ~\\Downloads\\{g} -Algorithm SHA256")}<p class="t">{t("PowerShell 用大写字母显示,比对时不分大小写。", "PowerShell prints the value in capitals; compare it without regard to case.")}</p></li>'
+            msi = f"""<ol class="steps">
+      {wsum(m)}
+      <li><b>{t("双击安装,选为这台机器的所有用户装或只为自己装。", "Double-click it and choose to install for all users of this machine or for yourself only.")}</b>
+        <p class="t">{t(f"只为自己装不用管理员权限,为所有用户装要。安装向导是简体中文;「附加任务」一页有「添加到 PATH」与「创建桌面快捷方式」两个勾选框,默认都勾上。装好后开始菜单里有「{EAPP}」;命令行是安装文件夹里的 eravon-cli.exe,加进了 PATH 的,新开的终端里直接敲 eravon-cli。", f"Installing for yourself needs no administrator rights; installing for all users does. The wizard is in Simplified Chinese; its “附加任务” (Additional Tasks) page has two checkboxes, “添加到 PATH” (Add to PATH) and “创建桌面快捷方式” (Create a desktop shortcut), both checked. Once installed, the Start menu has “{EAPP}”; the command line is eravon-cli.exe in the install folder, and with PATH added, eravon-cli works in any new terminal.")}</p></li>
+      <li><b>{t("如果提示「Windows 已保护你的电脑」,按「更多信息」,再按「仍要运行」。", "If it shows “Windows protected your PC”, click More info, then Run anyway.")}</b></li>
+    </ol>
+    <p class="t">{t("升级时运行新版安装包,它换下旧版,沿用上一回的选择。在「设置 › 应用」里卸载,去掉程序、开始菜单项、桌面快捷方式与 PATH 那一项,本机数据留着。原先用 zip 的:在旧版里开过「启用 eravon 命令」的,先在「设置 › 命令行与 AI 控制」把它关掉,或删掉解压出的文件夹,否则终端里跑到的仍是旧版;接过 AI 应用的,换装后在同一处重新复制配置。", "To upgrade, run the new installer; it replaces the old version and keeps the choices made before. Uninstall under Settings › Apps; that removes the programs, the Start menu item, the desktop shortcut and the PATH entry, and keeps the local data. Coming from the zip: if you turned on “Enable the eravon command” in the old version, turn it off under Settings › Command line and AI control first, or delete the unzipped folder, so terminals reach the new version; if an AI app is connected, copy its configuration again from the same place after switching.")}</p>"""
+            zipped = f"""<ol class="steps">
+      {wsum(z)}
       <li><b>{t("解压到任意文件夹,双击 eravon-app.exe。", "Unzip it to any folder and double-click eravon-app.exe.")}</b>
         <p class="t">{t("不用安装,程序自带运行库。命令行是同一文件夹里的 eravon-cli.exe,要在终端里运行:在文件夹空白处按住 Shift 再右键,选「在终端中打开」(Windows 10 为「在此处打开 PowerShell 窗口」),输入 .\\eravon-cli.exe 加动词和参数。在资源管理器里双击它,只会一闪而过。", "There is nothing to install, and the runtime comes with the program. The command line is eravon-cli.exe in the same folder and runs in a terminal: hold Shift, right-click an empty spot in the folder, choose “Open in Terminal” (“Open PowerShell window here” on Windows 10), then type .\\eravon-cli.exe with a verb and its flags. Double-clicked in Explorer, it only flashes a window.")}</p></li>
       <li><b>{t("首次打开时如果提示「Windows 已保护你的电脑」,按「更多信息」,再按「仍要运行」。", "If the first launch shows “Windows protected your PC”, click More info, then Run anyway.")}</b></li>
-    </ol>"""
-            why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
-                    "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
-            up = t(f"本机数据在 %LOCALAPPDATA%\\{EDIR}\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。eravon:// 付款链接由客户端每次启动时为当前用户登记。要在任何终端里直接敲 eravon-cli,打开应用「设置 › 命令行与 AI 控制」的「启用 eravon 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.0 至 0.1.2 的数据照用;从 0.1.0 来的,eravon.exe 已改名为 eravon-cli.exe,脚本里照改。升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品会丢掉商品自己的开案设置与限制下单次数。",
-                   f"Local data lives in %LOCALAPPDATA%\\{EDIR}\\, apart from the unzipped folder, so deleting that folder leaves it in place. The app registers eravon:// payment links for the current user each time it starts. To type eravon-cli in any terminal, turn on “Enable the eravon command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; data from 0.1.0 through 0.1.2 carries over, and coming from 0.1.0, eravon.exe is now eravon-cli.exe, so change it in your scripts. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings and its order limit.")
-            return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
+    </ol>
+    <p class="t">{t("开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 eravon-cli,打开应用「设置 › 命令行与 AI 控制」的「启用 eravon 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的;从 0.1.0 来的,eravon.exe 已改名为 eravon-cli.exe,脚本里照改。", "Start menu entries and desktop shortcuts are up to you; to type eravon-cli in any terminal, turn on “Enable the eravon command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; coming from 0.1.0, eravon.exe is now eravon-cli.exe, so change it in your scripts.")}</p>"""
+            why = t("为什么有这一步:安装包与程序都没有签名。为所有用户装时系统还要确认一次,发布者显示为「未知」。Windows 11 开着「智能应用控制」时,未签名的安装包与程序会被直接拦下,没有「仍要运行」,也不能单独放行;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
+                    "Why this step: the installer and the programs are unsigned. Installing for all users, Windows asks once more and shows the publisher as unknown. On Windows 11 with Smart App Control on, unsigned installers and programs are blocked outright, with no Run anyway and no way to allow just this one; to use them, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
+            up = t(f"本机数据在 %LOCALAPPDATA%\\{EDIR}\\,两种装法用同一处,与程序分开存放,卸载安装包或删掉解压的文件夹都不会删掉它。eravon:// 付款链接由客户端每次启动时为当前用户登记。0.1.0 至 0.1.3 的数据照用;已有身份的链照旧,要用 OP、Base 或 Arbitrum 时在「设置 › 网络」里添加。升级之后请一直用新版打开:0.1.3 看不见新版写过的地址簿条目,也不认钱包链,改写链表时会抹掉自定义钱包链的类别;更早的版本在保存商品时还会丢掉商品自己的开案设置与限制下单次数。",
+                   f"Local data lives in %LOCALAPPDATA%\\{EDIR}\\, the same place for both ways of installing, apart from the programs; uninstalling the installer or deleting the unzipped folder leaves it in place. The app registers eravon:// payment links for the current user each time it starts. Data from 0.1.0 through 0.1.3 carries over. Existing identities keep their chains; to use OP, Base or Arbitrum, add them under Settings › Network. After upgrading, keep opening your data with the new version: 0.1.3 cannot see address book entries the new version has written and does not know wallet chains, so rewriting the chain list there erases a custom wallet chain’s kind; earlier versions also drop a product’s own open-case settings and its order limit when saving it.")
+            return (seg(p, t("安装包", "Package")) + osp("msi", msi, 0) + osp("zip", zipped, 1)
+                    + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "android":
             k = f["apk"]
             steps = f"""<ol class="steps">
@@ -729,8 +740,8 @@ def download(prod):
     </ol>"""
         why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk,两者都在 .deb 的推荐依赖里。",
                 "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; the .deb lists both as recommended.")
-        upl = t(f"本机数据在 ~/.local/share/{EDIR}/。eravon:// 付款链接由客户端每次启动时为当前用户登记。升级时,装新版即可,0.1.0 至 0.1.2 的数据照用;升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品会丢掉商品自己的开案设置与限制下单次数。",
-                f"Local data lives in ~/.local/share/{EDIR}/. The app registers eravon:// payment links for the current user each time it starts. To upgrade, install the new version; data from 0.1.0 through 0.1.2 carries over. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings and its order limit.")
+        upl = t(f"本机数据在 ~/.local/share/{EDIR}/。eravon:// 付款链接由客户端每次启动时为当前用户登记。升级时,装新版即可,0.1.0 至 0.1.3 的数据照用;已有身份的链照旧,要用 OP、Base 或 Arbitrum 时在「设置 › 网络」里添加。升级之后请一直用新版打开:0.1.3 看不见新版写过的地址簿条目,也不认钱包链,改写链表时会抹掉自定义钱包链的类别;更早的版本在保存商品时还会丢掉商品自己的开案设置与限制下单次数。",
+                f"Local data lives in ~/.local/share/{EDIR}/. The app registers eravon:// payment links for the current user each time it starts. To upgrade, install the new version; data from 0.1.0 through 0.1.3 carries over. Existing identities keep their chains; to use OP, Base or Arbitrum, add them under Settings › Network. After upgrading, keep opening your data with the new version: 0.1.3 cannot see address book entries the new version has written and does not know wallet chains, so rewriting the chain list there erases a custom wallet chain’s kind; earlier versions also drop a product’s own open-case settings and its order limit when saving it.")
         other = t('别的架构或发行版:按<a href="docs/dev/eravon-build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/eravon-build.html">Developer guide · Building from source</a>.')
         return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
@@ -747,7 +758,7 @@ def download(prod):
                     f'{cmd(f"apksigner verify --print-certs ~/Downloads/{EAPK}")}'
                     f'<p class="t">{er_more}</p>')
         if p == "windows":
-            return (f'<p class="t">{t("程序没有签名,以 SHA-256 核对。解压出的文件夹里有 eravon-app.exe、eravon-cli.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The program is unsigned; check it by its SHA-256. The unzipped folder holds eravon-app.exe, eravon-cli.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{er_more}</p>')
+            return (f'<p class="t">{t("安装包与程序都没有签名,以 SHA-256 核对。zip 解压出的文件夹里有 eravon-app.exe、eravon-cli.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The installer and the programs are unsigned; check them by their SHA-256. The folder unzipped from the zip holds eravon-app.exe, eravon-cli.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{er_more}</p>')
         return (f'<p class="t">{t("两个包都没有签名,以 SHA-256 核对。把发布清单和下载的文件放在同一个文件夹,可以一次核对:", "Neither package is signed; check them by their SHA-256. With the release list and the downloads in one folder, check them all at once:")}</p>'
                 f'{cmd("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p class="t">{er_more}</p>')
     # ── GALEED 的安装步骤与核对 ──
@@ -952,7 +963,7 @@ NAV = {
              {"fold": "principles", "label": ("原理", "Principles"), "parts": [(None, ["principles"] + [f"principles-{x}" for x in ("cost", "failure", "apart", "now", "truth", "river", "rules", "limits")])]},
              {"proj": "zikaron", "parts": [(None, ["zikaron", "start", "persona", "ledger", "grants", "kits", "verify", "evidence", "keys", "cli", "ai", "alerts"])]},
              {"proj": "galeed", "parts": [(None, ["galeed", "galeed-start", "galeed-cases", "galeed-judge", "galeed-guild", "galeed-verifier", "galeed-verify", "galeed-ledger", "galeed-trust", "galeed-referral", "galeed-keys", "galeed-cli", "galeed-ai", "galeed-alerts"])]},
-             {"proj": "eravon", "parts": [(None, ["eravon", "eravon-start", "eravon-flow", "eravon-goods", "eravon-sell", "eravon-pay", "eravon-buy", "eravon-judges", "eravon-dispute", "eravon-deposit", "eravon-export", "eravon-keys", "eravon-cli", "eravon-ai", "eravon-alerts"])]},
+             {"proj": "eravon", "parts": [(None, ["eravon", "eravon-start", "eravon-flow", "eravon-goods", "eravon-sell", "eravon-pay", "eravon-buy", "eravon-judges", "eravon-dispute", "eravon-deposit", "eravon-wallet", "eravon-export", "eravon-keys", "eravon-cli", "eravon-ai", "eravon-alerts"])]},
              {"label": ("参考", "Reference"), "pages": ["faq", "glossary"]}],
     "dev": [{"label": ("开始", "Start"), "pages": ["index"]},
             {"proj": "zikaron", "parts": [(("开发", "Build"), ["verify", "build", "layout", "cli", "zikaron-law", "contract", "formats", "integrate"]),
