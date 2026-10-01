@@ -3,7 +3,7 @@ title: Releasing
 -->
 <p class="lede">A release is one commit: packages for each platform are built from that commit, checksum lists computed, and the public source exported. The workspace has a single version number that every crate inherits.</p>
 <h2 id="version">The version number</h2>
-<p>The version lives in the workspace <code>Cargo.toml</code>, now 0.1.2; the program’s About, the macOS bundle info and the Android version name all take it from there, and the Android version code is major × 10000 + minor × 100 + patch, 102 for 0.1.2. Dates in the packages are the time of the commit built. About also shows the source commit and digest of <code>BASE-LOCK.json</code>, naming the frozen base this release rests on.</p>
+<p>The version lives in the workspace <code>Cargo.toml</code>, now 0.1.3; the program’s About, the macOS bundle info and the Android version name all take it from there. Android adds a build number, <code>androidBuild</code> in <code>android/app/build.gradle.kts</code>, 1 to 99, raised when the same version ships a new Android package only; the version code is (major × 10000 + minor × 100 + patch) × 100 + build, 10301 for 0.1.3, and from build 2 the version name reads like “0.1.2 (2)”. Dates in the packages are the time of the commit built. About also shows the source commit and digest of <code>BASE-LOCK.json</code>, naming the frozen base this release rests on.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>Run all tests on a clean commit: <code>cargo test --workspace --locked --no-fail-fast</code>.</li>
@@ -14,7 +14,7 @@ title: Releasing
 <li>Export the public source tree: files taken from this commit by a whitelist, with no commit history, and <code>Cargo.lock</code> regenerated; then scan it for absolute paths, emails and user names, stopping at any leftover.</li>
 <li>Publish: merge the platforms’ lists, with the Windows archive, the Android APK and the source archive, into one <code>SHA256SUMS.txt</code>, put it on the releases page with the packages and the desktop third-party licenses, and give the Android signing certificate’s SHA-256 in the release notes.</li>
 </ol>
-<p>Continuous integration runs a release build and path check on every push; the test workflow can also be started by hand to rerun given tests on one chosen platform; the Windows packaging workflow is triggered by hand; the Android cell builds the unsigned APK from source on every push and pull request.</p>
+<p>Continuous integration runs a release build and path check on every push; the test workflow can also be started by hand to rerun given tests on one chosen platform; the Windows packaging workflow is triggered by hand; the Android cell builds the unsigned APK from source and runs the Kotlin host’s unit tests on every push and pull request.</p>
 <h2 id="neutral">What stays in a package</h2>
 <p>Paths, dates, owners and toolchain strings inside packages are neutralized; see <a href="eravon-build.html#neutral">Building from source</a>. Every desktop package carries a <code>THIRD-PARTY-LICENSES.txt</code> generated for its target, embedded fonts’ licenses included, and the program’s About embeds one too; the Android app carries its list inside, under Settings › About › Third-party licences.</p>
 <h2 id="sign">Signing</h2>

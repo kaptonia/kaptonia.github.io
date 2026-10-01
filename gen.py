@@ -14,6 +14,7 @@ G_CORE = "0x5f24cd212705b0cbfd00e5fe0c720ca059b662276c7eaac9a7907e621c50e65d"
 G_ROSTER = "0x9d0ce54d8b74ca3e97f3e2e5c22200f4eea2b2c3143c6770bee9d453320963d0"
 G_PAPERS = "0xfcc4ee4905921f5dc815f47c6b0cf38505c29ca7dc6b27e4b298e097faf60759"
 G_EVIDENCE = "0xe66eb68d47d5dd03767eb7728e5610f1a9a9a3a9cc0a6dfeb5ab559e1f1b5d15"
+G_EVIDENCE2 = "0xa32e04c467861aa20a555d8e116149c904be5aadf73ec9dbdb78d23237159b8e"   # courtevidence/2(0.1.2 起,后量子混合收件钥)
 G_VENUE = "0xf97ad599d9d4f5149fb93962c15f18b2f601251f2085358c3117ad8fe5af391e"
 # GALEED 的合约:登记合约(主网与 Sepolia 同址,都已部署)、继任簿(与 Zikaron 用的是同一份)、标准路由器(各行会自己部署)
 G_REGISTRY = "0x5dA2894FC5260832330305f50F948401b3C904d8"
@@ -384,33 +385,30 @@ def plat(k):   # 每种包属于哪个系统;源码包各系统都列
     return {"dmg": "macos", "pkg": "macos", "zip": "windows", "deb": "linux", "appimage": "linux", "apk": "android"}.get(k)
 # ERAVON 的发布物,照 v0.1.2 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 用的是同一张 Kaptonia 自签证书
 # 六个文件连同发布清单的指纹记进项目的 Zikaron 账本,一笔交易上链(主网第 26497715 块)
-EVER = "0.1.2"
+EVER = "0.1.3"
 EAPP = "Eravon"                 # macOS 上是 Eravon.app;Linux 的窗口程序是 eravon-app,命令行是 eravon;Windows 的命令行是 eravon-cli.exe
 EDIR = "ERAVON"                 # 本机数据目录名照旧
-E_ANCHOR_TX = "https://etherscan.io/tx/0x4e0bb184a9656424c00251b57131aec25f2db7cb0e0e2dd6e5889a4d2cdd3a24"
-# 安卓另出构建时 APK 单独一个发布页(只含 APK 与它的 SHA256SUMS.txt),桌面各包与源码仍在 v{EVER}
-EAPK = f"ERAVON-{EVER}-android.2-arm64.apk"
-EAPK_TAG = f"v{EVER}-android.2"
-E_APK_ANCHOR_TX = "https://etherscan.io/tx/0xe788cebeab36bcffdaee74ae42c2c37d7ba52cecde0bc7f17504b32c213902a3"
-EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "34.9 MB", "4edec0e60f2cd882e4a2fe52d2ec8ba2c9632a1f6f9beae2360610d8f3d9e704", "dmg", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-macos-arm64.pkg", "43.9 MB", "a217529be6b8ccacf865b51ee545859d0dcf0e57be0f8023efb9bb592e788927", "pkg", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-windows-x86_64.zip", "56.5 MB", "1305c51f5b9619fdf79ae95edd84ee96b0b9ceb2553837251abaf21cb80cd212", "zip", E_ANCHOR_TX),
-          (f"eravon-app_{EVER}_amd64.deb", "41.6 MB", "0058b551294b8cea4d9b608aae3593f2318e9640c09773185da36ab64bedc6a7", "deb", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-x86_64.AppImage", "39.3 MB", "5c928beab7269c766ce290550126d9cea1bb93d5e260c2573dc58b22c916e994", "appimage", E_ANCHOR_TX),
-          (EAPK, "70.4 MB", "9cde0051514e55ca81db73bc7daa012582e1f286f11efb0a1bc101f3a7181f02", "apk", E_APK_ANCHOR_TX),
-          (f"eravon-{EVER}-src.tar.gz", "19.3 MB", "6d6c757155fa4571b621517ba68fdbebf7c7bd54adf978568ceba4d12a226b33", "src", E_ANCHOR_TX)]
+E_ANCHOR_TX = "https://etherscan.io/tx/0x515d33b0fc366131508a0774abe4a6822d95c05af0e85073bc22302efb626191"
+EAPK = f"ERAVON-{EVER}-android-arm64.apk"
+EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "59.9 MB", "5950f5c4a7f401323ee20b5ead6ca6aa76d0bd9de02b61c112f050f8ae02e1e0", "dmg", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-macos-arm64.pkg", "77.2 MB", "8cc1f48bb7e5791bccecaa9a6c3885b98becc83e1bd52fa734247269ad5ae63f", "pkg", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-windows-x86_64.zip", "74.1 MB", "4750d47e65902a131c9fb76722ba46786a9008b4585be773342a25cf1b13cbd9", "zip", E_ANCHOR_TX),
+          (f"eravon-app_{EVER}_amd64.deb", "59.2 MB", "2c304a5d3c6f1058284d973477b46e82939a019f4f874ea512e4a96df882d3f8", "deb", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-x86_64.AppImage", "56.4 MB", "dba034db1f15a35916b9a95d94b90c76374624e02d93e7b5687256c15ec57acb", "appimage", E_ANCHOR_TX),
+          (EAPK, "82.3 MB", "97c8eeaa0797898b7ecd7bd532363cf67a5df12e3179ae6a5f3338b431126c79", "apk", E_ANCHOR_TX),
+          (f"eravon-{EVER}-src.tar.gz", "19.8 MB", "ff9922ee6c12b5ed76ff4a6fd62f716e4a1b5de6f3ef028a37c3e402f20e011b", "src", E_ANCHOR_TX)]
 E_APK_CERT = "e4b071b90a428fd9fefead645897279fb16ac514eafdb8921bf7763252065f5d"   # 安卓 APK 签名证书的 SHA-256(apksigner verify --print-certs 所印;v2 与 v3 签名块里同一张)
-# GALEED 的发布物,照 v0.1.1 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
+# GALEED 的发布物,照 v0.1.2 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
 # 六个包、zip 里的两个程序、发布清单与公开仓的提交,十条记录同在一笔交易里上链(主网第 26554684 块)
-GVER = "0.1.1"
+GVER = "0.1.2"
 GAPP = "Galeed"                 # macOS 上是 Galeed.app;Linux 的窗口程序是 galeed-desk,命令行是 galeed
-G_ANCHOR_TX = "https://etherscan.io/tx/0x4fcfff7c5cade92975c6dcaf39cb556319156044700e057c9552c0e117ba846a"
-GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "28.3 MB", "897990333d2e18198817c0c43cfcff8b6d5c50347ebc4d660ed9f3ee79e15da2", "dmg", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-macos-arm64.pkg", "35.4 MB", "94ae8d4296468334c3e7f69b5e8fce458493ef188d2c2aac14ac0d791b968405", "pkg", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-windows-x86_64.zip", "42.6 MB", "bca027e523b1c8f8182c5efba135d37d4ec2ab1e313be377216e497efb380c15", "zip", G_ANCHOR_TX),
-          (f"galeed-desk_{GVER}_amd64.deb", "35.0 MB", "978108e9e2330698db94545118f7b8a1e275d53d68703ab3478df3551160b338", "deb", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-x86_64.AppImage", "33.5 MB", "047f033a4a17a8de0c6272d91a8bcfed63ab3d2daf6e444a4520fb11d81406b6", "appimage", G_ANCHOR_TX),
-          (f"galeed-{GVER}-src.tar.gz", "15.4 MB", "1996c73312d1ecf91dcbc82d142632f8b7cf92cdb2c3f3bab11c301b732c5223", "src", G_ANCHOR_TX)]
+G_ANCHOR_TX = "https://etherscan.io/tx/0x53f9c05d93cf657fc1e3664ed8ac27014f661cb03c6bb685ef87d530486a8099"
+GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "28.6 MB", "ad0aea3d127334871edd11ae471b53da60d0c1df806b9ac807bbc6614dea3721", "dmg", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-macos-arm64.pkg", "35.7 MB", "899bf2c5f8ab43c95bc7f339f9320a610f2682eecdf146f3359e2f33ed566a83", "pkg", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-windows-x86_64.zip", "43.0 MB", "1fea3c0cfbfb25fbdf46bab4b460de838ae2d523e8fd09e4f043fe3fd6f8b627", "zip", G_ANCHOR_TX),
+          (f"galeed-desk_{GVER}_amd64.deb", "35.2 MB", "5b397947ae1d44bb5cd9a80004e2fa0c72cb8aa63ba8200ad171f17a251fb7b2", "deb", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-x86_64.AppImage", "33.8 MB", "9beef408150f49c3f40babdd4b5bfabc532e8cf18f0119bfa4f742e02baa3126", "appimage", G_ANCHOR_TX),
+          (f"galeed-{GVER}-src.tar.gz", "15.7 MB", "67041e9fc7cd3bd87205f2068d229f9eb8287d90f798d7cab7d21251dff76573", "src", G_ANCHOR_TX)]
 def download(prod):
     rel = f"use/{prod}.html"
     def rd(n): return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", f"{n}.{L}.txt"), encoding="utf-8").read().strip("\n")
@@ -674,8 +672,8 @@ def download(prod):
     </ol>"""
             why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
                     f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
-            up = t(f"本机数据在 ~/Library/Application Support/{EDIR}/,与应用分开存放。eravon:// 付款链接由 {EAPP}.app 登记,点一下即交给它打开。升级时,用新版覆盖安装即可,0.1.0 与 0.1.1 的数据照用;升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品也会丢掉商品自己的开案设置。",
-                   f"Local data lives in ~/Library/Application Support/{EDIR}/, apart from the app. {EAPP}.app registers eravon:// payment links, so clicking one opens it there. To upgrade, install the new version over the old one; 0.1.0 and 0.1.1 data carries over. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings.")
+            up = t(f"本机数据在 ~/Library/Application Support/{EDIR}/,与应用分开存放。eravon:// 付款链接由 {EAPP}.app 登记,点一下即交给它打开。升级时,用新版覆盖安装即可,0.1.0 至 0.1.2 的数据照用;升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品会丢掉商品自己的开案设置与限制下单次数。",
+                   f"Local data lives in ~/Library/Application Support/{EDIR}/, apart from the app. {EAPP}.app registers eravon:// payment links, so clicking one opens it there. To upgrade, install the new version over the old one; data from 0.1.0 through 0.1.2 carries over. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings and its order limit.")
             return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "windows":
@@ -688,8 +686,8 @@ def download(prod):
     </ol>"""
             why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
                     "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
-            up = t(f"本机数据在 %LOCALAPPDATA%\\{EDIR}\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。eravon:// 付款链接由客户端每次启动时为当前用户登记。要在任何终端里直接敲 eravon-cli,打开应用「设置 › 命令行与 AI 控制」的「启用 eravon 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.0 与 0.1.1 的数据照用;从 0.1.0 来的,eravon.exe 已改名为 eravon-cli.exe,脚本里照改。升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品也会丢掉商品自己的开案设置。",
-                   f"Local data lives in %LOCALAPPDATA%\\{EDIR}\\, apart from the unzipped folder, so deleting that folder leaves it in place. The app registers eravon:// payment links for the current user each time it starts. To type eravon-cli in any terminal, turn on “Enable the eravon command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; 0.1.0 and 0.1.1 data carries over, and coming from 0.1.0, eravon.exe is now eravon-cli.exe, so change it in your scripts. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings.")
+            up = t(f"本机数据在 %LOCALAPPDATA%\\{EDIR}\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。eravon:// 付款链接由客户端每次启动时为当前用户登记。要在任何终端里直接敲 eravon-cli,打开应用「设置 › 命令行与 AI 控制」的「启用 eravon 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.0 至 0.1.2 的数据照用;从 0.1.0 来的,eravon.exe 已改名为 eravon-cli.exe,脚本里照改。升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品会丢掉商品自己的开案设置与限制下单次数。",
+                   f"Local data lives in %LOCALAPPDATA%\\{EDIR}\\, apart from the unzipped folder, so deleting that folder leaves it in place. The app registers eravon:// payment links for the current user each time it starts. To type eravon-cli in any terminal, turn on “Enable the eravon command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; data from 0.1.0 through 0.1.2 carries over, and coming from 0.1.0, eravon.exe is now eravon-cli.exe, so change it in your scripts. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings and its order limit.")
             return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
         if p == "android":
             k = f["apk"]
@@ -719,8 +717,8 @@ def download(prod):
     </ol>"""
         why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk,两者都在 .deb 的推荐依赖里。",
                 "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; the .deb lists both as recommended.")
-        upl = t(f"本机数据在 ~/.local/share/{EDIR}/。eravon:// 付款链接由客户端每次启动时为当前用户登记。升级时,装新版即可,0.1.0 与 0.1.1 的数据照用;升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品也会丢掉商品自己的开案设置。",
-                f"Local data lives in ~/.local/share/{EDIR}/. The app registers eravon:// payment links for the current user each time it starts. To upgrade, install the new version; 0.1.0 and 0.1.1 data carries over. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings.")
+        upl = t(f"本机数据在 ~/.local/share/{EDIR}/。eravon:// 付款链接由客户端每次启动时为当前用户登记。升级时,装新版即可,0.1.0 至 0.1.2 的数据照用;升级之后请一直用新版打开:旧版读不对新版改写过的设置,在旧版上保存商品会丢掉商品自己的开案设置与限制下单次数。",
+                f"Local data lives in ~/.local/share/{EDIR}/. The app registers eravon:// payment links for the current user each time it starts. To upgrade, install the new version; data from 0.1.0 through 0.1.2 carries over. After upgrading, keep opening your data with the new version: older versions cannot read the settings it rewrites, and saving a product there drops the product’s own open-case settings and its order limit.")
         other = t('别的架构或发行版:按<a href="docs/dev/eravon-build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/eravon-build.html">Developer guide · Building from source</a>.')
         return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
@@ -760,8 +758,8 @@ def download(prod):
     </ol>"""
             why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
                     f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
-            up = t("本机数据在 ~/.galeed-desk.d/,与应用分开存放。升级时,用新版覆盖安装即可,0.1.0 的数据照用;装过 0.1.0 的,请把「应用程序」里旧的 GALEED.app 删掉。升级之后请一直用新版打开:新版把每个家的设置改写成一条链一份记录,0.1.0 读不懂。",
-                   "Local data lives in ~/.galeed-desk.d/, apart from the app. To upgrade, install the new version over the old one; 0.1.0 data carries over. If you installed 0.1.0, delete the old GALEED.app from Applications. After upgrading, keep opening your data with the new version: it rewrites each home’s settings as one record per chain, which 0.1.0 cannot read.")
+            up = t("本机数据在 ~/.galeed-desk.d/,与应用分开存放。升级时,用新版覆盖安装即可,0.1.1 与 0.1.0 的数据照用;装过 0.1.0 的,请把「应用程序」里旧的 GALEED.app 删掉。证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次。升级之后请一直用新版打开,旧版认不出新的收件绑定。",
+                   "Local data lives in ~/.galeed-desk.d/, apart from the app. To upgrade, install the new version over the old one; 0.1.1 and 0.1.0 data carries over. If you installed 0.1.0, delete the old GALEED.app from Applications. Evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, and a judge republishes the recipient binding once after upgrading. After upgrading, keep opening your data with the new version, since older versions cannot read the new binding.")
             return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "windows":
@@ -774,8 +772,8 @@ def download(prod):
     </ol>"""
             why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
                     "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
-            up = t("本机数据在 %LOCALAPPDATA%\\galeed-desk\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 galeed,打开应用「设置 › 命令行与 AI 控制」的「启用 galeed 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.0 的数据照用。升级之后请一直用新版打开:新版把每个家的设置改写成一条链一份记录,0.1.0 读不懂。",
-                   "Local data lives in %LOCALAPPDATA%\\galeed-desk\\, apart from the unzipped folder, so deleting that folder leaves it in place. Start menu entries and desktop shortcuts are up to you; to type galeed in any terminal, turn on “Enable the galeed command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; 0.1.0 data carries over. After upgrading, keep opening your data with the new version: it rewrites each home’s settings as one record per chain, which 0.1.0 cannot read.")
+            up = t("本机数据在 %LOCALAPPDATA%\\galeed-desk\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 galeed,打开应用「设置 › 命令行与 AI 控制」的「启用 galeed 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.1 与 0.1.0 的数据照用。证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次。升级之后请一直用新版打开,旧版认不出新的收件绑定。",
+                   "Local data lives in %LOCALAPPDATA%\\galeed-desk\\, apart from the unzipped folder, so deleting that folder leaves it in place. Start menu entries and desktop shortcuts are up to you; to type galeed in any terminal, turn on “Enable the galeed command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; 0.1.1 and 0.1.0 data carries over. Evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, and a judge republishes the recipient binding once after upgrading. After upgrading, keep opening your data with the new version, since older versions cannot read the new binding.")
             return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
         d, a = f["deb"], f["appimage"]
         def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"sha256sum ~/Downloads/{g}")}</li>'
@@ -791,8 +789,8 @@ def download(prod):
     </ol>"""
         why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk,两者都在 .deb 的推荐依赖里;没有门户时,可以把文件直接拖进窗口。只有关掉 XWayland 的 GNOME 上拖放到不了窗口,请用选档框。",
                 "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; the .deb lists both as recommended. Without a portal, drag files straight into the window; only on GNOME with XWayland turned off do drops miss the window, so use the file dialog there.")
-        upl = t("本机数据在 ~/.galeed-desk.d/。升级时,装新版即可,0.1.0 的数据照用。升级之后请一直用新版打开:新版把每个家的设置改写成一条链一份记录,0.1.0 读不懂。",
-                "Local data lives in ~/.galeed-desk.d/. To upgrade, install the new version; 0.1.0 data carries over. After upgrading, keep opening your data with the new version: it rewrites each home’s settings as one record per chain, which 0.1.0 cannot read.")
+        upl = t("本机数据在 ~/.galeed-desk.d/。升级时,装新版即可,0.1.1 与 0.1.0 的数据照用。证据加密换成了后量子混合的收件钥:升级前先用 0.1.1 把待开的密文证据开完,判官与验证人一起升级,判官升级后在「发布收件绑定」重发一次。升级之后请一直用新版打开,旧版认不出新的收件绑定。",
+                "Local data lives in ~/.galeed-desk.d/. To upgrade, install the new version; 0.1.1 and 0.1.0 data carries over. Evidence encryption now uses a post-quantum hybrid recipient key: before upgrading, open any pending encrypted evidence with 0.1.1; judges and verifiers upgrade together, and a judge republishes the recipient binding once after upgrading. After upgrading, keep opening your data with the new version, since older versions cannot read the new binding.")
         other = t('别的架构或发行版:按<a href="docs/dev/galeed-build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/galeed-build.html">Developer guide · Building from source</a>.')
         return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
@@ -893,7 +891,7 @@ def download(prod):
                     t("想让私钥留在自己电脑上，装上", "To keep the private keys on your own computer, install the ") + '<button type="button" class="tomode" data-mode="desktop">' + t("桌面客户端", "desktop app") + "</button>" + t("，再让 AI Agent 经桌面或凭据替你做。提示词第 6 条写了它怎样带你换过去：把钥和账本带进桌面，再在桌面上换钥。", " and let the AI Agent work for you through the desktop or with a credential. Step 6 of the prompt has it walk you through the switch: bring the key and the ledger into the desktop, then change keys there."),
                     t("新版本发布时，AI Agent 照提示词第 5 条告诉你，经你同意后升级。", "When a new version comes out, the AI Agent tells you by step 5 of the prompt and upgrades once you agree.")),
           "next": (("docs/wiki/galeed-start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/galeed-verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (GREPO, t("源码", "Source"), "GitHub · kaptonia/galeed"))}
-    ER = {"p": "eravon", "i": "eravon-", "repo": EREPO, "ver": EVER, "files": EFILES, "dl": EAPP, "tags": {"android": EAPK_TAG},
+    ER = {"p": "eravon", "i": "eravon-", "repo": EREPO, "ver": EVER, "files": EFILES, "dl": EAPP,
           "name": '<span class="zk">Eravon</span>', "tag": t("托管交易基础设施", "Escrow trade infrastructure"),
           "install": er_install, "side": er_side, "prompts": {"cloud": rd("eravon-prompt"), "local": rd("eravon-prompt-local")},
           "needs": {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
@@ -997,7 +995,7 @@ def projtabs(body):
 SPACE = {"wiki": ("Wiki", "Wiki"), "dev": ("开发者指南", "Developer guide"), "about": ("关于", "About")}
 VARS = {"REPO": REPO, "CORE": CORE, "KIT": KIT, "CORE2": CORE2, "KIT2": KIT2, "FACE1": FACE1, "REVOKE": REVOKE[0], "REVOKE_SEP": REVOKE[1], "REVOKE_HASH": REVOKE_HASH, "BOOK": BOOK, "BOOK_HASH": BOOK_HASH, "CODEHASH": CODEHASH, "VER": VER, "FILE0": FILES[0][0], "MAINNET": MAINNET[0], "SEPOLIA": SEPOLIA[0],
         "Z": '<b class="zk">Zikaron</b>', "G": '<b class="zk">Galeed</b>', "GREPO": GREPO, "E": '<b class="zk">Eravon</b>', "EREPO": EREPO, "E_TERMS": E_TERMS, "E_LINK": E_LINK, "E_DOSSIER": E_DOSSIER, "E_LOGIC": E_LOGIC, "E_LOGIC_INIT": E_LOGIC_INIT, "E_PROXY_HASH": E_PROXY_HASH, "E_PANEL": E_PANEL, "E_PANEL_HASH": E_PANEL_HASH, "E_VERIFIER": E_VERIFIER, "E_VERIFIER_HASH": E_VERIFIER_HASH, "E_BOARD": E_BOARD, "E_BOARD_HASH": E_BOARD_HASH, "E_SEPOLIA_START": E_SEPOLIA_START, "E_OP_START": E_OP_START, "E_MAINNET_START": E_MAINNET_START, "E_TRIAL": E_TRIAL,
-        "G_CORE": G_CORE, "G_ROSTER": G_ROSTER, "G_PAPERS": G_PAPERS, "G_EVIDENCE": G_EVIDENCE, "G_VENUE": G_VENUE, "G_REGISTRY": G_REGISTRY, "G_REGISTRY_HASH": G_REGISTRY_HASH, "G_SEPOLIA_START": G_SEPOLIA_START, "G_MAINNET_START": G_MAINNET_START, "G_ROUTER_HASH": G_ROUTER_HASH, "G_ROUTER_INIT": G_ROUTER_INIT}
+        "G_CORE": G_CORE, "G_ROSTER": G_ROSTER, "G_PAPERS": G_PAPERS, "G_EVIDENCE": G_EVIDENCE, "G_EVIDENCE2": G_EVIDENCE2, "G_VENUE": G_VENUE, "G_REGISTRY": G_REGISTRY, "G_REGISTRY_HASH": G_REGISTRY_HASH, "G_SEPOLIA_START": G_SEPOLIA_START, "G_MAINNET_START": G_MAINNET_START, "G_ROUTER_HASH": G_ROUTER_HASH, "G_ROUTER_INIT": G_ROUTER_INIT}
 
 def load(space, slug):
     raw = (HERE / "content" / space / f"{slug}.{L}.html").read_text(encoding="utf-8")

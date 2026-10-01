@@ -23,6 +23,13 @@ cargo build --release --locked -p app
 cargo test --workspace --locked --no-fail-fast --release
 }}
 <p>Tests use the release profile, with integer overflow checks on, as in the shipped program. Continuous integration must pass on macOS and Ubuntu, and runs on Windows too; started by hand, it runs only the given tests on a chosen platform (arguments as for <code>cargo test</code>, such as <code>-p galeed-net --test dial_again</code>).</p>
+<h2 id="safe">Trying it with separate data</h2>
+<p>Set the environment variable <code>GALEED_DATA</code> to a folder’s full path, and the pointer file and the default machine folder land in that folder, with the key store, the identity list and each seat’s data folder inside; the platform’s default place is neither read nor written, and the folder is made if it is not there. Give a build from source and an installed release a value each, and their data stays apart:</p>
+{{code:
+T=$(mktemp -d)
+GALEED_DATA=$T ./target/release/app
+}}
+<p>The command line finds the machine folder by the same rule (for <code>--home</code>, the credential and the handoff list), so give the window and the command line the same value; on Windows, write a full path too, such as <code>C:\gl-test</code>. Given a relative path, the window does not open and says why, and the command line answers <code>E_ARGS</code> with exit 2. The repository’s <code>.cargo/config.toml</code> sets <code>GALEED_DATA</code> empty for every process cargo starts, so tests take only the values they set; to use it, run the programs under <code>target/release/</code> directly.</p>
 <h2 id="pack">Packaging</h2>
 <dl>
 <div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity <signing identity>}}Without <code>--identity</code> the signature is ad hoc. The script builds <code>Galeed.app</code> (macOS 11 or later), signs it, then makes the <code>.dmg</code> and <code>.pkg</code>: the pkg installs the app into <code>/Applications</code> and the command line at <code>/usr/local/bin/galeed</code>. Output: <code>dist/GALEED-&lt;version&gt;-macos-&lt;arch&gt;.dmg</code>, <code>.pkg</code> and <code>SHA256SUMS-macos-&lt;arch&gt;.txt</code>.</dd></div>

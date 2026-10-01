@@ -50,14 +50,14 @@
 <h2 id="judge">作为判官接 Eravon 的案件</h2>
 <p>判官台在 <b class="zk">Galeed</b> 的应用里。判官在约法条目里声明 Eravon 标准，即实例运行码哈希，并为每种结算币写一份报价；行会在面板簿上登记面板，并在行会约法里写报价。接案、判决与辞任都由判官的现任钥直接调用实例，判决条目随交易上链。审计判官时，把实例运行码哈希作为一类登记写进扫描范围。见 <b class="zk">Galeed</b> 开发者指南的<a href="galeed-venue.html">写一个场所</a>与<a href="galeed-integrate.html">接入</a>。</p>
 <h2 id="evidence">证据与交付</h2>
-<p>交付清单与证据清单都是 courtevidence/1 的证据清单：交付清单经 <code class="nw">claimDelivery</code> 记下摘要，证据清单经 <code class="nw">commit</code> 记下，两者都留下 <code class="nw">Committed</code> 事件。原件用 age 加密给判官账本里的现行收件钥，选取规则见证据法；账本有缺口或分叉时选出的是候选，这时请先读到链头。文件项可以带一个 <b class="zk">Zikaron</b> 记录的引用，证明这份字节最迟在某个时刻已经由某人记下。</p>
+<p>Eravon 写出的交付清单与证据清单都是 courtevidence/1 的证据清单，courtevidence/2 的清单也照读、照导出：交付清单经 <code class="nw">claimDelivery</code> 记下摘要，证据清单经 <code class="nw">commit</code> 记下，两者都留下 <code class="nw">Committed</code> 事件。原件用 age 加密给判官账本里的现行收件钥，收件钥须是 courtevidence/2 的后量子混合形（<code class="nw">age1pq1</code> 开头，ML-KEM-768 加 X25519），选取规则见证据法；账本有缺口或分叉时选出的是候选，这时请先读到链头。文件项可以带一个 <b class="zk">Zikaron</b> 记录的引用，证明这份字节最迟在某个时刻已经由某人记下。判官现行的收件钥不合新形、封装钥越出模数或 X25519 一半是小阶点时，什么也不导出，也不发明文：命令行的 <code class="nw">&lt;席位&gt;-seal</code> 在判官一格的 <code class="nw">usable</code> 写明 <code class="nw">recipient-form</code>、<code class="nw">modulus</code> 或 <code class="nw">small-order</code>，并以 <code class="nw">E_V_DOWN</code> 拒，<code class="nw">downToken</code> 为 <code class="nw">E_EVIDENCE_NO_RECIPIENT</code>。</p>
 <h2 id="launch">从你的应用调起付款</h2>
 <p>你的应用或网页可以把一条现成的付款链接交给 Eravon，买家付完回到你那里。这是应用之间的约定，付款链接与法都照旧。</p>
 <dl>
 <div><dt>调起形</dt><dd><code>eravon://launch?e=&lt;付款链接 e= 之后那一段，原样&gt;&amp;back=&lt;回跳地址的 base64url&gt;</code>。不带 <code class="nw">back</code> 时与普通付款链接同义。Eravon 拆出里面的付款链接照常核验，回跳地址只用于这一次付款。</dd></div>
 <div><dt>回跳地址</dt><dd><code class="nw">https://</code> 加 ASCII 域名，不带用户名与口令；或含点号的应用协议头，如 <code class="nw">com.example.shop://paid</code>。整条地址用可打印的 ASCII，别的字写成百分号形，总长至多 2 KiB。<code class="nw">http</code>、<code class="nw">file</code>、不含点号的协议头、以系统厂商名起头的协议头与 Eravon 自己的一律拒收，这时付款页照开，写明付完留在 Eravon。收下时确认卡上多一行「付完返回」，网页写主机名，应用写协议头。</dd></div>
 <div><dt>何时回</dt><dd>这一次调起里，钱第一次落到这一单的预算地址时回一次：已开案、已付款待卖家开案、待前一期、已付款而开案没成。余额不足或在确认卡上取消时，回跳地址留着，补币再付、落定后照回；押金不足、价源陈旧、已下架、核查不过、读不到链、公司模式与付款途中上锁，都就此停下。结果卡上恒有「返回」键，可以再按。</dd></div>
-<div><dt>带回什么</dt><dd>并进回跳地址的查询串，原有的查询串与 <code class="nw">#</code> 段照留：<code class="nw">eravon_status</code>（<code class="nw">opened</code> 已开案，<code class="nw">paid</code> 已付款待开案）、<code class="nw">eravon_receipt</code>（回执，与订单页「复制回执」逐字相同）、<code class="nw">eravon_chain</code>（链号）、<code class="nw">eravon_order</code>（订单合约地址，即预算地址），这一次付款开了案时另有 <code class="nw">eravon_open_tx</code>（开案交易哈希）。</dd></div>
+<div><dt>带回什么</dt><dd>并进回跳地址的查询串，原有的查询串与 <code class="nw">#</code> 段照留：<code class="nw">eravon_status</code>（<code class="nw">opened</code> 已开案，<code class="nw">paid</code> 已付款待开案）、<code class="nw">eravon_receipt</code>（回执，与订单页「复制回执」逐字相同）、<code class="nw">eravon_chain</code>（链号）、<code class="nw">eravon_order</code>（订单合约地址，即预算地址），这一次付款开了案时另有 <code class="nw">eravon_open_tx</code>（开案交易哈希）。回执随回跳带回，付款页不弹回执二维码，买家不用再发回执：你的后台把 <code class="nw">eravon_receipt</code> 原样交给 <code>seller-receipt-paste --receipt</code>，这一单即记进卖家席。</dd></div>
 </dl>
 <p>回跳可以伪造，以链上为准，按四步核：</p>
 <ol>
@@ -66,12 +66,13 @@
 <li>在 <code class="nw">eravon_chain</code> 那条链上读这个地址：已开案的，代码哈希为实例运行码哈希，阶段已过开案；待开案的，结算币余额不低于价格。</li>
 <li>已开案的，再读开案交易的收据，开案事件带同一个案号。</li>
 </ol>
+<p>带回 <code class="nw">paid</code> 的单等卖家席开案：你的后台每几分钟带口令或凭据调一次 <code>seller-watch --scan --send true</code>，不开窗口也见款即开，限单商品开满即在各链下架。</p>
 <p>网页接入时，回跳页开在系统默认浏览器的新标签页里；在回跳地址里带上你自己的订单号（如 <code>https://shop.example/paid?o=123</code>），回跳页凭它认单，把带回的几样交给后台，起头的那一页向后台轮询。桌面三平台登记整个 <code class="nw">eravon</code> 协议头：Linux 的 deb 装好即登记，Windows 包解压后先开一次 Eravon 即登记；应用开着时来一条调起形，窗口到前台并落到付款页。安卓在装 APK 时就登记了协议头；手机上没装 Eravon 时，你的应用里 <code class="nw">startActivity</code> 抛 <code>ActivityNotFoundException</code>，接住它提示安装；要先查装没装，在你自己的清单里声明 <code class="nw">&lt;queries&gt;</code>（<code class="nw">VIEW</code> 加 <code class="nw">scheme="eravon"</code>）。命令行与本地门收到调起形照常付款，答面里的 <code class="nw">backNotFollowed</code> 写明不回跳。0.1.1 及更早的版本把调起形当作无效链接，要照顾这些用户就给普通付款链接。</p>
 <p>仓库里的 <code class="nw">examples/shop-return/</code> 是一个最小的商家后台：一页商品、一个回跳页，后台按上面四步核，只用 Rust 标准库与卖家席的命令行；README 写了怎样在本机跑。完整的约定见用户手册 5.13 节。</p>
 <h2 id="cli">从程序驱动命令行</h2>
 <p>命令行的每个回答都是一个规范 JSON 值，结论看退出码，拒因来自一张闭表；<code class="nw">eravon contract</code> 把动词、参数与退出码输出成一个值。三种用法：直跑、经桌面（<code class="nw">--desktop</code>）、经凭据（环境里带程序钥）。见<a href="eravon-cli.html">命令行</a>。</p>
 <h2 id="mcp">AI 应用</h2>
-<p><code class="nw">eravon mcp</code> 以 MCP 服务 AI 应用：150 个工具，43 个只读，32 个会发交易并带标记；金库、口令、备份与换钥留给人。替人跑腿的程序认出付款链接，就交给本机的应用，由用户在桌面上决定；代理永远不持钱包与钥。桌面「设置 › 命令行与 AI 控制」的「接入 AI 应用」复制现成的配置。</p>
+<p><code class="nw">eravon mcp</code> 以 MCP 服务 AI 应用：151 个工具，43 个只读，32 个会发交易并带标记；金库、口令、备份与换钥留给人。替人跑腿的程序认出付款链接，就交给本机的应用，由用户在桌面上决定；代理永远不持钱包与钥。桌面「设置 › 命令行与 AI 控制」的「接入 AI 应用」复制现成的配置。</p>
 <h2 id="contract">作卖家的合约</h2>
 <p>卖家可以是一份合约，例如多签：条款里的 <code class="nw">sellerKey</code> 写合约地址，签名留空，由合约亲自调用，或事先在逻辑合约上用 <code class="nw">consent</code> 登记这份同意。押金也可以放在别的地址，只要它用 <code class="nw">acceptFunding</code> 把自己绑给这位卖家。合约当事方的同意都以从它地址发出的交易表达，不读 ERC-1271。</p>
 <div class="pn"><a href="eravon-formats.html"><span>上一页</span>文件与格式</a><a class="nx" href="eravon-contributing.html"><span>下一页</span>参与贡献</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#seller">卖家的客户端</a><a href="#buyer">买家的客户端</a><a href="#reader">读订单与卷宗</a><a href="#judge">作为判官接 Eravon 的案件</a><a href="#evidence">证据与交付</a><a href="#launch">从你的应用调起付款</a><a href="#cli">从程序驱动命令行</a><a href="#mcp">AI 应用</a><a href="#contract">作卖家的合约</a></nav></div>

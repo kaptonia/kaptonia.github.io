@@ -8,7 +8,7 @@ title: 命令行
 <div><dt>Linux</dt><dd><code>.deb</code> 把窗口程序 <code>galeed-desk</code> 与命令行 <code>galeed</code> 装进 <code>/usr/bin</code>。AppImage 里的命令行不能直接调用，要用命令行请装 <code>.deb</code>。</dd></div>
 <div><dt>Windows</dt><dd>解压出的文件夹里有 <code>galeed.exe</code>。在文件夹里按住 Shift 右键选「在终端中打开」，输入 <code>.\galeed.exe</code> 加动词与参数；在资源管理器里双击它只会一闪而过。</dd></div>
 </dl>
-<p>想在任何终端里直接敲 <code>galeed</code>，打开「设置 › 命令行与 AI 控制」的「启用 galeed 命令」：macOS 在 <code>/usr/local/bin</code> 放一个链接；Windows 把命令行所在的文件夹加进本用户的 PATH；Linux 上 <code>.deb</code> 已经把命令行装进 <code>/usr/bin</code>，从源码构建的则在 <code>~/.local/bin</code> 放一个链接。关掉只移除这个开关放的东西。</p>
+<p>想在任何终端里直接敲 <code>galeed</code>，打开「设置 › 命令行与 AI 控制」的「启用 galeed 命令」：macOS 在 <code>/usr/local/bin</code> 放一个链接；Windows 把命令行所在的文件夹加进本用户的 PATH；Linux 上 <code>.deb</code> 已经把命令行装进 <code>/usr/bin</code>，从源码构建的则在 <code>~/.local/bin</code> 放一个链接。关掉只移除这个开关放的东西。</p><p>本机数据默认在平台的默认位置。设了环境变量 <code>GALEED_DATA</code>(一个文件夹的完整路径)时，命令行、窗口与 MCP 都只读写那个文件夹，窗口与命令行设同一个值；路径写得不完整即答 <code>E_ARGS</code>(退出码 2)，一字不写。见<a href="galeed-keys.html#local">本机数据</a>。</p>
 <h2 id="ways">三种用法</h2>
 <dl>
 <div><dt>经桌面 App 操作</dt><dd>默认开着。桌面开着并已解锁时，命令带 <code>--home</code>，交给桌面去写、去上链；钥与口令都留在桌面里，它做的每件事窗口里马上看得到。桌面锁上，通道即断。</dd></div>
@@ -29,15 +29,15 @@ title: 命令行
 <h2 id="common">常用的动词</h2>
 <p>全部动词与参数，运行 <code>galeed contract</code> 列出；细节见开发者指南的<a href="../dev/galeed-cli.html">命令行</a>。</p>
 <dl>
-<div><dt>判官</dt><dd><code>amanah</code> 写一版约法，<code>amanah-publish</code> 发布约法，<code>cases</code> 读案件，<code>venue-accept</code> 接下座位，<code>venue-rule</code> 在场所发出判决，<code>papers-note-sign</code> 签发派遣书，<code>wallet</code> 读钱包，<code>venue-withdraw</code> 提款，<code>bench-write</code> 把接受邀请的验证人写进约法草稿。</dd></div>
+<div><dt>判官</dt><dd><code>amanah</code> 写一版约法，<code>amanah-publish</code> 发布约法，<code>cases</code> 读案件，<code>venue-accept</code> 接下座位，<code>venue-rule</code> 在场所发出判决，<code>papers-note-sign</code> 签发派遣书，<code>wallet</code> 读钱包，<code>venue-withdraw</code> 提款，<code>bench-write</code> 把接受邀请的验证人写进约法草稿，<code>keybinding</code> 写收件绑定，<code>keybinding-current</code> 读现行收件绑定。</dd></div>
 <div><dt>行会</dt><dd><code>roster-build</code> 构建名单，<code>roster-diff</code> 对照链上现行名单，<code>roster-publish</code> 发布名单，<code>covenant-publish</code> 发布行会约法，<code>admission</code> 生成入会审查报告，<code>quality</code> 读成员表现，<code>complaint-receive</code> 受理投诉，<code>roster-judge-add</code> 往名单草稿里添加判官，<code>router-set</code> 记下路由器地址，<code>draw-key-set</code> 设代抽面板用的地址。</dd></div>
 <div><dt>验证人</dt><dd><code>papers-import</code> 导入派遣书，<code>papers-pass-sign</code> 签通行单，<code>papers-report-pack</code> 签出报告包，<code>papers-refusal-sign</code> 签拦阻记录，<code>papers-service-publish</code> 发布服务对象名单。</dd></div>
 <div><dt>任何人</dt><dd><code>papers-door</code> 在门口核验派遣书与通行单，<code>papers-pass-check</code>、<code>papers-report-check</code> 核验文书，<code>verify</code> 核验一条记录，<code>terms-verify</code> 核验条款档的哈希摘要。</dd></div>
 <div><dt>账本</dt><dd><code>show</code> 读账本，<code>annotation</code> 写批注，<code>anchor</code> 发出待上链队列，<code>audit</code> 审计账本。</dd></div>
-<div><dt>网络</dt><dd><code>chain-list</code> 列出这个家的各条链，<code>chain-test</code> 只检测一条链上的两枚必要合约，<code>chain-add</code> 添加网络，与窗口同一个多步流程，中断了再跑一次即从没做完的那一步接着做；<code>chain-align</code> 做多链对齐检查，带 <code>--fix on</code> 即补发；<code>chain-remove</code> 一律拒绝。REST 节点用 <code>rest-add</code>、<code>rest-remove</code>、<code>rest-mode</code>，节点最大问数上限用 <code>log-asks</code>。添过网络的家，带 <code>--chain</code> 的动词收这个家的任一条链，缺省为账本根链。</dd></div>
+<div><dt>网络</dt><dd><code>chain-list</code> 列出这个家的各条链，<code>chain-test</code> 只检测一条链上的两枚必要合约，<code>chain-add</code> 添加网络，与窗口同一个多步流程，中断了再跑一次即从没做完的那一步接着做；<code>chain-align</code> 做多链对齐检查，带 <code>--fix on</code> 即补发；<code>chain-remove</code> 一律拒绝。REST 节点用 <code>rest-add</code>、<code>rest-remove</code>、<code>rest-mode</code>，节点最大问数上限用 <code>log-asks</code>。添过网络的家，带 <code>--chain</code> 的动词收这个家的任一条链，缺省为账本根链，家里没记的链具名拒绝；节点照家里记的取，<code>--rpc</code> 只顶替它所指的那一条链。要在各条链同发的动作，答里带各链的结果(<code>chains</code>、<code>owedOn</code>)。</dd></div>
 <div><dt>草稿与签入</dt><dd><code>amanah-draft-save</code>、<code>judge-card-save</code>、<code>roster-draft-save</code>、<code>covenant-draft-save</code>、<code>guild-card-draft-save</code> 存草稿与名片，各有对应的 <code>-read</code> 读回，与窗口的「保存草稿」读写同一份，只存不发；<code>face-consent</code> 把本席的地址签入一个 Zikaron 身份。</dd></div>
 </dl>
-<p><code>key-new</code>、<code>key-import</code> 带 <code>--chain --rpc</code> 把身份的家建在那条链上，链表外的链先检测登记合约与继任簿；<code>init</code> 写创世之前先问各条链，这把钥已锚过条目即拒(<code>E_ALREADY_ROOTED</code>)，指向 <code>ledger-retrieve</code>。</p>
+<p><code>key-new</code>、<code>key-import</code> 带 <code>--chain --rpc</code> 把身份的家建在那条链上，链表外的链先检测登记合约与继任簿；<code>init</code> 写创世之前先问各条链，这把钥已锚过条目即拒(<code>E_ALREADY_ROOTED</code>)，指向 <code>ledger-retrieve</code>。</p><p>收件钥有 1,959 个字符，<code>keybinding</code> 与 <code>papers-report-pack</code> 另收 <code>--recipient-file</code>，从文件读它；命令行自己持钥时，<code>keybinding</code> 用 <code>--recipient</code> 或 <code>--recipient-file</code> 给收件钥。</p>
 <p>经桌面时最简单：桌面开着并已解锁，在 macOS 与 Linux 上，<code>galeed show --home ~</code> 读当前席位的账本，<code>galeed anchor --home ~</code> 发出它的待上链队列。</p>
 <h2 id="handoff">交接账本</h2>
 <p>一本账可以在两处之间来回交，例如另一台机器上命令行管的账本与本机桌面管的家：<code>hand-over</code> 把整本账写成一个交接档(<code>.glhand</code>)，这一处随即停写；<code>take-over</code> 在另一处收下，只收接续的，收下即持笔。任何时候一本账只有一处在写。窗口里的「移交账本」与「收下账本」用同一种交接档，对应命令行的 <code>account-hand-over</code> 与 <code>account-take-over</code>，交接桌面管的家；<code>hand-over</code> 与 <code>take-over</code> 交接命令行自己的账本目录。上没上链不随交接档走，桌面下一趟检查从链上读，只把链上没有的排进队列。</p>

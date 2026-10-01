@@ -3,7 +3,7 @@ title: Identity, keys and backup
 -->
 <p class="lede">An identity has two keys, seller and buyer, both from the same 12 recovery words. Everything on this machine opens with your passcode; the recovery words, the key file and the whole-machine backup are three ways back, each covering something different.</p>
 <h2 id="identity">Identities</h2>
-<p>The identity chip at the top left shows the current key; click it to switch within the seat, or to reach “New identity”, “Import key” and “Identity key”. Settings › Identity key starts with the current identity’s card: name, seat, key address, gas balance and backup status, followed by:</p>
+<p>The identity chip at the top left shows the current key; click it to switch within the seat, or to reach “New identity”, “Import key” and “Identity key”. Settings › Identity key starts with the current identity’s card: name and seat, then three cells, “Key address”, “Gas balance” and “Backup status”, followed by:</p>
 <dl>
 <div><dt>Passcode</dt><dd>“Change passcode”, “Auto-lock” (on by default) and “Idle time” (1, 5, 15, 30 or 60 minutes, 15 by default).</dd></div>
 <div><dt>Export</dt><dd>“Export key file” and “Show recovery phrase”, both behind the passcode.</dd></div>
@@ -16,11 +16,11 @@ title: Identity, keys and backup
 <li>“Lock” at the bottom of the sidebar, or Cmd+L (Ctrl+L outside macOS), locks at once. Locking stops a payment in progress before its next transaction is sent.</li>
 <li>At start and after locking you enter the passcode; checking begins at the eighth character. Five wrong entries in a row lock the app, leaving recovery as the only way in.</li>
 </ul>
-<h2 id="phone">On the phone</h2><ul><li>“Fingerprint unlock” can be turned on under Settings › Security, and the app then opens with a fingerprint as well as the passcode. Showing the recovery phrase, exporting a key file or backup, setting the primary identity, deleting an identity and changing the passcode still take the passcode typed by hand. When the enrolled fingerprints change or the passcode changes, fingerprint unlock turns off; turn it on again.</li><li>Recovery words are covered everywhere until tapped; a screen showing them cannot be captured and shows no picture among recent apps.</li><li>Rotate keys on the desktop; the phone’s entry for it is withdrawn for now.</li><li>Settings › Identity key takes an avatar with “Choose from photos”, or “Remove avatar”. The avatar stays on this phone only and goes when the identity is deleted or a backup is restored.</li></ul><h2 id="recover">Forgotten passcode</h2>
+<h2 id="phone">On the phone</h2><ul><li>“Fingerprint unlock” can be turned on under Settings › Security, and the app then opens with a fingerprint as well as the passcode. Showing the recovery phrase, exporting a key file or backup, setting the primary identity, deleting an identity and changing the passcode still take the passcode typed by hand. When the enrolled fingerprints change or the passcode changes, fingerprint unlock turns off; turn it on again.</li><li>Recovery words are covered everywhere until tapped; a screen showing them cannot be captured and shows no picture among recent apps.</li><li>Creating an identity goes in two steps, seeing the words and checking them; showing and importing recovery words use a 12-cell word board.</li><li>Settings › Identity key can rotate the key. By default it makes a new identity and switches to it; with “Keep identity” on, only the buyer seat’s key changes on chain, a seller seat never used changes to its new key right on the phone, and one used or not read clearly says “Change this key on the desktop”.</li><li>Settings › Identity key takes an avatar with “Choose from photos”, or “Remove avatar”. The avatar stays on this phone only and goes when the identity is deleted or a backup is restored.</li></ul><h2 id="recover">Forgotten passcode</h2>
 <p>“Forgot passcode” on the passcode screen leads to recovery; which ways are open depends on the kind of primary identity:</p>
 <dl>
 <div><dt>Primary from recovery words</dt><dd>Enter the primary’s 12 words, then a new passcode twice; folded below, “Recover with a key file” also works with a key file exported from the primary and its file password.</dd></div>
-<div><dt>Primary from an imported key</dt><dd>Only “Recover with a key file”.</dd></div>
+<div><dt>Primary from an imported key</dt><dd>Only “Recover with a key file”; after a rotation, with the key file exported after it.</dd></div>
 <div><dt>Both</dt><dd>“Restore from backup”: drop in a whole-machine backup and enter its password; it replaces this machine’s identities and data.</dd></div>
 </dl>
 <p>When the key store cannot be read, the passcode screen offers one way out: “Move this machine's data aside and start over”. The confirmation names the folder moved (renamed beside the original, not a byte deleted), the data folder left in place, and the way back; the first-run wizard then runs again and can restore from a whole-machine backup or the recovery words.</p>
@@ -38,4 +38,4 @@ title: Identity, keys and backup
 <li>If the seller key still holds tokens, the app says so first: send them out from the wallet beforehand, or press “Change anyway” and bring them back from “On former keys” afterward.</li>
 <li>A chain the rotation stopped on shows “Resume rotation”, and going on does only what is left.</li>
 </ul>
-<p>Without “Keep identity”, a new key is added as a new identity, with no link to the old one.</p>
+<p>Without “Keep identity”, a new key is added as a new identity and switched to, with no link to the old one; the card says “Makes a new identity and switches to it, nothing sent on chain”. The new identity takes the payout on the seller key by default, and in a home in test mode it stays in test mode.</p>

@@ -14,7 +14,7 @@ title: The law and the conformance suite
 <p>Each law has a reference implementation in pure Python using only the standard library: the terms core is four files under <code>terms-py/</code>, the link core two files under <code>link-py/</code>, the dossier core three files under <code>dossier-py/</code>. Lay out each file’s SHA-256 with its name, one line per file, and take one SHA-256 of the lines: that is the release digest named in the law. The link law adds a line with the terms core digest and the dossier law a line with the link core digest, so the three cores nest.</p>
 <div class="kv"><div><span class="k">eravon.terms/1 · §10.5</span><span class="hash">{{E_TERMS}}</span></div><div><span class="k">eravon.link/1 · §11.5</span><span class="hash">{{E_LINK}}</span></div><div><span class="k">eravon.dossier/1 · §7.5</span><span class="hash">{{E_DOSSIER}}</span></div></div>
 <p>Once a digest is written into the law, the core is the criterion and the text explains it; where readings differ, the core’s output on that input decides. Each core carries the galeed/1 canonical form, hashes and signatures it needs, and none embeds a {{G}} core.</p>
-<p>To recompute them, run in a clone of the repository or the 0.1.2 source archive:</p>
+<p>To recompute them, run in a clone of the repository or the 0.1.3 source archive:</p>
 {{code:
 cd base/eravon-conformance
 sh criterion-digest-terms.sh
@@ -34,7 +34,7 @@ ERD_CANDIDATE=/path/to/erd python3 compare.py dossier
 }}
 <p>The comparer sets your answer, the core’s answer and the corpus author’s hand-written prediction side by side, case by case, and lists every divergence. Without a candidate it checks the core against the predictions alone and says so. Zero divergence is evidence of conformance; conformance itself means agreement on every input, so if you find a divergence outside the corpus, open an issue: that is where the corpus should grow.</p>
 <h2 id="galeed">The {{G}} laws underneath</h2>
-<p>Eravon reads five {{G}} laws: the canonical form, signatures and judgment entry format of galeed/1; the guild pointer, succession book, judge covenant and quote key of galeed.roster/1; the seat, earnings and panel of galeed.venue/1; the evidence list of courtevidence/1; and, when auditing a judge, the scan basis of galeed.papers/1. Their digests are in {{G}}’s <a href="galeed-law.html">The law and the conformance suite</a>.</p>
+<p>Eravon reads six {{G}} laws: the canonical form, signatures and judgment entry format of galeed/1; the guild pointer, succession book, judge covenant and quote key of galeed.roster/1; the seat, earnings and panel of galeed.venue/1; courtevidence/1 for the evidence lists it writes; courtevidence/2 for reading lists in either literal and for the judge’s post-quantum hybrid recipient key; and, when auditing a judge, the scan basis of galeed.papers/1. Their digests are in {{G}}’s <a href="galeed-law.html">The law and the conformance suite</a>.</p>
 <h2 id="change">Changing the law</h2>
 <p>A published core stays as it is. Changing a rule takes a next version, <code>eravon.terms/2</code>, <code>eravon.link/2</code> or <code>eravon.dossier/2</code>, each with a new spec name and a new core. The prose of a law is the core’s textbook and can be revised for clarity; while the core’s digest stays the same, it is the same law.</p>
 <p>The <code>*-review.md</code> file beside each law is its convergence record: each round of adversarial reading and the comparison of the three implementations.</p>

@@ -4,7 +4,7 @@ title: 仓库结构与分层
 <p class="lede">仓库分两层：<code>base/</code> 是构建所依的冻结基底，Eravon 的法文、冻结核与标准合约在其中，另有所依的 {{G}} 基底和第三方库；其余是工具。法只增新版，工具随时可改，前提是与法的核逐字节一致。</p>
 <h2 id="top">顶层</h2>
 <div class="tw"><table><thead><tr><th>路径</th><th>是什么</th></tr></thead><tbody>
-<tr><td><code>base/docs/</code></td><td>法文：Eravon 的 <code>eravon-terms-v1.md</code>、<code>eravon-link-v1.md</code>、<code>eravon-dossier-v1.md</code> 与标准合约的场所文档 <code>eravon-standard-v1.md</code>，以及所依的四部 {{G}} 法与 <code>courtevidence-v1.md</code>；Eravon 三部法各带审读记录 <code>*-review.md</code></td></tr>
+<tr><td><code>base/docs/</code></td><td>法文：Eravon 的 <code>eravon-terms-v1.md</code>、<code>eravon-link-v1.md</code>、<code>eravon-dossier-v1.md</code> 与标准合约的场所文档 <code>eravon-standard-v1.md</code>，以及所依的四部 {{G}} 法、<code>courtevidence-v1.md</code> 与 <code>courtevidence-v2.md</code>；Eravon 三部法各带审读记录 <code>*-review.md</code></td></tr>
 <tr><td><code>base/eravon-conformance/</code></td><td>判据层：三部法的纯 Python 冻结核、测试契约、语料与比对脚本</td></tr>
 <tr><td><code>base/eravon-standard/</code></td><td>标准合约的 Solidity 源码、forge 测试、<code>CODEHASH.md</code> 与复算身份的 <code>identity.sh</code></td></tr>
 <tr><td><code>base/galeed-conformance/</code>、<code>base/galeed-core/</code></td><td>所依的 {{G}} 一致性套件与链侧参照，与 {{G}} 公开仓里的同一份</td></tr>
@@ -18,7 +18,7 @@ title: 仓库结构与分层
 <tr><td><code>android/</code></td><td>安卓版的 Gradle 工程：Kotlin 宿主在 <code>android/app/</code>，手机库在 <code>android/rust/</code>(自己的 Cargo 工作区与锁档)；<code>android/gradle/verification-metadata.xml</code> 钉住每个 Gradle 依赖的哈希，构建产物落在 <code>android/target/</code></td></tr>
 <tr><td><code>examples/</code></td><td>接入示例：<code>shop-return/</code> 是一个最小的商家后台，演示调起付款与回跳之后的核对，见<a href="eravon-integrate.html#launch">接入</a></td></tr>
 <tr><td><code>rust-toolchain.toml</code>、<code>Cargo.lock</code></td><td>钉住工具链与依赖，构建与测试都带 <code>--locked</code></td></tr>
-<tr><td><code>.github/workflows/</code></td><td>持续集成：测试、发布构建与路径检查，安卓一格(从源码建未签名的 APK)，手动触发的单项重测，以及手动触发的 Windows 打包</td></tr>
+<tr><td><code>.github/workflows/</code></td><td>持续集成：测试、发布构建与路径检查，安卓一格(从源码建未签名的 APK，跑 Kotlin 宿主的单元测试)，手动触发的单项重测，以及手动触发的 Windows 打包</td></tr>
 </tbody></table></div>
 <h2 id="crates">各个包</h2>
 <p>依赖由下往上：</p>
@@ -28,12 +28,12 @@ title: 仓库结构与分层
 <div><dt>链</dt><dd><code>eravon-together</code>(几条链同时读，每条链一个线程、各有时限，读到一条落一条)、<code>eravon-standard</code>(标准合约 ABI 的唯一适配器)、<code>eravon-chain</code>(节点表、多节点对照、链头、gas)、<code>eravon-scan</code>(扫描器)、<code>eravon-send</code>(发送与后台核查)。</dd></div>
 <div><dt>本机数据</dt><dd><code>eravon-store</code>(数据目录、设置、身份目录、原子写与锁)、<code>eravon-glue</code>(加密层之下的存储原语)、<code>eravon-seal</code>(钥匣、口令派生、本机加密信封、命令行凭据)、<code>eravon-vault</code>(金库、口令、钥、锁定、助记词恢复与派生，以及每个家的链集合)。</dd></div>
 <div><dt>业务</dt><dd>一个领域一个包：<code>eravon-goods</code>(商品、条款、要约、付款链接)、<code>eravon-cands</code>(候选判官与行会)、<code>eravon-payways</code>(付款方式与开案设置)、<code>eravon-pay</code>(买家付款)、<code>eravon-watch</code>(到款与开案)、<code>eravon-deliver</code>(交付清单)、<code>eravon-dispute</code>(退款、证据、和解、投诉、证据加密)、<code>eravon-after</code>(买家的售后)、<code>eravon-orders</code>、<code>eravon-import</code>、<code>eravon-home</code>、<code>eravon-wallet</code>、<code>eravon-export</code>、<code>eravon-statement</code>、<code>eravon-recheck</code>(卷宗对链复核)。</dd></div>
-<div><dt>命令行与桌面</dt><dd><code>eravon-cli</code>(两个席位的动词：197 个动词的闭表与冻结的回答形状)、<code>eravon-ui</code>(控件库，内嵌 Inter、JetBrains Mono，在非 macOS 上另嵌 Noto Sans SC)与 <code>app</code>(窗口程序 <code>eravon-app</code> 与命令行程序 <code>eravon</code>；缺省开着的 <code>desktop</code> 特性带上窗口，关掉它即是手机库所用的无界面核心)。</dd></div>
+<div><dt>命令行与桌面</dt><dd><code>eravon-cli</code>(两个席位的动词：198 个动词的闭表与冻结的回答形状)、<code>eravon-ui</code>(控件库，内嵌 Inter、JetBrains Mono 与 Noto Sans SC，macOS 的界面中文用系统的苹方)与 <code>app</code>(窗口程序 <code>eravon-app</code> 与命令行程序 <code>eravon</code>；导出页另写卷宗与对账单的 PDF 誊本，字体取子集内嵌；缺省开着的 <code>desktop</code> 特性带上窗口，关掉它即是手机库所用的无界面核心)。</dd></div>
 <div><dt>工具</dt><dd><code>eravon-pack</code>：打包、路径中性化与第三方许可，不进任何包。</dd></div>
 </dl>
 <p>一些库各带一个入口程序，供一致性测试与排查用：<code>era</code>(标准合约)、<code>ert</code>(条款)、<code>erl</code>(链接)、<code>erd</code>(卷宗)、<code>erk</code>(卷宗复核)、<code>erj</code>(名单)、<code>erv</code>(证据清单)、<code>erx</code>(扫描)、<code>erc</code>(节点)、<code>ers</code>(金库)、<code>erz</code>(读 {{Z}})、<code>erq</code>(候选)、<code>evf</code>(身份的面)。除 <code>evf</code> 之外，它们的输出约定写在 <code>CLI-SCHEMA-PEERS.md</code>：法的入口 <code>ert</code>、<code>erl</code>、<code>erd</code>、<code>erj</code>、<code>erv</code> 照判据的约定，每个回答都退 0、用法错退 2；其余照 <code>eravon</code> 的五种退出码。</p>
-<p>安卓的手机库在自己的 Cargo 工作区 <code>android/rust/</code> 里：<code>eravon-mobile</code> 是买家的手机库，一条引擎线程持着整个家，Kotlin 宿主经 UniFFI 够到它，另带 <code>eravon-mobile-drive</code>，照 <code>eravon-app drive</code> 的形无界面跑手机引擎；<code>rquickjs-sys</code> 是带安卓绑定的补丁副本；<code>uniffi-bindgen</code> 写出 Kotlin 绑定。</p>
+<p>安卓的手机库在自己的 Cargo 工作区 <code>android/rust/</code> 里：<code>eravon-mobile</code> 是买家的手机库，一条引擎线程持着整个家，Kotlin 宿主经 UniFFI 够到它，另带 <code>eravon-mobile-drive</code>，照 <code>eravon-app drive</code> 的形无界面跑手机引擎；<code>rquickjs-sys</code> 是带安卓绑定的补丁副本；<code>uniffi-bindgen</code> 写出 Kotlin 绑定。后台守望由系统的 JobScheduler 约每 15 分钟起一次，引擎读当前身份的在途订单，有动静即发系统通知。</p>
 <h2 id="data">数据目录</h2>
-<p>机器目录缺省在 macOS 的 <code>~/Library/Application Support/ERAVON</code>、Linux 的 <code>~/.local/share/ERAVON/.eravon-desk.d</code>、Windows 的 <code>%LOCALAPPDATA%\ERAVON\.eravon-desk.d</code>；<code>ERAVON</code> 文件夹里的指针文件 <code>.eravon-desk</code> 可以把它指到别处，<code>--data</code> 则直接指定；安卓上在应用私有存储的不备份目录里，不进系统的云备份，也不随换机迁移。机器目录里有钥匣、加密的身份登记、命令行凭据(开着时)与本地门，每个家一个子目录，放设置与加密的商品、订单记录。见<a href="eravon-formats.html">文件与格式</a>与<a href="eravon-security.html">安全</a>。</p>
+<p>机器目录缺省在 macOS 的 <code>~/Library/Application Support/ERAVON</code>、Linux 的 <code>~/.local/share/ERAVON/.eravon-desk.d</code>、Windows 的 <code>%LOCALAPPDATA%\ERAVON\.eravon-desk.d</code>；<code>ERAVON</code> 文件夹里的指针文件 <code>.eravon-desk</code> 可以把它指到别处，<code>--data</code> 则直接指定；环境变量 <code>ERAVON_DATA</code> 以一个完整路径顶替 <code>ERAVON</code> 文件夹，指针文件随之在其中，缺省的机器目录是其中的 <code>.eravon-desk.d</code>，macOS 上也是；安卓上在应用私有存储的不备份目录里，不进系统的云备份，也不随换机迁移。机器目录里有钥匣、加密的身份登记、命令行凭据(开着时)与本地门，每个家一个子目录，放设置与加密的商品、订单记录。见<a href="eravon-formats.html">文件与格式</a>与<a href="eravon-security.html">安全</a>。</p>
 <h2 id="change">改动属于哪一层</h2>
 <p><code>base/</code> 下的法文、冻结核与标准合约只增新版。其余一切，包括 Rust 里法的实现，都属工具：可以修改、重写，只要在一致性语料上与冻结核零分歧。修改工具请提交合并请求；对法有异议，请提交议题，其归宿是下一版法。</p>

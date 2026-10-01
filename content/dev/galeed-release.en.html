@@ -3,7 +3,7 @@ title: Releasing
 -->
 <p class="lede">A version is one commit: build the three platforms’ packages from it, compute the release lists, publish the source. The workspace has one version number, inherited by every package.</p>
 <h2 id="version">Version number</h2>
-<p>The version is set in the workspace <code>Cargo.toml</code>, now 0.1.1; the program’s About, the macOS bundle information and the MCP server information all take it from there. Dates inside packages are the time of the commit being built.</p>
+<p>The version is set in the workspace <code>Cargo.toml</code>, now 0.1.2; the program’s About, the macOS bundle information and the MCP server information all take it from there. Dates inside packages are the time of the commit being built.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>On a clean commit, run every test: <code>cargo test --workspace --locked --no-fail-fast --release</code>.</li>

@@ -4,13 +4,13 @@ title: 参与贡献
 <p class="lede">动手前先确认改动属于哪一层：法只增新版，工具随时可改。工具的改动请提交合并请求，对法的异议请提交议题。</p>
 <h2 id="layers">两层</h2>
 <dl>
-<div><dt>法</dt><dd><code>base/docs/</code> 下的五部法文与 <code>base/galeed-conformance/</code> 下的冻结核。已冻结的核保持原样；散文可以修订得更清楚，核的摘要不变。规则的改动归下一版法。</dd></div>
+<div><dt>法</dt><dd><code>base/docs/</code> 下的六部法文与 <code>base/galeed-conformance/</code> 下的冻结核。已冻结的核保持原样；散文可以修订得更清楚，核的摘要不变。规则的改动归下一版法。</dd></div>
 <div><dt>工具</dt><dd>其余一切：Rust 里法的实现、命令行、桌面、测试、打包与文档。可以修改、重写，前提是在一致性语料上与冻结核零分歧。</dd></div>
 </dl>
 <h2 id="rules">守则</h2>
 <div class="tw"><table><thead><tr><th>方面</th><th>要求</th></tr></thead><tbody>
 <tr><td>构建</td><td>工具链钉在 <code>rust-toolchain.toml</code>，构建与测试都带 <code>--locked</code>。</td></tr>
-<tr><td>测试</td><td><code>cargo test --workspace --locked --no-fail-fast --release</code> 全绿。</td></tr>
+<tr><td>测试</td><td><code>cargo test --workspace --locked --no-fail-fast --release</code> 全绿。给受测程序指定数据目录，在它的子进程上设 <code>GALEED_DATA</code>；仓库的 <code>.cargo/config.toml</code> 在 cargo 起的进程里把它设为空，测试只用自己给的值。</td></tr>
 <tr><td>unsafe</td><td>只许出现在 <code>galeed-os</code> 与窗口程序的平台模块，其余包根上禁用，由测试守。</td></tr>
 <tr><td>命令行契约</td><td>动词、参数、退出码与拒因都在 <code>galeed-cli</code> 的闭表里；改它们要同时改 <code>CLI-SCHEMA.md</code>；<code>galeed contract</code> 由同一张表输出，测试核对它与代码一致。</td></tr>
 <tr><td>界面字串</td><td>中英成对写在一张表里，两种语言同时改。</td></tr>

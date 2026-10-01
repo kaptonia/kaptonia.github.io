@@ -1,7 +1,7 @@
 <!--
 title: 命令行
 -->
-<p class="lede"><code>eravon</code> 提供与窗口相同的卖家与买家操作，一个动作一个带席位名的动词，共 197 个：卖家 112 个、买家 83 个，另有 <code>contract</code> 与 <code>mcp</code>。它面向脚本：输出是单个 JSON 值，结论体现在退出码里。完整的输出形状、退出码、拒因与参数，见源码里的 <code>CLI-SCHEMA.md</code>；<code>eravon contract</code> 也把这份契约由代码里的同一张表输出成一个值。</p>
+<p class="lede"><code>eravon</code> 提供与窗口相同的卖家与买家操作，一个动作一个带席位名的动词，共 198 个：卖家 113 个、买家 83 个，另有 <code>contract</code> 与 <code>mcp</code>。它面向脚本：输出是单个 JSON 值，结论体现在退出码里。完整的输出形状、退出码、拒因与参数，见源码里的 <code>CLI-SCHEMA.md</code>；<code>eravon contract</code> 也把这份契约由代码里的同一张表输出成一个值。</p>
 <h2 id="where">在哪里</h2>
 <dl>
 <div><dt>用 dmg 安装的</dt><dd><code>/Applications/Eravon.app/Contents/MacOS/eravon</code>。「设置 › 命令行与 AI 控制」的「启用 eravon 命令」在 <code>/usr/local/bin</code> 放一个链接，需要时 macOS 弹出管理员口令框。</dd></div>
@@ -29,14 +29,14 @@ title: 命令行
 <tr><td>4</td><td>unanswered</td><td>未能作答：节点不通或说法不一、读不了、被别处锁着、桌面没有作答；列表里有一条链读不成(<code>E_UNCHECKED</code>)，或判官账本未能判定(<code>E_ACT_LEDGER_UNDECIDED</code>)</td></tr>
 </tbody></table></div>
 <p>一笔交易已发出而等到时限还没上块，答 <code>E_TX_NOT_YET</code>，退出码 4，带交易号 <code>tx</code> 与已等的秒数 <code>count</code>；再跑同一条命令，先按交易号问它，再决定签不签新的。拒因表共 380 个名：固定的 45 个、桌面的 301 个，以及经 <code>E_V_DOWN</code> 的 <code>downToken</code> 给出的 34 个下层名；<code>eravon contract</code> 逐个列出，全表见 <code>CLI-SCHEMA.md</code>。</p>
-<h2 id="verbs">197 个动词</h2>
+<h2 id="verbs">198 个动词</h2>
 <p>MCP 一栏：只读与写入是 AI 应用能用的工具，发交易的写入工具会花这个身份的 gas；留给人的，是要口令或助记词的动词、换钥、提价重发与直发交易的核查，由人在桌面或终端里做。</p>
-<div class="g3">商品与付款链接 · 21</div>
-<div class="tw"><table><thead><tr><th>动词</th><th>做什么</th><th>MCP</th></tr></thead><tbody><tr><td><code>seller-terms-build</code></td><td>由条款块生成条款文件</td><td>写入</td></tr><tr><td><code>seller-terms-hash</code></td><td>算条款文件的哈希</td><td>只读</td></tr><tr><td><code>seller-terms-check</code></td><td>核验条款文件并报要点</td><td>只读</td></tr><tr><td><code>seller-offer-sign</code></td><td>为每位候选签要约</td><td>写入</td></tr><tr><td><code>seller-link-encode</code></td><td>把挂牌文件编成链接文本</td><td>只读</td></tr><tr><td><code>seller-link-decode</code></td><td>解读一条付款链接</td><td>只读</td></tr><tr><td><code>seller-product-new</code></td><td>新建商品</td><td>写入</td></tr><tr><td><code>seller-product-edit</code></td><td>编辑商品</td><td>写入</td></tr><tr><td><code>seller-product-save</code></td><td>保存商品草稿并报各候选费用</td><td>写入</td></tr><tr><td><code>seller-product-publish</code></td><td>在商品的每条链上生成条款、签要约</td><td>发交易</td></tr><tr><td><code>seller-product-list</code></td><td>逐链列出商品</td><td>只读</td></tr><tr><td><code>seller-product-show</code></td><td>读一件商品的记录</td><td>只读</td></tr><tr><td><code>seller-product-live</code></td><td>逐栏读回商品当前草稿</td><td>只读</td></tr><tr><td><code>seller-product-link</code></td><td>生成商品的挂牌</td><td>写入</td></tr><tr><td><code>seller-product-qr</code></td><td>生成付款链接二维码</td><td>写入</td></tr><tr><td><code>seller-product-resign</code></td><td>重签商品条款与要约</td><td>写入</td></tr><tr><td><code>seller-product-listed</code></td><td>在本机上架或下架商品</td><td>写入</td></tr><tr><td><code>seller-product-post</code></td><td>把商品挂到各条链的看板</td><td>发交易</td></tr><tr><td><code>seller-product-revoke</code></td><td>在各条链上撤销商品条款</td><td>发交易</td></tr><tr><td><code>seller-product-delete</code></td><td>删除各条链上都还是草稿的商品</td><td>写入</td></tr><tr><td><code>seller-product-export-proposal</code></td><td>导出商品的公司提案</td><td>写入</td></tr></tbody></table></div>
+<div class="g3">商品与付款链接 · 22</div>
+<div class="tw"><table><thead><tr><th>动词</th><th>做什么</th><th>MCP</th></tr></thead><tbody><tr><td><code>seller-terms-build</code></td><td>由条款块生成条款文件</td><td>写入</td></tr><tr><td><code>seller-terms-hash</code></td><td>算条款文件的哈希</td><td>只读</td></tr><tr><td><code>seller-terms-check</code></td><td>核验条款文件并报要点</td><td>只读</td></tr><tr><td><code>seller-offer-sign</code></td><td>为每位候选签要约</td><td>写入</td></tr><tr><td><code>seller-link-encode</code></td><td>把挂牌文件编成链接文本</td><td>只读</td></tr><tr><td><code>seller-link-decode</code></td><td>解读一条付款链接</td><td>只读</td></tr><tr><td><code>seller-product-new</code></td><td>新建商品</td><td>写入</td></tr><tr><td><code>seller-product-edit</code></td><td>编辑商品</td><td>写入</td></tr><tr><td><code>seller-product-save</code></td><td>保存商品草稿并报各候选费用</td><td>写入</td></tr><tr><td><code>seller-product-publish</code></td><td>在商品的每条链上生成条款、签要约</td><td>发交易</td></tr><tr><td><code>seller-product-list</code></td><td>逐链列出商品</td><td>只读</td></tr><tr><td><code>seller-product-show</code></td><td>读一件商品的记录</td><td>只读</td></tr><tr><td><code>seller-product-left</code></td><td>改限单商品的剩余下单次数，当即生效</td><td>写入</td></tr><tr><td><code>seller-product-live</code></td><td>逐栏读回商品当前草稿</td><td>只读</td></tr><tr><td><code>seller-product-link</code></td><td>生成商品的挂牌</td><td>写入</td></tr><tr><td><code>seller-product-qr</code></td><td>生成付款链接二维码</td><td>写入</td></tr><tr><td><code>seller-product-resign</code></td><td>重签商品条款与要约</td><td>写入</td></tr><tr><td><code>seller-product-listed</code></td><td>在本机上架或下架商品</td><td>写入</td></tr><tr><td><code>seller-product-post</code></td><td>把商品挂到各条链的看板</td><td>发交易</td></tr><tr><td><code>seller-product-revoke</code></td><td>在各条链上撤销商品条款</td><td>发交易</td></tr><tr><td><code>seller-product-delete</code></td><td>删除各条链上都还是草稿的商品</td><td>写入</td></tr><tr><td><code>seller-product-export-proposal</code></td><td>导出商品的公司提案</td><td>写入</td></tr></tbody></table></div>
 <div class="g3">付款 · 5</div>
 <div class="tw"><table><thead><tr><th>动词</th><th>做什么</th><th>MCP</th></tr></thead><tbody><tr><td><code>buyer-open</code></td><td>打开付款链接或调起形并逐项核验</td><td>写入</td></tr><tr><td><code>buyer-choose</code></td><td>从链接里选判官或行会</td><td>只读</td></tr><tr><td><code>buyer-order-sign</code></td><td>签订单</td><td>写入</td></tr><tr><td><code>buyer-pay</code></td><td>把货款付到这单的预算地址，只付还没开案的单</td><td>发交易</td></tr><tr><td><code>buyer-attach</code></td><td>放入条款里一段私密文字</td><td>写入</td></tr></tbody></table></div>
 <div class="g3">订单 · 18</div>
-<div class="tw"><table><thead><tr><th>动词</th><th>做什么</th><th>MCP</th></tr></thead><tbody><tr><td><code>seller-receipt-paste</code></td><td>收下买家回执并记下订单</td><td>写入</td></tr><tr><td><code>seller-watch</code></td><td>查订单预算地址是否付足,可开案</td><td>发交易</td></tr><tr><td><code>seller-deploy</code></td><td>为一单开案</td><td>发交易</td></tr><tr><td><code>seller-expire</code></td><td>未开案且窗口已过的单退回货款</td><td>发交易</td></tr><tr><td><code>seller-refund</code></td><td>卖家单方退款</td><td>发交易</td></tr><tr><td><code>seller-confirm-bysig</code></td><td>转交买家的确认签名</td><td>发交易</td></tr><tr><td><code>seller-sweep</code></td><td>取回结案后才到账的代币</td><td>发交易</td></tr><tr><td><code>seller-order-list</code></td><td>列出订单；没有节点的链列本机已有的单</td><td>只读</td></tr><tr><td><code>seller-order-show</code></td><td>读一单的状态与历史</td><td>只读</td></tr><tr><td><code>seller-order-label</code></td><td>给买家加备注</td><td>写入</td></tr><tr><td><code>buyer-deploy</code></td><td>买家为一单开案(条款允许时)</td><td>发交易</td></tr><tr><td><code>buyer-import</code></td><td>导入案件包</td><td>留给人</td></tr><tr><td><code>buyer-list</code></td><td>列出订单；没有节点的链列本机已有的单</td><td>只读</td></tr><tr><td><code>buyer-show</code></td><td>读一单的状态与历史</td><td>只读</td></tr><tr><td><code>buyer-confirm</code></td><td>确认收货</td><td>发交易</td></tr><tr><td><code>buyer-cancel</code></td><td>开案前取消订单</td><td>发交易</td></tr><tr><td><code>buyer-sweep</code></td><td>把结案后到账的代币取回退款地址</td><td>发交易</td></tr><tr><td><code>buyer-expire</code></td><td>未开案且窗口已过的单退回货款</td><td>发交易</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>动词</th><th>做什么</th><th>MCP</th></tr></thead><tbody><tr><td><code>seller-receipt-paste</code></td><td>收下买家回执并记下订单</td><td>写入</td></tr><tr><td><code>seller-watch</code></td><td>查订单预算地址是否付足，可开案；限单商品开满即在各链下架</td><td>发交易</td></tr><tr><td><code>seller-deploy</code></td><td>为一单开案</td><td>发交易</td></tr><tr><td><code>seller-expire</code></td><td>未开案且窗口已过的单退回货款</td><td>发交易</td></tr><tr><td><code>seller-refund</code></td><td>卖家单方退款</td><td>发交易</td></tr><tr><td><code>seller-confirm-bysig</code></td><td>转交买家的确认签名</td><td>发交易</td></tr><tr><td><code>seller-sweep</code></td><td>取回结案后才到账的代币</td><td>发交易</td></tr><tr><td><code>seller-order-list</code></td><td>列出订单；没有节点的链列本机已有的单</td><td>只读</td></tr><tr><td><code>seller-order-show</code></td><td>读一单的状态与历史</td><td>只读</td></tr><tr><td><code>seller-order-label</code></td><td>给买家加备注</td><td>写入</td></tr><tr><td><code>buyer-deploy</code></td><td>买家为一单开案(条款允许时)</td><td>发交易</td></tr><tr><td><code>buyer-import</code></td><td>导入案件包</td><td>留给人</td></tr><tr><td><code>buyer-list</code></td><td>列出订单；没有节点的链列本机已有的单</td><td>只读</td></tr><tr><td><code>buyer-show</code></td><td>读一单的状态与历史</td><td>只读</td></tr><tr><td><code>buyer-confirm</code></td><td>确认收货</td><td>发交易</td></tr><tr><td><code>buyer-cancel</code></td><td>开案前取消订单</td><td>发交易</td></tr><tr><td><code>buyer-sweep</code></td><td>把结案后到账的代币取回退款地址</td><td>发交易</td></tr><tr><td><code>buyer-expire</code></td><td>未开案且窗口已过的单退回货款</td><td>发交易</td></tr></tbody></table></div>
 <div class="g3">交付 · 2</div>
 <div class="tw"><table><thead><tr><th>动词</th><th>做什么</th><th>MCP</th></tr></thead><tbody><tr><td><code>seller-claim</code></td><td>交付:提交交付清单</td><td>发交易</td></tr><tr><td><code>seller-deliver-save</code></td><td>保存一单的交付原件</td><td>写入</td></tr></tbody></table></div>
 <div class="g3">争议 · 5</div>
@@ -74,7 +74,7 @@ title: 命令行
 <div class="g3">工具 · 2</div>
 <div class="tw"><table><thead><tr><th>动词</th><th>做什么</th><th>MCP</th></tr></thead><tbody><tr><td><code>contract</code></td><td>列出全部动词、旗、退出码与拒因</td><td>只读</td></tr><tr><td><code>mcp</code></td><td>经 MCP 协议把动词交给 AI 应用</td><td>留给人</td></tr></tbody></table></div>
 <h2 id="flags">参数</h2>
-<p>共 140 个参数，全是长参数，每个都带值；开关型取 <code>true</code> 或 <code>false</code>。每个动词的参数表是闭的，表外的参数是用法错。没有全局参数，常用的几个：</p>
+<p>共 143 个参数，全是长参数，每个都带值；开关型取 <code>true</code> 或 <code>false</code>。每个动词的参数表是闭的，表外的参数是用法错。没有全局参数，常用的几个：</p>
 <dl>
 <div><dt><code>--data</code></dt><dd>数据目录，即桌面用 <code>--data</code> 打开的那个目录。每个席位动词都要它。</dd></div>
 <div><dt><code>--now</code></dt><dd>此刻的秒数，由调用方注入。每个席位动词都要它。</dd></div>
@@ -96,6 +96,7 @@ title: 命令行
 <div><dt><code>ERAVON_TIMEOUT_SECS</code>、<code>ERAVON_TIMEOUT_MS</code></dt><dd>与节点一次往返的时限，缺省 30 秒。</dd></div>
 <div><dt><code>ERAVON_MAX_ANSWER_BYTES</code></dt><dd>一个回答的最大字节数，缺省 64 MiB。</dd></div>
 <div><dt><code>ERAVON_TRACE</code></dt><dd>一个文件路径：诊断标记追加写进这个文件，标准输出与退出码不变。</dd></div>
+<div><dt><code>ERAVON_DATA</code></dt><dd>本机数据所在的文件夹(指针文件与机器目录)，须是完整路径；写成别的，任何动词之前即答 <code>E_ARGS</code>(退出码 2)。不设或为空时用平台的缺省位置。</dd></div>
 </dl>
 <h2 id="ways">三条写的路</h2>
 <p>「设置 › 命令行与 AI 控制」的「自动控制等级」有两个开关，高的一个盖过低的一个：</p>
@@ -129,7 +130,7 @@ title: 命令行
 <h2 id="mcp">MCP</h2>
 <p><code>eravon mcp</code> 以 MCP 服务 AI 应用：只走标准输入输出，一行一条 JSON-RPC 2.0 消息，不监听端口，标准输入关闭即退出。每次工具调用都是另起一个 <code>eravon</code> 进程跑一个动词，没有自己的权利。</p>
 <ul>
-<li>工具共 150 个：只读 43 个，写入 107 个，其中 32 个会发交易并带标记。另有 47 个动词不做工具：要秘密的 36 个，点名扣下的 8 个(换钥、提价重发、导入订单、直发交易的核查与作废)，两席的 <code>vault-lock</code>，以及 <code>mcp</code> 自己。</li>
+<li>工具共 151 个：只读 43 个，写入 108 个，其中 32 个会发交易并带标记。另有 47 个动词不做工具：要秘密的 36 个，点名扣下的 8 个(换钥、提价重发、导入订单、直发交易的核查与作废)，两席的 <code>vault-lock</code>，以及 <code>mcp</code> 自己。</li>
 <li>口令、私钥与助记词从不是工具参数；<code>mcp</code> 自己从不开金库，也不读封存的文件。</li>
 <li>每个写入工具都要一个 <code>desktop</code> 参数。机器目录里有凭据时，就地用凭据写；否则经 <code>--desktop</code> 交给桌面，桌面自己的闸照常生效，「命令行上链」也在其中。</li>
 <li>结果放在 <code>structuredContent</code> 里：<code>{"answer": …, "exit": …}</code>。退出码 0、1、3、4 都是回答；只有用法错才标为错误。</li>
@@ -139,6 +140,6 @@ title: 命令行
 {{code:
 {"mcpServers":{"eravon":{"args":["mcp"],"command":"<本机 eravon 的完整路径>"}}}
 }}
-<p>「经凭据操作」开着时，复制前先过口令，为这一份添一把程序钥，放在 <code>env</code> 的 <code>ERAVON_CLI_PASS</code> 里。一个 AI 应用一把钥，删掉那一行即停它的写。</p>
+<p>「经凭据操作」开着时，复制前先过口令，为这一份添一把程序钥，放在 <code>env</code> 的 <code>ERAVON_CLI_PASS</code> 里。一个 AI 应用一把钥，删掉那一行即停它的写。窗口带着 <code>ERAVON_DATA</code> 启动时，复制的配置在 <code>env</code> 里一并带上它。</p>
 <h2 id="peers">其余程序</h2>
 <p>仓库里还有一些程序：各个库的入口(<code>era</code>、<code>ert</code>、<code>erl</code>、<code>erd</code> 等)与窗口程序的无界面动词，输出约定写在 <code>CLI-SCHEMA-PEERS.md</code>。桌面安装包只带 <code>eravon-app</code> 与 <code>eravon</code>(Windows 上为 <code>eravon-app.exe</code> 与 <code>eravon-cli.exe</code>)，安卓的 APK 只带买家的手机版；其余的是开发与一致性测试用的工具，见<a href="eravon-layout.html">仓库结构</a>。</p>

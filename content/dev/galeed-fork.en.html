@@ -12,13 +12,13 @@ title: Forks and independent implementations
 <p>Changing the interface, adding features and changing defaults all belong to the tooling layer and are yours to do. Three things to watch:</p>
 <dl>
 <div><dt>Another name</dt><dd>So users can tell the two programs apart.</dd></div>
-<div><dt>Another machine folder and local literals</dt><dd>Replace <code>~/.galeed-desk-pointer</code>, <code>~/.galeed-desk.d/</code> and the <code>galeed-desk</code> folder name on Windows, the local door’s name prefix (<code>galeed-desk-door-</code>), the program key prefix and environment variable (<code>glp_</code>, <code>GALEED_DESK_CLI_PASS</code>), and the command line’s link name; otherwise the two programs’ key stores, local doors and command lines collide.</dd></div>
+<div><dt>Another machine folder and local literals</dt><dd>Replace <code>~/.galeed-desk-pointer</code>, <code>~/.galeed-desk.d/</code> and the <code>galeed-desk</code> folder name on Windows, the local door’s name prefix (<code>galeed-desk-door-</code>), the program key prefix and environment variable (<code>glp_</code>, <code>GALEED_DESK_CLI_PASS</code>), the data folder variable <code>GALEED_DATA</code>, and the command line’s link name; otherwise the two programs’ key stores, local doors and command lines collide.</dd></div>
 <div><dt>Stay conformant</dt><dd>The original reads the ledgers and papers your fork writes, and your fork reads the original’s.</dd></div>
 </dl>
 <h2 id="rules">Changing the rules</h2>
 <p>A change of rules must be visible to every reader: start a new spec name and signing-domain literal, so signatures under the two rule sets stay independent.</p>
 <ul>
-<li>Spec names and domain literals must differ entirely from the existing ones; <code>galeed/1</code>, <code>galeed.venue/1</code>, <code>galeed.roster/1</code>, <code>galeed.papers/1</code> and <code>courtevidence/1</code> always mean these laws.</li>
+<li>Spec names and domain literals must differ entirely from the existing ones; <code>galeed/1</code>, <code>galeed.venue/1</code>, <code>galeed.roster/1</code>, <code>galeed.papers/1</code>, <code>courtevidence/1</code> and <code>courtevidence/2</code> always mean these laws.</li>
 <li>Publish your law text and core, and state the digest.</li>
 <li>A judge moving to your new law writes a migration entry at the end of the old ledger with the same key and continues it in the new one; a key writes under one ledger law at a time.</li>
 </ul>

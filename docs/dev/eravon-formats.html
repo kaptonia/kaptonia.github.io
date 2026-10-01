@@ -62,12 +62,12 @@
 <tr><td>和解要约 <code class="nw">eravon.settle/1</code></td><td class="nw">卖家</td><td>以案号为键发上公告板，也可以用同样的 <code class="nw">eravon://open?e=</code> 链接递交</td></tr>
 </tbody></table></div>
 <h2 id="launch">调起形</h2>
-<p>别的应用或网页调起 Eravon 付款用 <code>eravon://launch?e=&lt;付款链接 e= 之后那一段&gt;&amp;back=&lt;回跳地址的 base64url&gt;</code>，不带 <code class="nw">back</code> 时与付款链接同义。钱落定后，Eravon 把 <code class="nw">eravon_status</code>（<code class="nw">opened</code> 或 <code class="nw">paid</code>）、<code class="nw">eravon_receipt</code>、<code class="nw">eravon_chain</code>、<code class="nw">eravon_order</code> 与这一次付款开了案时的 <code class="nw">eravon_open_tx</code> 并进回跳地址的查询串。这是应用之间的约定，字面属应用自己，见<a href="eravon-integrate.html#launch">接入</a>。</p>
+<p>别的应用或网页调起 Eravon 付款用 <code>eravon://launch?e=&lt;付款链接 e= 之后那一段&gt;&amp;back=&lt;回跳地址的 base64url&gt;</code>，不带 <code class="nw">back</code> 时与付款链接同义。钱落定后，Eravon 把 <code class="nw">eravon_status</code>（<code class="nw">opened</code> 或 <code class="nw">paid</code>）、<code class="nw">eravon_receipt</code>、<code class="nw">eravon_chain</code>、<code class="nw">eravon_order</code> 与这一次付款开了案时的 <code class="nw">eravon_open_tx</code> 并进回跳地址的查询串；<code class="nw">eravon_receipt</code> 原样交给 <code>seller-receipt-paste --receipt</code> 即记下这一单。这是应用之间的约定，字面属应用自己，见<a href="eravon-integrate.html#launch">接入</a>。</p>
 <h2 id="export">导出的文件</h2>
 <dl>
-<div><dt>卷宗</dt><dd>目录 <code class="nw">dossier-&lt;案号前 16 位&gt;-&lt;秒数&gt;</code>，索引 <code class="nw">dossier.json</code>，旁边是清单、回执、判决条目与附件，按 <code class="nw">eravon.dossier/1</code> 写成，任何人都能对着链复算。</dd></div>
-<div><dt>对账单与合规页</dt><dd><code>statement-&lt;16 位&gt;-&lt;秒数&gt;.json</code>（<code class="nw">eravon.statement/1</code>）；条款带合规块时另有 <code>compliance-&lt;16 位&gt;-&lt;秒数&gt;.json</code>，照抄合规块里买家与卖家两方的说明，并列出开案时链上 <code class="nw">Priced</code> 事件记下的换算价。</dd></div>
-<div><dt>证据与交付的密文包</dt><dd>清单所列每个文件与 <code class="nw">manifest.json</code> 各封成一份 <code class="nw">.age</code>，加密给判官的收件钥；清单是 courtevidence/1 的证据清单。</dd></div>
+<div><dt>卷宗</dt><dd>目录 <code class="nw">dossier-&lt;案号前 16 位&gt;-&lt;秒数&gt;</code>，索引 <code class="nw">dossier.json</code>，旁边是清单、回执、判决条目与附件，按 <code class="nw">eravon.dossier/1</code> 写成，任何人都能对着链复算。窗口导出时，目录旁另写同名的 <code class="nw">.pdf</code> 誊本与 <code class="nw">.zip</code> 原件包：原件包把目录里的文件原样存入，不压缩；誊本用导出时的界面语言，内嵌字体子集，每页页脚印原件包里 <code class="nw">dossier.json</code> 的 SHA-256。</dd></div>
+<div><dt>对账单与合规页</dt><dd><code>statement-&lt;16 位&gt;-&lt;秒数&gt;.json</code>（<code class="nw">eravon.statement/1</code>）；条款带合规块时另有 <code>compliance-&lt;16 位&gt;-&lt;秒数&gt;.json</code>，照抄合规块里买家与卖家两方的说明，并列出开案时链上 <code class="nw">Priced</code> 事件记下的换算价。交易行在这一单的结算币上有进出时带 <code class="nw">amount</code>（最小单位的十进制字符串：取回，以及开案拉进的押金）。窗口导出时另写同名的 <code class="nw">.pdf</code> 誊本与 <code class="nw">.csv</code> 表：UTF-8 带 BOM，行尾 CRLF，首行是界面语言的栏名，其后每笔交易一行，依次为时间（UTC）、事件、金额（整币）、币种、块号、交易、法币单位、汇率、折合与来源，后四栏取合规页的换算。</dd></div>
+<div><dt>证据与交付的密文包</dt><dd>清单所列每个文件与 <code class="nw">manifest.json</code> 各封成一份 <code class="nw">.age</code>，加密给判官 <code class="nw">age1pq1</code> 开头的后量子混合收件钥（courtevidence/2，ML-KEM-768 加 X25519）；Eravon 写出的清单是 courtevidence/1，courtevidence/2 的清单也照读、照封。</dd></div>
 <div><dt>投诉档</dt><dd><code>complaint-&lt;实例前 8 位&gt;-&lt;时刻&gt;.json</code>，格式 <code class="nw">eravon.complaint/1</code>：链号、实例、案号、逻辑合约、判官、行会指针、投诉人与身份、正文、时刻与附件，以 EIP-191 签名。格式写在 <code class="nw">docs/complaint.md</code>，属应用自己的文档。</dd></div>
 <div><dt>二维码</dt><dd><code class="nw">&lt;商品编号&gt;-v&lt;版本&gt;.png</code>，写进你选的文件夹，不覆盖同名文件。</dd></div>
 </dl>
@@ -82,6 +82,7 @@
 <li>导出的密钥文件：Web3 Secret Storage 第 3 版，文件名 <code class="nw">UTC--…--&lt;地址&gt;</code>。</li>
 <li>整机备份：<code>eravon-backup-YYYY-MM-DD.eravon</code>，格式 <code class="nw">eravon-backup/1</code>。</li>
 <li>本地门的帧：4 字节大端长度加一个规范 JSON（<code class="nw">eravon-door/1</code>），至多 1 MiB。</li>
+<li>手机的后台守望单 <code class="nw">watch.json</code>：本机加密信封（种类 <code class="nw">eravon/local/reading</code>），用自己的 32 字节钥，这把钥由系统密钥库里一把免用户在场的钥封着；只在「后台守望」开着时存在，关掉即连钥删去。</li>
 <li>每个家的设置用 <code class="nw">chains</code> 成员记着它的链集合：每条链的链号、名称、判官登记簿、起始区块、节点与 REST 行。0.1.1 第一次以可写方式打开一个家时把旧形改写成这一形，0.1.0 读不对。</li>
 </ul>
 <div class="pn"><a href="eravon-contract.html"><span>上一页</span>标准合约</a><a class="nx" href="eravon-integrate.html"><span>下一页</span>接入</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#canon">规范 JSON</a><a href="#terms">条款文档</a><a href="#quote">报价</a><a href="#sig">签名</a><a href="#link">随身文书</a><a href="#launch">调起形</a><a href="#export">导出的文件</a><a href="#no">订单号</a><a href="#refs">商品页面与图片</a><a href="#local">本机文件</a></nav></div>

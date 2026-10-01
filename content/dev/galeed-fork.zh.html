@@ -12,13 +12,13 @@ title: 分叉与另起实现
 <p>修改界面、增加功能、更换默认设置，都属工具层，尽可自由去做。请注意三点：</p>
 <dl>
 <div><dt>另取名称</dt><dd>让用户能区分两个软件。</dd></div>
-<div><dt>另设机器目录与本机字面</dt><dd>换掉 <code>~/.galeed-desk-pointer</code>、<code>~/.galeed-desk.d/</code> 与 Windows 上的 <code>galeed-desk</code> 文件夹名，本地门的名字前缀(<code>galeed-desk-door-</code>)，程序钥的前缀与环境变量(<code>glp_</code>、<code>GALEED_DESK_CLI_PASS</code>)，以及命令行的链接名；否则两个软件的密钥库、本地门与命令行会撞在一起。</dd></div>
+<div><dt>另设机器目录与本机字面</dt><dd>换掉 <code>~/.galeed-desk-pointer</code>、<code>~/.galeed-desk.d/</code> 与 Windows 上的 <code>galeed-desk</code> 文件夹名，本地门的名字前缀(<code>galeed-desk-door-</code>)，程序钥的前缀与环境变量(<code>glp_</code>、<code>GALEED_DESK_CLI_PASS</code>)，指定数据目录的环境变量 <code>GALEED_DATA</code>，以及命令行的链接名；否则两个软件的密钥库、本地门与命令行会撞在一起。</dd></div>
 <div><dt>保持对法合规</dt><dd>你的分叉写出的账本与文书，原版可以读取；原版写出的，你的分叉也可以读取。</dd></div>
 </dl>
 <h2 id="rules">修改规则</h2>
 <p>规则的改动须让每位读者都看得见：另起新的规格名与签名域字面量，两套规则下的签名相互独立。</p>
 <ul>
-<li>规格名与域字面量须与现有的全然相异；<code>galeed/1</code>、<code>galeed.venue/1</code>、<code>galeed.roster/1</code>、<code>galeed.papers/1</code>、<code>courtevidence/1</code> 这些字面量永远指这几部法。</li>
+<li>规格名与域字面量须与现有的全然相异；<code>galeed/1</code>、<code>galeed.venue/1</code>、<code>galeed.roster/1</code>、<code>galeed.papers/1</code>、<code>courtevidence/1</code>、<code>courtevidence/2</code> 这些字面量永远指这几部法。</li>
 <li>公开你的法文与核，并写明摘要。</li>
 <li>判官要迁到你的新法，用同一把钥在旧账末尾写一条迁移，在新账开头接续；一把钥同一时间只在一部账本法下写账。</li>
 </ul>

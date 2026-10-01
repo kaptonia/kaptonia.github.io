@@ -25,12 +25,12 @@ cargo build --release --locked -p app -p eravon-cli --features app/real-notify
 {{code:
 target/release/eravon-app window --data <数据目录> [--lang en] [--url <链接>]
 }}
-<p><code>--data</code> 是存放金库、钥、设置、订单与操作日志的目录，每次用同一个；<code>--url</code> 交给它一条 <code>eravon://open?e=</code> 付款链接，或别的应用发来的调起形 <code>eravon://launch?e=…&amp;back=…</code>；同一数据目录的窗口已经开着时，链接交给开着的那一个。在 macOS 上，<code>eravon-app bundle --at &lt;目录&gt; --data &lt;数据目录&gt;</code> 写出一个未签名、供本机使用的 <code>Eravon.app</code>，它记住数据目录，并登记 <code>eravon://</code> 链接。</p>
+<p><code>--data</code> 是存放金库、钥、设置、订单与操作日志的目录，每次用同一个；<code>--url</code> 交给它一条 <code>eravon://open?e=</code> 付款链接，或别的应用发来的调起形 <code>eravon://launch?e=…&amp;back=…</code>；同一数据目录的窗口已经开着时，链接交给开着的那一个。在 macOS 上，<code>eravon-app bundle --at &lt;目录&gt; --data &lt;数据目录&gt;</code> 写出一个未签名、供本机使用的 <code>Eravon.app</code>，它记住数据目录，并登记 <code>eravon://</code> 链接。要与本机已装的 Eravon 分开试用，另设环境变量 <code>ERAVON_DATA</code> 为一个完整路径：机器目录随之落在那里，窗口与命令行同用它；写成相对路径时程序以退出码 2 停下。</p>
 <h2 id="test">测试</h2>
 {{code:
 cargo test --workspace --locked --no-fail-fast
 }}
-<p>工作区的测试用录好的链上读数，不需要本地链。持续集成在 macOS 与 Ubuntu 上必过，Windows 上照跑；某个测试在一次提交上失败时，可手动触发测试工作流，在选定的平台上只重跑它。另有安卓一格，也须通过：在 Ubuntu 上装好 SDK 与 NDK，从源码建手机库与 Kotlin 宿主，出未签名的发布包，并核对 <code>app</code> 包关掉 <code>desktop</code> 特性也编得过。</p>
+<p>工作区的测试用录好的链上读数，不需要本地链。持续集成在 macOS 与 Ubuntu 上必过，Windows 上照跑；某个测试在一次提交上失败时，可手动触发测试工作流，在选定的平台上只重跑它。另有安卓一格，也须通过：在 Ubuntu 上装好 SDK 与 NDK，从源码建手机库与 Kotlin 宿主，出未签名的发布包，跑 Kotlin 宿主的单元测试，并核对 <code>app</code> 包关掉 <code>desktop</code> 特性也编得过。</p>
 <h2 id="pack">打包</h2>
 <dl>
 <div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity <签名身份>}}不给 <code>--identity</code> 即临时签名。脚本建 <code>Eravon.app</code>(最低 macOS 11)，签名，再做 <code>.dmg</code> 与 <code>.pkg</code>：pkg 把应用装进 <code>/Applications</code>、命令行装到 <code>/usr/local/bin/eravon</code>。输出 <code>dist/ERAVON-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>、<code>.pkg</code> 与 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。</dd></div>
@@ -53,6 +53,7 @@ cd android
 <tr><td><code>assembleRelease</code></td><td>未签名的 <code>android/target/gradle/app/outputs/apk/release/app-release-unsigned.apk</code></td></tr>
 <tr><td><code>assembleDebug</code></td><td>用本机调试钥签好的 <code>android/target/gradle/app/outputs/apk/debug/app-debug.apk</code>，可直接装到手机上试</td></tr>
 <tr><td><code>bindingsCheck</code></td><td>核对仓库里的 Kotlin 绑定 <code>uniffi/eravon_mobile/eravon_mobile.kt</code> 与手机库写出的逐字节相同；改了手机库的接口，运行 <code>bindingsWrite</code> 重写它</td></tr>
+<tr><td><code>testDebugUnitTest</code></td><td>跑 Kotlin 宿主的单元测试(JUnit 4)</td></tr>
 </tbody></table></div>
 <p>Gradle 由 wrapper 取 8.9，按钉住的 SHA-256 核对；每个 Gradle 依赖的哈希记在 <code>android/gradle/verification-metadata.xml</code>，对不上即停。打包之前，Gradle 在 <code>android/rust/</code> 里带 <code>--locked</code> 为 <code>aarch64-linux-android</code> 建手机库 <code>eravon-mobile</code>：编译时把主目录、Cargo、rustup、仓库与 target 目录映射成中性路径，按 16 KB 页对齐链接；建好后 <code>eravon-pack elf-needed</code> 核对 <code>liberavon_mobile.so</code> 只用系统的 <code>libc.so</code>、<code>libdl.so</code> 与 <code>libm.so</code>，再放进包里。</p>
 <p>安卓只装签过名的包。自己用，装调试包，或用自己的钥经 Android SDK 的 <code>apksigner</code> 签发布包：</p>
@@ -66,4 +67,4 @@ cd android
 <li><b>属主</b>：dmg 的文件系统属主与分区名、Linux 二进制注释段里的工具链字样，都改成中性的值。</li>
 </ul>
 <h2 id="notices">第三方许可</h2>
-<p><code>eravon-pack notices</code> 从 <code>Cargo.lock</code> 按目标平台读出依赖闭包，列出每个包的许可表达式并附上它自带的许可文件，连同内嵌字体的许可写成 <code>THIRD-PARTY-LICENSES.txt</code>。每个桌面包都带一份，程序的「关于」里也嵌着一份；在 Apple 芯片的 macOS 上，依赖共 307 个包。安卓版的许可在构建时由手机库的 Cargo 依赖闭包、Gradle 各库 POM 里写明的许可、QuickJS 与内嵌字体的许可合成，编进应用，在「设置 › 关于 › 第三方组件许可」里读。</p>
+<p><code>eravon-pack notices</code> 从 <code>Cargo.lock</code> 按目标平台读出依赖闭包，列出每个包的许可表达式并附上它自带的许可文件，连同内嵌字体的许可写成 <code>THIRD-PARTY-LICENSES.txt</code>。每个桌面包都带一份，程序的「关于」里也嵌着一份；在 Apple 芯片的 macOS 上，依赖共 341 个包。安卓版的许可在构建时由手机库的 Cargo 依赖闭包、Gradle 各库 POM 里写明的许可、QuickJS 与内嵌字体的许可合成，编进应用，在「设置 › 关于 › 第三方组件许可」里读。</p>

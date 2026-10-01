@@ -14,7 +14,7 @@ title: 法文与一致性套件
 <p>每部法各有一份纯 Python、仅依赖标准库的参照实现：条款法的核是 <code>terms-py/</code> 下的四个文件，链接法的核是 <code>link-py/</code> 下的两个文件，卷宗法的核是 <code>dossier-py/</code> 下的三个文件。把这些文件各自的 SHA-256 连同文件名排成若干行，取一次 SHA-256，即法文中写明的发布摘要；链接法另添一行条款法的核摘要，卷宗法另添一行链接法的核摘要，三个核一层套一层。</p>
 <div class="kv"><div><span class="k">eravon.terms/1 · §10.5</span><span class="hash">{{E_TERMS}}</span></div><div><span class="k">eravon.link/1 · §11.5</span><span class="hash">{{E_LINK}}</span></div><div><span class="k">eravon.dossier/1 · §7.5</span><span class="hash">{{E_DOSSIER}}</span></div></div>
 <p>摘要写入法文之后，核即为判据，法文是对它的阐述；理解有分歧时，以核在该输入上的输出为准。三个核各自带着所需的 galeed/1 规范形式、哈希与签名，没有一个嵌入 {{G}} 的核。</p>
-<p>自己复算一遍，在仓库的克隆或 0.1.2 的源码包里运行：</p>
+<p>自己复算一遍，在仓库的克隆或 0.1.3 的源码包里运行：</p>
 {{code:
 cd base/eravon-conformance
 sh criterion-digest-terms.sh
@@ -34,7 +34,7 @@ ERD_CANDIDATE=/path/to/erd python3 compare.py dossier
 }}
 <p>比对器逐例比较你的答案、核的答案与语料作者手写的预测，列出每一处分歧。不给候选时，它只拿核去对预测，并照实说明。零分歧是合规的证据；合规的定义是在全部输入上一致，因此在语料之外发现分歧，请提交议题，那是语料应当补充之处。</p>
 <h2 id="galeed">所依的 {{G}} 法</h2>
-<p>Eravon 读 {{G}} 的五部法：用 galeed/1 的规范形式、签名与判决条目的格式，用 galeed.roster/1 的行会指针、继任簿、判官的约法与报价的键，用 galeed.venue/1 的席位、酬金与面板，用 courtevidence/1 的证据清单，审计判官时用 galeed.papers/1 的扫描范围。这些法的摘要见 {{G}} 开发者指南的<a href="galeed-law.html">法文与一致性套件</a>。</p>
+<p>Eravon 读 {{G}} 的六部法：用 galeed/1 的规范形式、签名与判决条目的格式，用 galeed.roster/1 的行会指针、继任簿、判官的约法与报价的键，用 galeed.venue/1 的席位、酬金与面板，用 courtevidence/1 写证据清单，用 courtevidence/2 读两种字面的清单并取判官的后量子混合收件钥，审计判官时用 galeed.papers/1 的扫描范围。这些法的摘要见 {{G}} 开发者指南的<a href="galeed-law.html">法文与一致性套件</a>。</p>
 <h2 id="change">修改法</h2>
 <p>已发布的核保持原样。修改规则须另立下一版，<code>eravon.terms/2</code>、<code>eravon.link/2</code> 或 <code>eravon.dossier/2</code>，各有新的规格名与新的核。法文的散文是核的教科书，可以修订得更清楚；核的摘要不变，就仍是同一部法。</p>
 <p>每部法旁边的 <code>*-review.md</code> 是收敛记录：每一轮的对抗审读与三份实现的比对结果。</p>

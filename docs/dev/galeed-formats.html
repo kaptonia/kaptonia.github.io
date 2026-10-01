@@ -57,7 +57,7 @@
 </ul>
 <p>行会指针写作 <code class="nw">galeed:guild:&lt;链号&gt;:&lt;行会地址&gt;</code>，名单的内容与位置在使用时从链上读，所以指针永远不会过时。报价的键为 <code class="nw">&lt;链号&gt;</code>、<code class="nw">&lt;链号&gt;:&lt;场所地址&gt;</code> 或 <code class="nw">&lt;链号&gt;:&lt;代码哈希&gt;</code>，后两种可再接 <code class="nw">:&lt;结算币地址&gt;</code>，共五种形式；值是按场所报价类型 ABI 编码的字节。</p>
 <h2 id="evidence">证据清单</h2>
-<p>清单 <code class="nw">courtevidence/1</code> 为一个标的、一方当事人列出一批文件：<code class="nw">spec</code>、<code class="nw">subjectRef</code>、<code class="nw">party</code>、<code class="nw">files</code>，可选 <code class="nw">note_md</code>。每个文件项写文件名、明文字节的 SHA-256、长度、媒体类型，可选一个指向 Zikaron 记录的引用。清单摘要是清单字节的 SHA-256；文件用 age 第 1 版加密，收件人是 X25519，拼写为 <code class="nw">age1…</code>，从判官账本里最新的收件绑定选出。</p>
+<p>证据清单为一个标的、一方当事人列出一批文件：<code class="nw">spec</code>、<code class="nw">subjectRef</code>、<code class="nw">party</code>、<code class="nw">files</code>，可选 <code class="nw">note_md</code>。<code class="nw">spec</code> 写 <code class="nw">courtevidence/1</code> 或 <code class="nw">courtevidence/2</code>，应用写前者，两种都读，摘要相同。每个文件项写文件名、明文字节的 SHA-256、长度、媒体类型，可选一个指向 Zikaron 记录的引用。清单摘要是清单字节的 SHA-256。文件用 age 第 1 版的二进制格式加密，收件人是后量子混合一型（ML-KEM-768 加 X25519），拼写为 <code class="nw">age1pq1…</code>，共 1,959 个字符，照 <code class="nw">courtevidence/2</code> 从判官账本的收件绑定里选出；加密前工具先过模数检查与 X25519 小阶点检查。<code class="nw">courtevidence/1</code> 一形的收件绑定（<code class="nw">age1…</code>，62 个字符）即拒，由判官重发一条新的。</p>
 <h2 id="desk">桌面写出的文件</h2>
 <div class="tw"><table><thead><tr><th>文件</th><th>格式</th></tr></thead><tbody>
 <tr><td class="nw">派遣书</td><td><code class="nw">dispatch-&lt;哈希&gt;.json</code></td></tr>

@@ -4,8 +4,8 @@ title: 仓库结构与分层
 <p class="lede">仓库分两层：<code>base/</code> 是法，其余是工具。法只增新版，工具随时可改，前提是与法的核逐字节一致。</p>
 <h2 id="top">顶层</h2>
 <div class="tw"><table><thead><tr><th>路径</th><th>是什么</th></tr></thead><tbody>
-<tr><td><code>base/docs/</code></td><td>五部法文：<code>galeed-v1.md</code>、<code>galeed-venue-v1.md</code>、<code>galeed-roster-v1.md</code>、<code>galeed-papers-v1.md</code>、<code>courtevidence-v1.md</code>，以及各自的审读记录 <code>*-review.md</code></td></tr>
-<tr><td><code>base/galeed-conformance/</code></td><td>判据层：四部法的纯 Python 冻结核、测试契约、语料生成器、比对脚本、独立扫描器与场所回放</td></tr>
+<tr><td><code>base/docs/</code></td><td>六部法文：<code>galeed-v1.md</code>、<code>galeed-venue-v1.md</code>、<code>galeed-roster-v1.md</code>、<code>galeed-papers-v1.md</code>、<code>courtevidence-v1.md</code>、<code>courtevidence-v2.md</code>，以及前五部各自的审读记录 <code>*-review.md</code></td></tr>
+<tr><td><code>base/galeed-conformance/</code></td><td>判据层：五部法的纯 Python 冻结核、测试契约、语料生成器、比对脚本、独立扫描器与场所回放</td></tr>
 <tr><td><code>base/galeed-core/</code></td><td>链侧参照：三份合约与它们的 forge 测试，七十六份链上录制</td></tr>
 <tr><td><code>base/contracts/lib/</code></td><td>forge 测试所用的 forge-std</td></tr>
 <tr><td><code>crates/</code></td><td>Rust 工作区的各个包，见下文</td></tr>
@@ -15,7 +15,7 @@ title: 仓库结构与分层
 <tr><td><code>CLI-SCHEMA.md</code></td><td>命令行的完整契约：输出形状、退出码、拒因、参数、环境变量、经桌面、经凭据与 MCP</td></tr>
 <tr><td><code>packaging/</code></td><td>图标与 macOS、Linux 的打包脚本</td></tr>
 <tr><td><code>settings.template.json</code></td><td>新身份的初始设置，编进程序</td></tr>
-<tr><td><code>BASE-LOCK.json</code></td><td>基底的锁：<code>base/</code> 各文件的 SHA-256、四个核摘要与场所接口的身份、三份合约的代码哈希、forge 测试数与语料、录制的计数</td></tr>
+<tr><td><code>BASE-LOCK.json</code></td><td>基底的锁：<code>base/</code> 各文件的 SHA-256、五个核摘要与场所接口的身份、三份合约的代码哈希、forge 测试数与语料、录制的计数</td></tr>
 <tr><td><code>rust-toolchain.toml</code>、<code>Cargo.lock</code></td><td>钉住工具链与依赖，构建与测试都带 <code>--locked</code></td></tr>
 <tr><td><code>.github/workflows/</code></td><td>持续集成：在 macOS、Linux 与 Windows 上测试(也可手动在选定平台只重跑给定的测试)，以及手动触发的 Windows 打包</td></tr>
 </tbody></table></div>
@@ -23,14 +23,14 @@ title: 仓库结构与分层
 <p>依赖由下往上：</p>
 <dl>
 <div><dt>平台</dt><dd><code>galeed-os</code>：文件只许主人读写、锁、本地门的套接字与命名管道、机器目录、系统代理设置、随机源。<code>unsafe</code> 只许出现在这里与窗口程序的平台模块，其余各包根上都禁用。</dd></div>
-<div><dt>法的核</dt><dd><code>galeed</code>(账本法)、<code>galeed-papers</code>(文书法)、<code>galeed-roster</code>(名单法)、<code>galeed-evidence</code>(证据法)，以及读 Zikaron 身份的面的 <code>galeed-face</code>。它们是判据的 Rust 实现，与冻结核逐字节一致。</dd></div>
+<div><dt>法的核</dt><dd><code>galeed</code>(账本法)、<code>galeed-papers</code>(文书法)、<code>galeed-roster</code>(名单法)、<code>galeed-evidence</code>(证据法 <code>courtevidence/2</code>，也读 <code>courtevidence/1</code> 的清单)，以及读 Zikaron 身份的面的 <code>galeed-face</code>。它们是判据的 Rust 实现，与冻结核逐字节一致。</dd></div>
 <div><dt>链与网络</dt><dd><code>galeed-net</code>(传输，PAC 在 QuickJS 沙箱里跑)、<code>galeed-chain</code>(节点读写、多节点对照、扫描、发送)、<code>galeed-anchor</code>(登记合约客户端、锚的两种形式、证明包、代码哈希核对、路由器)、<code>galeed-together</code>(各条链同时读、按链收答)、<code>galeed-scan</code>(按扫描范围读锚、两端判定、回放)、<code>galeed-venue</code>(场所接口的唯一适配器，按代码哈希认部署)、<code>galeed-send</code>(发送、出口闸、批次与已发记录)。</dd></div>
 <div><dt>本机数据</dt><dd><code>galeed-store</code>(数据目录与账本目录)、<code>galeed-glue</code>(单文件容器、本地门协议、身份的面)、<code>galeed-seal</code>(密钥库、本机加密、命令行凭据、交接)。</dd></div>
-<div><dt>命令行</dt><dd><code>galeed-cli</code>：233 个动词的闭表，以及其中 70 个的实现，其余由 <code>app</code> 包实现；契约的唯一真源是其中的 <code>codes.rs</code> 与 <code>verbs.rs</code>。</dd></div>
+<div><dt>命令行</dt><dd><code>galeed-cli</code>：234 个动词的闭表，以及其中 70 个的实现，其余由 <code>app</code> 包实现；契约的唯一真源是其中的 <code>codes.rs</code> 与 <code>verbs.rs</code>。</dd></div>
 <div><dt>桌面</dt><dd><code>galeed-ui</code>(控件库，内嵌 Inter、JetBrains Mono，在非 macOS 上另嵌 Noto Sans SC)与 <code>app</code>(窗口程序 <code>app</code> 与命令行 <code>galeed</code> 两个二进制)。</dd></div>
 <div><dt>工具</dt><dd><code>galeed-pack</code>(打包、路径中性化、第三方许可)。</dd></div>
 </dl>
 <h2 id="data">数据目录</h2>
-<p>机器目录由指针文件 <code>~/.galeed-desk-pointer</code> 给出，缺省为 <code>~/.galeed-desk.d/</code>；Windows 上两者都在 <code>%LOCALAPPDATA%\galeed-desk\</code>。机器目录里有密钥库、加密的身份登记与机器设置、只放语言与外观的 <code>machine.json</code>、命令行凭据(开着时)、已核对的链上事实，以及本地门。每个身份的每个席位有一个数据目录，目录名以本机的钥算出，里面是账本、设置与文书；设置里一条链一份记录，账本根链与添加的网络各一份。见<a href="galeed-formats.html">文件与格式</a>与<a href="galeed-security.html">安全</a>。</p>
+<p>机器目录由指针文件 <code>~/.galeed-desk-pointer</code> 给出，缺省为 <code>~/.galeed-desk.d/</code>；Windows 上两者都在 <code>%LOCALAPPDATA%\galeed-desk\</code>。设了 <code>GALEED_DATA</code>(一个完整的文件夹路径)时，两者都在那个文件夹里，见<a href="galeed-cli.html#env">命令行</a>。机器目录里有密钥库、加密的身份登记与机器设置、只放语言与外观的 <code>machine.json</code>、命令行凭据(开着时)、已核对的链上事实，以及本地门。每个身份的每个席位有一个数据目录，目录名以本机的钥算出，里面是账本、设置与文书；设置里一条链一份记录，账本根链与添加的网络各一份。见<a href="galeed-formats.html">文件与格式</a>与<a href="galeed-security.html">安全</a>。</p>
 <h2 id="change">改动属于哪一层</h2>
 <p><code>base/</code> 下的法文与冻结核只增新版。其余一切，包括 Rust 里法的实现，都属工具：可以修改、重写，只要在一致性语料上与冻结核零分歧。修改工具请提交合并请求；对法有异议，请提交议题，其归宿是下一版法。</p>

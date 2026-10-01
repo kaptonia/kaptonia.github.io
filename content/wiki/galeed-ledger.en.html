@@ -11,7 +11,7 @@ title: Ledger and anchoring
 <div><dt>Resignation</dt><dd>The judge steps down from the matter named. It can state which clause of the covenant the case breaks, which a party holding the co-signed terms can rebut.</dd></div>
 <div><dt>Note on entry</dt><dd>A note on one entry or on the whole ledger. A mistake is corrected with such a note, and the original stays where it is.</dd></div>
 <div><dt>Succession</dt><dd>The seat changes hands: to a new key, or to someone else.</dd></div>
-<div><dt>Key binding</dt><dd>Names the key evidence is encrypted to: the receiving binding. A new encryption key means a new binding; older ciphertext still opens with the older key.</dd></div>
+<div><dt>Key binding</dt><dd>Names the key evidence is encrypted to: the receiving binding. A new encryption key means a new binding; older ciphertext still opens with the older key, apart from ciphertext sealed to a 0.1.1 receiving key; see <a href="galeed-start.html#upgrade">Upgrading</a>.</dd></div>
 <div><dt>Migration</dt><dd>Closes this ledger with the same key and carries on under the next version of the ledger law.</dd></div>
 </dl>
 <p>Dispatching a note on chain writes a dispatch entry, and broker declarations and client records are written as notes on entries. A kind of entry a reader does not know keeps its position and signature all the same.</p>
