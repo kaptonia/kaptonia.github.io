@@ -3,7 +3,7 @@ title: 发布
 -->
 <p class="lede">发布物须能由任何人逐字节核对：校验值、签名，以及源码包与标签的一致。本页是维护者发布版本的步骤。</p>
 <h2 id="version">版本号</h2>
-<p>采用 <code>主.次.修订</code> 三段。每个版本的变化都列进更新记录：新增、变更与修复，文件格式与命令行输出的变化，升级时用户要做的事。账本镜像、命令行的账本目录与记录包，新版照常读；0.2.0 照读 0.1.3 至 0.1.5 的机器目录与数据目录，0.1.2 及更早的形式不读，0.1.x 也读不了 0.2.0 改写过的文件；格式换代时，更新记录、发布说明与手册「从早先版本升级」写明怎样手工带过来。法的版本写在法的规格名中，与软件版本相互独立。</p>
+<p>采用 <code>主.次.修订</code> 三段。每个版本的变化都列进更新记录：新增、变更与修复，文件格式与命令行输出的变化，升级时用户要做的事。账本镜像、命令行的账本目录与记录包，新版照常读；0.2.1 照读 0.2.0 的数据，头一次以写者打开时把链设置改写成链集合，0.2.0 读不了改写后的链设置与 0.2.1 做的整机备份；0.2.0 起照读 0.1.3 至 0.1.5 的机器目录与数据目录，0.1.2 及更早的形式不读，0.1.x 也读不了 0.2.0 改写过的文件；格式换代时，更新记录、发布说明与手册「从早先版本升级」写明怎样手工带过来。法的版本写在法的规格名中，与软件版本相互独立。</p>
 <h2 id="before">发布前</h2>
 <ul class="chk">
 <li>主干全部测试通过：持续集成在 macOS、Linux 与 Windows 上以发布构建构建并测试，macOS 与 Linux 两格还按发布的方式构建并核对二进制里只有中性的路径名；各平台的包再到真机上装一次、开一次。</li>
@@ -12,7 +12,7 @@ title: 发布
 <li>登记合约与撤销合约的代码哈希重算无误，四条链上撤销合约与换钥簿的代码与钉定的哈希一致。</li>
 <li>手册中英两份与界面逐句对应。</li>
 <li>在一台干净的机器上走完首次启动六步。</li>
-<li>在装着上一版本、有数据的机器上直接覆盖安装，机器目录与数据目录照用；有旧法账本的身份走完「升级到新法」，账本检查答「正常」；开着「经凭据操作」的机器，旧凭据删去、开关关掉，重开并添程序钥后命令行照常写。</li>
+<li>在装着上一版本、有数据的机器上直接覆盖安装，机器目录与数据目录照用；数据目录的链设置改写成链集合，旧的只读网络表并进来作添来看的链，写入链在 Arbitrum One 或 Sepolia 上的数据目录照旧读写，账本检查答「正常」。从 0.1.x 升上来的，有旧法账本的身份走完「升级到新法」；开着「经凭据操作」的机器，旧凭据删去、开关关掉，重开并添程序钥后命令行照常写。</li>
 <li>用 0.1.2 导出的账本镜像，照手册「从早先版本升级」走一遍收编，账本检查答「正常」。</li>
 <li>在一个系统上导出的整机备份，到其他每个系统上各恢复一次。</li>
 </ul>
@@ -20,8 +20,8 @@ title: 发布
 <p>发布包从打了标签的那次提交构建，三个系统各用自己的工具：</p>
 {{cmd:git tag v{{VER}}}}
 <dl>
-<div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity Kaptonia}}脚本先构建 <code>zikaron-pack</code>，由它给出路径映射的编译参数(<code>zikaron-pack rustflags</code>)，再以 <code>--locked</code> 构建应用与命令行，用 <code>zikaron-pack no-paths</code> 核对二进制里只有中性的路径名，有残留即停在出包之前；然后把窗口程序 <code>zikaron-desk</code>、命令行 <code>zikaron</code> 和第三方许可装进 <code>ZIKARON.app</code>，逐个签名并校验，再做成 <code>dist/ZIKARON-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>(带一个指向「应用程序」的链接)与 <code>.pkg</code>(应用进 <code>/Applications</code>，命令行进 <code>/usr/local/bin</code>)，并写出 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。包里去掉扩展属性，dmg 里的属主、日期与分区名、pkg 里的属主与日期都中性化。</dd></div>
-<div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}在 Linux 本机上构建，路径映射与路径核对同 macOS；在别的主机上改用 <code>cross-build.sh</code>，以 glibc 2.31 为目标。<code>build.sh</code> 用 <code>dpkg-deb</code> 打出 <code>.deb</code>，<code>cross-build.sh</code> 用 <code>packaging/linux/make_deb.py</code> 写出；AppImage 就是钉定的 AppImage 运行时接上 <code>mksquashfs</code> 做的镜像，只用这两样。运行时按字节钉定(x86_64 为 type2-runtime 8f39b89)，下载来的不符即停，这时把钉定的文件经 <code>APPIMAGE_RUNTIME</code> 交给脚本；aarch64 尚待钉定运行时，只出 <code>.deb</code>。第三方许可放在 <code>/usr/share/doc/zikaron-desk/</code>，二进制的 <code>.comment</code> 段清空。</dd></div>
+<div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity Kaptonia}}脚本先构建 <code>zikaron-pack</code>，由它给出路径映射的编译参数(<code>zikaron-pack rustflags</code>)，再以 <code>--locked</code> 构建应用与命令行，用 <code>zikaron-pack no-paths</code> 核对二进制里只有中性的路径名，有残留即停在出包之前；然后把窗口程序 <code>zikaron-desk</code>、命令行 <code>zikaron</code> 和第三方许可装进 <code>Zikaron.app</code>，逐个签名并校验，再做成 <code>dist/ZIKARON-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>(带一个指向「应用程序」的链接)与 <code>.pkg</code>(应用进 <code>/Applications</code>，命令行进 <code>/usr/local/bin</code>)，并写出 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。包里去掉扩展属性，dmg 里的属主、日期与分区名、pkg 里的属主与日期都中性化。</dd></div>
+<div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}在 Linux 本机上构建，路径映射与路径核对同 macOS；在别的主机上改用 <code>cross-build.sh</code>，以 glibc 2.31 为目标。<code>build.sh</code> 用 <code>dpkg-deb</code> 打出 <code>.deb</code>，<code>cross-build.sh</code> 用 <code>packaging/linux/make_deb.py</code> 写出；AppImage 就是钉定的 AppImage 运行时接上 <code>mksquashfs</code> 做的镜像，只用这两样。运行时按字节钉定(x86_64 为 type2-runtime 8f39b89)，下载来的不符即停，这时把钉定的文件经 <code>APPIMAGE_RUNTIME</code> 交给脚本；aarch64 尚待钉定运行时，只出 <code>.deb</code>。第三方许可放在 <code>/usr/share/doc/zikaron-desk/</code>，二进制的 <code>.comment</code> 段清空，<code>zikaron-pack elf-needed</code> 核对每个程序只链接封闭表里的库，超出即不出包。</dd></div>
 <div><dt>Windows</dt><dd>{{cmd:cargo run --release --locked -p zikaron-pack -- windows --out dist}}在 Windows 上用 MSVC 排出 <code>dist/ZIKARON-&lt;版本&gt;-windows-x86_64/</code> 文件夹，再压成发布页上的 zip。</dd></div>
 </dl>
 <p>二进制去除符号表；家目录、Cargo 与 rustup 的目录、源码目录与构建目录的路径在编译时映射掉，三个系统共用 <code>zikaron-pack</code> 里的同一张映射表，包里的日期一律取 <code>SOURCE_DATE_EPOCH</code>(默认为提交时刻)，产物独立于构建机器。</p>
@@ -38,14 +38,14 @@ title: 发布
 <h2 id="notes">发布说明</h2>
 <p>每个版本写明：新增、变更与修复；文件格式与命令行输出的变化；升级时用户需要做的事；已知限制。仓库里的 <code>CHANGELOG.md</code> 与 <code>CHANGELOG.en.md</code> 逐版记下，发布说明链到它们与这一版的手册。</p>
 <h2 id="contract">合约与网络</h2>
-<p>应用内置一张已知部署表，共四行(以太坊主网、Sepolia 测试网、Arbitrum One、OP Mainnet)，每行写链号、登记合约地址、起始区块与两个预置节点。新增一行之前：</p>
+<p>应用内置一张已知部署表，共四行，每行写链号、登记合约地址、起始区块与两个预置节点：以太坊主网供向导与新建身份，OP Mainnet 是「添加网络」的预置，Sepolia 测试网供测试模式，Arbitrum One 只为从前选过它的数据目录留着。新增一行之前：</p>
 <ol>
 <li>读取链上代码，核对代码哈希。</li>
 <li>确认起始区块早于该合约上的第一条上链记录。</li>
 <li>预置节点选两个来源相异的，均支持 TLS、返回的链号正确，实测保有起始区块以来的完整日志，两者逐条一致，查询范围太大时以明确的文字拒答；只给最近一段窗口的、要付费的、限流的节点不选。</li>
 </ol>
 <p>一行发布之后，链号、登记合约与起始区块保持原样，旧账本依靠它们继续核验。预置节点的日志变得残缺时可以换：数据目录在建起时照抄一行的节点，所以换过的一对只到之后建的数据目录；已有数据目录的节点归用户自己改。</p>
-<p>另有两张内置表，各四行：撤销合约(链号、地址、起始区块)与换钥簿(链号、地址、起始区块)，按代码哈希钉住，不带节点，读时用这条链的节点。新增一行之前同样读取链上代码、核对代码哈希，并确认起始区块就是部署所在的那一块。没有这两份合约的链，可以上链存证，签发授权、换钥与换根都拒。</p>
+<p>另有两张内置表，各四行：撤销合约(链号、地址、起始区块)与换钥簿(链号、地址、起始区块)，按代码哈希钉住，不带节点，读时用这条链的节点。新增一行之前同样读取链上代码、核对代码哈希，并确认起始区块就是部署所在的那一块。「添加网络」要三枚合约(登记合约、撤销合约、换钥簿)都按钉定的代码哈希检测通过，才添上这条链。</p>
 <h2 id="site">网站</h2>
 <p>网站随版本更新下载页的文件名、大小、校验值与 Zikaron 证明。页面由仓库中的脚本生成，生成结果一并提交。</p>
 <h2 id="after">发布后</h2>

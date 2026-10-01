@@ -22,7 +22,7 @@ title: Forks and independent implementations
 <li>One key writes under one law at a time; write ledgers under the new rules with a key that writes under them alone.</li>
 </ul>
 <h2 id="registry">The registry contract</h2>
-<p>The contract is shared by everyone. Anyone can deploy the same bytes on any EVM chain that has passed the Shanghai upgrade and get the same code hash. A verifier states in its scan range which addresses it accepts; a contract you deploy and one someone else deploys stand equal before the law. ZIKARON Desk accepts the one pinned code hash alone, and pins the revocation contract and the succession book by code hash in the same way, checking the registry before reading a read-only network and when the main network’s chain settings are saved, so everything in it runs on that one pinned code.</p>
+<p>The contract is shared by everyone. Anyone can deploy the same bytes on any EVM chain that has passed the Shanghai upgrade and get the same code hash. A verifier states in its scan range which addresses it accepts; a contract you deploy and one someone else deploys stand equal before the law. The Zikaron app accepts the one pinned code hash alone, and pins the revocation contract and the succession book by code hash in the same way, checking all three when a chain is added and again on each read of a chain, so everything in it runs on that one pinned code.</p>
 <h2 id="govern">Who decides</h2>
 <dl>
 <div><dt>The law</dt><dd>The frozen core decides. Maintainers, like everyone else, can only start a new version.</dd></div>

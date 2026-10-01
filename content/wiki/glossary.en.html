@@ -22,10 +22,13 @@ title: Glossary
 <div><dt>Putting on chain</dt><dd>Sending new entries in a transaction on a blockchain. From then on anyone can check that they existed by that moment.</dd></div>
 <div><dt>Pending</dt><dd>Entries written to your ledger and waiting for you to send them.</dd></div>
 <div><dt>Gas</dt><dd>The fee a chain charges for a transaction, paid in ETH.</dd></div>
-<div><dt>Network</dt><dd>The chain your records go to: Ethereum mainnet, Arbitrum One, OP Mainnet or the Sepolia testnet.</dd></div>
-<div><dt>Move chain</dt><dd>Moving the ledger’s anchoring to another chain: the whole ledger is anchored again there, and the chain before is still read.</dd></div>
+<div><dt>Network</dt><dd>The set of chains a data folder uses. When you make an identity, you choose its writing chain: Ethereum mainnet, or a chain filled in under “Custom” (such as OP Mainnet); “Test mode” uses the Sepolia testnet.</dd></div>
+<div><dt>Writing chain</dt><dd>The chain your records go to; one for each data folder.</dd></div>
+<div><dt>Earlier writing chain</dt><dd>The writing chain left behind by a move of chain, still read, and one you can move back to.</dd></div>
+<div><dt>Watched chain</dt><dd>A chain added with “Add network” to read and never write, for verifying records others anchored there. Each data folder keeps its own.</dd></div>
+<div><dt>Move chain</dt><dd>Making an added chain the writing chain. Only successions and migrations go on the new chain; the other entries stay on the chain before, which becomes an earlier writing chain.</dd></div>
+<div><dt>Test mode</dt><dd>A switch when you make an identity: on, it uses the Sepolia testnet, free to try with test coins. A data folder made this way neither adds nor moves chains.</dd></div>
 <div><dt>Node</dt><dd>A server the app uses to read the chain and send transactions. The app comes with public ones; with “REST API mode” on, an Etherscan or Blockscout API counts as one too.</dd></div>
-<div><dt>Read-only network</dt><dd>Another chain, added only to verify other people’s records.</dd></div>
 <div><dt>Ledger check</dt><dd>The app’s regular comparison of your ledger with the chain; “Confirmed” rests on it.</dd></div>
 </dl>
 <h2 id="grant">Grants</h2>
@@ -34,7 +37,7 @@ title: Glossary
 <div><dt>Terms file</dt><dd>The file that says what a grant means: exclusivity, use, price, breach.</dd></div>
 <div><dt>Grant package</dt><dd>A <code>.zkgrant</code> file carrying the ledger entries the check needs, for the full check; it can carry the original and can be encrypted for the grantee. Grant files exported by 0.1.x are still read.</dd></div>
 <div><dt>Grant code</dt><dd>A line of text starting with <code>zikaron-grant:</code>, for checking the signature and the validity.</dd></div>
-<div><dt>Revocation</dt><dd>An entry that takes a grant back, for good. For a grant signed by 0.2.0, revoking also sends a notice to the revocation contract on chain, and the check looks at that notice alone.</dd></div>
+<div><dt>Revocation</dt><dd>An entry that takes a grant back, for good. For a grant signed by 0.2.0 or later, revoking also sends a notice to the revocation contract on chain, and the check looks at that notice alone.</dd></div>
 <div><dt>Sublicense</dt><dd>A grant a User passes on to someone else on the strength of one they hold.</dd></div>
 <div><dt>Credential</dt><dd>Proof of a grant for a third party: a line of text and a QR code.</dd></div>
 </dl>
@@ -67,7 +70,7 @@ title: Glossary
 <div><dt>Passcode</dt><dd>8 letters or digits that open the keys and data on this computer.</dd></div>
 <div><dt>Key file</dt><dd>One key exported with a file password, readable by other wallets too.</dd></div>
 <div><dt>Whole-machine backup</dt><dd>One encrypted file with every identity, ledger and setting, opened with the backup password.</dd></div>
-<div><dt>Command-line credential</dt><dd>A time-limited file the desktop writes in the machine folder when “With a credential” is turned on; with it the command line writes this computer’s sealed ledgers and sends their pending queues. It ends when the switch goes off, it expires, or the master key changes.</dd></div>
+<div><dt>Command-line credential</dt><dd>A time-limited file the desktop writes in the machine folder when “With a credential” is turned on; with it the command line writes this computer’s sealed ledgers and sends their pending queues, and does this computer’s local work too, such as settings, identities and keys, and whole-machine backups. It ends when the switch goes off, it expires, or the master key changes.</dd></div>
 <div><dt>Program key</dt><dd>With a credential, one key per program, added in Settings › Command line and AI control and shown once; the program passes it in the environment variable <code>ZIKARON_CLI_PASS</code> when it runs the command line. Deleting one voids that one alone.</dd></div>
 </dl>
 </section><section data-p="galeed">

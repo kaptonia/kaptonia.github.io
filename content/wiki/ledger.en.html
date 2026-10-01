@@ -47,19 +47,19 @@ title: Recording and anchoring
 <li><b>Delete the record:</b> press “Delete record” at the bottom of the record’s detail page. The record is struck through and leaves the list of records you can grant; the original entry and grants already issued stay as they are.</li>
 </ul>
 <h2 id="networks">Networks</h2>
-<p>Each identity picks a network when it is made, and its records go to that chain:</p>
+<p>Each data folder has its own set of chains: the writing chain, where records go; the earlier writing chains left by moving chain; and watched chains, read and never written. When you make an identity, choose its writing chain under “Network”:</p>
 <div class="tw"><table>
 <thead><tr><th>Network</th><th>Use</th></tr></thead>
 <tbody>
 <tr><td>Ethereum mainnet</td><td>The default, the most widely read</td></tr>
-<tr><td>Arbitrum One, OP Mainnet</td><td>Fees usually a small fraction of mainnet’s</td></tr>
-<tr><td>Sepolia testnet</td><td>Free to try, with test coins</td></tr>
+<tr><td>OP Mainnet, Arbitrum One and other chains</td><td>Choose “Custom”: OP Mainnet comes filled in, other chains you fill in; fees usually a small fraction of mainnet’s</td></tr>
+<tr><td>Sepolia testnet</td><td>Turn on “Test mode”; free to try, with test coins</td></tr>
 </tbody></table></div>
-<p>Choose it in the “Network” field when you make an identity. The app comes with public nodes; to use a node of your own, write its address in the “Add node” cell at the foot of the “RPC nodes” card in Settings › Network and press “Add”, and remove one you have stopped using with the key at its row’s end. To verify other people’s records anchored on another chain, add that chain under “Read-only networks” in Settings › Network.</p>
+<p>The app comes with public nodes. Settings › Network has one group a chain, holding that chain’s node list; to use a node of your own, write its address in that group’s “Add node” cell and press “Add”, and it is kept on that chain alone; remove one you have stopped using with the key at its row’s end. To verify other people’s records anchored on another chain, press “Add network”: take the ready-filled “OP Mainnet”, or under “Custom” fill in the chain ID, start block, nodes and the three contracts’ addresses; on “Next” the app checks the three contracts on that chain one by one and, once all three pass, keeps it as a watched chain. Each data folder keeps its own watched chains; reading other people’s ledgers and verifying records and grants read all of this data folder’s chains at once, and a chain that cannot be read is marked alone.</p>
 <ul>
-<li><b>REST API:</b> turn on “REST API mode” and, in the “REST API” card, fill in an Etherscan or Blockscout “Base URL” with your own “API Key” and press “Add”; it takes part in the agreement just as a node does. The key stays on this machine and stays out of the ledger.</li>
-<li><b>When no node reads a range through:</b> the message says no node read it within the limit on questions; raise “Most questions per node” (1 to 1000, 256 by default) and press “Set limit”, or add a node that reads the whole range.</li>
-<li><b>Move chain:</b> “Move chain” in Settings › Network moves this ledger’s anchoring to another chain. Fill in the new chain’s “Chain ID”, “Registry contract”, “Start block” and “Nodes” and press “Move here”: the whole ledger is anchored again on the new chain, paying gas for those transactions, and the chain before stays under “Earlier chains” and is still read.</li>
+<li><b>REST API:</b> turn on “REST API mode” in the “Reading and anchoring” card; each chain’s group then has a “REST API” card, where you fill in an Etherscan or Blockscout “Base URL” with your own “API Key” and press “Add”; it serves that chain and takes part in the agreement just as a node does. The key stays on this machine and stays out of the ledger.</li>
+<li><b>When no node reads a range through:</b> the message says no node read it within the limit on questions; raise “Most questions per node” in the “Reading and anchoring” card (1 to 1000, 256 by default) and press “Set limit”, or add a node that reads the whole range.</li>
+<li><b>Move chain:</b> first add the new chain with “Add network”, then press “Make it the writing chain” in its group, which opens the “Move chain” card, and press “Move here”. Only this law’s successions and migrations go on chain again on the new chain; the other entries stay on the chain before, which becomes an earlier writing chain and is still read. You can move back the same way, and entries already anchored there are not sent again. A data folder made in test mode uses Sepolia alone and neither adds nor moves chains.</li>
 </ul>
 <p><b>VPN and proxy.</b> “Proxy” in Settings › Network decides how the app’s connections to nodes go out, one setting for every identity on this computer:</p>
 <dl>

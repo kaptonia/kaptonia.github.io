@@ -11,7 +11,7 @@ title: 法文与一致性套件
 <div><dt>courtevidence/1</dt><dd>证据的法：证据清单是什么、摘要怎样取、证据加密给谁，以及怎样从判官的账本里选出收件人。文本见 <code>base/docs/courtevidence-v1.md</code>。</dd></div>
 </dl>
 <p>法中每条规则都是对全部输入有定义的机器判断，条文按能否离线判定分类：账本法分条目、链与面向链三类，名单法与证据法另有生产者义务一类，生产者义务约束写东西的工具，不进判定。离线可判的各类，正是冻结覆盖的范围。</p>
-<p>中间人分成与会费声明的规则写在 <code>docs/referral-v1.md</code>，属于 Galeed Desk 自己的产品规则，与这五部法分开；它同样改规则即换字面，<code>/1</code> 的声明永远照 <code>/1</code> 判。</p>
+<p>中间人分成与会费声明的规则写在 <code>docs/referral-v1.md</code>，属于 Galeed 应用自己的产品规则，与这五部法分开；它同样改规则即换字面，<code>/1</code> 的声明永远照 <code>/1</code> 判。</p>
 <h2 id="core">冻结核</h2>
 <p>四部法各有一份纯 Python、仅依赖标准库的参照实现：galeed/1 的核是 <code>impl-py/</code> 下的五个文件，名单法的核是 <code>roster-py/</code> 下的两个文件，文书法的核是 <code>papers-py/</code> 下的三个文件，证据法的核是 <code>evidence-py/</code> 下的两个文件。把这些文件各自的 SHA-256 连同文件名排成若干行，取一次 SHA-256，即法文中写明的发布摘要；另外三部法的摘要另添一行所依的 galeed/1 核的摘要。场所接口的身份是接口文件 <code>venue-replay/src/IGaleedVenue.sol</code> 的 SHA-256。</p>
 <div class="kv"><div><span class="k">galeed/1 · §12.5</span><span class="hash">{{G_CORE}}</span></div><div><span class="k">galeed.roster/1 · §10.5</span><span class="hash">{{G_ROSTER}}</span></div><div><span class="k">galeed.papers/1 · §13.5</span><span class="hash">{{G_PAPERS}}</span></div><div><span class="k">courtevidence/1 · §8.5</span><span class="hash">{{G_EVIDENCE}}</span></div><div><span class="k">galeed.venue/1 · §10</span><span class="hash">{{G_VENUE}}</span></div></div>

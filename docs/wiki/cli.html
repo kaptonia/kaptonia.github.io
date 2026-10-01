@@ -32,7 +32,7 @@
 <div class="stream"><article class="art" data-slug="cli" data-prev="keys.html" data-next="ai.html"><div class="kick">Wiki · <b class="zk">Zikaron</b></div><h1>命令行</h1><p class="lede">应用随附命令行 <code>zikaron</code>：一个操作一个子命令，每条命令在标准输出给一个 JSON 值，结论看退出码。它有三种用法：经桌面 App 操作、经凭据操作，或者纯命令行。</p>
 <h2 id="setup">在哪里</h2>
 <dl>
-<div><dt>macOS</dt><dd>dmg 版的命令行在应用包里：<code>ZIKARON.app/Contents/MacOS/zikaron</code>；pkg 安装包把它装到 <code>/usr/local/bin/zikaron</code>。</dd></div>
+<div><dt>macOS</dt><dd>dmg 版的命令行在应用包里：<code>Zikaron.app/Contents/MacOS/zikaron</code>；pkg 安装包把它装到 <code>/usr/local/bin/zikaron</code>。</dd></div>
 <div><dt>Linux</dt><dd><code>.deb</code> 把窗口程序 <code>zikaron-desk</code> 与命令行 <code>zikaron</code> 装进 <code>/usr/bin</code>。AppImage 只启动窗口程序，要用命令行请装 <code>.deb</code>。</dd></div>
 <div><dt>Windows</dt><dd>解压出的文件夹里有 <code>zikaron.exe</code>，在终端里运行。</dd></div>
 </dl>
@@ -41,11 +41,11 @@
 <p>同一页「终端」一组里还有「接入 AI 应用」：按「复制配置」，把配置贴进 AI 代理的 MCP 设置，AI 代理不经终端也能调用命令行（<code>zikaron mcp</code>）。每次写入照这一页的开关走用法一或用法二；「经凭据操作」开着时，按「复制配置」会过口令添一把程序钥，写进配置一并复制。见<a href="ai.html#mcp">经 MCP 接入</a>。</p>
 <p>运行 <code>zikaron contract</code>，列出全部子命令、各自的参数和退出码。每条命令的写法见<a href="../dev/cli.html">开发者指南 · 命令行</a>。</p>
 <h2 id="desk">用法一：经桌面 App 操作</h2>
-<p>桌面开着并已解锁时，命令带上数据目录 <code>--home "&lt;数据目录&gt;"</code>，就交给正在运行的 ZIKARON Desk 去做。桌面用你的身份签名，写进它的账本，走的是与你亲手点按同一条路：同样的检查，同样的提示，窗口里随即更新。私钥和口令一直留在桌面里，命令行只递请求。</p>
+<p>桌面开着并已解锁时，命令带上数据目录 <code>--home "&lt;数据目录&gt;"</code>，就交给正在运行的 Zikaron 去做。桌面用你的身份签名，写进它的账本，走的是与你亲手点按同一条路：同样的检查，同样的提示，窗口里随即更新。私钥和口令一直留在桌面里，命令行只递请求。</p>
 <ul>
 <li><b>数据目录在哪：</b>「设置 › 本机数据」的「详细信息」里，「数据目录」一行就是当前身份这一角色的数据目录路径。</li>
 <li><b>只读的事：</b>核验别人的材料这类只读的操作，命令行直接就能做。</li>
-<li><b>桌面上做的事：</b>设口令、管理密钥、整机备份、打开「经凭据操作」、「加价重发」，以及要输口令的操作，在桌面上做。换钥只在桌面上做，命令行不写换钥条目；把旧法账本升级到新法也在桌面上做，<code>migrate --home</code> 一律答 <code>E_ON_DESKTOP</code>。</li>
+<li><b>桌面上做的事：</b>设口令、改口令、显示助记词、打开「经凭据操作」与「命令行与 AI 控制」这一组设置，在桌面上做。换钥只在桌面上做，命令行不写换钥条目。设置、身份与钥、网络与链、上链队列等别的事，各有本机动词，带 <code>--home</code> 交给桌面做，见<a href="#desk-only">只在窗口里做的事</a>；<code>migrate --home</code> 交给桌面照升级单一步一步把旧法账本升级到新法。</li>
 <li><b>通道何时开着：</b>本机通道只对这台电脑上的你开放，只在「经桌面 App 操作」开着、桌面解锁并开着这个数据目录时开着；锁定、关闭数据目录或退出，通道即关，命令行收到退出码 4。「经凭据操作」开着时，带 <code>--home</code> 的命令答 <code>E_DESKTOP</code>，<code>detail</code> 为 <code>ALONE</code>：去掉 <code>--home</code>，照用法二写。</li>
 </ul>
 <h2 id="credential">用法二：经凭据操作</h2>
@@ -55,11 +55,12 @@
 <li><b>添一把程序钥。</b>同一页「程序钥」里按「添加程序钥」，写一句备注、输口令。钥以 <code>zkp_</code> 开头，只显示这一次，复制下来交给要用它的程序。程序每次起命令行时，把它放进环境变量 <code>ZIKARON_CLI_PASS</code>；没带钥答 <code>E_CREDENTIAL_PASS_MISSING</code>，带的钥开不了答 <code>E_CREDENTIAL_PASS_UNKNOWN</code>。一个程序一把钥，至多 16 把。</li>
 <li><b>找到账本文件夹。</b>「设置 › 本机数据」的「详细信息」里「数据目录」一行是数据目录的路径；命令里的 <code>--ledger</code> 给这个数据目录，或它里面的 <code>ledger</code> 文件夹。</li>
 <li><b>写与读。</b>写条目的命令（存证、授权、撤销、注记、删除存证，以及写身份的面）带 <code>--ledger "&lt;数据目录里的 ledger 文件夹&gt;"</code>，用桌面密钥库里这个身份这一角色的钥签名，不带 <code>--key</code>、<code>--key-file</code> 或 <code>--home</code>；写进去的条目照桌面的样子排进待上链。核验、导出记录包等读的命令给同一个文件夹，导出时照桌面带上所选存证的原件。</li>
+<li><b>本机的事。</b>设置、身份与钥、整机备份、网络与链等本机动词经凭据时给 <code>--data "&lt;机器目录&gt;"</code>，即「设置 › 本机数据」里金库所在的那个文件夹；命令行凭凭据打开那里的金库，走窗口的同一个动作，落地才答。可另带 <code>--ledger</code> 核对此刻开着的是这个数据目录。助记词、keystore 口令与备份密码只从只本人可读的文件读。</li>
 <li><b>上链。</b><code>zikaron anchor --ledger "&lt;数据目录里的 ledger 文件夹&gt;"</code> 发这个数据目录的待上链队列：链、登记合约和节点取这个数据目录的设置，代理取「设置 › 网络」的「代理」。</li>
 </ol>
 <p><b>收回。</b>关掉「经凭据操作」，凭据即删。到期即删，桌面提示一句，命令行答 <code>E_CREDENTIAL_EXPIRED</code>。换主身份或整机恢复之后，凭据作废，开关自动回到关，提示「主钥已换，「经凭据操作」已关。」。改口令照用。删掉一把程序钥，只作废那一把；关掉开关、到期或换了主钥，整份凭据连同全部程序钥一并作废。0.1.x 留下的旧凭据，桌面解锁时删去并关掉开关，命令行遇到即答 <code>E_CREDENTIAL_SHAPE</code>；重新打开「经凭据操作」、再添程序钥即可。</p>
 <p><b>与桌面轮流写。</b>桌面和命令行每写一笔各自拿这个数据目录的写者锁，写完即放。命令行正赶上桌面在写，答 <code>E_HOME_HELD</code>，稍后再试；桌面正赶上命令行在写，这一笔不做，提示「命令行正在写入。」，提示上的「去设置」直达这一页。桌面开着并已解锁时每秒看一眼盘，命令行写进的条目随即出现。</p>
-<p><b>凭据文件。</b>它在机器目录里，只有你这个系统账户能读写。里面没有钥，只有有效期和程序钥的列表：每一行是用一把程序钥封起来的主钥、一句备注和添加时间。拿到某一把程序钥的程序，能像命令行一样以这台电脑上的各个身份写账本、发上链交易，直到那把钥删掉、开关关掉或凭据到期。用过钥的程序有能力留下它开出的主钥，事后发现哪个程序不可信，删钥之外还要换主钥。有效期按需要设，用完就关。</p>
+<p><b>凭据文件。</b>它在机器目录里，只有你这个系统账户能读写。里面没有钥，只有有效期和程序钥的列表：每一行是用一把程序钥封起来的主钥、一句备注和添加时间。拿到某一把程序钥的程序，能像命令行一样以这台电脑上的各个身份写账本、发上链交易，还能改设置、切换身份、导出钥、删身份、打整机备份，经凭据做这些时不问口令，直到那把钥删掉、开关关掉或凭据到期。用过钥的程序有能力留下它开出的主钥，事后发现哪个程序不可信，删钥之外还要换主钥。有效期按需要设，用完就关。</p>
 <h2 id="anchor">命令行上链的两种模式</h2>
 <p>用法一与用法二上链时，都按「设置 › 命令行与 AI 控制」「上链操作」里的「命令行上链」走：</p>
 <dl>
@@ -124,17 +125,18 @@
 <tr><td>4</td><td>没有答案：桌面没有作答（已退出、已锁定、开着别的数据目录，或「经凭据操作」开着）、连不上节点、几处节点读数不一致、链头还没过上一锚的时刻（<code>E_TOO_EARLY</code>），或交易还没入块</td></tr>
 </tbody></table></div>
 <h2 id="common">常用的动词</h2>
-<p>全部 32 个动词与参数，运行 <code>zikaron contract</code> 列出；细节见开发者指南的<a href="../dev/cli.html">命令行</a>。</p>
+<p>全部动词与参数，运行 <code>zikaron contract</code> 列出；细节见开发者指南的<a href="../dev/cli.html">命令行</a>。</p>
 <dl>
 <div><dt>账本</dt><dd><code>init</code> 建账本，<code>history</code> 存证一份内容或文件，<code>annotate</code> 写注记，<code>retract</code> 删除一条存证，<code>show</code> 读一条条目。</dd></div>
 <div><dt>授权</dt><dd><code>grant</code> 签发授权，<code>revoke</code> 撤销授权，<code>grant-package</code> 导出或核验授权包，<code>check-grant</code> 六项核验一份授权，<code>chain-check</code> 逐跳核验转授权链。</dd></div>
 <div><dt>上链与审计</dt><dd><code>anchor</code> 上链，<code>scan</code> 读链上的锚，<code>audit</code> 对着链审计一本账。</dd></div>
 <div><dt>记录包</dt><dd><code>kit-export</code> 导出记录包，<code>kit-verify</code> 逐条核验记录包并可取出原件，<code>clean</code> 清理留在明处的导出件。</dd></div>
 <div><dt>身份的面</dt><dd><code>face-table</code> 读面表，<code>face-account</code> 关联平台账号，<code>face-key</code> 关联地址，<code>face-name</code> 设显示名，<code>face-release</code> 解除关联。</dd></div>
-<div><dt>其他</dt><dd><code>keygen</code> 生成密钥，<code>hand-over</code> 与 <code>take-over</code> 交接账本，<code>migrate</code> 把旧法明文账本接到新法。</dd></div>
+<div><dt>其他</dt><dd><code>keygen</code> 生成密钥，<code>hand-over</code> 与 <code>take-over</code> 交接账本，<code>migrate</code> 把旧法账本接到新法。</dd></div>
+<div><dt>本机的事</dt><dd>经桌面或经凭据走窗口的同一个动作：设置（<code>auto-anchor</code>、<code>proxy-set</code>、<code>endpoints-set</code> 等），身份与钥（<code>key-new</code>、<code>key-import</code>、<code>identity-switch</code> 等），整机备份（<code>vault-backup</code>），本家（<code>network-choose</code>、<code>adopt</code>、<code>mirror-export</code> 等），上链队列与检查（<code>anchor-estimate</code>、<code>anchor-bump</code>、<code>tail-check</code> 等），链（<code>chain-list</code>、<code>chain-add</code>、<code>chain-move</code> 等），发布与副本，git 仓库，持有授权库，他人账本与尽调（<code>book-read</code>、<code>diligence</code>），以及 <code>face-consent</code> 签同意书。</dd></div>
 </dl>
 <h2 id="desk-only">只在窗口里做的事</h2>
-<p>设口令、改口令与自动锁定，新建、导入、切换与删除身份，显示助记词与恢复，整机备份与恢复，换钥，签面关联的同意，加价重发，把桌面的账本升级到新法，收编明文账本目录，导出账本镜像，以及语言、外观、节点、代理等设置，都在窗口里做。「命令行与 AI 控制」这一组本身，两个开关、程序钥与「命令行上链」，也只在窗口里改。</p>
+<p>设口令、改口令与自动锁定，显示助记词，设主身份，从整机备份恢复，换钥与入簿，以及语言与外观，都在窗口里做。「命令行与 AI 控制」这一组本身，两个开关、程序钥与「命令行上链」，也只在窗口里改。别的事都有对应的本机动词，经桌面或经凭据走窗口的同一个动作：新建、导入、切换身份，整机备份，节点、代理等设置，添链与换链，加价重发，把账本升级到新法，收编明文账本目录，导出账本镜像，签同意书；其中导出钥、删身份、打整机备份与重置金库只经凭据做。</p>
 <div class="pn"><a href="keys.html"><span>上一页</span>密钥与备份</a><a class="nx" href="ai.html"><span>下一页</span>AI 代理与远程操作</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#setup">在哪里</a><a href="#desk">用法一：经桌面 App 操作</a><a href="#credential">用法二：经凭据操作</a><a href="#anchor">命令行上链的两种模式</a><a href="#standalone">用法三：纯命令行</a><a href="#handover">交接账本</a><a href="#plain">明文的文件</a><a href="#compare">三种用法怎么选</a><a href="#answers">怎样读回答</a><a href="#common">常用的动词</a><a href="#desk-only">只在窗口里做的事</a></nav></div>
 <script src="../../site.js?v=6895fc58" defer></script>
 </body>

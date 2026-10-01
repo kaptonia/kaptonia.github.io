@@ -30,17 +30,18 @@ cargo test --workspace --release --locked
 <div class="tw"><table>
 <thead><tr><th>程序</th><th>是什么</th></tr></thead>
 <tbody>
-<tr><td><code>target/release/app</code></td><td>桌面窗口，在 macOS 上打包为 <code>ZIKARON.app</code>，在 Linux 上为 <code>zikaron-desk</code>，在 Windows 上为 <code>zikaron-desk.exe</code></td></tr>
+<tr><td><code>target/release/app</code></td><td>桌面窗口，在 macOS 上打包为 <code>Zikaron.app</code>，在 Linux 上为 <code>zikaron-desk</code>，在 Windows 上为 <code>zikaron-desk.exe</code></td></tr>
 <tr><td><code>target/release/zikaron</code></td><td>命令行，见<a href="cli.html">命令行</a></td></tr>
 <tr><td><code>zk2</code>、<code>zkk2</code>、<code>zkf</code>、<code>zk1</code>、<code>zkk</code>、<code>zks</code>、<code>zka</code>、<code>zkg</code></td><td>供测试与一致性比对用的辅助程序</td></tr>
-<tr><td><code>zikaron-pack</code></td><td>打包工具：生成第三方许可清单（<code>notices</code>），去掉包里的构建机信息（<code>hfs-owners</code>、<code>dmg-names</code>、<code>elf-comment</code>），给出路径映射并复核产物里只有中性的路径名（<code>rustflags</code>、<code>no-paths</code>），核对钉定的 AppImage 运行时（<code>appimage-runtime</code>），排出 Windows 包（<code>windows</code>）</td></tr>
+<tr><td><code>zikaron-pack</code></td><td>打包工具：生成第三方许可清单（<code>notices</code>），去掉包里的构建机信息（<code>hfs-owners</code>、<code>dmg-names</code>、<code>elf-comment</code>），给出路径映射并复核产物里只有中性的路径名（<code>rustflags</code>、<code>no-paths</code>），核对钉定的 AppImage 运行时（<code>appimage-runtime</code>），核对 Linux 程序只链接封闭表里的库（<code>elf-needed</code>），排出 Windows 包（<code>windows</code>）</td></tr>
 </tbody></table></div>
-<p>每次推到 <code>main</code> 和每个合并请求，仓库的 <code>.github/workflows/test.yml</code> 都在 macOS、Linux 与 Windows 上跑 <code>cargo build --workspace --locked --release</code> 和 <code>cargo test --workspace --locked --no-fail-fast --release</code>；macOS 与 Linux 两格必须通过，Windows 一格在 Windows 实机上走通之后才列为必过。macOS 与 Linux 两格另做一步：按打包脚本的路径映射做一次发布构建，再用 <code>zikaron-pack no-paths</code> 复核产物里只有中性的路径名。</p>
+<p>每次推到 <code>main</code> 和每个合并请求，仓库的 <code>.github/workflows/test.yml</code> 都在 macOS、Linux 与 Windows 上跑 <code>cargo build --workspace --locked --release</code> 和 <code>cargo test --workspace --locked --no-fail-fast --release</code>；macOS 与 Linux 两格必须通过，Windows 一格在 Windows 实机上走通之后才列为必过。macOS 与 Linux 两格另做一步：按打包脚本的路径映射做一次发布构建，再用 <code>zikaron-pack no-paths</code> 复核产物里只有中性的路径名。另有一个不必过的 <code>nix</code> 作业跑 <code>nix build</code>；手动触发时只跑 <code>one</code> 作业，在指定系统上重跑一个失败过的测试。</p>
+<p>用 Nix 的，在 x86_64 或 aarch64 的 Linux 上从仓库根运行 <code>nix build</code>：<code>flake.nix</code> 构建 <code>app</code> 与 <code>zikaron-pack</code> 两个包，装出 <code>zikaron-desk</code> 与 <code>zikaron</code>，连同许可与第三方许可声明。</p>
 <h2 id="package">打包</h2>
 <div class="tw"><table>
 <thead><tr><th>脚本或命令</th><th>产出</th></tr></thead>
 <tbody>
-<tr><td><code>packaging/macos/build.sh [--identity NAME]</code></td><td><code>ZIKARON.app</code>，装在 <code>.dmg</code> 和 <code>.pkg</code> 里(macOS)</td></tr>
+<tr><td><code>packaging/macos/build.sh [--identity NAME]</code></td><td><code>Zikaron.app</code>，装在 <code>.dmg</code> 和 <code>.pkg</code> 里(macOS)</td></tr>
 <tr><td><code>packaging/linux/build.sh</code></td><td>在 Linux 上本机构建：x86_64 出 <code>.deb</code> 与 AppImage；aarch64 只出 <code>.deb</code>，AppImage 一步因为这个架构尚待钉定运行时而具名停下。需要 <code>dpkg-deb</code> 与 <code>mksquashfs</code>，AppImage 的运行时联网去取，或用 <code>APPIMAGE_RUNTIME</code> 指向本地文件，取到后按钉定的字节核对</td></tr>
 <tr><td><code>packaging/linux/cross-build.sh</code></td><td>在别的主机上用 zig 与 <code>cargo-zigbuild</code> 打出同样的 Linux x86_64 包，目标 glibc 2.31；另需 <code>mksquashfs</code>、<code>python3</code>、<code>curl</code>；AppImage 运行时同样按钉定的字节核对</td></tr>
 <tr><td><code>cargo run --release --locked -p zikaron-pack -- windows --out dist</code></td><td>Windows x86_64 包的文件夹 <code>dist/ZIKARON-&lt;版本&gt;-windows-x86_64/</code>：<code>zikaron-desk.exe</code>、<code>zikaron.exe</code>、<code>LICENSE.txt</code>、<code>THIRD-PARTY-LICENSES.txt</code>。在 Windows 上用 MSVC 构建，C 运行库静态链接，用户那边无需另装运行库；<code>.github/workflows/package-windows.yml</code> 手动触发时调的就是这一条。直接 <code>cargo build</code> 出的 Windows 程序动态链接 C 运行库，要另装 VC++ 运行库</td></tr>
@@ -69,6 +70,6 @@ T=$(mktemp -d)
 HOME=$T ./target/release/app
 }}
 <p>Windows 上先读 <code>USERPROFILE</code>：把它指向一个空目录后启动，机器数据落在其中的 <code>AppData\Local\ZIKARON\</code>，同样与日常数据隔离。命令行按同一规则找机器目录(<code>--home</code>、凭据、收编与交接清单、<code>cli-sent/</code>、<code>cli-read/</code> 都在那里)，隔离试用时给它同一个 <code>HOME</code> 或 <code>USERPROFILE</code>。「启用 zikaron 命令」写入的位置，可以用环境变量 <code>ZIKARON_CLI_LINK_DIR</code> 改到别处。</p>
-<p>试用时，在向导里选「自定义」，再到「设置 › 网络」在「链」一组按「编辑」，在「预设」里选 Sepolia 测试网；或用「新建身份」，在「网络」里选「Sepolia 测试网」，见 Wiki 的<a href="../wiki/ledger.html#networks">网络</a>。测试用的密钥用 <code>zikaron keygen</code> 现场生成，用后即弃。</p>
+<p>试用时，在向导或「新建身份」的「网络」下面打开「测试模式」，用的是 Sepolia 测试网，见 Wiki 的<a href="../wiki/ledger.html#networks">网络</a>。测试用的密钥用 <code>zikaron keygen</code> 现场生成，用后即弃。</p>
 <h2 id="fonts">内嵌字体</h2>
 <p>界面的西文字体 Inter(常规、中等、半粗三个字重)与等宽字体 JetBrains Mono(常规与粗体)内嵌于应用；中等与半粗两种文字里的西文字母、数字与符号取 Inter 的对应字重，中文随后取各角色自己的字体。中文在 macOS 上取自系统的苹方，在 Windows 上取自系统的微软雅黑（Microsoft YaHei UI，加粗用它的粗体），找不到时用内嵌的 Noto Sans SC，在 Linux 上用内嵌的 Noto Sans SC；所以 Noto Sans SC 只随 Windows 与 Linux 的构建内嵌。内嵌字体都以 SIL OFL 1.1 发布，许可文本在 <code>crates/zikaron-ui/fonts/</code>。</p>

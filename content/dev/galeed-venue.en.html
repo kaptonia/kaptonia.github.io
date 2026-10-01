@@ -1,7 +1,7 @@
 <!--
 title: Writing a venue
 -->
-<p class="lede">A venue is a contract on chain: it seats judges on cases, takes evidence commitments, accepts rulings and keeps the seats’ accounts. Anyone can write one; implement the venue interface and meet its eighteen compatibility requirements, and any judge’s covenant can declare it and Galeed Desk can serve it.</p>
+<p class="lede">A venue is a contract on chain: it seats judges on cases, takes evidence commitments, accepts rulings and keeps the seats’ accounts. Anyone can write one; implement the venue interface and meet its eighteen compatibility requirements, and any judge’s covenant can declare it and the Galeed app can serve it.</p>
 <h2 id="idea">Division of labor</h2>
 <p>A judge’s desk reads facts from a venue and computes none of them: who agreed, who was drawn, which covenant version was frozen, how long the judge has left, what a ruling or an advance pays, what each seating earned, all worked out inside the venue and reported in fixed shapes through the interface. How the venue holds, settles, prices, draws and keeps time is the venue’s own business; the interface asks only that results be reported in fixed shapes.</p>
 <p>The interface in full is <code>base/galeed-conformance/venue-replay/src/IGaleedVenue.sol</code>, with its meaning in <code>base/docs/galeed-venue-v1.md</code>. A venue may have any number of other events, views and functions; the desk reads only the interface’s members.</p>

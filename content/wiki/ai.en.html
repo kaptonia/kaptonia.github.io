@@ -9,9 +9,9 @@ title: AI Agents and remote operation
 <li><b>Paste it into the AI Agent.</b> Paste the config into the AI Agent’s MCP server settings.</li>
 <li><b>Set the switches as usual.</b> For each write, with “With a credential” on it writes with the credential, using the program key in the config, and otherwise the desktop writes it (open and unlocked), so the two sections below apply as they stand; putting on chain follows “Putting on chain from the command line”, and “Send automatically” spends this identity’s gas.</li>
 </ol>
-<p>Once connected, the AI Agent has 26 tools. 9 are read-only: reading a face table and whether two face tables are joined, reading an entry, auditing, scanning the chain, checking grants and chains of grants, decoding badges, reading the command line’s contract. The other 17 write: recording, granting, revoking, adding notes, deleting records, exporting and verifying record kits, exporting grant packages, clearing plain exports, writing identity faces, putting entries on chain; the anchoring tool is marked as sending a transaction, so the AI Agent knows before calling that it spends gas, and revoking a grant that carries the revocation member also sends a notice. Tools that write take the data folder’s full path.</p>
+<p>Once connected, every verb the command line can do with a credential is a tool for the AI Agent, its parameters the verb’s flags, its answers and refusals the command line’s. Read-only tools include reading a face table, reading an entry, auditing, scanning the chain, checking grants and chains of grants, verifying record kits, decoding badges and reading the command line’s contract; tools that write include recording, granting, revoking, adding notes, deleting records, exporting record kits and grant packages, writing identity faces, putting entries on chain, handing a ledger over, moving a ledger to the new law, and local work on settings, identities and keys, networks and chains, and the pending queue. The anchoring tool is marked as sending a transaction, so the AI Agent knows before calling that it spends gas; fee bumps and moving a ledger to the new law send transactions too, and revoking a grant that carries the revocation member also sends a notice. Tools that write take the data folder’s full path.</p>
 <h2 id="kept">Left for you</h2>
-<p>These are out of reach through MCP and stay with you on the desktop or in a terminal: making keys, creating a ledger, moving an old-law ledger to the new law, and handing a ledger over. Fee bumps and key rotation are done on the desktop only, and consent to a face link is signed on the desktop only. No tool takes or returns a private key.</p>
+<p>These are out of reach through MCP and stay with you on the desktop or in a terminal: making keys, creating a ledger, showing the recovery words and choosing the primary identity. Key rotation is done on the desktop only. No tool takes or returns a private key.</p>
 <h2 id="desk">Through the desktop app</h2>
 <p>The AI Agent’s commands are carried out by your running desktop. The private keys and the passcode stay in the desktop, the AI Agent only hands over requests, and everything it does shows in the window at once.</p>
 <ol>
@@ -23,7 +23,7 @@ title: AI Agents and remote operation
 </ol>
 <p>Hand the AI Agent this text, with your data folder path filled in:</p>
 {{code:
-You can operate my Zikaron with the ZIKARON command line, zikaron.
+You can operate my Zikaron with the Zikaron command line, zikaron.
 Run zikaron contract first: it lists every subcommand, its flags and the exit codes.
 For anything that writes to my ledger, every command carries --home "<data folder>" and is carried out by the running desktop.
 Each command prints one JSON value on standard output; the exit code gives the outcome:
@@ -37,13 +37,14 @@ Each command prints one JSON value on standard output; the exit code gives the o
 <li><b>Grant the credential.</b> Under “Automation level” on the same page, turn on “With a credential”, enter the passcode, set how long it lasts to the time the AI Agent will work, and press “Turn on”.</li>
 <li><b>Add a program key.</b> Under “Program keys” on the same page, press “Add a program key”, write a note (the AI Agent’s name, say) and enter the passcode. The key starts with <code>zkp_</code> and shows this once; give it to the AI Agent, to put in the environment variable <code>ZIKARON_CLI_PASS</code> each time it starts the command line. Connecting through MCP, “Copy config” has already put it in.</li>
 <li><b>Choose a mode.</b> “Putting on chain from the command line” in “Anchoring” on the same page, its two modes as above.</li>
-<li><b>Find the ledger folder.</b> Under “Details” in Settings › Local data, the “Data folder” row is this role’s data folder for this identity; give the AI Agent the path of the <code>ledger</code> folder inside it.</li>
+<li><b>Find the ledger folder.</b> Under “Details” in Settings › Local data, the “Data folder” row is this role’s data folder for this identity; give the AI Agent the path of the <code>ledger</code> folder inside it. For local work on settings, identities and keys, networks and chains, give it the machine folder too, the folder on the same page that holds the vault.</li>
 </ol>
 <p>Hand the AI Agent this text, with that path filled in:</p>
 {{code:
-You can operate my Zikaron with the ZIKARON command line, zikaron.
+You can operate my Zikaron with the Zikaron command line, zikaron.
 Run zikaron contract first: it lists every subcommand, its flags and the exit codes.
 Every command that writes to the ledger carries --ledger "<ledger folder>", with no --home, --key or --key-file.
+Local work on settings, identities and keys, networks and chains carries --data "<machine folder>".
 Every command carries the program key I give you in the environment variable ZIKARON_CLI_PASS: <program key>
 Put on chain: zikaron anchor --ledger "<ledger folder>" sends this ledger's queue.
 Each command prints one JSON value on standard output; the exit code gives the outcome:
@@ -60,7 +61,7 @@ When the credential has expired or the program key opens nothing, tell me.
 </ol>
 <p>Hand the AI Agent this text, with those filled in:</p>
 {{code:
-You can operate a dedicated Zikaron ledger with the ZIKARON command line, zikaron.
+You can operate a dedicated Zikaron ledger with the Zikaron command line, zikaron.
 Run zikaron contract first: it lists every subcommand, its flags and the exit codes.
 Every command that writes to the ledger carries --ledger "<ledger folder>" --key-file "<key file>".
 Granting, revoking and putting on chain read the chain, so carry --endpoint 1=<node address>.
@@ -68,7 +69,7 @@ Put on chain: zikaron anchor --ledger "<ledger folder>" --key-file "<key file>" 
 Each command prints one JSON value on standard output; the exit code gives the outcome: 0 done; 1 refused or failed; 2 the command is wrong; 3 a partial result; 4 no answer, such as nodes unreachable.
 When putting on chain is refused, tell me why; if the balance is short, ask me to top it up.
 }}
-<p>This way also works through MCP: the AI app starts <code>zikaron mcp --key-file "&lt;key file&gt;" --endpoint 1=&lt;node address&gt;</code>, the tools for recording, granting, revoking, notes, deleting records, face writes and anchoring take the ledger folder as <code>home</code> and go by that key; exporting, verifying and clearing record kits and exporting grant packages still go through the credential or the desktop.</p>
+<p>This way also works through MCP: the AI app starts <code>zikaron mcp --key-file "&lt;key file&gt;" --endpoint 1=&lt;node address&gt;</code>, the tools for recording, granting, revoking, notes, deleting records and anchoring take the ledger folder as <code>home</code> and go by that key; the other tools go as they do without a key, through the credential or the desktop.</p>
 <p>The AI Agent uses this key, and what is at stake is this dedicated ledger and the ETH at its address. The ledger can join the desktop later through “Import key” and “Adopt existing ledger folder”; to write it by turns on the remote machine and on your own computer, see <a href="cli.html#handover">Handing a ledger over</a>. How to keep the key file is under <a href="cli.html#plain">Plain files</a>. A dedicated ledger made under 0.1.x is carried over to the new law with <code>migrate</code> before new entries; see <a href="cli.html#standalone">The command line on its own</a>.</p>
 <h2 id="tasks">Work that suits an AI Agent</h2>
 <dl>
@@ -88,7 +89,7 @@ When putting on chain is refused, tell me why; if the balance is short, ask me t
 <ul>
 <li>Anyone or any program that can log in to the machine as this user can have the desktop act for you, use the credential, or read the dedicated key. Allow SSH logins by key alone, and turn on full-disk encryption on the machine.</li>
 <li>Through the desktop app with auto-lock off, remember to press “Lock” when the AI Agent is done or you step away. To confirm every payment to put entries on chain yourself, use “Queue only”.</li>
-<li>A program holding a program key opens every identity’s data folder on this computer, and can write entries, send transactions to put them on chain and hand a ledger over. Set its time to what you need, and delete the key and turn the switch off when done; a passcode change leaves it working, so take it back by deleting that program key or turning the switch off. A program that has used a key could keep the master key it opened, so for one later found untrustworthy, change the master key as well. Whole-machine backups carry no credential.</li>
+<li>A program holding a program key opens every identity’s data folder on this computer, and can write entries, send transactions to put them on chain and hand a ledger over, and also change settings, switch identities, export keys, delete identities and make whole-machine backups, with no passcode asked when done this way. Set its time to what you need, and delete the key and turn the switch off when done; a passcode change leaves it working, so take it back by deleting that program key or turning the switch off. A program that has used a key could keep the master key it opened, so for one later found untrustworthy, change the master key as well. Whole-machine backups carry no credential.</li>
 <li>Keep important identities with the desktop. The key the AI Agent uses on the command line on its own stands apart, with only a little ETH at its address.</li>
 <li>Write a given ledger in one place at a time: while the remote machine writes it, use your own computer to read; to move the writing, use <a href="cli.html#handover">Handing a ledger over</a>.</li>
 <li>Keep whole-machine backups and copies of the key file off the machine.</li>

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>登记合约与上链 · 开发者指南</title>
-<meta name="description" content="登记合约只做一件事：收到指纹，发出一条事件。法读取的是事件的格式。0.2.0 另有撤销合约与换钥簿两份合约，供撤销授权与换钥之用。">
+<meta name="description" content="登记合约只做一件事：收到指纹，发出一条事件。法读取的是事件的格式。自 0.2.0 起另有撤销合约与换钥簿两份合约，供撤销授权与换钥之用。">
 <meta property="og:title" content="登记合约与上链 · 开发者指南">
-<meta property="og:description" content="登记合约只做一件事：收到指纹，发出一条事件。法读取的是事件的格式。0.2.0 另有撤销合约与换钥簿两份合约，供撤销授权与换钥之用。">
+<meta property="og:description" content="登记合约只做一件事：收到指纹，发出一条事件。法读取的是事件的格式。自 0.2.0 起另有撤销合约与换钥簿两份合约，供撤销授权与换钥之用。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaptonia.github.io/docs/dev/contract.html">
 <meta property="og:image" content="https://kaptonia.github.io/ill/og/zikaron.zh.jpg">
@@ -29,7 +29,7 @@
   <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/dev/contract.html" lang="en" hreflang="en">EN</a></nav>
 </div></header>
 <div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>登记合约与上链</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="verify.html">校验</a><a href="build.html">从源码构建</a><a href="layout.html">仓库结构与分层</a><a href="cli.html">命令行</a><a href="zikaron-law.html">法文与一致性套件</a><a href="contract.html" class=on aria-current=page>登记合约与上链</a><a href="formats.html">文件与格式</a><a href="integrate.html">接入</a><div class="g2">维护</div><a href="contributing.html">参与贡献</a><a href="compat.html">兼容与演进</a><a href="security.html">安全</a><a href="release.html">发布</a><a href="zikaron-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="galeed-verify.html">校验</a><a href="galeed-build.html">从源码构建</a><a href="galeed-layout.html">仓库结构与分层</a><a href="galeed-cli.html">命令行</a><a href="galeed-law.html">法文与一致性套件</a><a href="galeed-contract.html">登记合约与上链</a><a href="galeed-venue.html">写一个场所</a><a href="galeed-formats.html">文件与格式</a><a href="galeed-integrate.html">接入</a><div class="g2">维护</div><a href="galeed-contributing.html">参与贡献</a><a href="galeed-compat.html">兼容与演进</a><a href="galeed-security.html">安全</a><a href="galeed-release.html">发布</a><a href="galeed-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="eravon-verify.html">校验</a><a href="eravon-build.html">从源码构建</a><a href="eravon-layout.html">仓库结构与分层</a><a href="eravon-cli.html">命令行</a><a href="eravon-law.html">法文与一致性套件</a><a href="eravon-contract.html">标准合约</a><a href="eravon-formats.html">文件与格式</a><a href="eravon-integrate.html">接入</a><div class="g2">维护</div><a href="eravon-contributing.html">参与贡献</a><a href="eravon-compat.html">兼容与演进</a><a href="eravon-security.html">安全</a><a href="eravon-release.html">发布</a><a href="eravon-fork.html">分叉与另起实现</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
-<div class="stream"><article class="art" data-slug="contract" data-prev="zikaron-law.html" data-next="formats.html"><div class="kick">开发者指南 · <b class="zk">Zikaron</b></div><h1>登记合约与上链</h1><p class="lede">登记合约只做一件事：收到指纹，发出一条事件。法读取的是事件的格式。0.2.0 另有撤销合约与换钥簿两份合约，供撤销授权与换钥之用。</p>
+<div class="stream"><article class="art" data-slug="contract" data-prev="zikaron-law.html" data-next="formats.html"><div class="kick">开发者指南 · <b class="zk">Zikaron</b></div><h1>登记合约与上链</h1><p class="lede">登记合约只做一件事：收到指纹，发出一条事件。法读取的是事件的格式。自 0.2.0 起另有撤销合约与换钥簿两份合约，供撤销授权与换钥之用。</p>
 <h2 id="iface">接口</h2>
 <div class="cmd block"><code>event Anchored(address indexed author, bytes32 indexed hash);
 
@@ -39,7 +39,7 @@ function anchorMany(bytes32[] calldata hashes) external;</code><button class="cp
 function anchor(bytes32 hash) external;
 function anchorMany(bytes32[] calldata hashes) external;" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
 <p><code>anchor</code> 发出一条事件；<code>anchorMany</code> 为数组中的每个元素各发一条，空数组发出零条。事件中的 <code>author</code> 是调用者地址。合约零存储、零所有者、零升级入口，对所有调用者一视同仁。源码在 <code>base/zikaron-core/contracts/src/ZikaronRegistry.sol</code>，许可为 CC0-1.0。</p>
-<p><b>撤销合约。</b>0.2.0 签的授权带一个撤销成员，写明撤销告示发到哪条链的哪个撤销合约。撤销时，签发者的在任钥调用它：</p>
+<p><b>撤销合约。</b>0.2.0 起签的授权带一个撤销成员，写明撤销告示发到哪条链的哪个撤销合约。撤销时，签发者的在任钥调用它：</p>
 <div class="cmd block"><code>event Anchored(address indexed author, bytes32 indexed hash);
 event Revoked(address indexed author, bytes32 indexed grant);
 
@@ -54,12 +54,12 @@ function revoke(bytes32 entry, bytes32 grant) external;" aria-label="复制" tit
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>链号</th><th>登记合约</th><th>起始区块</th></tr></thead>
 <tbody>
-<tr><td>以太坊主网（默认）</td><td>1</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>26087229</td></tr>
-<tr><td>Sepolia 测试网</td><td>11155111</td><td><code>0xC29410B882c4C3b77e33659d2f06ac563e7B08a3</code></td><td>11715660</td></tr>
-<tr><td>Arbitrum One</td><td>42161</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>511445184</td></tr>
-<tr><td>OP Mainnet</td><td>10</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>157735914</td></tr>
+<tr><td>以太坊主网（向导与新建身份）</td><td>1</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>26087229</td></tr>
+<tr><td>Sepolia 测试网（测试模式）</td><td>11155111</td><td><code>0xC29410B882c4C3b77e33659d2f06ac563e7B08a3</code></td><td>11715660</td></tr>
+<tr><td>Arbitrum One（从前选过它的数据目录照用）</td><td>42161</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>511445184</td></tr>
+<tr><td>OP Mainnet（「添加网络」的预置）</td><td>10</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>157735914</td></tr>
 </tbody></table></div>
-<p>起始区块是扫描的起点，早于这个合约上的第一条上链记录。每个数据目录记着它现在锚在哪一处；「换链」之后，先前的链照读。「默认」指首次启动向导与「新建身份」里先选中的那一项。撤销合约与换钥簿也内置在应用里，按代码哈希钉住：</p>
+<p>起始区块是扫描的起点，早于这个合约上的第一条上链记录。每个数据目录有一组链：写入链、换链之后留下的先前的写入链，与添来看的链。「设为写入链」一键换链，只把换钥、迁移与旧账的收尾继任锚到新链，其余条目留在原链照读，也能换回。Arbitrum One 不再预置，从前选过它的数据目录照旧读写，要新用它就在「添加网络」的「自定义」里填。撤销合约与换钥簿也内置在应用里，按代码哈希钉住：</p>
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>撤销合约</th><th>起始区块</th><th>换钥簿</th><th>起始区块</th></tr></thead>
 <tbody>
@@ -92,7 +92,7 @@ cast keccak $(forge inspect ZikaronRegistry deployedBytecode)
 cast keccak $(forge inspect ZikaronRevocation deployedBytecode)" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
 <p><code>forge test</code> 跑三组共 75 项测试；forge-std 已随仓库放在 <code>base/contracts/lib</code>。</p>
 <h2 id="deploy">自行部署</h2>
-<p>任何人都可以在任一已完成上海升级的 EVM 链上部署相同的字节。部署后核对链上代码哈希与上表一致，再在应用「设置 › 网络」「链」一组按「编辑」，填入链 ID、登记合约与起始区块，在「RPC 节点」里加节点；只用来核验别人材料的，加进「只读网络」。只部署了登记合约的链可以上链存证；签发授权、换钥与换根还要这条链上有撤销合约与换钥簿，应用不认内置表之外的这两份合约。</p>
+<p>任何人都可以在任一已完成上海升级的 EVM 链上部署相同的字节。部署后核对链上代码哈希与上表一致，再在应用「设置 › 网络」按「添加网络」，在「自定义」里填名称、链 ID、起始区块、RPC 节点与三枚合约（登记合约、撤销合约、换钥簿）的地址；按「下一步」，应用逐枚按钉定的代码哈希检测，三枚都过才存为添来看的链，要往上写就再在那一组按「设为写入链」。所以一条链要在应用里用，三枚合约都要部署在上面。</p>
 <div class="cmd block"><code>forge create src/ZikaronRegistry.sol:ZikaronRegistry \
   --rpc-url &lt;节点&gt; --private-key &lt;部署用的密钥&gt; --broadcast
 
@@ -101,7 +101,7 @@ cast keccak $(cast code &lt;新地址&gt; --rpc-url &lt;节点&gt;)</code><butto
 
 cast keccak $(cast code &lt;新地址&gt; --rpc-url &lt;节点&gt;)" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
 <p>部署请用专门的密钥；身份密钥只用于签署账本和发送上链交易。</p>
-<p>这份固定构建使用 PUSH0 指令，适用于已完成上海升级的链。更早的链须另行构建，代码哈希也随之改变。法按核验方声明的合约地址读取日志，因此另一份构建只关乎部署的便利。应用对登记合约的代码哈希核两处：读只读网络之前，逐个节点问它的链号与登记合约处的代码：给出钉定这一份的节点才计入，网络只在这些节点上读；在那里答不出代码的节点（尚未同步到合约部署的那一块）不计入；有一个节点给出别的代码，整条网络这一次即不用；所有节点在那里都没有代码时判作指纹不符；保存主网络的链设置时，内置表之外的登记合约也先问节点它的代码，是钉定的那一版才保存，否则提示「登记合约 … 不是钉定构建，链设置没有保存」；节点还空着时照存，读数记作「未核：无节点」，配好节点时再核一次，不符即报出。所以应用里的只读网络与主网络，用的都是钉定的那一份代码。</p>
+<p>这份固定构建使用 PUSH0 指令，适用于已完成上海升级的链。更早的链须另行构建，代码哈希也随之改变。法按核验方声明的合约地址读取日志，因此另一份构建只关乎部署的便利。应用核三枚合约的代码哈希：添链时逐枚检测，结论是通过、这个地址上没有合约、码不是钉的那一版、节点答的是别的链或节点不通，有一枚没过即不存，并说出是哪一枚；之后每次读取链上数据，各条链同时读，每条链都再检测三枚合约。所以应用读的每条链，用的都是钉定的那一份代码。</p>
 <h2 id="gas">费用参考</h2>
 <div class="tw"><table>
 <thead><tr><th>调用</th><th>合约执行消耗的 gas</th><th>整笔交易的估算（以太坊主网）</th></tr></thead>
@@ -117,12 +117,12 @@ cast keccak $(cast code &lt;新地址&gt; --rpc-url &lt;节点&gt;)" aria-label=
 <p>第二栏是在 forge 里测得的合约执行部分；第三栏是节点对整笔交易的估算，含 21,000 的基础费用与调用数据费用，随哈希的字节略有出入（哈希里每多一个零字节，约少 12 gas）。条数越多，单条分摊越少。</p>
 <p>应用与命令行按同一条规则定 gas：几个节点估数不同时取最大的，交易所带的额度是它的 1.5 倍（向上取整），最多 200,000；估数本身超过 200,000 即拒，整批留在队列里（应用里提示无法估算；命令行直发时答 <code>E_GAS_REFUSED</code>，发数据目录的队列时答 <code>E_SEND_REFUSED</code>，<code>token</code> 为 <code>GAS_REFUSED</code>）。所以在以太坊主网上，一笔交易稳妥装 83 条；84 条的估数贴着 200,000，过不过要看哈希里的零字节。出价上限是基础费的两倍加小费，小费取最近 20 块成交小费中位数的中位数（取中位数大于零的块，块块为零时取零），最高 1 gwei；读不到基础费时按保底 3 gwei 与 1 gwei 计，确认卡上注明「节点未给基础费，上限按保底值」。费率只读答的是这条链的节点。发前的余额检查在先到的两台节点里较低的那一块上问，两台答出同一个数才算数；命令行直发的 <code>anchor --key</code> 签名之前也过这道余额闸，不够即答 <code>E_SEND_REFUSED</code>，<code>token</code> 为 <code>INSUFFICIENT_FUNDS</code>。</p>
 <p><b>链上已有即不发。</b>应用的发送器、经桌面与经凭据的 <code>anchor</code>、以及命令行直发的 <code>anchor --form registry</code>，签名之前都先读这个登记合约的 <code>Anchored</code> 日志（从合约部署块到链头），问这把钥是否已锚过所给的哈希；有一条即一笔不发（应用提示「这一批里有存证已在链上，这一次一笔也没有发。」，命令行答 <code>E_ON_CHAIN</code>）。各节点一致读到链上已有的条目随后移出待上链队列，下一次只发其余的；只一处节点说有，不移。</p>
-<p><b>卡住的一批。</b>一批交易在节点池里迟迟不入块、而链上现价已高过它发出时的上限时，可以加价重发：以同一个 nonce 重签，两项费率各至少比原来高 10%（节点只在这样时才收替换），原来的与新的都继续盯，先入块的作数。这一批离开了节点池而 nonce 仍空着时，桌面在账本状态行给「按现价重发」由用户按；经凭据的 <code>anchor --ledger</code> 在「自动发送」时在原 nonce 上照原样重签再发；nonce 已被别的交易用掉时，这一批作废，条目退回队列。一批至多重发 3 次。同一个 nonce 至多一笔能入块，所以一批只付一次费。</p>
+<p><b>卡住的一批。</b>一批交易在节点池里迟迟不入块、而链上现价已高过它发出时的上限时，可以加价重发：以同一个 nonce 重签，两项费率各至少比原来高 10%（节点只在这样时才收替换），原来的与新的都继续盯，先入块的作数。这一批离开了节点池而 nonce 仍空着时，桌面在账本状态行给「按现价重发」由用户按，命令行与 MCP 可用 <code>anchor-resume</code> 接着等、用 <code>anchor-bump</code> 加价重发；经凭据的 <code>anchor --ledger</code> 在「自动发送」时在原 nonce 上照原样重签再发；nonce 已被别的交易用掉时，这一批作废，条目退回队列。一批至多重发 3 次。同一个 nonce 至多一笔能入块，所以一批只付一次费。</p>
 <h2 id="other">经其他合约上链</h2>
 <p>任何合约只要发出同样格式的日志，都可充当登记合约。以下三个条件同时成立，该日志才算上链记录：交易由账本密钥亲自发出；指纹出现在该交易自身的调用数据中，且位置符合上述规定；日志由被调用的合约自身发出。合约在内部转而调用登记合约时，日志记录的是那个合约的地址，对任何账本而言都只是一条普通日志。</p>
-<p>核验方只应把读过源码、代码固定的合约地址写入扫描范围。应用对只读网络强制这一条：登记合约的代码哈希不等于钉定的那一个，就不读它。</p>
+<p>核验方只应把读过源码、代码固定的合约地址写入扫描范围。应用对每条链强制这一条：登记合约的代码哈希不等于钉定的那一个，就不读它。</p>
 <h2 id="proof">自含上链证明</h2>
-<p>zikaron/2 §9.6 定义了自含的上链证明：区块头，交易与回执各自的默克尔证明，以及发送地址在前后两个区块中的账户证明。凭这样一份证明，核验方只需两个可信的区块哈希即可验证一条上链记录；节点清理历史数据后，此类证明依然有效。0.2.0 导出不加密的记录包时，在包旁另写一个 <code>&lt;包名&gt;.proofs</code> 文件夹（格式 <code>zikaron.anchor-proofs/1</code>），每个所锚哈希一份；读包的应用有它就在本机核这些锚，没有就问节点，结论相同。</p>
+<p>zikaron/2 §9.6 定义了自含的上链证明：区块头，交易与回执各自的默克尔证明，以及发送地址在前后两个区块中的账户证明。凭这样一份证明，核验方只需两个可信的区块哈希即可验证一条上链记录；节点清理历史数据后，此类证明依然有效。自 0.2.0 起，导出不加密的记录包时，在包旁另写一个 <code>&lt;包名&gt;.proofs</code> 文件夹（格式 <code>zikaron.anchor-proofs/1</code>），每个所锚哈希一份；读包的应用有它就在本机核这些锚，没有就问节点，结论相同。</p>
 <div class="pn"><a href="zikaron-law.html"><span>上一页</span>法文与一致性套件</a><a class="nx" href="formats.html"><span>下一页</span>文件与格式</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#iface">接口</a><a href="#deployed">已知部署</a><a href="#forms">上链形式</a><a href="#sender">对发送者的三项要求</a><a href="#codehash">代码哈希</a><a href="#deploy">自行部署</a><a href="#gas">费用参考</a><a href="#other">经其他合约上链</a><a href="#proof">自含上链证明</a></nav></div>
 <script src="../../site.js?v=6895fc58" defer></script>
 </body>

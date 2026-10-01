@@ -37,9 +37,9 @@
 <li><b>贴进 AI 代理。</b>把配置贴进 AI 代理的 MCP 服务器设置。</li>
 <li><b>照常设开关。</b>每次写入，开着「经凭据操作」即凭配置里的程序钥经凭据写，否则交给桌面写（桌面要开着并解锁），下面两节的做法照用；上链照「命令行上链」，选「自动发送」时会花这个身份的 gas。</li>
 </ol>
-<p>接上之后，AI 代理得到 26 个工具。9 个只读：读面表与两张面表是否相连、读条目、审计、扫链、核验授权与转授权链、解码凭证、读命令行的契约。其余 17 个是写入工具：存证、授权、撤销、加注记、删除存证、导出与核验记录包、导出授权包、清理明文导出、写身份的面、上链；其中上链的工具带着发交易的标记，AI 代理在调用前就知道它要花 gas，撤销带撤销成员的授权时也会发一笔告示。写入的工具要给数据目录的完整路径。</p>
+<p>接上之后，命令行经凭据做得成的动词，每一个都是 AI 代理的工具，参数照动词的旗，答与拒也照命令行。只读的有读面表、读条目、审计、扫链、核验授权与转授权链、核验记录包、解码凭证、读命令行的契约等；写入的有存证、授权、撤销、加注记、删除存证、导出记录包与授权包、写身份的面、上链、交接账本、把账本升级到新法，以及设置、身份与钥、网络与链、上链队列这些本机的事。上链的工具带着发交易的标记，AI 代理在调用前就知道它要花 gas；加价重发、把账本升级到新法也会发交易，撤销带撤销成员的授权时也会发一笔告示。写入的工具要给数据目录的完整路径。</p>
 <h2 id="kept">留给人做的事</h2>
-<p>下面这些经 MCP 拿不到，留在桌面或终端里由你亲手做：生成密钥、建账本、把旧法账本升级到新法、交接账本。加价重发与换钥只在桌面上做，签面关联的同意也只在桌面上签。任何工具都不收、也不回私钥。</p>
+<p>下面这些经 MCP 拿不到，留在桌面或终端里由你亲手做：生成密钥、建账本、显示助记词、设主身份。换钥只在桌面上做。任何工具都不收、也不回私钥。</p>
 <h2 id="desk">经桌面 App 操作时</h2>
 <p>AI 代理的命令交给你正在运行的桌面去执行。私钥和口令留在桌面里，AI 代理只递请求，它做的每件事，窗口里马上看得到。</p>
 <ol>
@@ -50,11 +50,11 @@
 <li><b>关掉自动锁定。</b>桌面按你的键盘和鼠标计算闲置时间，AI 代理的请求不算在内；闲置满「闲置时长」桌面就会锁上，通道随之关闭。要让 AI 代理一直工作，到「设置 › 身份密钥」关掉「自动锁定」，或把闲置时长调长。AI 代理做完后，按左栏「锁定」。</li>
 </ol>
 <p>把下面这段交给 AI 代理，换上你的数据目录路径：</p>
-<div class="cmd block"><code>你可以用 ZIKARON 的命令行 zikaron 操作我的 Zikaron。
+<div class="cmd block"><code>你可以用 Zikaron 的命令行 zikaron 操作我的 Zikaron。
 先运行 zikaron contract，它列出全部子命令、各自的参数和退出码。
 要写进我账本的操作，每条命令都带 --home &quot;&lt;数据目录&gt;&quot;，交给正在运行的桌面去做。
 每条命令在标准输出给一个 JSON 值，结论看退出码：
-  0 完成；1 被拒或未通过；2 命令写错；3 部分结果，或已加入队列等我在桌面上发；4 没有答案，例如桌面没有作答、连不上节点。</code><button class="cp" type="button" data-copy="你可以用 ZIKARON 的命令行 zikaron 操作我的 Zikaron。
+  0 完成；1 被拒或未通过；2 命令写错；3 部分结果，或已加入队列等我在桌面上发；4 没有答案，例如桌面没有作答、连不上节点。</code><button class="cp" type="button" data-copy="你可以用 Zikaron 的命令行 zikaron 操作我的 Zikaron。
 先运行 zikaron contract，它列出全部子命令、各自的参数和退出码。
 要写进我账本的操作，每条命令都带 --home &quot;&lt;数据目录&gt;&quot;，交给正在运行的桌面去做。
 每条命令在标准输出给一个 JSON 值，结论看退出码：
@@ -67,21 +67,23 @@
 <li><b>授权凭据。</b>同一页「自动控制等级」里打开「经凭据操作」，输口令，有效期按 AI 代理要工作的时长设，按「打开」。</li>
 <li><b>添程序钥。</b>同一页「程序钥」里按「添加程序钥」，写一句备注（比如这个 AI 代理的名字）、输口令。钥以 <code>zkp_</code> 开头，只显示这一次，交给 AI 代理，让它每次起命令行时放进环境变量 <code>ZIKARON_CLI_PASS</code>。经 MCP 接入时，按「复制配置」即已带上。</li>
 <li><b>选上链模式。</b>同一页「上链操作」里的「命令行上链」，两种模式的意思同上。</li>
-<li><b>找到账本文件夹。</b>「设置 › 本机数据」的「详细信息」里「数据目录」一行，是这个身份这一角色的数据目录；把其中 <code>ledger</code> 文件夹的路径告诉 AI 代理。</li>
+<li><b>找到账本文件夹。</b>「设置 › 本机数据」的「详细信息」里「数据目录」一行，是这个身份这一角色的数据目录；把其中 <code>ledger</code> 文件夹的路径告诉 AI 代理。要它做设置、身份与钥、网络与链这些本机的事，再告诉它机器目录，即同一页里金库所在的那个文件夹。</li>
 </ol>
 <p>把下面这段交给 AI 代理，换上这个路径：</p>
-<div class="cmd block"><code>你可以用 ZIKARON 的命令行 zikaron 操作我的 Zikaron。
+<div class="cmd block"><code>你可以用 Zikaron 的命令行 zikaron 操作我的 Zikaron。
 先运行 zikaron contract，它列出全部子命令、各自的参数和退出码。
 写账本的命令都带 --ledger &quot;&lt;账本文件夹&gt;&quot;，不带 --home、--key 或 --key-file。
 每条命令都在环境变量 ZIKARON_CLI_PASS 里带上我给你的程序钥：&lt;程序钥&gt;
 上链：zikaron anchor --ledger &quot;&lt;账本文件夹&gt;&quot;，发这本账的待上链队列。
+设置、身份与钥、网络与链等本机的事，带 --data &quot;&lt;机器目录&gt;&quot;。
 每条命令在标准输出给一个 JSON 值，结论看退出码：
   0 完成；1 被拒或未通过，例如凭据过期 E_CREDENTIAL_EXPIRED、没带程序钥 E_CREDENTIAL_PASS_MISSING、程序钥开不了 E_CREDENTIAL_PASS_UNKNOWN、桌面正在写 E_HOME_HELD(稍后再试)；2 命令写错；3 部分结果，或已加入队列等我在桌面上发；4 没有答案，例如连不上节点、交易还没入块。
-凭据过期或程序钥开不了时告诉我。</code><button class="cp" type="button" data-copy="你可以用 ZIKARON 的命令行 zikaron 操作我的 Zikaron。
+凭据过期或程序钥开不了时告诉我。</code><button class="cp" type="button" data-copy="你可以用 Zikaron 的命令行 zikaron 操作我的 Zikaron。
 先运行 zikaron contract，它列出全部子命令、各自的参数和退出码。
 写账本的命令都带 --ledger &quot;&lt;账本文件夹&gt;&quot;，不带 --home、--key 或 --key-file。
 每条命令都在环境变量 ZIKARON_CLI_PASS 里带上我给你的程序钥：&lt;程序钥&gt;
 上链：zikaron anchor --ledger &quot;&lt;账本文件夹&gt;&quot;，发这本账的待上链队列。
+设置、身份与钥、网络与链等本机的事，带 --data &quot;&lt;机器目录&gt;&quot;。
 每条命令在标准输出给一个 JSON 值，结论看退出码：
   0 完成；1 被拒或未通过，例如凭据过期 E_CREDENTIAL_EXPIRED、没带程序钥 E_CREDENTIAL_PASS_MISSING、程序钥开不了 E_CREDENTIAL_PASS_UNKNOWN、桌面正在写 E_HOME_HELD(稍后再试)；2 命令写错；3 部分结果，或已加入队列等我在桌面上发；4 没有答案，例如连不上节点、交易还没入块。
 凭据过期或程序钥开不了时告诉我。" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
@@ -94,20 +96,20 @@
 <li>建好账本目录（<code>zikaron init</code>），把三样东西告诉 AI 代理：账本目录、私钥文件的路径、节点地址。</li>
 </ol>
 <p>把下面这段交给 AI 代理，换上这几样：</p>
-<div class="cmd block"><code>你可以用 ZIKARON 的命令行 zikaron 操作一本专用的 Zikaron 账本。
+<div class="cmd block"><code>你可以用 Zikaron 的命令行 zikaron 操作一本专用的 Zikaron 账本。
 先运行 zikaron contract，它列出全部子命令、各自的参数和退出码。
 写账本的命令都带 --ledger &quot;&lt;账本目录&gt;&quot; --key-file &quot;&lt;私钥文件&gt;&quot;。
 授权、撤销与上链都要读链，带 --endpoint 1=&lt;节点地址&gt;。
 上链：zikaron anchor --ledger &quot;&lt;账本目录&gt;&quot; --key-file &quot;&lt;私钥文件&gt;&quot; --endpoint 1=&lt;节点地址&gt;，发这本账里还没上链的条目；攒几条一起发，一笔交易锚多条。
 每条命令在标准输出给一个 JSON 值，结论看退出码：0 完成；1 被拒或未通过；2 命令写错；3 部分结果；4 没有答案，例如连不上节点。
-上链被拒时，把原因告诉我；余额不够就请我充值。</code><button class="cp" type="button" data-copy="你可以用 ZIKARON 的命令行 zikaron 操作一本专用的 Zikaron 账本。
+上链被拒时，把原因告诉我；余额不够就请我充值。</code><button class="cp" type="button" data-copy="你可以用 Zikaron 的命令行 zikaron 操作一本专用的 Zikaron 账本。
 先运行 zikaron contract，它列出全部子命令、各自的参数和退出码。
 写账本的命令都带 --ledger &quot;&lt;账本目录&gt;&quot; --key-file &quot;&lt;私钥文件&gt;&quot;。
 授权、撤销与上链都要读链，带 --endpoint 1=&lt;节点地址&gt;。
 上链：zikaron anchor --ledger &quot;&lt;账本目录&gt;&quot; --key-file &quot;&lt;私钥文件&gt;&quot; --endpoint 1=&lt;节点地址&gt;，发这本账里还没上链的条目；攒几条一起发，一笔交易锚多条。
 每条命令在标准输出给一个 JSON 值，结论看退出码：0 完成；1 被拒或未通过；2 命令写错；3 部分结果；4 没有答案，例如连不上节点。
 上链被拒时，把原因告诉我；余额不够就请我充值。" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
-<p>这一路也可以经 MCP：AI 应用起 <code>zikaron mcp --key-file "&lt;私钥文件&gt;" --endpoint 1=&lt;节点地址&gt;</code>，存证、授权、撤销、注记、删除存证、写面与上链这几个工具的 <code>home</code> 给账本目录，就走这把钥；导出、核验与清理记录包、导出授权包照旧走凭据或桌面。</p>
+<p>这一路也可以经 MCP：AI 应用起 <code>zikaron mcp --key-file "&lt;私钥文件&gt;" --endpoint 1=&lt;节点地址&gt;</code>，存证、授权、撤销、注记、删除存证与上链这几个工具的 <code>home</code> 给账本目录，就走这把钥；其余工具照没有钥路时那样，走凭据或桌面。</p>
 <p>这把钥由 AI 代理使用，风险限于这本专用的账和地址里的 ETH。这本账日后可以用「导入密钥」和「收编已有账本目录」接进桌面；要让它在远程主机与你的电脑之间来回写，见<a href="cli.html#handover">交接账本</a>。私钥文件的保管办法见<a href="cli.html#plain">明文的文件</a>。0.1.x 时建的专用账本，写新条目之前先用 <code>migrate</code> 接到新法，见<a href="cli.html#standalone">纯命令行</a>。</p>
 <h2 id="tasks">适合交给 AI 代理的事</h2>
 <dl>
@@ -127,7 +129,7 @@
 <ul>
 <li>能以这个用户身份登录主机的人或程序，都能让桌面替你操作，或用上凭据，或读到那把专用私钥。SSH 只许密钥登录，主机开启全盘加密。</li>
 <li>经桌面 App 操作时，关掉了自动锁定，就记得在 AI 代理做完、或你离开时按「锁定」。想让每一笔上链都经你确认，用「仅加入队列」。</li>
-<li>带着程序钥的程序，能打开这台电脑上每个身份的数据目录，写条目、发上链交易、交接账本都能做。有效期按需要设，用完就删钥、关开关；改口令不收回凭据，收回要删掉那一把程序钥或关掉开关。用过钥的程序有能力留下它开出的主钥，事后发现它不可信，还要换主钥。整机备份里不带凭据。</li>
+<li>带着程序钥的程序，能打开这台电脑上每个身份的数据目录，写条目、发上链交易、交接账本都能做，还能改设置、切换身份、导出钥、删身份、打整机备份，经凭据做这些时不问口令。有效期按需要设，用完就删钥、关开关；改口令不收回凭据，收回要删掉那一把程序钥或关掉开关。用过钥的程序有能力留下它开出的主钥，事后发现它不可信，还要换主钥。整机备份里不带凭据。</li>
 <li>重要的身份经桌面托管。纯命令行给 AI 代理的那把钥单独用，地址里只放少量 ETH。</li>
 <li>同一本账任何时候只在一处写：交给远程主机写时，你自己的电脑上只用来看；要换一处写，用<a href="cli.html#handover">交接账本</a>。</li>
 <li>整机备份和私钥文件的副本，放在主机以外的地方。</li>

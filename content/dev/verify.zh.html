@@ -19,12 +19,12 @@ title: 校验
 <p>三个平台各自的第三方许可 <code>THIRD-PARTY-LICENSES-macos.txt</code>、<code>THIRD-PARTY-LICENSES-linux.txt</code>、<code>THIRD-PARTY-LICENSES-windows.txt</code> 单独发布，与各自包里的那一份逐字节相同，不在发布清单之列。<a href="../../use.html#check">下载页</a>的拖放框做的是同一件核对：在浏览器里算 SHA-256，与清单比对。</p>
 <h2 id="sign">签名</h2>
 <p>macOS 的应用和 dmg 都由 Kaptonia 的自签证书签名；pkg 以 SHA-256 核对。装好之后查看应用的签名，输出里的 <code>Authority</code> 应为 Kaptonia，<code>Identifier</code> 应为 <code>com.kaptonia.zikaron.app</code>：</p>
-{{cmd:codesign -dvv /Applications/ZIKARON.app}}
+{{cmd:codesign -dvv /Applications/Zikaron.app}}
 <p>再看签名要求，<code>certificate leaf</code> 后面那一串是证书的 SHA-1：</p>
-{{cmd:codesign -d -r- /Applications/ZIKARON.app}}
+{{cmd:codesign -d -r- /Applications/Zikaron.app}}
 <p>要算证书的 SHA-256，先把证书取出来：</p>
 {{code:
-codesign -d --extract-certificates /Applications/ZIKARON.app
+codesign -d --extract-certificates /Applications/Zikaron.app
 shasum -a 256 codesign0
 }}
 <div class="kv"><div><span class="k">签名者</span><span>CN=Kaptonia(自签)</span></div><div><span class="k">证书 SHA-256</span><span class="hash">a6ddc371e855197c5021ef44ab0802749cda318bc12d0138ccac9f46a4d46905</span></div><div><span class="k">证书 SHA-1</span><span class="hash">570690b34fc35243ae8b45be0aeb800e1074225e</span></div><div><span class="k">有效期</span><span>2026-09-26 至 2036-09-23</span></div></div>
@@ -51,9 +51,9 @@ cd zikaron-{{VER}}/base/zikaron-conformance
 <div class="kv"><div><span class="k">zikaron/2 · §12.5</span><span class="hash">{{CORE2}}</span></div><div><span class="k">zikaron.kit/2 · §10.5</span><span class="hash">{{KIT2}}</span></div><div><span class="k">zikaron.face/1 · §10.5</span><span class="hash">{{FACE1}}</span></div><div><span class="k">zikaron/1(内嵌)</span><span class="hash">{{CORE}}</span></div></div>
 <p>每个脚本读几个 Python 源文件，加上一行它所依的上游核的摘要，算出一个摘要；其中任一字节改动，摘要随之改变。前三个脚本还要核对旁边的法文写着那个上游摘要，所以要在解开的整份源码里运行。详见<a href="zikaron-law.html">法文与一致性套件</a>。</p>
 <h2 id="contract">登记合约</h2>
-<p>登记合约只做一件事：收到指纹，发出一条事件。应用内置四处部署，以太坊主网、Arbitrum One、OP Mainnet 三处是同一份构建、同一个地址。读取链上代码并算 keccak256，结果应等于下表的代码哈希：</p>
+<p>登记合约只做一件事：收到指纹，发出一条事件。应用内置四处部署，以太坊主网、OP Mainnet、Arbitrum One 三处是同一份构建、同一个地址。读取链上代码并算 keccak256，结果应等于下表的代码哈希：</p>
 {{cmd:cast keccak $(cast code <合约地址> --rpc-url <节点>)}}
 <div class="kv"><div><span class="k">代码哈希</span><span class="hash">{{CODEHASH}}</span></div><div><span class="k">以太坊主网</span><span class="hash">{{MAINNET}}</span></div><div><span class="k">Arbitrum One</span><span class="hash">{{MAINNET}}</span></div><div><span class="k">OP Mainnet</span><span class="hash">{{MAINNET}}</span></div><div><span class="k">Sepolia</span><span class="hash">{{SEPOLIA}}</span></div></div>
-<p>0.2.0 另内置两份合约：撤销合约收撤销授权的告示，换钥簿按根记着各身份此刻的在任钥。应用按代码哈希钉住它们，照上面的命令核对：</p>
+<p>自 0.2.0 起另内置两份合约：撤销合约收撤销授权的告示，换钥簿按根记着各身份此刻的在任钥。应用按代码哈希钉住它们，照上面的命令核对：</p>
 <div class="kv"><div><span class="k">撤销合约代码哈希</span><span class="hash">{{REVOKE_HASH}}</span></div><div><span class="k">撤销合约 · 主网、Arbitrum One、OP Mainnet</span><span class="hash">{{REVOKE}}</span></div><div><span class="k">撤销合约 · Sepolia</span><span class="hash">{{REVOKE_SEP}}</span></div><div><span class="k">换钥簿代码哈希</span><span class="hash">{{BOOK_HASH}}</span></div><div><span class="k">换钥簿 · 四条链</span><span class="hash">{{BOOK}}</span></div></div>
 <p>从源码重算登记合约与撤销合约的哈希，见<a href="contract.html#codehash">登记合约与上链</a>；换钥簿的源码不在这个仓库里，应用只钉它的代码哈希。</p>

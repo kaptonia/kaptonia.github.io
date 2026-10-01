@@ -189,7 +189,7 @@ def write_guides(p, ver, tag, url, base, deb, d, docs, head, meta):
         if lg == "zh":
             text = f"""# {P} {ver} · 给 AI 的文档与安装包
 
-这里收着 {P} {ver} 的说明文档与 Linux 安装包，取自 GitHub 上的发布 {tag}（{url}），每个文件都对过那一版的 SHA256SUMS.txt。访问不了 GitHub 时，从这里取就够了。新版本发布后一小时内，这里换成新版。
+这里收着 {P} {ver} 的说明文档与 Linux 安装包，取自 GitHub 上的发布 {tag}（{url}），每个文件都对过那一版的 SHA256SUMS.txt。访问不了 GitHub 时，从这里取就够了。新版本发布后，这里随之换成新版。
 
 - 这一处：{base}
 - 版本与每个文件的 SHA-256：[latest.json](latest.json)
@@ -224,7 +224,7 @@ def write_guides(p, ver, tag, url, base, deb, d, docs, head, meta):
         else:
             text = f"""# {P} {ver} · Docs and packages for AI agents
 
-This folder holds the documents and the Linux package of {P} {ver}, taken from the GitHub release {tag} ({url}); every file was checked against that release's SHA256SUMS.txt. When GitHub is out of reach, everything you need is here. Within an hour of a new release, this folder moves to it.
+This folder holds the documents and the Linux package of {P} {ver}, taken from the GitHub release {tag} ({url}); every file was checked against that release's SHA256SUMS.txt. When GitHub is out of reach, everything you need is here. When a new version is released, this folder moves to it.
 
 - This folder: {base}
 - The version and every file's SHA-256: [latest.json](latest.json)

@@ -19,12 +19,12 @@ title: Checksums
 <p>The third-party licenses of the three platforms, <code>THIRD-PARTY-LICENSES-macos.txt</code>, <code>THIRD-PARTY-LICENSES-linux.txt</code> and <code>THIRD-PARTY-LICENSES-windows.txt</code>, are published separately, byte for byte the same as the copy in each package, and stay outside the release list. The drop zone on the <a href="../../use.html#check">download page</a> does the same check: it computes the SHA-256 in the browser and compares it with the list.</p>
 <h2 id="sign">Signature</h2>
 <p>On macOS the app and the dmg are signed with Kaptonia’s self-signed certificate; the pkg is checked by its SHA-256. Once installed, look at the app’s signature: <code>Authority</code> in the output should be Kaptonia, and <code>Identifier</code> should be <code>com.kaptonia.zikaron.app</code>:</p>
-{{cmd:codesign -dvv /Applications/ZIKARON.app}}
+{{cmd:codesign -dvv /Applications/Zikaron.app}}
 <p>Then look at the signing requirement; the string after <code>certificate leaf</code> is the certificate’s SHA-1:</p>
-{{cmd:codesign -d -r- /Applications/ZIKARON.app}}
+{{cmd:codesign -d -r- /Applications/Zikaron.app}}
 <p>To compute the certificate’s SHA-256, extract the certificate first:</p>
 {{code:
-codesign -d --extract-certificates /Applications/ZIKARON.app
+codesign -d --extract-certificates /Applications/Zikaron.app
 shasum -a 256 codesign0
 }}
 <div class="kv"><div><span class="k">Signer</span><span>CN=Kaptonia (self-signed)</span></div><div><span class="k">Certificate SHA-256</span><span class="hash">a6ddc371e855197c5021ef44ab0802749cda318bc12d0138ccac9f46a4d46905</span></div><div><span class="k">Certificate SHA-1</span><span class="hash">570690b34fc35243ae8b45be0aeb800e1074225e</span></div><div><span class="k">Valid</span><span>2026-09-26 to 2036-09-23</span></div></div>
@@ -54,6 +54,6 @@ cd zikaron-{{VER}}/base/zikaron-conformance
 <p>The registry contract does one thing: it receives a fingerprint and emits an event. The app comes with four deployments, of which Ethereum mainnet, Arbitrum One and OP Mainnet are the same build at the same address. Read the code on chain and compute its keccak256, and the result should equal the code hash below:</p>
 {{cmd:cast keccak $(cast code <contract address> --rpc-url <node>)}}
 <div class="kv"><div><span class="k">Code hash</span><span class="hash">{{CODEHASH}}</span></div><div><span class="k">Ethereum mainnet</span><span class="hash">{{MAINNET}}</span></div><div><span class="k">Arbitrum One</span><span class="hash">{{MAINNET}}</span></div><div><span class="k">OP Mainnet</span><span class="hash">{{MAINNET}}</span></div><div><span class="k">Sepolia</span><span class="hash">{{SEPOLIA}}</span></div></div>
-<p>0.2.0 builds in two more contracts: the revocation contract takes the notices that revoke grants, and the succession book records, under each root, an identity’s key in office right now. The app pins them by code hash; check them with the command above:</p>
+<p>Since 0.2.0 the app builds in two more contracts: the revocation contract takes the notices that revoke grants, and the succession book records, under each root, an identity’s key in office right now. The app pins them by code hash; check them with the command above:</p>
 <div class="kv"><div><span class="k">Revocation contract code hash</span><span class="hash">{{REVOKE_HASH}}</span></div><div><span class="k">Revocation contract · mainnet, Arbitrum One, OP Mainnet</span><span class="hash">{{REVOKE}}</span></div><div><span class="k">Revocation contract · Sepolia</span><span class="hash">{{REVOKE_SEP}}</span></div><div><span class="k">Succession book code hash</span><span class="hash">{{BOOK_HASH}}</span></div><div><span class="k">Succession book · all four chains</span><span class="hash">{{BOOK}}</span></div></div>
 <p>How to recompute the registry and revocation contracts’ hashes from source is under <a href="contract.html#codehash">The registry contract and anchoring</a>; the succession book’s source is outside this repository, and the app pins its code hash alone.</p>
