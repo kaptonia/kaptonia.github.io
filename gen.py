@@ -408,12 +408,12 @@ EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "74.0 MB", "af9801a8c942c7cf3ff1a37
           (f"eravon-{EVER}-linux-aarch64-musl.tar.gz", "23.1 MB", "0f19d0877379c0b9e9bc1337d9c5c78aa427c241bf9cf1864c142c4336d5d9b6", "srv:aarch64", E_ANCHOR_TX),
           (EAPK, "88.0 MB", "f1be66b7c388a31cd76a6020f0603addddff13671931b5f6ac290653a5a637fd", "apk", E_ANCHOR_TX),
           (f"eravon-{EVER}-src.tar.gz", "20.6 MB", "117675ad64dfd49573eb758667eda45069151b501eea019791e7c1a2caf51a9d", "src", E_ANCHOR_TX)]
-EMINOR = {"ver": "0.1.5.1",
-          "files": [("ERAVON-0.1.5.1-macos-arm64.dmg", "76.6 MB", "dmg"), ("ERAVON-0.1.5.1-macos-arm64.pkg", "105.3 MB", "pkg"),
-                    ("ERAVON-0.1.5.1-windows-x86_64.msi", "74.6 MB", "msi"), ("ERAVON-0.1.5.1-windows-x86_64.zip", "83.4 MB", "zip"),
-                    ("eravon-app_0.1.5.1_amd64.deb", "76.1 MB", "deb"), ("ERAVON-0.1.5.1-x86_64.AppImage", "72.3 MB", "appimage"),
-                    ("eravon-0.1.5.1-linux-x86_64-musl.tar.gz", "25.5 MB", "srv"), ("eravon-0.1.5.1-linux-aarch64-musl.tar.gz", "24.3 MB", "srv:aarch64"),
-                    ("ERAVON-0.1.5.1-android-arm64.apk", "90.6 MB", "apk")]}
+EMINOR = {"ver": "0.1.5.2",
+          "files": [("ERAVON-0.1.5.2-macos-arm64.dmg", "78.0 MB", "dmg"), ("ERAVON-0.1.5.2-macos-arm64.pkg", "107.2 MB", "pkg"),
+                    ("ERAVON-0.1.5.2-windows-x86_64.msi", "76.0 MB", "msi"), ("ERAVON-0.1.5.2-windows-x86_64.zip", "84.9 MB", "zip"),
+                    ("eravon-app_0.1.5.2_amd64.deb", "77.4 MB", "deb"), ("ERAVON-0.1.5.2-x86_64.AppImage", "73.5 MB", "appimage"),
+                    ("eravon-0.1.5.2-linux-x86_64-musl.tar.gz", "26.4 MB", "srv"), ("eravon-0.1.5.2-linux-aarch64-musl.tar.gz", "25.1 MB", "srv:aarch64"),
+                    ("ERAVON-0.1.5.2-android-arm64.apk", "92.7 MB", "apk")]}
 E_APK_CERT = "e4b071b90a428fd9fefead645897279fb16ac514eafdb8921bf7763252065f5d"   # 安卓 APK 签名证书的 SHA-256(apksigner verify --print-certs 所印)
 # GALEED 的发布物,照 v0.1.4 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
 # 七个包、zip 里的两个程序、发布清单与公开仓的提交,十一条记录同在一笔交易里上链(主网第 26622950 块)
