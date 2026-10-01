@@ -5,7 +5,7 @@ title: 法文与一致性套件
 <h2 id="three">三部法</h2>
 <dl>
 <div><dt>eravon.terms/1</dt><dd>条款的法：条款文档(两道围栏之间一个机读块，给人读的文字写在块内以 <code>_md</code> 结尾的成员里)、判官与行会的 480 字节报价、卖家的要约与买家的订单两种签名结构、订单合约地址的推导、六种动作消息、两种签名形式(65 字节签名，或留空、由当事人亲自调用合约表示同意)，以及离线算费。文本见 <code>base/docs/eravon-terms-v1.md</code>。</dd></div>
-<div><dt>eravon.link/1</dt><dd>随身文书的法：发上公告板的商品清单、付款链接、买家交给卖家的回执、买家自己留存的案件包、争议中发上公告板的和解要约，三种绑定，以及怎样从链上记录读出卖家的身份与历史。文本见 <code>base/docs/eravon-link-v1.md</code>。</dd></div>
+<div><dt>eravon.link/1</dt><dd>随身文书的法：发上公告板的商品清单、付款链接、买家交给卖家的回执、买家自己留存的案件包、案件进行中发上公告板的和解要约，三种绑定，以及怎样从链上记录读出卖家的身份与历史。文本见 <code>base/docs/eravon-link-v1.md</code>。</dd></div>
 <div><dt>eravon.dossier/1</dt><dd>卷宗的法：一笔订单导出成一个目录，对方、顾问或税务机关不靠导出者也能对着链逐项复算。文本见 <code>base/docs/eravon-dossier-v1.md</code>。</dd></div>
 </dl>
 <p>条文分四类：离线可判的文书判断、对着链上记录的记录判断、对着链的链面程序，以及只约束写东西的工具、不进判定的生产者义务。三部法都只能另立 <code>/2</code> 来改；在 <code>/1</code> 下收下的文书永远收下。</p>
@@ -14,7 +14,7 @@ title: 法文与一致性套件
 <p>每部法各有一份纯 Python、仅依赖标准库的参照实现：条款法的核是 <code>terms-py/</code> 下的四个文件，链接法的核是 <code>link-py/</code> 下的两个文件，卷宗法的核是 <code>dossier-py/</code> 下的三个文件。把这些文件各自的 SHA-256 连同文件名排成若干行，取一次 SHA-256，即法文中写明的发布摘要；链接法另添一行条款法的核摘要，卷宗法另添一行链接法的核摘要，三个核一层套一层。</p>
 <div class="kv"><div><span class="k">eravon.terms/1 · §10.5</span><span class="hash">{{E_TERMS}}</span></div><div><span class="k">eravon.link/1 · §11.5</span><span class="hash">{{E_LINK}}</span></div><div><span class="k">eravon.dossier/1 · §7.5</span><span class="hash">{{E_DOSSIER}}</span></div></div>
 <p>摘要写入法文之后，核即为判据，法文是对它的阐述；理解有分歧时，以核在该输入上的输出为准。三个核各自带着所需的 galeed/1 规范形式、哈希与签名，没有一个嵌入 {{G}} 的核。</p>
-<p>自己复算一遍，在仓库的克隆或 0.1.6 的源码包里运行：</p>
+<p>自己复算一遍，在仓库的克隆或 0.1.7 的源码包里运行：</p>
 {{code:
 cd base/eravon-conformance
 sh criterion-digest-terms.sh
