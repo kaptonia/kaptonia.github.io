@@ -69,7 +69,15 @@ FILES = [(f"ZIKARON-{VER}-macos-arm64.dmg", "24.1 MB", "47069bbed75b1c97a03dfc2f
          (f"zikaron-{VER}-linux-aarch64-musl.tar.gz", "8.1 MB", "86fe36fe049751e3dfe5ee05f73785dd08d0d6b9e9a0999da29818b64a423391", "srv:aarch64", ANCHOR_TX),
          (f"zikaron-{VER}-src.tar.gz", "16.8 MB", "514fd199ae379ce4016cc7bd0977bd5f439a36ddd032d175450e2c1ab01241c3", "src", ANCHOR_TX)]
 # 最新预览版:只在首屏下面放一条,正式版各处不动。每出一个预览版换版本号与各包;下一个正式版发布时整个改回 None
-MINOR = None
+MINOR = {"ver": "0.2.6.1",
+         "files": [("ZIKARON-0.2.6.1-macos-arm64.dmg", "24.2 MB", "dmg"),
+                   ("ZIKARON-0.2.6.1-macos-arm64.pkg", "30.3 MB", "pkg"),
+                   ("ZIKARON-0.2.6.1-windows-x86_64.msi", "34.7 MB", "msi"),
+                   ("ZIKARON-0.2.6.1-windows-x86_64.zip", "38.3 MB", "zip"),
+                   ("zikaron-desk_0.2.6.1_amd64.deb", "30.9 MB", "deb"),
+                   ("ZIKARON-0.2.6.1-x86_64.AppImage", "29.7 MB", "appimage"),
+                   ("zikaron-0.2.6.1-linux-x86_64-musl.tar.gz", "8.8 MB", "srv"),
+                   ("zikaron-0.2.6.1-linux-aarch64-musl.tar.gz", "8.1 MB", "srv:aarch64")]}
 # 登记合约的已知部署(应用内置,README 与手册附录 A):除 Sepolia 外的六条链同一个地址
 MAINNET = ("0x36Ea8A857a5FE813429d4D9947000C644A88809A", "26087229")
 SEPOLIA = ("0xC29410B882c4C3b77e33659d2f06ac563e7B08a3", "11715660")
@@ -523,7 +531,8 @@ def download(prod):
             if not m: return ""
             at = f'{D["repo"]}/releases/download/v{m["ver"]}/'
             name = {"dmg": ".dmg", "pkg": ".pkg", "msi": ".msi", "zip": ".zip", "deb": ".deb", "appimage": "AppImage", "srv": t("服务器包 x86_64", "Server x86_64"), "srv:aarch64": t("服务器包 aarch64", "Server aarch64"), "apk": "APK"}
-            links = "".join(panel(p, '<div class="mv-f">' + "".join(f'<a href="{at}{f}" title="{f}">{name[k]}<i>{size}</i></a>' for f, size, k in m["files"] if plat(k) == p) + '</div>') for p in plats)
+            has = {plat(k) for _, _, k in m["files"]}   # 这一版没有某个系统的包时,那一格留空,整条在那一栏不显示(style.css)
+            links = "".join(panel(p, "" if p not in has else '<div class="mv-f">' + "".join(f'<a href="{at}{f}" title="{f}">{name[k]}<i>{size}</i></a>' for f, size, k in m["files"] if plat(k) == p) + '</div>') for p in plats)
             return (f'<div class="mlow" data-m="desktop"><div class="minor rise" style="--k:4"><div><p class="mv-h"><b>{t("最新预览版", "Latest preview")} {m["ver"]}</b><a href="{D["repo"]}/releases/tag/v{m["ver"]}">{t("发布说明", "Release notes")}</a></p></div>'
                     f'<div>{links}<p>{t("未锚定，下载后只核对校验和：", "Not anchored on chain; after downloading, check the checksum only: ")}<a href="{at}SHA256SUMS.txt">SHA256SUMS.txt</a></p></div></div></div>')
         bar = (f'<div class="plats" style="--i:0;--n:{len(plats)}" role="tablist" aria-label="' + t("系统", "System") + '">'
