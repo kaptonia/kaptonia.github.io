@@ -424,11 +424,11 @@ GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "34.7 MB", "e32e16ad29b5674e7552fdb
           (f"galeed-{GVER}-linux-x86_64-musl.tar.gz", "12.9 MB", "9c18a6cb600fde1a6f457b650023ab617bf8c55a0d8f4a186c6a621b15b356b9", "srv", G_ANCHOR_TX),
           (f"galeed-{GVER}-linux-aarch64-musl.tar.gz", "11.9 MB", "b7c63bbfee38cb785f32441d3e38805cd02e67110c3c80f2e8f296f1d33f1fb3", "srv:aarch64", G_ANCHOR_TX),
           (f"galeed-{GVER}-src.tar.gz", "18.0 MB", "7dfe127980c0dd8eb2b0bdb1105cd9e1d4020e71d5aa293a712b3f7ab21236fd", "src", G_ANCHOR_TX)]
-GMINOR = {"ver": "0.1.5.2",
-          "files": [("GALEED-0.1.5.2-macos-arm64.dmg", "35.3 MB", "dmg"), ("GALEED-0.1.5.2-macos-arm64.pkg", "44.6 MB", "pkg"),
-                    ("GALEED-0.1.5.2-windows-x86_64.msi", "44.3 MB", "msi"), ("GALEED-0.1.5.2-windows-x86_64.zip", "50.1 MB", "zip"),
-                    ("galeed-desk_0.1.5.2_amd64.deb", "42.2 MB", "deb"), ("GALEED-0.1.5.2-x86_64.AppImage", "40.2 MB", "appimage"),
-                    ("galeed-0.1.5.2-linux-x86_64-musl.tar.gz", "13.3 MB", "srv"), ("galeed-0.1.5.2-linux-aarch64-musl.tar.gz", "12.2 MB", "srv:aarch64")]}
+GMINOR = {"ver": "0.1.5.3",
+          "files": [("GALEED-0.1.5.3-macos-arm64.dmg", "35.6 MB", "dmg"), ("GALEED-0.1.5.3-macos-arm64.pkg", "45.0 MB", "pkg"),
+                    ("GALEED-0.1.5.3-windows-x86_64.msi", "44.5 MB", "msi"), ("GALEED-0.1.5.3-windows-x86_64.zip", "50.3 MB", "zip"),
+                    ("galeed-desk_0.1.5.3_amd64.deb", "42.5 MB", "deb"), ("GALEED-0.1.5.3-x86_64.AppImage", "40.4 MB", "appimage"),
+                    ("galeed-0.1.5.3-linux-x86_64-musl.tar.gz", "13.5 MB", "srv"), ("galeed-0.1.5.3-linux-aarch64-musl.tar.gz", "12.3 MB", "srv:aarch64")]}
 def download(prod):
     rel = f"use/{prod}.html"
     def rd(n): return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", f"{n}.{L}.txt"), encoding="utf-8").read().strip("\n")
