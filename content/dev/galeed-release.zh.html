@@ -3,7 +3,7 @@ title: 发布
 -->
 <p class="lede">一个版本就是一次提交：从这次提交构建各平台的包，算出发布清单，公开源码。工作区只有一个版本号，各个包都继承它。</p>
 <h2 id="version">版本号</h2>
-<p>版本号写在工作区的 <code>Cargo.toml</code> 里，当前为 0.1.5；程序的「关于」、macOS 的包信息与 MCP 的服务信息都取自它。预览版另有第四位，写在 <code>crates/galeed-os/small-version</code> 里：正式版为 0，预览版从 1 起，如 <code>0.1.4.3</code>；<code>galeed-pack version</code> 印出合起来的版本号，各打包脚本都用它。包内的日期取被构建那次提交的时刻。</p>
+<p>版本号写在工作区的 <code>Cargo.toml</code> 里，当前为 0.1.6；程序的「关于」、macOS 的包信息与 MCP 的服务信息都取自它。预览版另有第四位，写在 <code>crates/galeed-os/small-version</code> 里：正式版为 0，预览版从 1 起，如 <code>0.1.4.3</code>；<code>galeed-pack version</code> 印出合起来的版本号，各打包脚本都用它。包内的日期取被构建那次提交的时刻。</p>
 <h2 id="steps">步骤</h2>
 <ol>
 <li>在干净的提交上跑全部测试：<code>cargo test --workspace --locked --no-fail-fast --release</code>。</li>

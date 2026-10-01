@@ -22,7 +22,7 @@ cargo build --release --locked -p app
 {{code:
 cargo test --workspace --locked --no-fail-fast --release
 }}
-<p>测试用 release 剖面，与出货的程序一样开着整数溢出检查。在仓库里经 <code>cargo</code> 起的进程带着 <code>GALEED_LOOPBACK_ONLY=1</code>，只连本机地址。持续集成在推送到 <code>main</code> 或 <code>stable</code> 时与每个合并请求上跑，macOS 与 Ubuntu 上必过，Windows 上照跑；Ubuntu 一格另单独构建无界面的命令行，另有一格在 x86_64 上试编 Nix，不作要求；也可手动触发，在选定的平台上只重跑给定的测试(参数照 <code>cargo test</code>，如 <code>-p galeed-net --test dial_again</code>)。</p>
+<p>测试用 release 剖面，与出货的程序一样开着整数溢出检查。在仓库里经 <code>cargo</code> 起的进程带着 <code>GALEED_LOOPBACK_ONLY=1</code> 与 <code>ZIKARON_LOOPBACK_ONLY=1</code>，只连本机地址；传输读的是后一个，单给前一个，进程在联网之前就停下。持续集成在推送到 <code>main</code> 或 <code>stable</code> 时与每个合并请求上跑，macOS 与 Ubuntu 上必过，Windows 上照跑；Ubuntu 一格另单独构建无界面的命令行，另有一格在 x86_64 上试编 Nix，不作要求；也可手动触发，在选定的平台上只重跑给定的测试(参数照 <code>cargo test</code>，如 <code>-p galeed-net --test here</code>)。</p>
 <h2 id="safe">用独立数据试用</h2>
 <p>环境变量 <code>GALEED_DATA</code> 设成一个文件夹的完整路径，指针文件与默认机器目录都落在那个文件夹里，密钥库、身份登记与各席的数据目录随之在其中，平台的默认位置不读不写，文件夹不在即建。源码版与装好的正式版各设一个值，数据即各归各：</p>
 {{code:
