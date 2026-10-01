@@ -425,6 +425,11 @@ GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "30.5 MB", "accf02f5426776808a944fe
           (f"galeed-desk_{GVER}_amd64.deb", "37.3 MB", "1044f2c924ea60e648365c7d1dcd472a4ef95f3aa55464134cd3f478b8250d66", "deb", G_ANCHOR_TX),
           (f"GALEED-{GVER}-x86_64.AppImage", "35.7 MB", "b4419311cf7bba2b741ff810b010699b9fc872d0c7818bb5f539829b82c03404", "appimage", G_ANCHOR_TX),
           (f"galeed-{GVER}-src.tar.gz", "16.0 MB", "2abb340bffe6ab91387e5ed6d7a6d51cca62477304e94080bfc260a5dd058272", "src", G_ANCHOR_TX)]
+GMINOR = {"ver": "0.1.4.1",
+          "files": [("GALEED-0.1.4.1-macos-arm64.dmg", "32.8 MB", "dmg"), ("GALEED-0.1.4.1-macos-arm64.pkg", "41.3 MB", "pkg"),
+                    ("GALEED-0.1.4.1-windows-x86_64.msi", "42.1 MB", "msi"), ("GALEED-0.1.4.1-windows-x86_64.zip", "47.3 MB", "zip"),
+                    ("galeed-desk_0.1.4.1_amd64.deb", "39.5 MB", "deb"), ("GALEED-0.1.4.1-x86_64.AppImage", "37.7 MB", "appimage"),
+                    ("galeed-0.1.4.1-linux-x86_64-musl.tar.gz", "12.2 MB", "srv"), ("galeed-0.1.4.1-linux-aarch64-musl.tar.gz", "11.2 MB", "srv:aarch64")]}
 def download(prod):
     rel = f"use/{prod}.html"
     def rd(n): return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", f"{n}.{L}.txt"), encoding="utf-8").read().strip("\n")
@@ -955,7 +960,7 @@ def download(prod):
                     t("想让私钥留在自己电脑上，装上", "To keep the private key on your own computer, install the ") + '<button type="button" class="tomode" data-mode="desktop">' + t("桌面客户端", "desktop app") + "</button>" + t("，再让 AI Agent 经桌面或凭据替你做。提示词第 6 条写了它怎样带你换过去：把账本带进桌面，再在桌面上换钥。", " and let the AI Agent work for you through the desktop or with a credential. Step 6 of the prompt has it walk you through the switch: bring the ledger into the desktop, then change keys there."),
                     t("新版本发布时，AI Agent 照提示词第 5 条告诉你，经你同意后升级。", "When a new version comes out, the AI Agent tells you by step 5 of the prompt and upgrades once you agree.")),
           "next": (("docs/wiki/start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (REPO, t("源码", "Source"), "GitHub · kaptonia/zikaron"))}
-    GL = {"p": "galeed", "i": "galeed-", "repo": GREPO, "ver": GVER, "files": GFILES, "dl": GAPP,
+    GL = {"p": "galeed", "i": "galeed-", "repo": GREPO, "ver": GVER, "minor": GMINOR, "files": GFILES, "dl": GAPP,
           "name": '<span class="zk">Galeed</span>', "tag": t("契约与仲裁基础设施", "Contract and arbitration infrastructure"),
           "install": gl_install, "side": gl_side, "prompts": {"cloud": rd("galeed-prompt"), "local": rd("galeed-prompt-local")},
           "needs": {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
