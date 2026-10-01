@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/eravon-start.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -33,11 +33,11 @@
 <h2 id="install">Installing</h2>
 <p>0.1.0 comes in three packages, for macOS on Apple silicon (11 or later), for x86_64 Linux (glibc 2.31 or later) and for x86_64 Windows 10 and 11, from the <a href="../../use.html#eravon">Use</a> page or the <a href="https://github.com/kaptonia/eravon/releases">releases page</a>. Check the SHA-256 after downloading; see <a href="../dev/eravon-verify.html">Checksums</a> in the developer guide.</p>
 <dl>
-<div><dt>macOS</dt><dd>Open the dmg and drag <code>ERAVON.app</code> into Applications; the pkg installs the app into <code>/Applications</code> and the command line into <code>/usr/local/bin/eravon</code>. The app is not notarized by Apple, so before opening it, remove the quarantine flag the download carries, in Terminal: <code>xattr -d com.apple.quarantine ~/Downloads/ERAVON-0.1.0-macos-arm64.dmg</code>; for an app already in Applications, use <code>xattr -dr com.apple.quarantine /Applications/ERAVON.app</code>.</dd></div>
-<div><dt>Linux</dt><dd><code>sudo apt install ./eravon-app_0.1.0_amd64.deb</code>; or make the AppImage executable and run it. The system file picker goes through the desktop portal and needs <code>xdg-desktop-portal</code> with a backend such as <code>xdg-desktop-portal-gtk</code>.</dd></div>
-<div><dt>Windows</dt><dd>Unzip to any folder and double-click <code>eravon-app.exe</code>; the command line is <code>eravon.exe</code> in the same folder. The program is unsigned: at “Windows protected your PC”, press “More info” and then “Run anyway”; with Smart App Control on in Windows 11, turn it off first. Local data lives in <code>%LOCALAPPDATA%\ERAVON\</code>, apart from the unzipped folder.</dd></div>
+<div><dt>macOS</dt><dd>Open the dmg and drag <code class="nw">ERAVON.app</code> into Applications; the pkg installs the app into <code class="nw">/Applications</code> and the command line into <code class="nw">/usr/local/bin/eravon</code>. The app is not notarized by Apple, so before opening it, remove the quarantine flag the download carries, in Terminal: <code>xattr -d com.apple.quarantine ~/Downloads/ERAVON-0.1.0-macos-arm64.dmg</code>; for an app already in Applications, use <code>xattr -dr com.apple.quarantine /Applications/ERAVON.app</code>.</dd></div>
+<div><dt>Linux</dt><dd><code>sudo apt install ./eravon-app_0.1.0_amd64.deb</code>; or make the AppImage executable and run it. The system file picker goes through the desktop portal and needs <code class="nw">xdg-desktop-portal</code> with a backend such as <code class="nw">xdg-desktop-portal-gtk</code>.</dd></div>
+<div><dt>Windows</dt><dd>Unzip to any folder and double-click <code class="nw">eravon-app.exe</code>; the command line is <code class="nw">eravon.exe</code> in the same folder. The program is unsigned: at “Windows protected your PC”, press “More info” and then “Run anyway”; with Smart App Control on in Windows 11, turn it off first. Local data lives in <code class="nw">%LOCALAPPDATA%\ERAVON\</code>, apart from the unzipped folder.</dd></div>
 </dl>
-<p>You can also build from source; see <a href="../dev/eravon-build.html">Building from source</a>. When you click an <code>eravon://</code> link, the system hands it to Eravon; if the app is already open, the link goes to the open window.</p>
+<p>You can also build from source; see <a href="../dev/eravon-build.html">Building from source</a>. When you click an <code class="nw">eravon://</code> link, the system hands it to Eravon; if the app is already open, the link goes to the open window.</p>
 <h2 id="wizard">First run</h2>
 <ol>
 <li><b>Set a passcode</b>: 8 letters or digits, case-sensitive, entered twice. Passcodes that are too simple (eight of the same character, a run, something like a date) are refused on the spot. It opens all the data on this machine.</li>

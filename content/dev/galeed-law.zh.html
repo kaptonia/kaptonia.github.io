@@ -16,7 +16,7 @@ title: 法文与一致性套件
 <p>四部法各有一份纯 Python、仅依赖标准库的参照实现：galeed/1 的核是 <code>impl-py/</code> 下的五个文件，名单法的核是 <code>roster-py/</code> 下的两个文件，文书法的核是 <code>papers-py/</code> 下的三个文件，证据法的核是 <code>evidence-py/</code> 下的两个文件。把这些文件各自的 SHA-256 连同文件名排成若干行，取一次 SHA-256，即法文中写明的发布摘要；另外三部法的摘要另添一行所依的 galeed/1 核的摘要。场所接口的身份是接口文件 <code>venue-replay/src/IGaleedVenue.sol</code> 的 SHA-256。</p>
 <div class="kv"><div><span class="k">galeed/1 · §12.5</span><span class="hash">{{G_CORE}}</span></div><div><span class="k">galeed.roster/1 · §10.5</span><span class="hash">{{G_ROSTER}}</span></div><div><span class="k">galeed.papers/1 · §13.5</span><span class="hash">{{G_PAPERS}}</span></div><div><span class="k">courtevidence/1 · §8.5</span><span class="hash">{{G_EVIDENCE}}</span></div><div><span class="k">galeed.venue/1 · §10</span><span class="hash">{{G_VENUE}}</span></div></div>
 <p>摘要写入法文之后，核即为判据，法文是对它的阐述；理解有分歧时，以核在该输入上的输出为准。场所接口的身份在第一个实际部署绑定它之前仍可由同一行为重新命名，被取代的身份留在评审记录里；首个部署之后就固定下来。</p>
-<p>自己复算一遍，在仓库的克隆里运行(一致性套件自提交 <code>03e23f9</code> 起随仓库提供，v0.1.0 的源码包只带法文与合约源码)：</p>
+<p>自己复算一遍，在仓库的克隆里运行(一致性套件随仓库与源码包提供)：</p>
 {{code:
 cd base/galeed-conformance
 sh criterion-digest.sh

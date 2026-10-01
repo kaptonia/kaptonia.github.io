@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/galeed.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -45,6 +45,7 @@
 <div><dt>Verifier</dt><dd>Goes on site when a judge dispatches them, signs passes and writes reports. See <a href="galeed-verifier.html">Verifiers</a>.</dd></div>
 </dl>
 <p>The parties open cases, sign terms and hand in evidence through the venue’s own interface; what they need to choose a judge is all public: the judge’s covenants, rulings and guilds. Anyone can check a pass with the app, with no identity and no passcode; see <a href="galeed-verify.html">Checking</a>.</p>
+<p>Each home is made on one ledger root chain and can later add networks: the covenant, judge document, rosters and cards it already has are carried over, and from then on every chain is read and published together. See <a href="galeed-alerts.html#network">Alerts and settings</a>.</p>
 <h2 id="open">Held by its participants</h2>
 <ul>
 <li>Each publication comes from the publisher’s own address; the registry contract on chain only broadcasts and has no owner.</li>
@@ -55,7 +56,7 @@
 </ul>
 <p>For why it is built this way, see <a href="galeed-trust.html">What a ledger proves</a>.</p>
 <h2 id="cost">Cost</h2>
-<p>The app is free and its source is open. Publishing a covenant or a roster, anchoring ledger entries and sending a ruling all cost gas on the chain, paid in ETH; several ledger entries can go on chain in one transaction. Judges’ and verifiers’ fees are credited by the venue as agreed, and the parties’ money moves only inside the venue.</p>
+<p>The app is free and its source is open. Publishing a covenant or a roster, anchoring ledger entries and sending a ruling all cost gas on the chain, paid in ETH; on any one chain, several ledger entries can go on chain in one transaction. Judges’ and verifiers’ fees are credited by the venue as agreed, and the parties’ money moves only inside the venue.</p>
 <h2 id="privacy">Your data</h2>
 <p>Ledgers, settings and dossiers are stored encrypted on your computer and opened with your passcode. Evidence is encrypted to the judge’s receiving key, which only the judge can open, and the chain records only the fingerprint of the evidence manifest. Covenants, rosters, cards and the full text of rulings are public: they go on chain with their transactions and stay public for good, so write them with care.</p>
 <h2 id="limits">Left to people</h2>
@@ -63,7 +64,7 @@
 <h2 id="name">The name</h2>
 <p>Galeed (Hebrew <span lang="he" dir="rtl">גַּלְעֵד</span>) means “heap of witness”. When Jacob and Laban made a covenant, they piled up stones as a witness and agreed that each would keep to his own side of the heap, in peace; Jacob called the heap Galeed (Genesis 31:44–52).</p>
 <h2 id="release">Version</h2>
-<p>The current version is Galeed 0.1.0. For the source and the command line, see the <a href="../dev/galeed-layout.html">Developer guide</a>. It is released under the MIT license.</p>
+<p>The current version is Galeed 0.1.1. For the source and the command line, see the <a href="../dev/galeed-layout.html">Developer guide</a>. It is released under the MIT license.</p>
 <div class="pn"><a href="alerts.html"><span>Previous</span>Settings and alerts</a><a class="nx" href="galeed-start.html"><span>Next</span>Getting started</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#split">Three parts</a><a href="#roles">Three seats</a><a href="#open">Held by its participants</a><a href="#cost">Cost</a><a href="#privacy">Your data</a><a href="#limits">Left to people</a><a href="#name">The name</a><a href="#release">Version</a></nav></div>
 <script src="../../../site.js?v=6895fc58" defer></script>
 </body>

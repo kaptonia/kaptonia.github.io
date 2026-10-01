@@ -14,7 +14,7 @@ title: 从源码构建
 cargo build --release --locked -p app
 }}
 <div class="tw"><table><thead><tr><th>产物</th><th>是什么</th></tr></thead><tbody>
-<tr><td><code>target/release/app</code></td><td>桌面窗口；打包时改名为 <code>galeed-desk</code>，在 macOS 上装进 <code>GALEED.app</code>，在 Windows 上为 <code>galeed-desk.exe</code></td></tr>
+<tr><td><code>target/release/app</code></td><td>桌面窗口；打包时改名为 <code>galeed-desk</code>，在 macOS 上装进 <code>Galeed.app</code>，在 Windows 上为 <code>galeed-desk.exe</code></td></tr>
 <tr><td><code>target/release/galeed</code></td><td>命令行；Windows 上为 <code>galeed.exe</code></td></tr>
 </tbody></table></div>
 <p>两个二进制都在 <code>app</code> 这个包里。构建整个工作区用 <code>cargo build --workspace --locked --release</code>。从源码构建的程序把通知写进数据目录的 <code>notify.log</code>；打包构建开启 <code>system-notifier</code> 特性，改用系统通知。</p>
@@ -22,11 +22,11 @@ cargo build --release --locked -p app
 {{code:
 cargo test --workspace --locked --no-fail-fast --release
 }}
-<p>测试用 release 剖面，与出货的程序一样开着整数溢出检查。持续集成在 macOS 与 Ubuntu 上必过，Windows 上照跑。</p>
+<p>测试用 release 剖面，与出货的程序一样开着整数溢出检查。持续集成在 macOS 与 Ubuntu 上必过，Windows 上照跑；也可手动触发，在选定的平台上只重跑给定的测试(参数照 <code>cargo test</code>，如 <code>-p galeed-net --test dial_again</code>)。</p>
 <h2 id="pack">打包</h2>
 <dl>
-<div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity <签名身份>}}不给 <code>--identity</code> 即临时签名。脚本建 <code>GALEED.app</code>(最低 macOS 11)，签名，再做 <code>.dmg</code> 与 <code>.pkg</code>：pkg 把应用装进 <code>/Applications</code>、命令行装到 <code>/usr/local/bin/galeed</code>。输出 <code>dist/GALEED-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>、<code>.pkg</code> 与 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。</dd></div>
-<div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}在 Linux 上建 <code>.deb</code> 与 AppImage；AppImage 用钉住哈希的运行时，只钉了 x86_64。输出 <code>dist/galeed-desk_&lt;版本&gt;_&lt;架构&gt;.deb</code>、<code>dist/GALEED-&lt;版本&gt;-&lt;架构&gt;.AppImage</code> 与 <code>SHA256SUMS-linux-&lt;架构&gt;.txt</code>。在别的主机上可以用 <code>packaging/linux/cross-build.sh</code> 经 zig 交叉构建 x86_64 包，glibc 2.31 起。</dd></div>
+<div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity <签名身份>}}不给 <code>--identity</code> 即临时签名。脚本建 <code>Galeed.app</code>(最低 macOS 11)，签名，再做 <code>.dmg</code> 与 <code>.pkg</code>：pkg 把应用装进 <code>/Applications</code>、命令行装到 <code>/usr/local/bin/galeed</code>。输出 <code>dist/GALEED-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>、<code>.pkg</code> 与 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。</dd></div>
+<div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}在 Linux 上建 <code>.deb</code> 与 AppImage；AppImage 用钉住哈希的运行时，只钉了 x86_64。输出 <code>dist/galeed-desk_&lt;版本&gt;_&lt;架构&gt;.deb</code>、<code>dist/GALEED-&lt;版本&gt;-&lt;架构&gt;.AppImage</code> 与 <code>SHA256SUMS-linux-&lt;架构&gt;.txt</code>。在别的主机上可以用 <code>packaging/linux/cross-build.sh</code> 经 zig 交叉构建 x86_64 包，glibc 2.31 起。两个脚本在出包前另跑 <code>galeed-pack elf-needed</code>，核对每个二进制所需的动态库都在它的闭表里(glibc 的几样基础库)，多出一个即停。</dd></div>
 <div><dt>Windows</dt><dd>{{cmd:cargo run --release --locked -p galeed-pack -- windows --out dist}}在 Windows 上用 MSVC 构建，C 运行库静态链接，排出文件夹 <code>GALEED-&lt;版本&gt;-windows-x86_64/</code>：<code>galeed-desk.exe</code>、<code>galeed.exe</code>、<code>LICENSE.txt</code> 与 <code>THIRD-PARTY-LICENSES.txt</code>。</dd></div>
 </dl>
 <h2 id="neutral">中性化</h2>

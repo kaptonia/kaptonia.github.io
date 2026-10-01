@@ -12,7 +12,7 @@ title: 参与贡献
 <tr><td>构建</td><td>工具链钉在 <code>rust-toolchain.toml</code>，构建与测试都带 <code>--locked</code>。</td></tr>
 <tr><td>测试</td><td><code>cargo test --workspace --locked --no-fail-fast --release</code> 全绿。</td></tr>
 <tr><td>unsafe</td><td>只许出现在 <code>galeed-os</code> 与窗口程序的平台模块，其余包根上禁用，由测试守。</td></tr>
-<tr><td>命令行契约</td><td>动词、参数、退出码与拒因都在 <code>galeed-cli</code> 的闭表里；改它们要同时改 <code>CLI-SCHEMA.md</code>，测试核对两边一致。</td></tr>
+<tr><td>命令行契约</td><td>动词、参数、退出码与拒因都在 <code>galeed-cli</code> 的闭表里；改它们要同时改 <code>CLI-SCHEMA.md</code>；<code>galeed contract</code> 由同一张表输出，测试核对它与代码一致。</td></tr>
 <tr><td>界面字串</td><td>中英成对写在一张表里，两种语言同时改。</td></tr>
 <tr><td>合约</td><td>源码或编译设置改动任何一处，代码哈希都随之改变；钉在应用里的代码哈希要一并更新，并说明理由。</td></tr>
 <tr><td>场所</td><td>新场所用 <code>venue-replay/</code> 的回放测试验收，见<a href="galeed-venue.html#test">写一个场所</a>。</td></tr>

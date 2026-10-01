@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/ledger.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -61,11 +61,11 @@
 <div class="tw"><table>
 <thead><tr><th>状态</th><th>意思</th></tr></thead>
 <tbody>
-<tr><td>待上链</td><td>在队里，等你发出</td></tr>
-<tr><td>正在等待上链</td><td>已发出，等它进入区块</td></tr>
-<tr><td>确认中</td><td>已进入区块，等应用核对</td></tr>
-<tr><td>已确认</td><td>应用对着链核对过，完成</td></tr>
-<tr><td>已回滚、未发出</td><td>这一次没成，记录还在队里，可以再发</td></tr>
+<tr><td class="nw">待上链</td><td class="nw">在队里，等你发出</td></tr>
+<tr><td class="nw">正在等待上链</td><td class="nw">已发出，等它进入区块</td></tr>
+<tr><td class="nw">确认中</td><td class="nw">已进入区块，等应用核对</td></tr>
+<tr><td class="nw">已确认</td><td class="nw">应用对着链核对过，完成</td></tr>
+<tr><td class="nw">已回滚、未发出</td><td>这一次没成，记录还在队里，可以再发</td></tr>
 </tbody></table></div>
 <p>「账本」页顶上的账本状态卡写「正常」或「异常」。应用每隔几分钟把账本和链对一遍；写「异常」时，点开卡上的「账本检查」看是哪一项。「账本」页的「未确认」列出链上还没确认的每一条；还没有账本时，表下有蓝色的「创建账本」。</p>
 <h2 id="fix">写错了怎么办</h2>
@@ -79,9 +79,9 @@
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>用途</th></tr></thead>
 <tbody>
-<tr><td>以太坊主网</td><td>默认，最通用</td></tr>
+<tr><td class="nw">以太坊主网</td><td class="nw">默认，最通用</td></tr>
 <tr><td>OP Mainnet、Arbitrum One 等别的链</td><td>选「自定义」，OP Mainnet 已填好，别的链自己填；费用通常只有主网的零头</td></tr>
-<tr><td>Sepolia 测试网</td><td>打开「测试模式」，免费试用，用的是测试币</td></tr>
+<tr><td class="nw">Sepolia 测试网</td><td>打开「测试模式」，免费试用，用的是测试币</td></tr>
 </tbody></table></div>
 <p>应用自带公共节点。「设置 › 网络」里每条链一组，组里是这条链的节点表；想用自己的节点，在那一组的「添加节点」一格填节点地址，按「添加」，它只记在这一条链上，用不着的那一台按行末的移除键删掉。核验别人锚在其他链上的记录，按「添加网络」：可选已填好的「OP Mainnet」，也可以在「自定义」里填链 ID、起始区块、节点与三枚合约的地址；按「下一步」，应用在那条链上逐枚检测三枚合约，都过了就存为添来看的链。添来看的链每个数据目录各记一份；读别人的账本、核验记录与授权时，这个数据目录的各条链同时读，一条链读不到只标那一条。</p>
 <ul>
@@ -95,14 +95,14 @@
 <div><dt>关闭代理</dt><dd>一律直连。</dd></div>
 <div><dt>自定义代理</dt><dd>选代理类型（HTTP、HTTPS、SOCKS5 或 SOCKS4），填「主机」「端口」；代理要验身时再填「用户名」和密码（SOCKS4 只有「用户 ID」），按「保存」。从代理软件抄来的整段地址可以直接粘进「主机」格，应用把它拆进各格。密码加密存在本机，保存后显示「已设密码」。</dd></div>
 </dl>
-<p>本机上的节点一律直连；用自定义代理时，私网、链路本地与 <code>.local</code> 的节点也直连。下面一行「此刻新连接：…」写着现在是直连，还是经哪个代理；改了设置，下一次连接就照新的走。</p>
+<p>本机上的节点一律直连；用自定义代理时，私网、链路本地与 <code class="nw">.local</code> 的节点也直连。下面一行「此刻新连接：…」写着现在是直连，还是经哪个代理；改了设置，下一次连接就照新的走。</p>
 <ul>
 <li>全局模式、接管全部流量的 VPN：保持「跟随系统代理」即可。</li>
 <li>只设了系统代理的 VPN：用「跟随系统代理」。</li>
 <li>还是连不上节点：在 VPN 软件里找到它的代理地址（HTTP、HTTPS、SOCKS5 或 SOCKS4，带用户名与密码的也行），填进「自定义代理」。</li>
 <li>提示「连不上代理。」时，核对代理地址；提示「代理要用户名与密码。」或「代理不收所给的用户名与密码。」时，在「自定义代理」里填对用户名与密码。</li>
 </ul>
-<p>命令行经桌面 App 操作，或经凭据上链、扫链、找加密接收方的公钥时，用的也是这里的设置；设为「跟随系统代理」时只照系统的代理设置。纯命令行的 <code>--proxy system</code>（默认）先照终端的 <code>https_proxy</code>、<code>http_proxy</code>、<code>all_proxy</code> 走（连同 <code>no_proxy</code>），这三项都没设才照系统的代理设置。</p>
+<p>命令行经桌面 App 操作，或经凭据上链、扫链、找加密接收方的公钥时，用的也是这里的设置；设为「跟随系统代理」时只照系统的代理设置。纯命令行的 <code class="nw">--proxy system</code>（默认）先照终端的 <code class="nw">https_proxy</code>、<code class="nw">http_proxy</code>、<code class="nw">all_proxy</code> 走（连同 <code class="nw">no_proxy</code>），这三项都没设才照系统的代理设置。</p>
 <div class="pn"><a href="persona.html"><span>上一页</span>身份</a><a class="nx" href="grants.html"><span>下一页</span>授权</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#history">存证</a><a href="#anchor">上链</a><a href="#states">状态</a><a href="#fix">写错了怎么办</a><a href="#networks">网络</a></nav></div>
 <script src="../../site.js?v=6895fc58" defer></script>
 </body>

@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/eravon-export.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -38,9 +38,9 @@
 </ol>
 <p>The “Export” key on a finished order opens this page with that order chosen.</p>
 <h2 id="dossier">Case dossier</h2>
-<p>A dossier is a folder: an index, <code>dossier.json</code>, beside the listing, the receipt, the judge’s ruling entry and attachments, with the terms, both signatures, every transaction and the ruling. Before it is written, every transaction is checked against the chain and the dossier’s format checks itself; if the self-check fails, the export is refused.</p>
+<p>A dossier is a folder: an index, <code class="nw">dossier.json</code>, beside the listing, the receipt, the judge’s ruling entry and attachments, with the terms, both signatures, every transaction and the ruling. Before it is written, every transaction is checked against the chain and the dossier’s format checks itself; if the self-check fails, the export is refused.</p>
 <p>The result card leads with “Dossier exported, every transaction matches the chain” or with the lines that differ or were not recomputed, and gives three counts: matching, differing, not recomputed. Below, one row each for terms and signatures, transactions, final state, board posting transaction, attachments, ruling, compliance page, chain check and self-check. The path written is in the card’s details.</p>
-<p>Whoever receives a dossier can recompute it with any conforming implementation: the dossier law, <code>eravon.dossier/1</code>, sets out every item that can be checked offline and the procedure for checking against the chain. See <a href="../dev/eravon-law.html">The law and the conformance suite</a> in the developer guide.</p>
+<p>Whoever receives a dossier can recompute it with any conforming implementation: the dossier law, <code class="nw">eravon.dossier/1</code>, sets out every item that can be checked offline and the procedure for checking against the chain. See <a href="../dev/eravon-law.html">The law and the conformance suite</a> in the developer guide.</p>
 <h2 id="statement">Statement</h2>
 <p>The figures come from the chain. The result lists the final state, the order amount, the judge fee (paid from the deposit), the deposit, the litigation fee and where its figure came from, then side by side what the buyer, the seller and the judge received and the part of the seller’s litigation fee that went to the buyer; an order still open reads “Set when the case ends”. It also gives the number of transactions in the order.</p>
 <h2 id="compliance">Compliance page</h2>

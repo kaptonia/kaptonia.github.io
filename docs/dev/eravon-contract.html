@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/dev/eravon-contract.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -32,41 +32,41 @@
 <div class="stream"><article class="art" data-slug="eravon-contract" data-prev="eravon-law.html" data-next="eravon-formats.html"><div class="kick">开发者指南 · <b class="zk">Eravon</b></div><h1>标准合约</h1><p class="lede">Eravon 标准由五份合约组成：一份逻辑合约，每笔订单一个实例，以及面板簿、验证器与公告板。五份都经公共 CREATE2 部署器部署，谁先用到谁部署，在每条链上同一个地址；没有所有者，不能升级，不能暂停，没有任何特权地址。</p>
 <h2 id="five">五份合约</h2>
 <dl>
-<div><dt>逻辑合约 <code>Eravon</code></dt><dd>全部订单共用的代码，本身不存钱。它的存储只有三本登记：以调用表示的同意、卖家撤下的条款、押金的出资绑定。实例上的每个函数在它身上也有，但开案、撤单、登记收款地址与提取都拒绝在它身上执行。</dd></div>
-<div><dt>实例</dt><dd>每笔订单一个 EIP-1167 最小代理，45 字节，委托逻辑合约执行。一笔订单就是一个案件，就是一个实例，也就是一个 <b class="zk">Galeed</b> 场所的部署。判官声明的身份是实例运行码的 keccak256，即 <code>proxyCodeHash</code>。</dd></div>
-<div><dt>面板簿 <code>EravonPanelBook</code></dt><dd>每条链一本。行会用自己的现任钥在这里登记面板：成员、行会约法的摘要（每位成员一份，各份相同）、名单摘要、有效期与可选的路由器，只增不改。行会轨的订单开案时从这里冻结面板。</dd></div>
-<div><dt>验证器 <code>EravonVerifier</code></dt><dd>开案、撤单、抽签与结案里纯计算与只读的那一半：条款检查、报价解码、算费、签名与同意、地址证明、分账。它无状态，让逻辑合约保持在 EIP-170 的大小上限之内；逻辑合约每次调用前都核对它的代码哈希。</dd></div>
-<div><dt>公告板 <code>EravonBoard</code></dt><dd>一个函数 <code>post(key, document)</code>，一个事件 <code>Posted(poster, key, hash, document)</code>，没有存储。卖家的商品清单以条款摘要为键发在这里，和解要约以案号为键发在这里。它与 <b class="zk">Galeed</b> 的登记合约分开，后者只承载判官与行会的文档。</dd></div>
+<div><dt>逻辑合约 <code class="nw">Eravon</code></dt><dd>全部订单共用的代码，本身不存钱。它的存储只有三本登记：以调用表示的同意、卖家撤下的条款、押金的出资绑定。实例上的每个函数在它身上也有，但开案、撤单、登记收款地址与提取都拒绝在它身上执行。</dd></div>
+<div><dt>实例</dt><dd>每笔订单一个 EIP-1167 最小代理，45 字节，委托逻辑合约执行。一笔订单就是一个案件，就是一个实例，也就是一个 <b class="zk">Galeed</b> 场所的部署。判官声明的身份是实例运行码的 keccak256，即 <code class="nw">proxyCodeHash</code>。</dd></div>
+<div><dt>面板簿 <code class="nw">EravonPanelBook</code></dt><dd>每条链一本。行会用自己的现任钥在这里登记面板：成员、行会约法的摘要（每位成员一份，各份相同）、名单摘要、有效期与可选的路由器，只增不改。行会轨的订单开案时从这里冻结面板。</dd></div>
+<div><dt>验证器 <code class="nw">EravonVerifier</code></dt><dd>开案、撤单、抽签与结案里纯计算与只读的那一半：条款检查、报价解码、算费、签名与同意、地址证明、分账。它无状态，让逻辑合约保持在 EIP-170 的大小上限之内；逻辑合约每次调用前都核对它的代码哈希。</dd></div>
+<div><dt>公告板 <code class="nw">EravonBoard</code></dt><dd>一个函数 <code class="nw">post(key, document)</code>，一个事件 <code>Posted(poster, key, hash, document)</code>，没有存储。卖家的商品清单以条款摘要为键发在这里，和解要约以案号为键发在这里。它与 <b class="zk">Galeed</b> 的登记合约分开，后者只承载判官与行会的文档。</dd></div>
 </dl>
 <div class="kv"><div><span class="k">逻辑合约</span><span class="hash">0x63c2C2a4b21Ad15d68F2A42e746feDB1D8470875</span></div><div><span class="k">逻辑合约创建码哈希</span><span class="hash">0xc20db87ece6f54bbb9bdea43994aeeb7e8ff48dfaf24852626b16d2529f4aa14</span></div><div><span class="k">实例运行码哈希</span><span class="hash">0x9fcd87aa6d3f7b07234d4eba0cd8277506802498b41c377764ef05b3afb5583f</span></div><div><span class="k">面板簿</span><span class="hash">0x4eD1d231cD27a84517F183f1455188713dbD06d1</span></div><div><span class="k">面板簿代码哈希</span><span class="hash">0x91dc1b8a8092f9a24232897224f2cef9234c75b42e625d3b162092b49f5073d8</span></div><div><span class="k">验证器</span><span class="hash">0x86e73507BB79c888C968Fe7eF733688957af18aF</span></div><div><span class="k">验证器代码哈希</span><span class="hash">0x2bbc633e66fd4b81e7660302716aec28dc978145093b7cb3cd2f399ad1c4991d</span></div><div><span class="k">公告板</span><span class="hash">0x62D4040839c4d4b9480f0Fb60028b257acEf6420</span></div><div><span class="k">公告板代码哈希</span><span class="hash">0xac601fba7fc2b8f38d9116c746dd485944f06d5306c4ed6930321b82b6035353</span></div></div>
-<p>部署器为 <code>0x4e59b44847b379578588920cA78FbF26c0B4956C</code>，四份公共合约的盐依次是 <code>keccak256("eravon/1")</code>、<code>keccak256("eravon/1/panel")</code>、<code>keccak256("eravon/1/verify")</code> 与 <code>keccak256("eravon/1/board")</code>。<b>以太坊主网与 Sepolia 测试网两个网络上地址相同，起始区块在以太坊主网为 26496124，在 Sepolia 测试网为 12010682。</b>每个实例与验证器、面板簿都读 <b class="zk">Galeed</b> 的继任簿 <code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code>，从中找每位当事人、判官与行会此刻的现任钥，它在主网与 Sepolia 上都已部署。</p>
+<p>部署器为 <code>0x4e59b44847b379578588920cA78FbF26c0B4956C</code>，四份公共合约的盐依次是 <code class="nw">keccak256("eravon/1")</code>、<code>keccak256("eravon/1/panel")</code>、<code>keccak256("eravon/1/verify")</code> 与 <code>keccak256("eravon/1/board")</code>。<b>以太坊主网与 Sepolia 测试网两个网络上地址相同，起始区块在以太坊主网为 26496124，在 Sepolia 测试网为 12010682。</b>每个实例与验证器、面板簿都读 <b class="zk">Galeed</b> 的继任簿 <code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code>，从中找每位当事人、判官与行会此刻的现任钥，它在主网与 Sepolia 上都已部署。</p>
 <h2 id="instance">实例的地址</h2>
-<p>案号 <code>caseId</code> 是买家所签订单结构的哈希，同时也是 CREATE2 的盐：</p>
+<p>案号 <code class="nw">caseId</code> 是买家所签订单结构的哈希，同时也是 CREATE2 的盐：</p>
 <div class="cmd block"><code>instance = keccak256(0xff ‖ deployer ‖ caseId ‖ keccak256(initcode))[12:]
 initcode = 0x3d602d80600a3d3981f3363d3d373d3d3d363d73 ‖ logic ‖ 0x5af43d82803e903d91602b57fd5bf3</code><button class="cp" type="button" data-copy="instance = keccak256(0xff ‖ deployer ‖ caseId ‖ keccak256(initcode))[12:]
 initcode = 0x3d602d80600a3d3981f3363d3d373d3d3d363d73 ‖ logic ‖ 0x5af43d82803e903d91602b57fd5bf3" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
-<p>持有订单的人在任何资金流动之前就能算出这两个值。买家把货款付到这个地址；开案的交易先经部署器部署实例，再调用 <code>init</code>，两步也可以经 Multicall3 合成一笔交易。<code>init</code> 先证明自己的地址正是订单算出的地址，所以一个实例永远只能承载点名它的那一笔订单。</p>
+<p>持有订单的人在任何资金流动之前就能算出这两个值。买家把货款付到这个地址；开案的交易先经部署器部署实例，再调用 <code class="nw">init</code>，两步也可以经 Multicall3 合成一笔交易。<code class="nw">init</code> 先证明自己的地址正是订单算出的地址，所以一个实例永远只能承载点名它的那一笔订单。</p>
 <h2 id="calls">谁调用什么</h2>
 <dl>
-<div><dt>开案 <code>init</code></dt><dd>卖家的现任钥；条款允许买家开案时，也可以是买家的现任钥。订单过期、过了开案期限或条款已被撤下时，任何一方调用它只做一件事：把余额退到买家的退款地址。</dd></div>
-<div><dt>撤单 <code>cancel</code></dt><dd>开案之前由买家撤单，余额退回；与开案谁先上块谁算数。</dd></div>
-<div><dt>交付、确认、申请退款、退款</dt><dd><code>claimDelivery</code> 由卖家提交交付清单，<code>confirm</code> 由买家确认，<code>dispute</code> 由买家申请退款并预付诉讼费，<code>refund</code> 由卖家主动退款。每个都有带签名的 <code>…BySig</code> 形式，可以由卖家或买家任一方的现任钥提交，其余调用者一律拒绝，所以没有第三方能决定同意何时生效。</dd></div>
-<div><dt>和解 <code>settle</code></dt><dd>双方对同一个退款比例与有效期签名；留空的一方以亲自调用，或以事先在逻辑合约上登记的同意代替签名。</dd></div>
-<div><dt>接案、判决、辞任</dt><dd><code>accept</code>、<code>rule</code>、<code>resign</code> 只能由在席判官的现任钥直接调用，调用者没有代码，也没有签名形式。<code>rule</code> 带着判决条目的全部字节，条目的 SHA-256 须等于条目 ID；合约发出 <code>Anchored(sender, entryId, entry)</code>，判决因此在同一笔交易里写进判官的账本。</dd></div>
-<div><dt>推进与公开</dt><dd>任何人都可以调用 <code>advance</code> 让到期的一步走完，调用 <code>commit</code> 记下一份证据清单的摘要，在行会轨上调用 <code>redraw</code> 抽签。</dd></div>
-<div><dt>酬金与零头</dt><dd>判官用 <code>setPayout</code> 在实例上登记一次收款地址，再用 <code>withdraw</code> 提取；当事人或在席判官用 <code>sweep</code> 把误转进来的币推给买家的退款地址。</dd></div>
-<div><dt>逻辑合约上的登记</dt><dd><code>revoke</code> 由卖家撤下一份条款，此后的付款都走过期退款；<code>consent</code> 登记以调用表示的同意；<code>acceptFunding</code> 由出资地址把自己绑给一位卖家。</dd></div>
+<div><dt>开案 <code class="nw">init</code></dt><dd>卖家的现任钥；条款允许买家开案时，也可以是买家的现任钥。订单过期、过了开案期限或条款已被撤下时，任何一方调用它只做一件事：把余额退到买家的退款地址。</dd></div>
+<div><dt>撤单 <code class="nw">cancel</code></dt><dd>开案之前由买家撤单，余额退回；与开案谁先上块谁算数。</dd></div>
+<div><dt>交付、确认、申请退款、退款</dt><dd><code class="nw">claimDelivery</code> 由卖家提交交付清单，<code class="nw">confirm</code> 由买家确认，<code class="nw">dispute</code> 由买家申请退款并预付诉讼费，<code class="nw">refund</code> 由卖家主动退款。每个都有带签名的 <code class="nw">…BySig</code> 形式，可以由卖家或买家任一方的现任钥提交，其余调用者一律拒绝，所以没有第三方能决定同意何时生效。</dd></div>
+<div><dt>和解 <code class="nw">settle</code></dt><dd>双方对同一个退款比例与有效期签名；留空的一方以亲自调用，或以事先在逻辑合约上登记的同意代替签名。</dd></div>
+<div><dt>接案、判决、辞任</dt><dd><code class="nw">accept</code>、<code class="nw">rule</code>、<code class="nw">resign</code> 只能由在席判官的现任钥直接调用，调用者没有代码，也没有签名形式。<code class="nw">rule</code> 带着判决条目的全部字节，条目的 SHA-256 须等于条目 ID；合约发出 <code>Anchored(sender, entryId, entry)</code>，判决因此在同一笔交易里写进判官的账本。</dd></div>
+<div><dt>推进与公开</dt><dd>任何人都可以调用 <code class="nw">advance</code> 让到期的一步走完，调用 <code class="nw">commit</code> 记下一份证据清单的摘要，在行会轨上调用 <code class="nw">redraw</code> 抽签。</dd></div>
+<div><dt>酬金与零头</dt><dd>判官用 <code class="nw">setPayout</code> 在实例上登记一次收款地址，再用 <code class="nw">withdraw</code> 提取；当事人或在席判官用 <code class="nw">sweep</code> 把误转进来的币推给买家的退款地址。</dd></div>
+<div><dt>逻辑合约上的登记</dt><dd><code class="nw">revoke</code> 由卖家撤下一份条款，此后的付款都走过期退款；<code class="nw">consent</code> 登记以调用表示的同意；<code class="nw">acceptFunding</code> 由出资地址把自己绑给一位卖家。</dd></div>
 </dl>
 <h2 id="fund">押金的面</h2>
-<p>卖家押金是订单里的出资地址 <code>sellerFund</code> 在结算币上给逻辑合约的一笔 ERC-20 授权额度。钱一直留在出资地址，开案时实例经逻辑合约的 <code>pull</code> 把判官费加诉讼费拉进来，接收方永远是发起调用的那个实例；结案时没有付出去的部分退回出资地址。出资地址可以是卖家的钥本身，也可以是一个用 <code>acceptFunding</code> 绑定过这位卖家的地址，例如一份多签。要撤出，把授权额度调到零。一份额度由它绑定的全部卖家共用。</p>
+<p>卖家押金是订单里的出资地址 <code class="nw">sellerFund</code> 在结算币上给逻辑合约的一笔 ERC-20 授权额度。钱一直留在出资地址，开案时实例经逻辑合约的 <code class="nw">pull</code> 把判官费加诉讼费拉进来，接收方永远是发起调用的那个实例；结案时没有付出去的部分退回出资地址。出资地址可以是卖家的钥本身，也可以是一个用 <code class="nw">acceptFunding</code> 绑定过这位卖家的地址，例如一份多签。要撤出，把授权额度调到零。一份额度由它绑定的全部卖家共用。</p>
 <h2 id="board">公告板</h2>
-<p>读者只认代码哈希为公告板代码哈希的账户发出的 <code>Posted</code>，再凭内容与签名认证文档。商品清单是不是可付款，看登板的是否正是条款里的 <code>sellerKey</code>，且登板时它仍是现任钥；换钥之后用新钥发的只算转发。链接法把结果分成可付款、卖家钥已交出与未登板三种。</p>
+<p>读者只认代码哈希为公告板代码哈希的账户发出的 <code class="nw">Posted</code>，再凭内容与签名认证文档。商品清单是不是可付款，看登板的是否正是条款里的 <code class="nw">sellerKey</code>，且登板时它仍是现任钥；换钥之后用新钥发的只算转发。链接法把结果分成可付款、卖家钥已交出与未登板三种。</p>
 <h2 id="tokens">结算币</h2>
-<p>结算币是条款里的一个字段，可以是任何 ERC-20；判官的报价写明自己的币种，两者对不上即拒。标准没有原生币的路径，ETH 经由 WETH 进出，原生币转进实例没有出路。<code>transferFrom</code> 不带返回值或返回 1 都算成功，所以不返回值的代币也能用。转账收费的代币在押金非零时开不了案，因为合约按实收计，押金到不足即拒；变基、计息或带收款钩子的代币不在规则之内。</p>
+<p>结算币是条款里的一个字段，可以是任何 ERC-20；判官的报价写明自己的币种，两者对不上即拒。标准没有原生币的路径，ETH 经由 WETH 进出，原生币转进实例没有出路。<code class="nw">transferFrom</code> 不带返回值或返回 1 都算成功，所以不返回值的代币也能用。转账收费的代币在押金非零时开不了案，因为合约按实收计，押金到不足即拒；变基、计息或带收款钩子的代币不在规则之内。</p>
 <h2 id="past">往代合约</h2>
-<p>源码或任何一项编译设置改动一处，就是一份新的标准：新的逻辑地址、新的 <code>proxyCodeHash</code>，判官要重新声明，行会要重新登记面板，卖家的出资地址要重新授权。各代都留在仓库的 <code>CODEHASH.md</code> 里。实际上过链的往代只有一代：Sepolia 上的试验代，逻辑合约 <code>0x092d6f5B8078441958cD165919041e3AeEA01Bca</code>。它的订单结构没有 <code>prev</code>，也不读继任簿，所以三部冻结的法描述的是现行一代。往代的清单不能再开新案，往代的案件在应用里打开「往代显示」后照它那一代的合约操作。</p>
+<p>源码或任何一项编译设置改动一处，就是一份新的标准：新的逻辑地址、新的 <code class="nw">proxyCodeHash</code>，判官要重新声明，行会要重新登记面板，卖家的出资地址要重新授权。各代都留在仓库的 <code class="nw">CODEHASH.md</code> 里。实际上过链的往代只有一代：Sepolia 上的试验代，逻辑合约 <code>0x092d6f5B8078441958cD165919041e3AeEA01Bca</code>。它的订单结构没有 <code class="nw">prev</code>，也不读继任簿，所以三部冻结的法描述的是现行一代。往代的清单不能再开新案，往代的案件在应用里打开「往代显示」后照它那一代的合约操作。</p>
 <h2 id="build">编译设置</h2>
-<p>四份合约用同一套设置编译，实例是固定字节的最小代理：solc 0.8.28，EVM 版本 cancun，开优化器（200 轮）与 via-IR，不带元数据。运行码大小：逻辑合约 24308 字节，验证器 12906 字节，面板簿 1801 字节，公告板 241 字节，EIP-170 的上限是 24576 字节。逻辑合约与验证器用到 <code>MCOPY</code>，要部署在坎昆升级及以后的链上。源码在 <code>base/eravon-standard/src/</code>，forge 测试在 <code>test/</code>，<code>identity.sh</code> 从编译产物复算十二个身份值并与 <code>CODEHASH.md</code> 比对。</p>
+<p>四份合约用同一套设置编译，实例是固定字节的最小代理：solc 0.8.28，EVM 版本 cancun，开优化器（200 轮）与 via-IR，不带元数据。运行码大小：逻辑合约 24308 字节，验证器 12906 字节，面板簿 1801 字节，公告板 241 字节，EIP-170 的上限是 24576 字节。逻辑合约与验证器用到 <code class="nw">MCOPY</code>，要部署在坎昆升级及以后的链上。源码在 <code>base/eravon-standard/src/</code>，forge 测试在 <code class="nw">test/</code>，<code class="nw">identity.sh</code> 从编译产物复算十二个身份值并与 <code class="nw">CODEHASH.md</code> 比对。</p>
 <h2 id="verify">核对链上的代码</h2>
 <p>读取链上代码并算 keccak256，面板簿、验证器与公告板应等于上面的代码哈希；任何一个已开案的实例应等于实例运行码哈希。逻辑合约的地址由部署器、盐与创建码哈希算出：</p>
 <div class="cmd"><code>cast keccak $(cast code &lt;合约地址&gt; --rpc-url &lt;节点&gt;)</code><button class="cp" type="button" data-copy="cast keccak $(cast code &lt;合约地址&gt; --rpc-url &lt;节点&gt;)" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>

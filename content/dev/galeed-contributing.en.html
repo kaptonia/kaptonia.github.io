@@ -12,7 +12,7 @@ title: Contributing
 <tr><td>Building</td><td>The toolchain is pinned in <code>rust-toolchain.toml</code>; builds and tests run with <code>--locked</code>.</td></tr>
 <tr><td>Tests</td><td><code>cargo test --workspace --locked --no-fail-fast --release</code> all green.</td></tr>
 <tr><td>unsafe</td><td>Only in <code>galeed-os</code> and the window program’s platform module; every other package forbids it at its root, guarded by a test.</td></tr>
-<tr><td>The command-line contract</td><td>Verbs, flags, exit codes and refusal reasons live in closed tables in <code>galeed-cli</code>; change them together with <code>CLI-SCHEMA.md</code>, and a test checks the two agree.</td></tr>
+<tr><td>The command-line contract</td><td>Verbs, flags, exit codes and refusal reasons live in closed tables in <code>galeed-cli</code>; change them together with <code>CLI-SCHEMA.md</code>; <code>galeed contract</code> prints the same tables, and tests check it against the code.</td></tr>
 <tr><td>Interface strings</td><td>Written in pairs, Chinese and English, in one table, and changed in both languages at once.</td></tr>
 <tr><td>Contracts</td><td>Any change to source or compiler settings changes the code hash; update the hash pinned in the app with it, and say why.</td></tr>
 <tr><td>Venues</td><td>New venues are accepted with the replay test in <code>venue-replay/</code>; see <a href="galeed-venue.html#test">Writing a venue</a>.</td></tr>

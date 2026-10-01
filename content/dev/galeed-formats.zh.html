@@ -25,7 +25,7 @@ title: 文件与格式
 <li>判官文件 <code>galeed.judge/1</code>：判官地址、发布时刻、所提供的约法条目、账本的根与扫描范围，可选的名称、主页与附注。</li>
 <li>行会约法 <code>galeed.guildamanah/1</code>：版本、正文、场所与报价。抽来的座位冻结的是正文的 SHA-256。</li>
 <li>行会名片 <code>galeed.guildcard/1</code>：名称、主页与附注。</li>
-<li>分成声明 <code>galeed-desk.referral/1</code>、客户注记 <code>galeed-desk.referral-client/1</code>、会费声明 <code>galeed-desk.dues/1</code>：产品自己的文档，规则见 <code>docs/referral-v1.md</code>。</li>
+<li>分成声明 <code>galeed-desk.referral/1</code>、客户注记 <code>galeed-desk.referral-client/1</code>、会费声明 <code>galeed-desk.dues/1</code>：产品自己的文档，规则见 <code>docs/referral-v1.md</code>；各带 <code>chainId</code>，覆盖同一条链上的场所，家添过网络时在各条链各发一份。</li>
 </ul>
 <p>行会指针写作 <code>galeed:guild:&lt;链号&gt;:&lt;行会地址&gt;</code>，名单的内容与位置在使用时从链上读，所以指针永远不会过时。报价的键为 <code>&lt;链号&gt;</code>、<code>&lt;链号&gt;:&lt;场所地址&gt;</code> 或 <code>&lt;链号&gt;:&lt;代码哈希&gt;</code>，后两种可再接 <code>:&lt;结算币地址&gt;</code>，共五种形式；值是按场所报价类型 ABI 编码的字节。</p>
 <h2 id="evidence">证据清单</h2>
@@ -43,6 +43,7 @@ title: 文件与格式
 <tr><td>整机备份</td><td><code>galeed-backup-YYYY-MM-DD.galeed</code>，首行 <code>galeed-backup/1</code></td></tr>
 <tr><td>导出的密钥文件</td><td>标准 keystore v3，<code>UTC--&lt;时间&gt;--&lt;地址&gt;</code></td></tr>
 </tbody></table></div>
+<p>把本席地址签入 Zikaron 身份时，桌面与 <code>face-consent</code> 写出一行同意书：<code>zikaron-consent:&lt;身份根&gt;:&lt;本席地址&gt;:&lt;角色&gt;:&lt;签名&gt;</code>，角色为 <code>galeed-judge</code>、<code>galeed-guild</code>、<code>galeed-verifier</code> 或 <code>payout</code>，签名域 <code>zikaron.face/1</code>。</p>
 <p>单文件容器以 <code>galeed-kit-file/1</code> 加换行开头，随后逐项写名字、长度与字节，<code>manifest.json</code> 居首，其余按字节序；至多 64 MiB、4096 项。</p>
 <h2 id="proof">证明包</h2>
 <p>一条锚的证明包装着链号、所称的哈希、发出日志的合约；锚所在区块与前一块的区块头；交易及其在交易树里的证明；收据及其在收据树里的证明；发送地址在两块状态树里的账户证明。它把面向链的信任缩到两个区块哈希，比节点保留的历史活得更久。</p>

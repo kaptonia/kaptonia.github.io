@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/galeed-guild.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -42,10 +42,11 @@
 <div><dt>Publish</dt><dd>The roster is edited as a draft; after “Check before publishing”, press “Publish roster”. “View changes” lists whom this version removes, with the reference and reason. When it matches the roster on chain, it reads “Same as the current roster”, saving the fee.</dd></div>
 </dl>
 <p>Rosters are published on chain from the guild’s own address; anyone can read every version, and who was removed, when and why. A removal applies from the removal on.</p>
+<p>On a home with added networks, the card, roster, covenant and guild status go to every chain at once. The cross-chain alignment check compares them chain by chain and names any member a chain resolves to a key other than the current one, for the guild to list again under the current address.</p>
 <h2 id="review">Review</h2>
 <dl>
-<div><dt>Admission</dt><dd>An applicant gives an address. A “Quick check” comes first: current address, past addresses, successions declared and not taken, address code, lineage and registry, ledger audit, giving a quick conclusion; then a full audit of their ledger, and once it has a result, “Generate report”.</dd></div>
-<div><dt>Member record</dt><dd>One row per judge on the roster: ledger audit, overdue rulings, days without a record, resigned in dispute, lapsed, case count. Audits run in the background; with “Automatic audit” on in settings, the periodic refresh queues audits for members too.</dd></div>
+<div><dt>Admission</dt><dd>An applicant gives an address. A “Quick check” comes first: current address, past addresses, successions declared and not taken, address code, lineage and registry, ledger audit, giving a quick conclusion; then a full audit of their ledger, and once it has a result, “Generate report”. A reviewed applicant goes into the roster draft with “Add to roster”.</dd></div>
+<div><dt>Member record</dt><dd>One row per judge on the roster: ledger audit, overdue rulings, days without a record, resigned in dispute, lapsed, case count. Audits run in the background; with “Automatic audit” on in settings, the periodic refresh queues audits for members too. Entries signed and anchored with a judge’s retired key after a key change no longer count as that judge’s.</dd></div>
 <div><dt>Complaints</dt><dd>Only complaint files signed by a party are taken. Choosing a file previews the complainant and role, judge, case, content and attachments; “Take in” checks the signature, seat and party against the chain. The outcome goes on chain in full, with a confirmation card first.</dd></div>
 <div><dt>Key changes</dt><dd>Roster addresses whose keys changed: listed address, what it resolves to and status, with “Update address” or a jump to admission review.</dd></div>
 </dl>
@@ -54,8 +55,8 @@
 <p>The parties can name only a guild, and the venue draws a judge from the group the guild engaged there. The guild does this under “Panels”:</p>
 <ol>
 <li>“Judges available” shows whether each member can sit on the panel, with the reason for each one left out, such as sharing a final address with the row above, or a ledger that carries no anchored copy of the guild’s current covenant.</li>
-<li>“Engage a venue” puts the panel on a built-in venue; “Engage a custom venue” engages by address item (one venue contract) or standard item (a piece of venue code), with an optional “Valid until”; the guild must first publish its covenant under “Covenant”.</li>
-<li>Drawing can be left to a router: “Deploy router” deploys a standard router with the guild’s key; the rule table is optional, and without one any member is drawn uniformly.</li>
+<li>“Engage a venue” puts the panel on a built-in venue; “Engage a custom venue” engages by address item (one venue contract) or standard item (a piece of venue code), with an optional “Valid until”; the guild must first publish its covenant under “Covenant”. On a home with added networks, engaging covers every chain by default, and the confirmation card names any chain without the venue; draws go out only on the case’s chain.</li>
+<li>Drawing can be left to a router: “Deploy router” deploys a standard router with the guild’s key; the rule table is optional, and without one any member is drawn uniformly. A router stays on the chain it was deployed on when a network is added.</li>
 </ol>
 <p>Admission and panels both read the guild covenant on chain.</p>
 <h2 id="amanah">The guild covenant</h2>
@@ -63,7 +64,6 @@
 <h2 id="tools">Tools</h2>
 <dl>
 <div><dt>Verifier</dt><dd>As for judges, plus a verifier ledger: tasks in progress, on time, open claims; import dispatch notes and reports, and record claims.</dd></div>
-<div><dt>Name card</dt><dd>The guild card: name, home page and remark, published on its own, leaving the roster as it is.</dd></div>
 <div><dt>Seat report</dt><dd>The guild’s statement and reports, with a reminder that the full text goes on chain.</dd></div>
 <div><dt>Broker and Dues</dt><dd>The guild’s broker share declarations and dues declarations; see <a href="galeed-referral.html">Broker shares and dues</a>.</dd></div>
 </dl>

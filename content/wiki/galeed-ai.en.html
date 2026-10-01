@@ -8,9 +8,9 @@ title: AI agents
 <li><b>Paste it into the agent.</b> Paste the config into the agent’s MCP server settings. Which model you use is up to you; Galeed only provides the interface.</li>
 <li><b>Set the switches as usual.</b> Each write goes through the credential with the program key in the config when “With a credential” is on, and to the desktop otherwise (open and unlocked). Anchoring follows “Putting on chain from the command line”: “Send automatically” spends this identity’s gas, and with “Queue only” you send each one from the desktop.</li>
 </ol>
-<p>Once connected, the agent has over a hundred and forty tools. Twenty-one are read-only: checking dispatch notes, passes, reports, refusal records and terms files, checking entries and proof kits, reading covenants, payouts and broker declarations, and reading the command line’s contract. The rest write: covenants, rulings and annotations, anchoring, publishing rosters and guild covenants, signing dispatch notes, passes and reports, taking in complaints, writing admission reports, reading cases, wallets and alerts, and more; the tools that send transactions carry a mark, so the agent knows before calling that gas will be spent. Write tools take the full path of the data folder, and path arguments take absolute paths on this machine only.</p>
+<p>Once connected, the agent has over two hundred and twenty tools. Twenty-one are read-only: checking dispatch notes, passes, reports, refusal records and terms files, checking entries and proof kits, reading covenants, payouts and broker declarations, and reading the command line’s contract. The rest write: covenants, rulings and annotations, anchoring, publishing rosters and guild covenants, signing dispatch notes, passes and reports, taking in complaints, writing admission reports, reading cases, wallets and alerts, and more; the tools that send transactions carry a mark, so the agent knows before calling that gas will be spent. Tools the desktop runs take the full path of the data folder, and the other tools take their own verb’s flags; path arguments take absolute paths on this machine only.</p>
 <h2 id="kept">Left to you</h2>
-<p>These stay out of MCP’s reach, for you to do by hand on the desktop or in a terminal: making, importing, exporting and deleting keys, whole-machine backup and restore, the desktop’s own settings, identities and data folders, key changes and seat handovers, resending a stuck transaction at a higher fee, and destroying dossiers. Private keys are never a tool argument.</p>
+<p>Showing the recovery words (<code>key-words</code>), setting the primary identity (<code>key-primary</code>) and re-encrypting the key store to this machine’s standard (<code>vault-reseal</code>) take the passcode and stay on the desktop, for you to do by hand. Every other verb is a tool with the same rights as the command line: making, importing, exporting and deleting keys, whole-machine backups, key changes and seat handovers, resending a stuck transaction at a higher fee, and destroying dossiers can all go to the agent. A private key reaches a tool only as a key file’s path, and no tool takes private key text.</p>
 <h2 id="desk">Through the desktop app</h2>
 <ol>
 <li>Turn on “Enable the galeed command” under Settings › Command line and AI control; “Through the desktop app” under “Automation level” on the same page is on by default.</li>
@@ -20,11 +20,12 @@ title: AI agents
 </ol>
 <p>Hand the agent this text, with your data folder’s path filled in:</p>
 {{code:
-You can use GALEED's command line, galeed, to help me.
+You can use Galeed's command line, galeed, to help me.
 First run galeed contract; it lists every verb with its flags and exit codes.
 For anything written to my ledger, give each command --home "<data folder>", so the running desktop does it.
 Each command writes one JSON value to standard output, and the exit code carries the verdict: 0 affirmative; 1 negative or refused; 2 misused; 3 partial, or queued for me to send from the desktop; 4 no answer, such as unreachable nodes or a desktop that did not answer.
 Before sending any transaction on chain, tell me what it does and roughly what it costs.
+Ask me before deleting a key, changing keys, handing a seat over or destroying a dossier.
 }}
 <h2 id="cred">With a credential</h2>
 <ol>

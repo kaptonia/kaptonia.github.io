@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/dev/galeed-law.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -32,19 +32,19 @@
 <div class="stream"><article class="art" data-slug="galeed-law" data-prev="galeed-cli.html" data-next="galeed-contract.html"><div class="kick">开发者指南 · <b class="zk">Galeed</b></div><h1>法文与一致性套件</h1><p class="lede">Galeed 的规则写成五部法文：四部配一个冻结的核，场所接口按接口文件的哈希定身份。一份实现是否合规，运行一遍即可确认。</p>
 <h2 id="five">五部法</h2>
 <dl>
-<div><dt>galeed/1</dt><dd>账本的法：条目的字节格式、签名、条目间的链接、八种已知条目、换钥与迁移、锚的形式，以及审计报告。文本见 <code>base/docs/galeed-v1.md</code>。</dd></div>
+<div><dt>galeed/1</dt><dd>账本的法：条目的字节格式、签名、条目间的链接、八种已知条目、换钥与迁移、锚的形式，以及审计报告。文本见 <code class="nw">base/docs/galeed-v1.md</code>。</dd></div>
 <div><dt>galeed.venue/1</dt><dd>场所接口：一份固定的 ABI（三个事件、十七个函数）以及每个成员的含义，任何想要 Galeed 判官的合约照它施工。文本见 <code>base/docs/galeed-venue-v1.md</code>。</dd></div>
 <div><dt>galeed.roster/1</dt><dd>登记的法：行会名单、判官文件、行会约法、行会名片四种文档，登记合约上的发布怎样解码，继任簿记什么，读者从中解析出什么，报价的键怎样匹配。文本见 <code>base/docs/galeed-roster-v1.md</code>。</dd></div>
 <div><dt>galeed.papers/1</dt><dd>文书的法：派遣书、通行单、报告、拦阻记录与验证人的服务记录，通行单载荷，以及门口的六项检查。文本见 <code>base/docs/galeed-papers-v1.md</code>。</dd></div>
 <div><dt>courtevidence/1</dt><dd>证据的法：证据清单是什么、摘要怎样取、证据加密给谁，以及怎样从判官的账本里选出收件人。文本见 <code>base/docs/courtevidence-v1.md</code>。</dd></div>
 </dl>
 <p>法中每条规则都是对全部输入有定义的机器判断，条文按能否离线判定分类：账本法分条目、链与面向链三类，名单法与证据法另有生产者义务一类，生产者义务约束写东西的工具，不进判定。离线可判的各类，正是冻结覆盖的范围。</p>
-<p>中间人分成与会费声明的规则写在 <code>docs/referral-v1.md</code>，属于 Galeed 应用自己的产品规则，与这五部法分开；它同样改规则即换字面，<code>/1</code> 的声明永远照 <code>/1</code> 判。</p>
+<p>中间人分成与会费声明的规则写在 <code class="nw">docs/referral-v1.md</code>，属于 Galeed 应用自己的产品规则，与这五部法分开；它同样改规则即换字面，<code class="nw">/1</code> 的声明永远照 <code class="nw">/1</code> 判。</p>
 <h2 id="core">冻结核</h2>
-<p>四部法各有一份纯 Python、仅依赖标准库的参照实现：galeed/1 的核是 <code>impl-py/</code> 下的五个文件，名单法的核是 <code>roster-py/</code> 下的两个文件，文书法的核是 <code>papers-py/</code> 下的三个文件，证据法的核是 <code>evidence-py/</code> 下的两个文件。把这些文件各自的 SHA-256 连同文件名排成若干行，取一次 SHA-256，即法文中写明的发布摘要；另外三部法的摘要另添一行所依的 galeed/1 核的摘要。场所接口的身份是接口文件 <code>venue-replay/src/IGaleedVenue.sol</code> 的 SHA-256。</p>
+<p>四部法各有一份纯 Python、仅依赖标准库的参照实现：galeed/1 的核是 <code class="nw">impl-py/</code> 下的五个文件，名单法的核是 <code class="nw">roster-py/</code> 下的两个文件，文书法的核是 <code class="nw">papers-py/</code> 下的三个文件，证据法的核是 <code class="nw">evidence-py/</code> 下的两个文件。把这些文件各自的 SHA-256 连同文件名排成若干行，取一次 SHA-256，即法文中写明的发布摘要；另外三部法的摘要另添一行所依的 galeed/1 核的摘要。场所接口的身份是接口文件 <code>venue-replay/src/IGaleedVenue.sol</code> 的 SHA-256。</p>
 <div class="kv"><div><span class="k">galeed/1 · §12.5</span><span class="hash">0x5f24cd212705b0cbfd00e5fe0c720ca059b662276c7eaac9a7907e621c50e65d</span></div><div><span class="k">galeed.roster/1 · §10.5</span><span class="hash">0x9d0ce54d8b74ca3e97f3e2e5c22200f4eea2b2c3143c6770bee9d453320963d0</span></div><div><span class="k">galeed.papers/1 · §13.5</span><span class="hash">0xfcc4ee4905921f5dc815f47c6b0cf38505c29ca7dc6b27e4b298e097faf60759</span></div><div><span class="k">courtevidence/1 · §8.5</span><span class="hash">0xe66eb68d47d5dd03767eb7728e5610f1a9a9a3a9cc0a6dfeb5ab559e1f1b5d15</span></div><div><span class="k">galeed.venue/1 · §10</span><span class="hash">0xf97ad599d9d4f5149fb93962c15f18b2f601251f2085358c3117ad8fe5af391e</span></div></div>
 <p>摘要写入法文之后，核即为判据，法文是对它的阐述；理解有分歧时，以核在该输入上的输出为准。场所接口的身份在第一个实际部署绑定它之前仍可由同一行为重新命名，被取代的身份留在评审记录里；首个部署之后就固定下来。</p>
-<p>自己复算一遍，在仓库的克隆里运行（一致性套件自提交 <code>03e23f9</code> 起随仓库提供，v0.1.0 的源码包只带法文与合约源码）：</p>
+<p>自己复算一遍，在仓库的克隆里运行（一致性套件随仓库与源码包提供）：</p>
 <div class="cmd block"><code>cd base/galeed-conformance
 sh criterion-digest.sh
 sh criterion-digest-roster.sh
@@ -61,8 +61,8 @@ sh venue-digest.sh" aria-label="复制" title="复制"><svg class="ic-copy" widt
 <p>galeed/1 的核要冻结，须先有一份只凭法文独立写成的实现，在生成的语料上与它逐项一致，比较规范字节、条目 ID、每一个拒收令牌、每一项审计发现与标签；再经过至少十万次模糊测试，零崩溃、零挂起、零误收，同一输入始终得到同一答案；离线可判的各类条文中，每一条封闭边界在每个种子的语料里都须两侧各覆盖一次。</p>
 <p>另外三部法的冻结同样要求独立实现与边界两侧覆盖：各有三份独立写成的实现（Rust、Node.js、Python），只凭法文与测试契约写成，在六个种子上零分歧，另有十万到二十万次以上的黑盒探针零不一致。文书法的模糊测试暂缓，命名处照实注明；证据法的判断都落在 galeed/1 已冻结的范围里，免做模糊测试。</p>
 <h2 id="run">测试一份实现</h2>
-<p>你的实现须提供约定的命令行接口：galeed/1 为 <code>gl1</code>（<code>check</code>、<code>canon</code>、<code>sign</code>、<code>audit</code>），名单法为 <code>gro</code>，文书法为 <code>gpp</code>，证据法为 <code>gev</code>。每条命令向标准输出写一个规范 JSON 值；产出答案（拒收也是答案）退出码为 0，用法错误为 2 且标准输出为空。约定全文见 <code>HARNESS.md</code>、<code>HARNESS-ROSTER.md</code>、<code>HARNESS-PAPERS.md</code> 与 <code>HARNESS-EVIDENCE.md</code>。</p>
-<p>语料生成器会改写目录中的文件，请先把 <code>base</code> 整个复制到仓库之外，在副本中操作。生成 galeed/1 的语料要用 pycryptodome；种子 1 的语料已随仓库提交。</p>
+<p>你的实现须提供约定的命令行接口：galeed/1 为 <code class="nw">gl1</code>（<code class="nw">check</code>、<code class="nw">canon</code>、<code class="nw">sign</code>、<code class="nw">audit</code>），名单法为 <code class="nw">gro</code>，文书法为 <code class="nw">gpp</code>，证据法为 <code class="nw">gev</code>。每条命令向标准输出写一个规范 JSON 值；产出答案（拒收也是答案）退出码为 0，用法错误为 2 且标准输出为空。约定全文见 <code class="nw">HARNESS.md</code>、<code class="nw">HARNESS-ROSTER.md</code>、<code class="nw">HARNESS-PAPERS.md</code> 与 <code class="nw">HARNESS-EVIDENCE.md</code>。</p>
+<p>语料生成器会改写目录中的文件，请先把 <code class="nw">base</code> 整个复制到仓库之外，在副本中操作。生成 galeed/1 的语料要用 pycryptodome；种子 1 的语料已随仓库提交。</p>
 <div class="cmd block"><code>cp -R base /tmp/base
 cd /tmp/base/galeed-conformance
 python3 -m pip install pycryptodome
@@ -88,9 +88,9 @@ GPP_CANDIDATE=/path/to/gpp python3 compare-papers.py
 GEV_CANDIDATE=/path/to/gev python3 compare-evidence.py" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
 <p>比对器逐例比较你的答案、核的答案与语料作者的预测，列出每一处分歧，有分歧即以 1 退出。零分歧是合规的证据；合规的定义是在全部输入上一致，因此在语料之外发现分歧，请提交议题，那是语料应当补充之处。</p>
 <h2 id="chain">链面参照与场所回放</h2>
-<p>须对照链上数据判定的条文，参照是 <code>base/galeed-core/fixtures/</code> 中的七十六份录制，由 <code>scan-py/</code> 的独立扫描器回放。场所接口的参照是 <code>venue-replay/</code>：一个抽象的 Foundry 测试，场所补上自己的建案与争议路径，就能在本地链上把十五步完整回放一遍，见<a href="galeed-venue.html">写一个场所</a>。</p>
+<p>须对照链上数据判定的条文，参照是 <code>base/galeed-core/fixtures/</code> 中的七十六份录制，由 <code class="nw">scan-py/</code> 的独立扫描器回放。场所接口的参照是 <code class="nw">venue-replay/</code>：一个抽象的 Foundry 测试，场所补上自己的建案与争议路径，就能在本地链上把十五步完整回放一遍，见<a href="galeed-venue.html">写一个场所</a>。</p>
 <h2 id="change">修改法</h2>
-<p>已发布的核保持原样。修改规则须另立下一版：<code>galeed/2</code>、<code>galeed.roster/2</code>、<code>galeed.papers/2</code>、<code>courtevidence/2</code> 或 <code>galeed.venue/2</code>，各有新的规格名、新的签名域字面量与新的核。在 galeed/1 下写成的账本永久有效、永不重签；判官用同一把钥写一条迁移关闭旧账，新法的创建条目指名旧账的根与那条迁移，即接续旧账，旧账成为同一席的历史。已部署的场所无法跟随新的接口，所以 <code>galeed.venue/2</code> 与第一版并存。</p>
+<p>已发布的核保持原样。修改规则须另立下一版：<code class="nw">galeed/2</code>、<code class="nw">galeed.roster/2</code>、<code class="nw">galeed.papers/2</code>、<code class="nw">courtevidence/2</code> 或 <code class="nw">galeed.venue/2</code>，各有新的规格名、新的签名域字面量与新的核。在 galeed/1 下写成的账本永久有效、永不重签；判官用同一把钥写一条迁移关闭旧账，新法的创建条目指名旧账的根与那条迁移，即接续旧账，旧账成为同一席的历史。已部署的场所无法跟随新的接口，所以 <code class="nw">galeed.venue/2</code> 与第一版并存。</p>
 <p>法文的散文是核的教科书，可以修订得更清楚；核的摘要不变，就仍是同一部法。</p>
 <h2 id="outside">法之外</h2>
 <p>法明确留给读者、场所与当事人的事项：钱与效力（没有条目转移价值，没有条目执行）、约法写什么、场所怎样结算、证据的分量、一份判决值多少。法没有名单、没有排名，索引器、统计与查看器自由竞争，都不具规范性。见 galeed/1 §11。</p>

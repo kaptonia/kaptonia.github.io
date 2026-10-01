@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/eravon-flow.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -33,7 +33,7 @@
 <h2 id="before">付款之前</h2>
 <ol>
 <li><b>卖家发布。</b>应用为商品生成一份条款文档，写明价格、结算币、交付期限、确认期限、退款档位与候选判官；卖家对每位候选签一份要约，把条款连同全部要约以一笔交易发上链上的公告板。</li>
-<li><b>付款链接。</b>链接形如 <code>eravon://open?e=…</code>，里面只写链号、公告板上那一笔交易与上板清单的哈希摘要。卖家把链接或它的二维码发给买家。</li>
+<li><b>付款链接。</b>链接形如 <code class="nw">eravon://open?e=…</code>，里面只写链号、公告板上那一笔交易与上板清单的哈希摘要。卖家把链接或它的二维码发给买家。</li>
 <li><b>买家核验。</b>买家的应用从公告板读出条款，逐项核对：条款与链接相符，是卖家自己登的板，商品没有下架，判官资料与报价读得到，卖家的要约钥仍是现行的钥。</li>
 <li><b>签下订单。</b>买家选定一位候选，填好退款地址，签下订单。订单一签，这一单合约的地址就已确定。</li>
 <li><b>付款。</b>买家把货款付到这个地址。此时那里还没有合约代码，钱已经只属于这一单。</li>

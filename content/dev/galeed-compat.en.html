@@ -17,8 +17,9 @@ title: Compatibility and evolution
 <ul>
 <li>Locally encrypted files are read and written in the current format only; files this version writes are unreadable to earlier versions, and files a newer version wrote are left untouched by this one.</li>
 <li>The key store reads and writes the current form only.</li>
+<li>A home’s settings keep one record per chain. When 0.1.1 opens a home, it rewrites the settings in this form; 0.1.0 reads that form as a home with no chain yet, so after upgrading open the same data with 0.1.1 or later only. A home 0.1.0 made on Sepolia is an ordinary home after the upgrade and can add networks; the “With a credential” credential and its program keys keep working.</li>
 <li>The command line’s contract is generated from closed tables in the code and printed by <code>galeed contract</code>; run it after upgrading to see whether verbs or flags changed.</li>
-<li>An identity’s homes stay on the chain they were made on.</li>
+<li>A home’s ledger root chain is chosen when the home is made and kept for good; networks can be added later and stay for good. A home in test mode is made on Sepolia and keeps to that one chain.</li>
 </ul>
 <h2 id="chains">Chains</h2>
-<p>One package knows the two chains of the known network table: Ethereum mainnet and the Sepolia testnet, and no L2. Both chains use the same two contracts, at the same addresses. The contracts need chains past the Shanghai upgrade, and deploying a router needs a chain past Cancun.</p>
+<p>Three chains come preset: Ethereum mainnet, the Sepolia testnet and OP Mainnet, all three with the same two contracts at the same addresses; a custom chain is taken once its registry and succession book pass a check on it. A home is made on its ledger root chain and can add networks later under Settings › Network (OP Mainnet preset, or a custom chain), after which every chain is read and published together. The contracts need chains past the Shanghai upgrade, and deploying a router needs a chain past Cancun.</p>

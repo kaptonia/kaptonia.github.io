@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/dev/eravon-security.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -32,24 +32,24 @@
 <div class="stream"><article class="art" data-slug="eravon-security" data-prev="eravon-compat.html" data-next="eravon-release.html"><div class="kick">开发者指南 · <b class="zk">Eravon</b></div><h1>安全</h1><p class="lede">私钥只在本机的钥匣里，本机数据全部加密，读链靠多台节点互相对照，付款前逐项核验链上的条款。下面逐项说明每一道防线和它挡的是什么。</p>
 <h2 id="threats">威胁与对策</h2>
 <div class="tw"><table><thead><tr><th>威胁</th><th>对策</th></tr></thead><tbody>
-<tr><td>电脑被别人拿到</td><td>本机数据全部用主钥派生的本机数据钥加密，主钥由口令开启；口令连错 5 次即锁，只剩恢复一条路。闲置自动锁定（缺省 15 分钟），锁定会让进行中的付款在下一笔交易发出前停下。</td></tr>
-<tr><td>本机的另一个用户</td><td>私密文件只许主人读写。经桌面的本地门是机器目录里的套接字或命名管道，连上后核对对方是同一个系统用户。</td></tr>
-<tr><td>说谎的节点</td><td>同一读数问所有节点，至少两个不同来源逐字节相同才成立，说法不一即拒；链头取至少两家都到达的高度；只有一台作答时标为单节点。读不到链是没有答案，与「答案为无」分开。</td></tr>
-<tr><td>伪造的付款链接</td><td>链接只是指针，条款从公告板读出；买家的应用逐项核验条款与链接相符、清单出自卖家本人的现任钥、商品没有下架、判官资料与报价读得到、标准合约的代码哈希相符，不过即标明原因。</td></tr>
-<tr><td>付款地址被调换</td><td>订单地址由买家自己签下的订单算出，开案时合约再证明一次自己的地址；付款只付到这个地址。</td></tr>
-<tr><td>卖家开案后跑掉</td><td>货款留在这一单的合约里，资金只照条款与判决流出；卖家逾期没有交付，任何人都可以推一下，把货款退给买家。</td></tr>
-<tr><td>判官不作为</td><td>各有写死在合约里的出路：点名的判官不接即全额退款，行会轨再抽下一位，三席用尽即全额退款；交付之前辞任即全额退款；交付之后辞任，确认期照走；争议中辞任或逾期不判，照报价里的辞任条款结案。这些路径上判官费都退回卖家。</td></tr>
-<tr><td>第三方替当事人做决定</td><td>带签名的动作只能由卖家或买家任一方的现任钥提交，其余调用者一律拒绝，没有第三方能决定同意何时生效。判官的动作只能由他的现任钥直接调用。</td></tr>
-<tr><td>证据被截获</td><td>证据与交付物用 age 加密给判官在自己账本里公布的收件钥，链上只留清单的哈希摘要。挑不出唯一的收件钥时，写明原因，不导出，也不发明文。</td></tr>
-<tr><td>AI 应用或脚本越权</td><td>口令、私钥与助记词从不是 MCP 的工具参数，命令行的报错也从不回显它们；金库、换钥与备份留给人。命令行凭据按程序发钥，删一把只停那一个程序；「命令行上链」可设为「仅加入队列」，每一笔由你点头。</td></tr>
-<tr><td>代理与网络环境</td><td>代理的自动配置脚本在内嵌的 QuickJS 沙箱里跑，限内存、限时；TLS 用 rustls 与内置的 Mozilla 根证书，不读系统信任库。代理密码封存，盘上不留明文。</td></tr>
-<tr><td>构建环境泄露</td><td>发布的二进制做路径中性化，构建后检查残留；包内日期取提交时刻。</td></tr>
+<tr><td class="nw">电脑被别人拿到</td><td>本机数据全部用主钥派生的本机数据钥加密，主钥由口令开启；口令连错 5 次即锁，只剩恢复一条路。闲置自动锁定（缺省 15 分钟），锁定会让进行中的付款在下一笔交易发出前停下。</td></tr>
+<tr><td class="nw">本机的另一个用户</td><td>私密文件只许主人读写。经桌面的本地门是机器目录里的套接字或命名管道，连上后核对对方是同一个系统用户。</td></tr>
+<tr><td class="nw">说谎的节点</td><td>同一读数问所有节点，至少两个不同来源逐字节相同才成立，说法不一即拒；链头取至少两家都到达的高度；只有一台作答时标为单节点。读不到链是没有答案，与「答案为无」分开。</td></tr>
+<tr><td class="nw">伪造的付款链接</td><td>链接只是指针，条款从公告板读出；买家的应用逐项核验条款与链接相符、清单出自卖家本人的现任钥、商品没有下架、判官资料与报价读得到、标准合约的代码哈希相符，不过即标明原因。</td></tr>
+<tr><td class="nw">付款地址被调换</td><td>订单地址由买家自己签下的订单算出，开案时合约再证明一次自己的地址；付款只付到这个地址。</td></tr>
+<tr><td class="nw">卖家开案后跑掉</td><td>货款留在这一单的合约里，资金只照条款与判决流出；卖家逾期没有交付，任何人都可以推一下，把货款退给买家。</td></tr>
+<tr><td class="nw">判官不作为</td><td>各有写死在合约里的出路：点名的判官不接即全额退款，行会轨再抽下一位，三席用尽即全额退款；交付之前辞任即全额退款；交付之后辞任，确认期照走；争议中辞任或逾期不判，照报价里的辞任条款结案。这些路径上判官费都退回卖家。</td></tr>
+<tr><td class="nw">第三方替当事人做决定</td><td>带签名的动作只能由卖家或买家任一方的现任钥提交，其余调用者一律拒绝，没有第三方能决定同意何时生效。判官的动作只能由他的现任钥直接调用。</td></tr>
+<tr><td class="nw">证据被截获</td><td>证据与交付物用 age 加密给判官在自己账本里公布的收件钥，链上只留清单的哈希摘要。挑不出唯一的收件钥时，写明原因，不导出，也不发明文。</td></tr>
+<tr><td class="nw">AI 应用或脚本越权</td><td>口令、私钥与助记词从不是 MCP 的工具参数，命令行的报错也从不回显它们；金库、换钥与备份留给人。命令行凭据按程序发钥，删一把只停那一个程序；「命令行上链」可设为「仅加入队列」，每一笔由你点头。</td></tr>
+<tr><td class="nw">代理与网络环境</td><td>代理的自动配置脚本在内嵌的 QuickJS 沙箱里跑，限内存、限时；TLS 用 rustls 与内置的 Mozilla 根证书，不读系统信任库。代理密码封存，盘上不留明文。</td></tr>
+<tr><td class="nw">构建环境泄露</td><td>发布的二进制做路径中性化，构建后检查残留；包内日期取提交时刻。</td></tr>
 </tbody></table></div>
 <h2 id="keys">钥匣</h2>
-<p>钥匣是机器目录里的 <code>keys-anchor.json</code>。主钥 32 字节随机；口令经 scrypt（N=2<sup>18</sup>、r=8、p=1）派生，主钥用 AES-128-CTR 封装，MAC 为 keccak256，另有一道绑定种类、标签与参数的哈希；各身份的私钥槽以主钥封装。主钥另封在恢复秘密之下，所以凭主身份的助记词或密钥文件可以找回。口令恰好 8 位字母或数字，区分大小写；8 位全同、全数字的顺序连号或像日期的当场拒绝。</p>
-<p>助记词是 BIP39 的 12 个词。卖家席的钥按路径 <code>m/44'/60'/2'/0/0</code> 推出，买家席按 <code>m/44'/60'/2'/1/0</code>，其余路径一律拒绝。导出的密钥文件是标准的 Web3 Secret Storage 第 3 版。</p>
+<p>钥匣是机器目录里的 <code class="nw">keys-anchor.json</code>。主钥 32 字节随机；口令经 scrypt（N=2<sup>18</sup>、r=8、p=1）派生，主钥用 AES-128-CTR 封装，MAC 为 keccak256，另有一道绑定种类、标签与参数的哈希；各身份的私钥槽以主钥封装。主钥另封在恢复秘密之下，所以凭主身份的助记词或密钥文件可以找回。口令恰好 8 位字母或数字，区分大小写；8 位全同、全数字的顺序连号或像日期的当场拒绝。</p>
+<p>助记词是 BIP39 的 12 个词。卖家席的钥按路径 <code class="nw">m/44'/60'/2'/0/0</code> 推出，买家席按 <code class="nw">m/44'/60'/2'/1/0</code>，其余路径一律拒绝。导出的密钥文件是标准的 Web3 Secret Storage 第 3 版。</p>
 <h2 id="local">本机加密</h2>
-<p>本机数据钥 = HKDF-SHA256（主钥， "eravon/local/v1"），只在解锁期间存在。每个加密文件以 <code>eravon-local/2</code> 开头，用 XChaCha20-Poly1305 加密，整个文件头作附加数据；文件头带主人与逻辑名的摘要，所以文件被调换或换主都读得出来。明文落盘的只有一张闭表：钥匣本身、锁文件、随机的机器标记与镜像标记、不含地址与编号的追踪记录；另有开着时的命令行凭据，以及指向机器目录的指针文件。</p>
+<p>本机数据钥 = HKDF-SHA256（主钥， "eravon/local/v1"），只在解锁期间存在。每个加密文件以 <code class="nw">eravon-local/2</code> 开头，用 XChaCha20-Poly1305 加密，整个文件头作附加数据；文件头带主人与逻辑名的摘要，所以文件被调换或换主都读得出来。明文落盘的只有一张闭表：钥匣本身、锁文件、随机的机器标记与镜像标记、不含地址与编号的追踪记录；另有开着时的命令行凭据，以及指向机器目录的指针文件。</p>
 <h2 id="cred">命令行凭据</h2>
 <p>凭据文件只许主人读写，只记签发时刻、到期时刻与每把程序钥一行；每行是主钥在那把程序钥之下的 XChaCha20-Poly1305 封装。程序钥本身只显示一次，哪里也不存。凭据打不开不计口令错次。</p>
 <h2 id="backup">整机备份</h2>

@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/eravon-ai.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -32,7 +32,7 @@
 <div class="stream"><article class="art" data-slug="eravon-ai" data-prev="eravon-cli.html" data-next="eravon-alerts.html"><div class="kick">Wiki · <b class="zk">Eravon</b></div><h1>AI 代理</h1><p class="lede">AI 代理能经 MCP 直接接入，也能在终端里调用命令行，替卖家与买家做大部分日常事务：整理商品、盯期限、核对订单、起草和解与证据说明。钱包与私钥始终留在你电脑的金库里，每一笔交易都由你的钥签名才成立。</p>
 <h2 id="mcp">经 MCP 接入</h2>
 <ol>
-<li><b>复制配置。</b>到「设置 › 命令行与 AI 控制」，在「接入 AI 应用」一行按「复制配置」。配置里写着本机命令行的完整路径，用不着先打开「启用 eravon 命令」。「经凭据操作」开着时，按下会过口令添一把程序钥，写进配置的 <code>env</code> 一并复制。从磁盘映像或 AppImage 里直接开的应用，这一键灰着。</li>
+<li><b>复制配置。</b>到「设置 › 命令行与 AI 控制」，在「接入 AI 应用」一行按「复制配置」。配置里写着本机命令行的完整路径，用不着先打开「启用 eravon 命令」。「经凭据操作」开着时，按下会过口令添一把程序钥，写进配置的 <code class="nw">env</code> 一并复制。从磁盘映像或 AppImage 里直接开的应用，这一键灰着。</li>
 <li><b>贴进 AI 代理。</b>把配置贴进 AI 代理的 MCP 服务器设置。用哪一家的模型由你决定，Eravon 只提供接口。</li>
 <li><b>照常设开关。</b>每次写入，开着「经凭据操作」即凭配置里的程序钥写，否则交给桌面写（桌面要开着并解锁）。签名与发送照「命令行上链」：选「自动发送」，AI 代理的请求即刻签名发出；选「仅加入队列」，每一个要签名或发送的请求都在桌面上等你点头。</li>
 </ol>
@@ -40,7 +40,7 @@
 <h2 id="kept">留给人做的事</h2>
 <p>下面这些经 MCP 拿不到，留在桌面或终端里由你亲手做：建金库、导入、改口令、恢复、显示助记词、新建与删除身份、设收款地址，整机备份与恢复，换钥，提价重发卡住的交易，核查与作废直发的交易，导入订单文件。任何工具都不收口令、私钥或助记词。</p>
 <h2 id="links">付款链接交给桌面</h2>
-<p>替人跑腿的程序认出 <code>eravon://open?e=</code> 链接，就把它交给本机的应用：<code>eravon-app window --url &lt;链接&gt;</code>，或者经 <code>--desktop</code> 的命令行动词。核验由应用来做，付不付由你在桌面上决定。AI 代理永远不持钱包与钥。</p>
+<p>替人跑腿的程序认出 <code class="nw">eravon://open?e=</code> 链接，就把它交给本机的应用：<code>eravon-app window --url &lt;链接&gt;</code>，或者经 <code class="nw">--desktop</code> 的命令行动词。核验由应用来做，付不付由你在桌面上决定。AI 代理永远不持钱包与钥。</p>
 <h2 id="desk">经桌面 App 操作时</h2>
 <ol>
 <li>在「设置 › 命令行与 AI 控制」打开「启用 eravon 命令」；同一页「自动控制等级」里的「经桌面 App 操作」默认开着。</li>
@@ -65,10 +65,10 @@
 <h2 id="cred">经凭据操作时</h2>
 <ol>
 <li>在「设置 › 命令行与 AI 控制」打开「经凭据操作」：输口令，有效期由你选，也可以选不过期。</li>
-<li>在同一页「程序钥」里按「添加程序钥」，写一句附言、输口令。程序钥（<code>evp_</code> 开头）只显示这一次，请存进一个只有你自己能读的文件，告诉 AI 代理文件的路径；它每次起命令行时读出来，放进环境变量 <code>ERAVON_CLI_PASS</code>，聊天和日志里只写路径。</li>
-<li>命令改用 <code>--data "&lt;数据目录&gt;"</code>，去掉 <code>--desktop</code>。这条路只在桌面没开着这个数据目录时写得成，桌面开着时答 <code>E_CREDENTIAL_DESKTOP_HOLDS</code>。</li>
+<li>在同一页「程序钥」里按「添加程序钥」，写一句附言、输口令。程序钥（<code class="nw">evp_</code> 开头）只显示这一次，请存进一个只有你自己能读的文件，告诉 AI 代理文件的路径；它每次起命令行时读出来，放进环境变量 <code class="nw">ERAVON_CLI_PASS</code>，聊天和日志里只写路径。</li>
+<li>命令改用 <code class="nw">--data "&lt;数据目录&gt;"</code>，去掉 <code class="nw">--desktop</code>。这条路只在桌面没开着这个数据目录时写得成，桌面开着时答 <code>E_CREDENTIAL_DESKTOP_HOLDS</code>。</li>
 </ol>
-<p>凭据到期或被关掉时，命令答 <code>E_CREDENTIAL_EXPIRED</code> 或 <code>E_CREDENTIAL_MISSING</code>；程序钥没带上或已删，答 <code>E_CREDENTIAL_PASS_MISSING</code> 或 <code>E_CREDENTIAL_PASS_UNKNOWN</code>。这时请在桌面上重新打开「经凭据操作」，或添一把新的程序钥。</p>
+<p>凭据到期或被关掉时，命令答 <code class="nw">E_CREDENTIAL_EXPIRED</code> 或 <code class="nw">E_CREDENTIAL_MISSING</code>；程序钥没带上或已删，答 <code>E_CREDENTIAL_PASS_MISSING</code> 或 <code>E_CREDENTIAL_PASS_UNKNOWN</code>。这时请在桌面上重新打开「经凭据操作」，或添一把新的程序钥。</p>
 <h2 id="tasks">适合交给 AI 代理的事</h2>
 <dl>
 <div><dt>卖家</dt><dd>按你的说明起草商品说明与交付说明，比较几位候选判官的约法、报价与辞任条款，盯住每一单的交付期限，整理交付清单，起草和解要约，导出卷宗与对账单。</dd></div>

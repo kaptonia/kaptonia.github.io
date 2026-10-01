@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/grants.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -33,7 +33,7 @@
 <h2 id="issue">Issuing a grant</h2>
 <ol>
 <li>Open “Grant” and press “New grant”, or press “Grant to someone” on a record’s detail page.</li>
-<li>Fill in the grantee: the other side’s identity address (<code>0x…</code>), which stays the same when they later change keys. “Recent addresses” beside it lists addresses you have used.</li>
+<li>Fill in the grantee: the other side’s identity address (<code class="nw">0x…</code>), which stays the same when they later change keys. “Recent addresses” beside it lists addresses you have used.</li>
 <li>Press “Choose a record”, search or filter by date in the dialog, and click a row to pick a work that is on chain; only records on chain can be picked and the rest are grayed out, with a note on one still on its way, waiting for this confirmation or deleted.</li>
 <li>Drop in the terms file and choose the validity: 7, 30 or 90 days, or Custom. The period counts from the chain’s present moment: the app reads the latest block’s time when the page opens. With Custom, click the start date tile to pick the day on a calendar, fill in the hour and minute, then the length in days, hours and minutes; the end follows from the two and shows on the date tile at the right. You can also click that right tile and pick the end day on a calendar, and the length is worked out for you.</li>
 <li>Press “Confirm” at the bottom of the page, press “Add to ledger” on the confirmation card, then <a href="ledger.html#anchor">put it on chain</a> as with a record.</li>
@@ -44,8 +44,8 @@
 <h2 id="hand">Sending it</h2>
 <p>On the grant’s detail page, pick one way to send it:</p>
 <dl>
-<div><dt>Grant package</dt><dd>Press “Export grant package”, choose where to save it on the card, and press “Export grant package” there for a <code>.zkgrant</code> file. It carries the ledger entries the check needs, so the grantee can run the full check. The card has two switches: “With the original” puts the work’s original in the package for the grantee to take out after checking, and “Encrypt for the grantee” makes the package open for them alone. This is the one to prefer.</dd></div>
-<div><dt>Grant code</dt><dd>Press “Copy grant code” for a line of text starting with <code>zikaron-grant:</code>, easy to paste into a chat. It lets the grantee check the signature and the validity.</dd></div>
+<div><dt>Grant package</dt><dd>Press “Export grant package”, choose where to save it on the card, and press “Export grant package” there for a <code class="nw">.zkgrant</code> file. It carries the ledger entries the check needs, so the grantee can run the full check. The card has two switches: “With the original” puts the work’s original in the package for the grantee to take out after checking, and “Encrypt for the grantee” makes the package open for them alone. This is the one to prefer.</dd></div>
+<div><dt>Grant code</dt><dd>Press “Copy grant code” for a line of text starting with <code class="nw">zikaron-grant:</code>, easy to paste into a chat. It lets the grantee check the signature and the validity.</dd></div>
 </dl>
 <h2 id="revoke">Revoking</h2>
 <p>Press “Revoke grant” at the bottom of the grant’s detail page and press “Revoke” on the “Revoke this grant” card. The app writes the revocation and at once sends a notice to the revocation contract on chain, reading it back before it says “Grant revoked.”; when the notice did not go out, the state reads “Not revoked (no notice on chain)”, and pressing “Revoke grant” again resends it. Old grants signed by 0.1.x still go through the pending queue and count once on chain. A revocation is final, and every grant passed on from this one ends with it.</p>
@@ -55,9 +55,9 @@
 <div class="tw"><table>
 <thead><tr><th>Verdict</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td>All passed</td><td>All six checks passed; you can rely on it</td></tr>
-<tr><td>Has gaps</td><td>Some checks have not come through: confirmation on chain is pending, or the issuer’s ledger is missing (when you added a grant code alone). Check again later, or ask for the grant package</td></tr>
-<tr><td>Failed</td><td>A check found a problem</td></tr>
+<tr><td class="nw">All passed</td><td>All six checks passed; you can rely on it</td></tr>
+<tr><td class="nw">Has gaps</td><td>Some checks have not come through: confirmation on chain is pending, or the issuer’s ledger is missing (when you added a grant code alone). Check again later, or ask for the grant package</td></tr>
+<tr><td class="nw">Failed</td><td>A check found a problem</td></tr>
 <tr><td>Revoked by issuer</td><td>The issuer has revoked the grant</td></tr>
 </tbody></table></div>
 <p>An old grant signed by 0.1.x reads “Undecided” until you press “Audit” for it under Verify › Verify grant. The app re-verifies the whole collection on its own from time to time. When a grant is about to expire, gets revoked, or its issuer hands the ledger to a new key, the Alerts page tells you.</p>

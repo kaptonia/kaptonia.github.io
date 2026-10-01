@@ -19,6 +19,7 @@ title: Broker shares and dues
 <li>The client is among the case’s parties, on whichever side.</li>
 <li>The declaration and the venue are on the same chain.</li>
 </ol>
+<p>On a home with added networks, a judge’s broker declaration made on the ledger root chain is declared again on each added chain with that chain’s ID and anchored there, and its client records follow to every chain; a guild’s broker and dues declarations go to every chain at once. Whatever a chain lacks, the cross-chain alignment check lists, and “Send n missing” fills it in.</p>
 <h2 id="pay">Where the payout goes</h2>
 <p>Before a judge’s first withdrawal on a venue, the payout address is registered by the first of these that holds: a case drawn from a guild with that guild’s broker declaration goes to the declaration’s payout contract; a case drawn from a guild with that guild’s dues declaration goes to the dues contract; a case the judge was named for, with their own broker declaration, goes to its payout contract; anything else goes to the judge’s own payout wallet. A payout address is fixed once registered.</p>
 <p>“Register declared cases automatically” on the Wallet’s “Payout address” card is on from the factory: once a covered seat is taken, the desk registers the payout address by the declaration in the background. With it off, registration happens at the first withdrawal, and covered rows offer “Register early”.</p>

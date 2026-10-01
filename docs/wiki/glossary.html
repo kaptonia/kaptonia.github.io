@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/glossary.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -41,9 +41,9 @@
 <div><dt>删除存证</dt><dd>把一条存证标为已删除；原来那一条照旧保留。</dd></div>
 <div><dt>账本镜像</dt><dd>「导出账本镜像」写出的一份账本副本，给别的工具读，也用来把账本带到新版本。</dd></div>
 <div><dt>原位收编</dt><dd>把一本账的文件夹或账本镜像逐条核过、封存进桌面的数据目录；原文件夹保持原样。</dd></div>
-<div><dt>新法、旧法</dt><dd>0.2.0 起账本照新法 <code>zikaron/2</code> 写，0.1.x 写的是旧法。旧法账本升级之后分两段，旧段的上链记录照旧有效。</dd></div>
+<div><dt>新法、旧法</dt><dd>0.2.0 起账本照新法 <code class="nw">zikaron/2</code> 写，0.1.x 写的是旧法。旧法账本升级之后分两段，旧段的上链记录照旧有效。</dd></div>
 <div><dt>升级到新法</dt><dd>把旧法账本接到新法的那一次升级：旧条目上链，写「迁至新法」，再写新法的「创建账本」。确认一次即走完。</dd></div>
-<div><dt>交接件</dt><dd><code>hand-over</code> 写出的 <code>.zkhand</code> 文件，带着整本账，把写这本账的那一处交到另一处。</dd></div>
+<div><dt>交接件</dt><dd><code class="nw">hand-over</code> 写出的 <code class="nw">.zkhand</code> 文件，带着整本账，把写这本账的那一处交到另一处。</dd></div>
 </dl>
 <h2 id="chain">上链</h2>
 <dl>
@@ -63,15 +63,15 @@
 <dl>
 <div><dt>授权</dt><dd>允许某个地址在一段时间内使用某件作品的条目，附条款文件。</dd></div>
 <div><dt>条款文件</dt><dd>写明授权含义的文件：独占与否、用途、价格、违约。</dd></div>
-<div><dt>授权包</dt><dd><code>.zkgrant</code> 文件，带着核验要用的那几条账本条目，能做完整核验；可以带上原件，也可以加密给被授权方。0.1.x 导出的授权文件照读。</dd></div>
-<div><dt>授权码</dt><dd>以 <code>zikaron-grant:</code> 开头的一段文字，能核对签名和有效期。</dd></div>
+<div><dt>授权包</dt><dd><code class="nw">.zkgrant</code> 文件，带着核验要用的那几条账本条目，能做完整核验；可以带上原件，也可以加密给被授权方。0.1.x 导出的授权文件照读。</dd></div>
+<div><dt>授权码</dt><dd>以 <code class="nw">zikaron-grant:</code> 开头的一段文字，能核对签名和有效期。</dd></div>
 <div><dt>撤销</dt><dd>收回一份授权的条目，最终有效。0.2.0 起签的授权，撤销时向链上的撤销合约发一笔告示，核验只看这份告示。</dd></div>
 <div><dt>转授权</dt><dd>使用方凭手里的授权，再授给别人。</dd></div>
 <div><dt>凭证</dt><dd>给第三方看的授权证明，一段文字加一张二维码。</dd></div>
 </dl>
 <h2 id="verify">出示与核验</h2>
 <dl>
-<div><dt>记录包</dt><dd>从账本导出的一个 <code>.zkit</code> 文件（或一个文件夹），带着所选记录、原文件和各条的上链位置（链与交易），交给别人核验。</dd></div>
+<div><dt>记录包</dt><dd>从账本导出的一个 <code class="nw">.zkit</code> 文件（或一个文件夹），带着所选记录、原文件和各条的上链位置（链与交易），交给别人核验。</dd></div>
 <div><dt>六项核验</dt><dd>核验授权时逐项检查的六件事：签名、签发者账本完整、在签发者账本里、已上链、在有效期内、未被撤销。</dd></div>
 <div><dt>全部通过、有缺项、未通过</dt><dd>「我的授权」里一份授权的判定，被撤销的另写「已被撤销」，0.1.x 的旧授权审计之前写「待定」。「有缺项」表示有的项还没核成，比如还在等上链确认，或缺签发者的账本。「核验授权」页的结论写「全部相符」「未全部核成」「N 项不符」或「未能判定」。</dd></div>
 <div><dt>审计</dt><dd>在后台读完签发者或对方的整本账本，给出账本状态、条目数和旧授权的判定。</dd></div>
@@ -99,7 +99,7 @@
 <div><dt>密钥文件</dt><dd>导出的一把密钥，带文件密码，别的钱包也能读。</dd></div>
 <div><dt>整机备份</dt><dd>一个加密文件，含全部身份、账本与设置，用备份密码打开。</dd></div>
 <div><dt>命令行凭据</dt><dd>打开「经凭据操作」时桌面在机器目录里写下的一份限期文件，命令行凭它写这台电脑上封存的账本、发待上链队列，也能做设置、身份与钥、整机备份等本机的事。关掉开关、到期或换了主钥即失效。</dd></div>
-<div><dt>程序钥</dt><dd>经凭据操作时，给每个程序的一把钥，在「设置 › 命令行与 AI 控制」里添，只显示一次；程序起命令行时用环境变量 <code>ZIKARON_CLI_PASS</code> 带上。删掉一把，只作废那一把。</dd></div>
+<div><dt>程序钥</dt><dd>经凭据操作时，给每个程序的一把钥，在「设置 › 命令行与 AI 控制」里添，只显示一次；程序起命令行时用环境变量 <code class="nw">ZIKARON_CLI_PASS</code> 带上。删掉一把，只作废那一把。</dd></div>
 </dl>
 </section><section class="pane" role="tabpanel" id="p-galeed" aria-labelledby="t-galeed" data-p="galeed" hidden>
 <h2 id="g-roles">角色</h2>
@@ -152,7 +152,7 @@
 <div><dt>判官文件</dt><dd>判官发到登记合约的名片：提供哪一版约法，账本的根在哪里。</dd></div>
 <div><dt>行会名单</dt><dd>行会发布的判官名单，每一版都留在链上。</dd></div>
 <div><dt>行会约法</dt><dd>行会发布的共同约法：在这个行会执业的判官共同接受的判案标准与统一报价，从行会抽来的座位依它判案。</dd></div>
-<div><dt>行会指针</dt><dd>写作 <code>galeed:guild:链号:地址</code>，用它把一个行会加进你的列表。</dd></div>
+<div><dt>行会指针</dt><dd>写作 <code class="nw">galeed:guild:链号:地址</code>，用它把一个行会加进你的列表。</dd></div>
 </dl>
 <h2 id="g-identity">身份</h2>
 <dl>
@@ -176,7 +176,7 @@
 <div><dt>要约</dt><dd>卖家对每位候选签的一份签名，不含买家字段，事先签好。</dd></div>
 <div><dt>订单</dt><dd>买家在要约上加上自己的钥与退款地址后签下的文件；它的哈希就是案号。</dd></div>
 <div><dt>公告板</dt><dd>链上的一份无主合约，卖家把商品清单与和解要约发在这里。</dd></div>
-<div><dt>付款链接</dt><dd><code>eravon://open?e=…</code>，指向公告板上的一笔记录。</dd></div>
+<div><dt>付款链接</dt><dd><code class="nw">eravon://open?e=…</code>，指向公告板上的一笔记录。</dd></div>
 <div><dt>回执</dt><dd>买家交给卖家的文件，卖家凭它认出这一单并开案。</dd></div>
 <div><dt>订单文件</dt><dd>买家自己留存的案件包：链接、清单副本、回执与只上了哈希的正文。</dd></div>
 <div><dt>订单地址</dt><dd>由订单算出的合约地址，付款之前就已确定，买家把货款付到这里。</dd></div>

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>账本与上链 · Wiki</title>
-<meta name="description" content="每个席位有一本自己的账本：一串签过名、只能往后追加的条目。新条目先在待上链队列里等着，一笔交易就能把整个队列带上链；上链之后，任何人都能对着链核对，那一刻账本里确实有它。">
+<meta name="description" content="每个席位有一本自己的账本：一串签过名、只能往后追加的条目。新条目先在待上链队列里等着，每条链上一笔交易就能把整个队列带上链；上链之后，任何人都能对着链核对，那一刻账本里确实有它。">
 <meta property="og:title" content="账本与上链 · Wiki">
-<meta property="og:description" content="每个席位有一本自己的账本：一串签过名、只能往后追加的条目。新条目先在待上链队列里等着，一笔交易就能把整个队列带上链；上链之后，任何人都能对着链核对，那一刻账本里确实有它。">
+<meta property="og:description" content="每个席位有一本自己的账本：一串签过名、只能往后追加的条目。新条目先在待上链队列里等着，每条链上一笔交易就能把整个队列带上链；上链之后，任何人都能对着链核对，那一刻账本里确实有它。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaptonia.github.io/docs/wiki/galeed-ledger.html">
 <meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/galeed-ledger.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -29,7 +29,7 @@
   <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/wiki/galeed-ledger.html" lang="en" hreflang="en">EN</a></nav>
 </div></header>
 <div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>账本与上链</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">原理<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">导言</a><a href="principles-cost.html">代价高昂的秩序</a><a href="principles-failure.html">当国家不再履行职能</a><a href="principles-apart.html">法权的去中心化</a><a href="principles-now.html">为什么是现在？</a><a href="principles-truth.html">由每个人承担真相的责任</a><a href="principles-river.html">如水一般流动的秩序市场</a><a href="principles-rules.html">不可退让的原则</a><a href="principles-limits.html">秩序的现实边界</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">简介</a><a href="start.html">上手</a><a href="persona.html">身份</a><a href="ledger.html">存证与上链</a><a href="grants.html">授权</a><a href="kits.html">出示</a><a href="verify.html">核验</a><a href="evidence.html">一条记录证明什么</a><a href="keys.html">密钥与备份</a><a href="cli.html">命令行</a><a href="ai.html">AI 代理与远程操作</a><a href="alerts.html">设置与提醒</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><a href="galeed.html">简介</a><a href="galeed-start.html">上手</a><a href="galeed-cases.html">场所与案件</a><a href="galeed-judge.html">判官</a><a href="galeed-guild.html">行会</a><a href="galeed-verifier.html">验证人</a><a href="galeed-verify.html">核验</a><a href="galeed-ledger.html" class=on aria-current=page>账本与上链</a><a href="galeed-trust.html">一本账证明什么</a><a href="galeed-referral.html">分成与会费</a><a href="galeed-keys.html">密钥与备份</a><a href="galeed-cli.html">命令行</a><a href="galeed-ai.html">AI 代理</a><a href="galeed-alerts.html">提醒与设置</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><a href="eravon.html">简介</a><a href="eravon-start.html">上手</a><a href="eravon-flow.html">一笔订单</a><a href="eravon-goods.html">商品与付款链接</a><a href="eravon-sell.html">接单与交付</a><a href="eravon-pay.html">付款</a><a href="eravon-buy.html">收货与售后</a><a href="eravon-judges.html">判官与行会</a><a href="eravon-dispute.html">争议与和解</a><a href="eravon-deposit.html">押金与钱包</a><a href="eravon-export.html">卷宗与对账单</a><a href="eravon-keys.html">身份、钥与备份</a><a href="eravon-cli.html">命令行</a><a href="eravon-ai.html">AI 代理</a><a href="eravon-alerts.html">通知与设置</a></div></div></div></div><div class="sg"><div class="g">参考</div><a href="faq.html">常见问题</a><a href="glossary.html">词汇表</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
-<div class="stream"><article class="art" data-slug="galeed-ledger" data-prev="galeed-verify.html" data-next="galeed-trust.html"><div class="kick">Wiki · <b class="zk">Galeed</b></div><h1>账本与上链</h1><p class="lede">每个席位有一本自己的账本：一串签过名、只能往后追加的条目。新条目先在待上链队列里等着，一笔交易就能把整个队列带上链；上链之后，任何人都能对着链核对，那一刻账本里确实有它。</p>
+<div class="stream"><article class="art" data-slug="galeed-ledger" data-prev="galeed-verify.html" data-next="galeed-trust.html"><div class="kick">Wiki · <b class="zk">Galeed</b></div><h1>账本与上链</h1><p class="lede">每个席位有一本自己的账本：一串签过名、只能往后追加的条目。新条目先在待上链队列里等着，每条链上一笔交易就能把整个队列带上链；上链之后，任何人都能对着链核对，那一刻账本里确实有它。</p>
 <h2 id="entries">条目</h2>
 <p>账本的第一条是创世条目，也是账本唯一的根。判官账本里的条目种类（名字照「账本」页类型一栏）：</p>
 <dl>
@@ -44,8 +44,8 @@
 </dl>
 <p>派遣书上链时写一条派遣条目，分成声明与客户登记写成注记。账本里出现读者不认识的条目种类时，照样保留它的位置与签名。</p>
 <h2 id="anchor">上链</h2>
-<p>新条目先进待上链队列，等身份所在网络上一笔发给登记合约的交易带走它们，才算上链。整个队列可以一次带走，只花一笔交易的钱。「账本」页的「全部上链」先出确认卡，写明费用，再一笔发出。</p>
-<p>上链的交易在日志里带着条目的全部字节，所以链本身就承载每一条条目，账本可以从链上读出来。判决例外地走场所：判官发判决的那一笔交易里，场所执行判决的同时锚定它。</p>
+<p>新条目先进待上链队列，等一笔发给登记合约的交易带走它们，才算上链。每条新条目都锚在账本根链上；添过网络的家，继任与迁移、约法各版在每条链都锚，派遣与辞任另在案件所在的链锚一次。每条链上整个队列可以一次带走，只花一笔交易的钱。「账本」页的「全部上链」先出确认卡，写明费用，再每条链一笔发出；某条链一时发不出，只欠在那条链上，待上链队列与条目页写明欠在哪条链、因为什么。</p>
+<p>上链的交易在日志里带着条目的全部字节，所以链本身就承载每一条条目，账本可以从链上读出来。判决例外地走场所：判官发判决的那一笔交易里，场所执行判决的同时锚定它；案件不在账本根链上时，另在账本根链补锚一笔。</p>
 <p>条目的时间以载它的区块为准：一条条目上链，证明它以及它之前的每一条最迟在那个区块的时刻已经存在。</p>
 <h2 id="page">「账本」页</h2>
 <p>工具栏上是「全部」「待上链」「账本检查」「先例检索」和「更多」。</p>
@@ -62,7 +62,7 @@
 <h2 id="proof">证明包</h2>
 <p>证明包装着一条锚所需的全部证据：区块头、交易与收据，以及它们在区块里的证明。有了它，断网或者节点只保留近期回执的时候，账本照样能证明这一条已经上链。判官的判决经场所上链时，桌面自动留一份。</p>
 <h2 id="succession">换钥与移交</h2>
-<p>席位可以换一把新钥，也可以整个移交给别人。新钥在账本里接着写，全部历史仍归在同一个根之下；席位只交给一把全新的钥，旧钥从此退出。换钥同时记进链上的继任簿，场所与读者从那里得知现任的钥。见<a href="galeed-keys.html">密钥与备份</a>。</p>
+<p>席位可以换一把新钥，也可以整个移交给别人。新钥在账本里接着写，全部历史仍归在同一个根之下；席位只交给一把全新的钥，旧钥从此退出。换钥同时记进链上的继任簿，场所与读者从那里得知现任的钥；添过网络的家，换钥在每条链各做一次。见<a href="galeed-keys.html">密钥与备份</a>。</p>
 <p>判官可以随时停写，停写的账本无须写结束条目，沉默是寻常的终点。</p>
 <div class="pn"><a href="galeed-verify.html"><span>上一页</span>核验</a><a class="nx" href="galeed-trust.html"><span>下一页</span>一本账证明什么</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#entries">条目</a><a href="#anchor">上链</a><a href="#page">「账本」页</a><a href="#check">账本检查</a><a href="#proof">证明包</a><a href="#succession">换钥与移交</a></nav></div>
 <script src="../../site.js?v=6895fc58" defer></script>

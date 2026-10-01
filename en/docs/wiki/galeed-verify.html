@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/galeed-verify.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -33,7 +33,7 @@
 <h2 id="pass">Checking a pass</h2>
 <p>“Check a pass” is on the passcode screen (under “Forgot passcode”) and on the first step of the first-run wizard, kept apart from the data on this machine. You can also drag a pass PDF or image straight into the unlocked window.</p>
 <ol>
-<li><b>Pass</b>: paste the text starting with <code>galeed-pass:</code>, or drop in the pass PDF or image.</li>
+<li><b>Pass</b>: paste the text starting with <code class="nw">galeed-pass:</code>, or drop in the pass PDF or image.</li>
 <li><b>Judge</b>: the judge’s address, typed in or read from a contract file. You always supply the judge’s address; the pass only proves it comes from that judge.</li>
 <li><b>Network</b>: the chain the pass’s case names, with the nodes, registry address and starting block used to read it, shown only. Two switches: “Check the verifier is on the bench” and “Use device time if the chain is unreadable”.</li>
 <li>Press “Verify”.</li>
@@ -50,6 +50,7 @@
 <div><dt>Ledger forked</dt><dd>Two different entries were signed at the same position, or another hard fault shows. The fault belongs to the ledger owner’s lineage; when it is your own ledger, the app makes the seat read-only.</dd></div>
 </dl>
 <p>The audit’s rules are written in the law: whoever audits, with whatever program, the same two inputs give the same report. Junk anchored alongside by strangers frames no one, because membership is decided by signature alone.</p>
+<p>When a judge works on several chains, the audit reads the ledger on each chain the judge document declares, and a chain that could not be read is named on the page.</p>
 <p>A guild’s admission review and member record, a judge’s own ledger check and a verifier checking a dispatch note all use this audit. An audit shows that the accounts are whole and consistent; how well a judge rules is for the reader to weigh; see <a href="galeed-trust.html">What a ledger proves</a>.</p>
 <h2 id="cli">Checking from the command line</h2>
 <p>Each of these checks has a command-line verb, suited to programs and AI agents checking in bulk; see <a href="galeed-cli.html">Command line</a>. The read-only checks need no key, and can also be called through MCP.</p>

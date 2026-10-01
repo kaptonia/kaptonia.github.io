@@ -3,7 +3,7 @@ title: Releasing
 -->
 <p class="lede">A version is one commit: build the three platforms’ packages from it, compute the release lists, publish the source. The workspace has one version number, inherited by every package.</p>
 <h2 id="version">Version number</h2>
-<p>The version is set in the workspace <code>Cargo.toml</code>, now 0.1.0; the program’s About, the macOS bundle information and the MCP server information all take it from there. Dates inside packages are the time of the commit being built.</p>
+<p>The version is set in the workspace <code>Cargo.toml</code>, now 0.1.1; the program’s About, the macOS bundle information and the MCP server information all take it from there. Dates inside packages are the time of the commit being built.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>On a clean commit, run every test: <code>cargo test --workspace --locked --no-fail-fast --release</code>.</li>
@@ -13,7 +13,7 @@ title: Releasing
 <li>Export the public source tree and scan it for absolute paths, email addresses and user names, stopping on any.</li>
 <li>Publish: merge the platforms’ lists, with the Windows archive and the source archive, into one <code>SHA256SUMS.txt</code>, and put it on the releases page with the packages and third-party licenses.</li>
 </ol>
-<p>Continuous integration has a manually triggered Windows packaging workflow, which uploads the folder it lays out as a build artifact.</p>
+<p>Continuous integration has a manually triggered Windows packaging workflow, which uploads the folder it lays out as a build artifact; the test workflow can also be started by hand to rerun given tests on a chosen platform.</p>
 <h2 id="neutral">What stays in a package</h2>
 <p>Paths, dates, owners and toolchain words inside packages are neutralized; see <a href="galeed-build.html#neutral">Building from source</a>. Each package carries a <code>THIRD-PARTY-LICENSES.txt</code> generated for its target, embedded fonts’ licenses included; the program’s About holds one as well.</p>
 <h2 id="sign">Signing</h2>

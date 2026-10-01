@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/galeed-guild.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -42,10 +42,11 @@
 <div><dt>发布</dt><dd>名单先作为草稿编辑；「发布前检查」之后按「发布名单」。「查看变更」列出这一版移除了谁、依据的来文号与理由。与链上现行名单相同时写「与现行名单相同」，省下这笔费用。</dd></div>
 </dl>
 <p>名单从行会自己的地址发布上链，任何人都能读到每一版，谁在什么时候被移出、为什么，都查得到。除名对除名之后的行为生效。</p>
+<p>添过网络的家，名片、名单、约法与行会状态一次发到各条链上。多链对齐检查逐链比这一套；名单上有成员在某条链解析到的不是现任钥的，点名请按现任地址重列。</p>
 <h2 id="review">审查</h2>
 <dl>
-<div><dt>入会审查</dt><dd>申请人提交地址，先「快速核查」：当前地址、既往地址、未被接手的继任声明、地址代码、世系与登记、账本审计，出一份快速结论；再对他的账本做一次完整审计，审计有了结果即可「生成报告」。</dd></div>
-<div><dt>成员表现</dt><dd>名单上每位判官一行：账本审计结果、逾期未裁、无记录天数、争议中退出、已失期、案件数。审计在后台跑；设置里打开「自动审计」后，值守刷新时也替各位成员排审计。</dd></div>
+<div><dt>入会审查</dt><dd>申请人提交地址，先「快速核查」：当前地址、既往地址、未被接手的继任声明、地址代码、世系与登记、账本审计，出一份快速结论；再对他的账本做一次完整审计，审计有了结果即可「生成报告」。审过的申请人可以「加入名单」，写进名单草稿。</dd></div>
+<div><dt>成员表现</dt><dd>名单上每位判官一行：账本审计结果、逾期未裁、无记录天数、争议中退出、已失期、案件数。审计在后台跑；设置里打开「自动审计」后，值守刷新时也替各位成员排审计。判官换钥退任之后，旧钥再签、再上链的条目不算作他的。</dd></div>
 <div><dt>投诉</dt><dd>只收当事人签名的投诉档。选好文件即预览投诉人与角色、判官、案件、内容与附件；按「受理」对着链核验签名、席位与当事人。由行会判断是否对判官施加处分，查实有问题的成员可以除名；处置结果全文公开上链，发出前有确认卡提醒。</dd></div>
 <div><dt>密钥变更</dt><dd>名单上换过密钥的地址：名单地址、现地址与状态，可以「更新地址」或转去入会审查。</dd></div>
 </dl>
@@ -54,8 +55,8 @@
 <p>当事人可以只指定一个行会，由场所从这个行会登记的一组成员里抽一位判官。行会在「承接一览」里做这件事：</p>
 <ol>
 <li>「可抽选判官」列出每位成员能否上面板；被排除的写明原因，例如与前一行是同一终址、账本里没有已上链的本会现行公约副本。</li>
-<li>「承接场所」把面板登记到预置场所上，「承接自定义场所」按地址项（一个场所合约）或标准项（一份场所代码）登记，可以写有效期；本会要先在「约法」里发布约法。</li>
-<li>抽选规则可以交给一台路由器：按「部署路由器」以本会的钥部署一台标准路由器，规则表选填，不填即任意成员均匀抽取。</li>
+<li>「承接场所」把面板登记到预置场所上，「承接自定义场所」按地址项（一个场所合约）或标准项（一份场所代码）登记，可以写有效期；本会要先在「约法」里发布约法。添过网络的家，承接默认在各条链上各承接一次，某条链上没有这个场所即在确认卡上写明；抽选只在案件所在的链上发。</li>
+<li>抽选规则可以交给一台路由器：按「部署路由器」以本会的钥部署一台标准路由器，规则表选填，不填即任意成员均匀抽取。路由器留在部署它的那条链上，添加网络时不随着照搬。</li>
 </ol>
 <p>成员入会、承接面板都读链上的那一份行会约法。</p>
 <h2 id="amanah">行会约法</h2>
@@ -63,7 +64,6 @@
 <h2 id="tools">工具</h2>
 <dl>
 <div><dt>验证人</dt><dd>与判官的相同，另有一本验证人台账：进行中的任务、是否按时、未结的索赔；可以导入派遣书与报告、登记索赔。</dd></div>
-<div><dt>名片</dt><dd>行会名片：名称、主页与附注，单独发布，名单不动。</dd></div>
 <div><dt>席位报告</dt><dd>行会的说明与报告，发出前提醒全文公开上链。</dd></div>
 <div><dt>中间人与会费分账</dt><dd>行会的中间人分成声明与会费声明，见<a href="galeed-referral.html">分成与会费</a>。</dd></div>
 </dl>

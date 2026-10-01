@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/verify.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -50,14 +50,14 @@
 <div class="tw"><table>
 <thead><tr><th>Conclusion</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td>All match</td><td>All six checks passed, and any file and terms you put in match; you can rely on it</td></tr>
+<tr><td class="nw">All match</td><td>All six checks passed, and any file and terms you put in match; you can rely on it</td></tr>
 <tr><td>Not everything could be checked</td><td>Some checks are still waiting for an answer; the gray light gives the reason. Check again in a few minutes, or ask the other side for what is missing</td></tr>
 <tr><td>N do not match</td><td>A problem was found; hold off and talk to the other side</td></tr>
 <tr><td>Cannot decide</td><td>An old grant signed by 0.1.x that this pass cannot decide. Press “Audit” in the “Ledger audit” group below; once the issuer’s whole ledger is read, it gives the verdict</td></tr>
 </tbody></table></div>
 <p>Under “Details”, the verdict and each check read “Passed”, “Failed” or “Undecided”. A grant code alone allows checking the signature and the validity; for the full check, ask for the grant package. When the issuer has changed keys, the app reads their ledger’s lineage and the succession book first, and the check goes through all the same.</p>
 <h2 id="record">Verifying a record kit</h2>
-<p>Open Verify › Verify record and drop the kit (a <code>.zkit</code> file or a folder) or a grant package onto “Drop a record kit or record file”; the check starts as soon as it lands. The conclusion is one of three:</p>
+<p>Open Verify › Verify record and drop the kit (a <code class="nw">.zkit</code> file or a folder) or a grant package onto “Drop a record kit or record file”; the check starts as soon as it lands. The conclusion is one of three:</p>
 <ul>
 <li><b>Record kit intact, signatures valid:</b> the kit passed its check, the originals match, and every record is on chain. For a single record file, a pass reads “All match”.</li>
 <li><b>N mismatches.:</b> something does not line up; confirm with the other side before accepting it. Each record not on chain counts as one; a chain that could not be read counts too, and the “On-chain state” row then reads “Not compared with the chain”, or “Not added” when the kit’s network has not been added.</li>

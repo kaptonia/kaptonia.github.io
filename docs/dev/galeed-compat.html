@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/dev/galeed-compat.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -32,24 +32,25 @@
 <div class="stream"><article class="art" data-slug="galeed-compat" data-prev="galeed-contributing.html" data-next="galeed-security.html"><div class="kick">开发者指南 · <b class="zk">Galeed</b></div><h1>兼容与演进</h1><p class="lede">法只增新版，旧版永远有效；场所部署后固定；程序可以随时更新。三样东西各有各的演进方式。</p>
 <h2 id="law">法</h2>
 <ul>
-<li>五部法都冻结在摘要上。改规则须另立下一版：<code>galeed/2</code>、<code>galeed.roster/2</code>、<code>galeed.papers/2</code>、<code>courtevidence/2</code>、<code>galeed.venue/2</code>，各有新的规格名与签名域，签名不会跨版本泄漏。</li>
+<li>五部法都冻结在摘要上。改规则须另立下一版：<code class="nw">galeed/2</code>、<code class="nw">galeed.roster/2</code>、<code class="nw">galeed.papers/2</code>、<code class="nw">courtevidence/2</code>、<code class="nw">galeed.venue/2</code>，各有新的规格名与签名域，签名不会跨版本泄漏。</li>
 <li>在 galeed/1 下写成的账本永远在 galeed/1 下有效，永不重签。判官用同一把钥写一条迁移关闭旧账，新法的创建条目指名旧账的根与那条迁移，即接续旧账；旧账成为同一席的历史，在旧约法下入座的案件在新账里仍按旧约法判决。</li>
 <li>一把钥同一时间只在一部账本法下写账。</li>
 <li>继承 galeed/1 的新法，须照旧把同形的日志算作锚，使无法改动的场所照样接受已迁移席位的判决。</li>
 </ul>
 <h2 id="venue">场所</h2>
-<p>场所的代码部署后固定。新版本是新地址、新代码哈希的新部署，判官要重新声明；在旧部署上进行中的案件在旧部署上结束。场所接口改动任何一个成员即为 <code>galeed.venue/2</code>，与第一版并存，因为已部署的场所无法跟随。</p>
+<p>场所的代码部署后固定。新版本是新地址、新代码哈希的新部署，判官要重新声明；在旧部署上进行中的案件在旧部署上结束。场所接口改动任何一个成员即为 <code class="nw">galeed.venue/2</code>，与第一版并存，因为已部署的场所无法跟随。</p>
 <h2 id="docs">文书与文档</h2>
-<p>文书、名单、名片、判官文件与行会约法都带着自己的格式名。读者遇到不认识的成员照样保留，不赋含义，名单法里未知成员是数据；格式名各有判法：文书遇到别的格式名即拒，行会最新一份是读不懂的版本时，整个行会都不读，免得旧名单顶替。中间人分成与会费声明同样改规则即换字面，<code>/1</code> 的声明永远照 <code>/1</code> 判，同一组链上事实不因产品升级而换结论。</p>
+<p>文书、名单、名片、判官文件与行会约法都带着自己的格式名。读者遇到不认识的成员照样保留，不赋含义，名单法里未知成员是数据；格式名各有判法：文书遇到别的格式名即拒，行会最新一份是读不懂的版本时，整个行会都不读，免得旧名单顶替。中间人分成与会费声明同样改规则即换字面，<code class="nw">/1</code> 的声明永远照 <code class="nw">/1</code> 判，同一组链上事实不因产品升级而换结论。</p>
 <h2 id="app">程序</h2>
 <ul>
 <li>本机加密文件只读写当前格式；本版写的文件，早先的版本读不了；更新的版本写的文件，本版不覆盖。</li>
 <li>密钥库只读写现行形式。</li>
-<li>命令行的契约由代码里的闭表生成，<code>galeed contract</code> 输出它；升级之后运行一次，看动词与参数有没有变化。</li>
-<li>一个身份的家建在哪条链上，就一直在那条链上。</li>
+<li>家的设置一条链一份记录。0.1.1 打开一个家时，把它的设置改写成这一形；0.1.0 读这一形会把家读成还没定链，所以升级后同一份数据只用 0.1.1 及以后的版本打开。0.1.0 在 Sepolia 上建的家升级后是普通的家，可以添加网络；「经凭据操作」的凭据与程序钥照用。</li>
+<li>命令行的契约由代码里的闭表生成，<code class="nw">galeed contract</code> 输出它；升级之后运行一次，看动词与参数有没有变化。</li>
+<li>一个家的账本根链建家时选定，此后不换；之后可以添加网络，添过的网络一直留着。测试模式的家建在 Sepolia 上，只用这一条链。</li>
 </ul>
 <h2 id="chains">链</h2>
-<p>一个包认已知网络表里的两条链：以太坊主网与 Sepolia 测试网，不上 L2。两条链用同样的两份合约，地址相同。合约要求完成上海升级及以后的链，部署路由器要坎昆升级及以后的链。</p>
+<p>出厂认三条链：以太坊主网、Sepolia 测试网与 OP Mainnet，三条链用同样的两份合约，地址相同；也可以接自定义的链，登记合约与继任簿在那条链上检测过才收。一个家建在账本根链上，之后可以在「设置 › 网络」添加网络（预置 OP Mainnet，或自定义），此后各条链同读同发。合约要求完成上海升级及以后的链，部署路由器要坎昆升级及以后的链。</p>
 <div class="pn"><a href="galeed-contributing.html"><span>上一页</span>参与贡献</a><a class="nx" href="galeed-security.html"><span>下一页</span>安全</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#law">法</a><a href="#venue">场所</a><a href="#docs">文书与文档</a><a href="#app">程序</a><a href="#chains">链</a></nav></div>
 <script src="../../site.js?v=6895fc58" defer></script>
 </body>

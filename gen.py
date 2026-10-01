@@ -389,17 +389,17 @@ EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "28.5 MB", "d9ba7f6a1632490c0cb2452
           (f"eravon-app_{EVER}_amd64.deb", "35.2 MB", "28d83c4944f6f1d040aef743d421b8e049d7709c34fcfb4a94547afaf0478b12", "deb", E_ANCHOR_TX),
           (f"ERAVON-{EVER}-x86_64.AppImage", "33.5 MB", "5fa24e5927ba439975f40d35a79e57d972dfcec79a93d2f6b4f09499b4bf455d", "appimage", E_ANCHOR_TX),
           (f"eravon-{EVER}-src.tar.gz", "14.7 MB", "f32e2f25c93686f2e8b43ff5d50b21ac21cd72d69bf270327bd10f2fe194ae1d", "src", E_ANCHOR_TX)]
-# GALEED 的发布物,照 v0.1.0 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
-# 六个包、zip 里的两个程序、发布清单与公开仓的提交,十条记录同在一笔交易里上链(主网第 26498871 块)
-GVER = "0.1.0"
-GAPP = "GALEED"                 # macOS 上是 GALEED.app;Linux 的窗口程序是 galeed-desk,命令行是 galeed
-G_ANCHOR_TX = "https://etherscan.io/tx/0x461a8ed2ac29b15b0eee63eef90fed336c67a12e4d049af5c194ae22669eec5f"
-GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "26.8 MB", "270538a06443fec153dcafcd86adf805fe4dc539050fe0386e1d9a8df23792f4", "dmg", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-macos-arm64.pkg", "33.2 MB", "ea75f2dfffe4724838d5c514b89d81045fc52f78d5137523c4224d3dba07b9c6", "pkg", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-windows-x86_64.zip", "40.9 MB", "24ad2d139f111968d91210de1b27c061f98c304af1e80ef6ab2477409bd6be10", "zip", G_ANCHOR_TX),
-          (f"galeed-desk_{GVER}_amd64.deb", "33.4 MB", "49dae4d96aead887d4f4f05ed7f0910d4e997284043c39f1e21b074f3948283e", "deb", G_ANCHOR_TX),
-          (f"GALEED-{GVER}-x86_64.AppImage", "32.1 MB", "62fd9afc123ef746f082e532903f4bf354085edba0dd3d03dc2c4de44287cebf", "appimage", G_ANCHOR_TX),
-          (f"galeed-{GVER}-src.tar.gz", "12.7 MB", "c85a1c17d958873d4236db9409ce8b5acf06bba73cda1e3c229ad911ad360547", "src", G_ANCHOR_TX)]
+# GALEED 的发布物,照 v0.1.1 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
+# 六个包、zip 里的两个程序、发布清单与公开仓的提交,十条记录同在一笔交易里上链(主网第 26554684 块)
+GVER = "0.1.1"
+GAPP = "Galeed"                 # macOS 上是 Galeed.app;Linux 的窗口程序是 galeed-desk,命令行是 galeed
+G_ANCHOR_TX = "https://etherscan.io/tx/0x4fcfff7c5cade92975c6dcaf39cb556319156044700e057c9552c0e117ba846a"
+GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "28.3 MB", "897990333d2e18198817c0c43cfcff8b6d5c50347ebc4d660ed9f3ee79e15da2", "dmg", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-macos-arm64.pkg", "35.4 MB", "94ae8d4296468334c3e7f69b5e8fce458493ef188d2c2aac14ac0d791b968405", "pkg", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-windows-x86_64.zip", "42.6 MB", "bca027e523b1c8f8182c5efba135d37d4ec2ab1e313be377216e497efb380c15", "zip", G_ANCHOR_TX),
+          (f"galeed-desk_{GVER}_amd64.deb", "35.0 MB", "978108e9e2330698db94545118f7b8a1e275d53d68703ab3478df3551160b338", "deb", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-x86_64.AppImage", "33.5 MB", "047f033a4a17a8de0c6272d91a8bcfed63ab3d2daf6e444a4520fb11d81406b6", "appimage", G_ANCHOR_TX),
+          (f"galeed-{GVER}-src.tar.gz", "15.4 MB", "1996c73312d1ecf91dcbc82d142632f8b7cf92cdb2c3f3bab11c301b732c5223", "src", G_ANCHOR_TX)]
 def download():
     rel = "use.html"
     def rd(n): return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", f"{n}.{L}.txt"), encoding="utf-8").read().strip("\n")
@@ -727,7 +727,8 @@ def download():
     </ol>"""
             why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
                     f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
-            up = t("本机数据在 ~/.galeed-desk.d/,与应用分开存放。", "Local data lives in ~/.galeed-desk.d/, apart from the app.")
+            up = t("本机数据在 ~/.galeed-desk.d/,与应用分开存放。升级时,用新版覆盖安装即可,0.1.0 的数据照用;装过 0.1.0 的,请把「应用程序」里旧的 GALEED.app 删掉。升级之后请一直用新版打开:新版把每个家的设置改写成一条链一份记录,0.1.0 读不懂。",
+                   "Local data lives in ~/.galeed-desk.d/, apart from the app. To upgrade, install the new version over the old one; 0.1.0 data carries over. If you installed 0.1.0, delete the old GALEED.app from Applications. After upgrading, keep opening your data with the new version: it rewrites each home’s settings as one record per chain, which 0.1.0 cannot read.")
             return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "windows":
@@ -740,8 +741,8 @@ def download():
     </ol>"""
             why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
                     "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
-            up = t("本机数据在 %LOCALAPPDATA%\\galeed-desk\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 galeed,打开应用「设置 › 命令行与 AI 控制」的「启用 galeed 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的。",
-                   "Local data lives in %LOCALAPPDATA%\\galeed-desk\\, apart from the unzipped folder, so deleting that folder leaves it in place. Start menu entries and desktop shortcuts are up to you; to type galeed in any terminal, turn on “Enable the galeed command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one.")
+            up = t("本机数据在 %LOCALAPPDATA%\\galeed-desk\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 galeed,打开应用「设置 › 命令行与 AI 控制」的「启用 galeed 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.0 的数据照用。升级之后请一直用新版打开:新版把每个家的设置改写成一条链一份记录,0.1.0 读不懂。",
+                   "Local data lives in %LOCALAPPDATA%\\galeed-desk\\, apart from the unzipped folder, so deleting that folder leaves it in place. Start menu entries and desktop shortcuts are up to you; to type galeed in any terminal, turn on “Enable the galeed command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; 0.1.0 data carries over. After upgrading, keep opening your data with the new version: it rewrites each home’s settings as one record per chain, which 0.1.0 cannot read.")
             return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
         d, a = f["deb"], f["appimage"]
         def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"sha256sum ~/Downloads/{g}")}</li>'
@@ -757,7 +758,8 @@ def download():
     </ol>"""
         why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk,两者都在 .deb 的推荐依赖里;没有门户时,可以把文件直接拖进窗口。只有关掉 XWayland 的 GNOME 上拖放到不了窗口,请用选档框。",
                 "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; the .deb lists both as recommended. Without a portal, drag files straight into the window; only on GNOME with XWayland turned off do drops miss the window, so use the file dialog there.")
-        upl = t("本机数据在 ~/.galeed-desk.d/。", "Local data lives in ~/.galeed-desk.d/.")
+        upl = t("本机数据在 ~/.galeed-desk.d/。升级时,装新版即可,0.1.0 的数据照用。升级之后请一直用新版打开:新版把每个家的设置改写成一条链一份记录,0.1.0 读不懂。",
+                "Local data lives in ~/.galeed-desk.d/. To upgrade, install the new version; 0.1.0 data carries over. After upgrading, keep opening your data with the new version: it rewrites each home’s settings as one record per chain, which 0.1.0 cannot read.")
         other = t('别的架构或发行版:按<a href="docs/dev/galeed-build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/galeed-build.html">Developer guide · Building from source</a>.')
         return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
@@ -951,10 +953,34 @@ def load(space, slug):
     meta = {k.strip(): v.strip() for k, v in (ln.split(":", 1) for ln in m.group(1).strip().splitlines())}
     body = raw[m.end():]
     body = re.sub(r"\{\{(\w+)\}\}", lambda x: VARS[x.group(1)], body)
+    # 短的表格格子与行内代码不折行:格子十二个字以内、代码二十四个字以内(按看得见的字数,实体算一个字)
+    def seen(h): return len(re.sub(r"&[#\w]+;", "x", re.sub(r"<[^>]+>", "", h)).strip())
+    body = re.sub(r"<td>(.*?)</td>", lambda x: f'<td class="nw">{x.group(1)}</td>' if seen(x.group(1)) <= 12 else x.group(0), body, flags=re.S)
+    body = re.sub(r"<code>([^<]*)</code>", lambda x: f'<code class="nw">{x.group(1)}</code>' if seen(x.group(1)) <= 24 else x.group(0), body)
     body = re.sub(r"\{\{code:\n(.*?)\n\}\}", lambda x: cmd(x.group(1), True), body, flags=re.S)
     body = re.sub(r"\{\{cmd:(.*?)\}\}", lambda x: cmd(x.group(1)), body, flags=re.S)
     assert "{{" not in body, (space, slug, L, body[body.index("{{"):][:60])
-    return meta, projtabs(body)
+    return meta, projtabs(grouped(body))
+
+# 连排的分组表(组名一行、紧跟一张表)合成一张表:每组仍以组名与表头开头,各列在整串里对齐
+GROUP = re.compile(r'<div class="g3">([^<]*)</div>\s*<div class="tw"><table><thead>(.*?)</thead><tbody>(.*?)</tbody></table></div>', re.S)
+def grouped(body):
+    out, last, run = [], 0, []
+    def flush():
+        if not run: return
+        parts = []
+        for k, (label, head, rows) in enumerate(run):
+            n = head.count("<th")
+            parts.append(f'<tbody><tr class="gl{" g0" if k == 0 else ""}"><th colspan="{n}">{label}</th></tr>{head.replace("<tr>", '<tr class="gh">', 1)}{rows}</tbody>')
+        out.append('<div class="tw"><table class="grp">' + "".join(parts) + "</table></div>")
+        run.clear()
+    for m in GROUP.finditer(body):
+        gap = body[last:m.start()]
+        if run and gap.strip(): flush()
+        if not run: out.append(gap)
+        run.append(m.groups()); last = m.end()
+    flush(); out.append(body[last:])
+    return "".join(out)
 
 def docpage(space, slug):
     depth, rel = 2, f"docs/{space}/{slug}.html"

@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/ledger.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -61,10 +61,10 @@
 <div class="tw"><table>
 <thead><tr><th>State</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td>Pending</td><td>Queued, waiting for you to send it</td></tr>
+<tr><td class="nw">Pending</td><td>Queued, waiting for you to send it</td></tr>
 <tr><td>Waiting to go on chain</td><td>Sent, waiting to get into a block</td></tr>
-<tr><td>Confirming</td><td>In a block, waiting for the app to check it</td></tr>
-<tr><td>Confirmed</td><td>Checked against the chain: done</td></tr>
+<tr><td class="nw">Confirming</td><td>In a block, waiting for the app to check it</td></tr>
+<tr><td class="nw">Confirmed</td><td>Checked against the chain: done</td></tr>
 <tr><td>Reverted, Not sent</td><td>This attempt did not go through; the record stays queued and can be sent again</td></tr>
 </tbody></table></div>
 <p>The ledger status card at the top of the Ledger page reads “OK” or “Problems”. Every few minutes the app compares your ledger with the chain; when it says “Problems”, open “Ledger check” on the card to see which item. The Ledger page’s “Unconfirmed” lists every entry the chain has not confirmed yet; with no ledger yet, a blue “Create the ledger” sits below the table.</p>
@@ -95,14 +95,14 @@
 <div><dt>Off</dt><dd>Always connects straight.</dd></div>
 <div><dt>Custom proxy</dt><dd>Pick the proxy type (HTTP, HTTPS, SOCKS5 or SOCKS4) and fill in “Host” and “Port”; for a proxy that asks who you are, fill in “User name” and the password too (SOCKS4 has “User ID” alone), then press “Save”. A whole address copied from a proxy app can be pasted into “Host”, and the app splits it into the cells. The password is kept encrypted on this computer and shows as “Password set” once saved.</dd></div>
 </dl>
-<p>Nodes on this computer are always reached straight; with a custom proxy, nodes on private networks, link-local addresses and <code>.local</code> names are reached straight too. The line below, “New connections now: …”, says whether connections go straight or through which proxy; after a change, the next connection follows the new setting.</p>
+<p>Nodes on this computer are always reached straight; with a custom proxy, nodes on private networks, link-local addresses and <code class="nw">.local</code> names are reached straight too. The line below, “New connections now: …”, says whether connections go straight or through which proxy; after a change, the next connection follows the new setting.</p>
 <ul>
 <li>A VPN in global mode that carries all traffic: keep “System”.</li>
 <li>A VPN that only sets a system proxy: use “System”.</li>
 <li>Nodes still out of reach: find the VPN’s proxy address in the VPN app (HTTP, HTTPS, SOCKS5 or SOCKS4, with a user name and password if it has them) and enter it under “Custom proxy”.</li>
 <li>When the app says “The proxy cannot be reached.”, check the address; when it says “The proxy asks for a user name and password.” or “The proxy refused the user name and password.”, fill in the right ones under “Custom proxy”.</li>
 </ul>
-<p>When the command line works through the desktop app, or with a credential puts entries on chain, scans the chain or looks up an encryption recipient’s public key, it uses these settings too; with “System”, it follows the system’s proxy settings alone. On its own, the command line’s <code>--proxy system</code> (the default) follows the terminal’s <code>https_proxy</code>, <code>http_proxy</code> and <code>all_proxy</code> first (with <code>no_proxy</code>), and the system’s proxy settings when none of those three is set.</p>
+<p>When the command line works through the desktop app, or with a credential puts entries on chain, scans the chain or looks up an encryption recipient’s public key, it uses these settings too; with “System”, it follows the system’s proxy settings alone. On its own, the command line’s <code class="nw">--proxy system</code> (the default) follows the terminal’s <code class="nw">https_proxy</code>, <code class="nw">http_proxy</code> and <code class="nw">all_proxy</code> first (with <code class="nw">no_proxy</code>), and the system’s proxy settings when none of those three is set.</p>
 <div class="pn"><a href="persona.html"><span>Previous</span>Persona</a><a class="nx" href="grants.html"><span>Next</span>Grants</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#history">Recording</a><a href="#anchor">Putting it on chain</a><a href="#states">States</a><a href="#fix">When something is wrong</a><a href="#networks">Networks</a></nav></div>
 <script src="../../../site.js?v=6895fc58" defer></script>
 </body>

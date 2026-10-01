@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/dev/galeed-venue.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -34,14 +34,14 @@
 <p>判官的桌面只从场所读事实，自己一样都不算：谁同意了，抽中了谁，冻结的是约法哪一版，判官还剩多少时间，判决或推进付多少，每个座位挣了多少，全部由场所在内部算好，再经接口以固定的形状报告出来。场所怎样托管、结算、定价、抽选、计时，接口一概交给场所；它只要求结果按固定的形状报告。</p>
 <p>接口的全文是 <code>base/galeed-conformance/venue-replay/src/IGaleedVenue.sol</code>，含义写在 <code>base/docs/galeed-venue-v1.md</code>。场所可以另有任意多的事件、视图与函数，桌面只读接口里的成员。</p>
 <h2 id="immutable">代码不可变</h2>
-<p>判官在约法里把场所声明为链号、合约地址与代码哈希，桌面只凭代码哈希认部署。所以声明地址上的代码必须不可变：不用可升级代理，不委托给可变的逻辑，不带 <code>selfdestruct</code>，也不做变形重部署。场所的新版本是新地址、新代码哈希的新部署，要重新声明；在旧部署上进行中的案件，在旧部署上结束。</p>
+<p>判官在约法里把场所声明为链号、合约地址与代码哈希，桌面只凭代码哈希认部署。所以声明地址上的代码必须不可变：不用可升级代理，不委托给可变的逻辑，不带 <code class="nw">selfdestruct</code>，也不做变形重部署。场所的新版本是新地址、新代码哈希的新部署，要重新声明；在旧部署上进行中的案件，在旧部署上结束。</p>
 <h2 id="abi">接口</h2>
-<p>一切以 <code>(caseId, seat)</code> 为键；每案只入座一次的场所处处传 0。接口里没有开案或入座的函数：开案与入座走场所自己的建案路径，入座以 <code>Seated</code> 事件宣告。</p>
+<p>一切以 <code class="nw">(caseId, seat)</code> 为键；每案只入座一次的场所处处传 0。接口里没有开案或入座的函数：开案与入座走场所自己的建案路径，入座以 <code class="nw">Seated</code> 事件宣告。</p>
 <dl>
-<div><dt>案件面</dt><dd><code>seatOf</code> 返回一个座位的完整状态；<code>quoteType</code>、<code>extraType</code>、<code>partyRoles</code> 报告场所读的报价字段、判决附加参数与款项所涉的角色，部署期内恒定；<code>accept</code> 判官接受入座要约；<code>commit</code> 记录证据清单摘要；<code>rule</code> 接受判决；<code>resign</code> 判官退出；<code>advance</code> 任何人可调的机械推进；<code>outcomeOf</code>、<code>advanceOf</code> 报告判决或推进会产生的结果；<code>successionBook</code> 返回场所读的继任簿。</dd></div>
-<div><dt>经济面</dt><dd><code>setPayout</code> 为一把座位钥一次性登记收款地址；<code>withdraw</code> 把可提的全部金额推到收款地址；<code>accountOf</code> 返回收款地址与可提金额。</dd></div>
-<div><dt>面板面</dt><dd><code>engage</code> 由行会把面板放上链；<code>routeGas</code> 是调用路由器时给的固定 gas。</dd></div>
-<div><dt>事件</dt><dd><code>Seated</code>（每次入座恰好一次）、<code>Committed</code>（每次证据承诺）、<code>Anchored</code>（判决或退出被接受时，即账本法的锚形式）。</dd></div>
+<div><dt>案件面</dt><dd><code class="nw">seatOf</code> 返回一个座位的完整状态；<code class="nw">quoteType</code>、<code class="nw">extraType</code>、<code class="nw">partyRoles</code> 报告场所读的报价字段、判决附加参数与款项所涉的角色，部署期内恒定；<code class="nw">accept</code> 判官接受入座要约；<code class="nw">commit</code> 记录证据清单摘要；<code class="nw">rule</code> 接受判决；<code class="nw">resign</code> 判官退出；<code class="nw">advance</code> 任何人可调的机械推进；<code class="nw">outcomeOf</code>、<code class="nw">advanceOf</code> 报告判决或推进会产生的结果；<code class="nw">successionBook</code> 返回场所读的继任簿。</dd></div>
+<div><dt>经济面</dt><dd><code class="nw">setPayout</code> 为一把座位钥一次性登记收款地址；<code class="nw">withdraw</code> 把可提的全部金额推到收款地址；<code class="nw">accountOf</code> 返回收款地址与可提金额。</dd></div>
+<div><dt>面板面</dt><dd><code class="nw">engage</code> 由行会把面板放上链；<code class="nw">routeGas</code> 是调用路由器时给的固定 gas。</dd></div>
+<div><dt>事件</dt><dd><code class="nw">Seated</code>（每次入座恰好一次）、<code class="nw">Committed</code>（每次证据承诺）、<code class="nw">Anchored</code>（判决或退出被接受时，即账本法的锚形式）。</dd></div>
 </dl>
 <h2 id="seat">座位</h2>
 <p>座位报告判官、所依约法的字、条款文件的摘要、报价摘要、窗口起止、接受时刻、状态、结局档数与当前接受的档位范围、结算币与金额、已记给判官的待命费与判决费，以及各方当事人。</p>
@@ -49,30 +49,31 @@
 <li><b>约法的字</b>：当事人点名的座位，取判官文件所提供那条约法条目的条目 ID；从行会抽来的座位，取行会约法正文的 SHA-256。必须非零。</li>
 <li><b>条款摘要</b>：治理这个座位的文件的 SHA-256，这份文件须唯一决定结局的档位表。</li>
 <li><b>窗口</b>：场所把暂停、申报时限、确认窗、宽限期都折算成它报告的一个窗口；座位在争议中、时间在窗口内时，判官的判决或退出不得以时间为由被拒。</li>
-<li><b>状态</b>：已入座、争议中、已判决、已辞任、已逾期、已结束六种。已逾期只报判官自己不作为；状态只在交易中改变，过了窗口而没人调用 <code>advance</code> 的座位仍读争议中。</li>
+<li><b>状态</b>：已入座、争议中、已判决、已辞任、已逾期、已结束六种。已逾期只报判官自己不作为；状态只在交易中改变，过了窗口而没人调用 <code class="nw">advance</code> 的座位仍读争议中。</li>
 <li><b>档位</b>：治理文件用文字列出的有限结局，从零编号；当事人的请求可以收窄当前接受的范围。连续量的判决报告档数为零，判决放在附加参数里。</li>
 </ul>
 <h2 id="rule">判决与退出</h2>
-<p><code>rule</code> 与 <code>resign</code> 只接受来自座位判官现任钥的直接调用：发送者等于继任簿里这位判官的现任钥，等于交易发起者，并且调用时没有代码。中继、批处理、账户抽象入口点与带委托标记的钥一概不接受。场所必须拒绝 <code>sha256(entry)</code> 对不上 <code>entryId</code> 的调用，条目内容交给读者按账本法去读。</p>
+<p><code class="nw">rule</code> 与 <code class="nw">resign</code> 只接受来自座位判官现任钥的直接调用：发送者等于继任簿里这位判官的现任钥，等于交易发起者，并且调用时没有代码。中继、批处理、账户抽象入口点与带委托标记的钥一概不接受。场所必须拒绝 <code class="nw">sha256(entry)</code> 对不上 <code class="nw">entryId</code> 的调用，条目内容交给读者按账本法去读。</p>
 <p>接受判决或退出时，场所恰好发一次 <code>Anchored(msg.sender, entryId, entry)</code>，于是判决交易在执行它的同一块里锚定判决、公开字节。场所在别处一律不发这个事件。</p>
-<p>结果报告约束场所：被接受的 <code>rule</code> 或 <code>advance</code> 必须照同一参数下 <code>outcomeOf</code> 或 <code>advanceOf</code> 的报告去改状态、记费用、分钱。桌面因此能在发送之前把后果摆给判官看。</p>
+<p>结果报告约束场所：被接受的 <code class="nw">rule</code> 或 <code class="nw">advance</code> 必须照同一参数下 <code class="nw">outcomeOf</code> 或 <code class="nw">advanceOf</code> 的报告去改状态、记费用、分钱。桌面因此能在发送之前把后果摆给判官看。</p>
 <h2 id="money">钱</h2>
 <ul>
 <li>结算币是 ERC-20。收 ETH 的场所在自己门口把它包成代币。</li>
-<li>判官的待命费与判决费、验证人的委托费按地址与币种记在座位身份名下，只经 <code>withdraw</code> 离开场所；欠当事人的钱（托管退款、判决付给当事人的款）走场所自己的路。</li>
+<li>判官的待命费与判决费、验证人的委托费按地址与币种记在座位身份名下，只经 <code class="nw">withdraw</code> 离开场所；欠当事人的钱（托管退款、判决付给当事人的款）走场所自己的路。</li>
 <li>每个被接受的动作之后，场所持有的每种代币都要覆盖清盘后经经济面可提的一切。</li>
-<li>收款地址每把钥只能登记一次，可以是合约；登记只有 <code>setPayout</code> 与 <code>withdraw</code> 两条路。</li>
+<li>收款地址每把钥只能登记一次，可以是合约；登记只有 <code class="nw">setPayout</code> 与 <code class="nw">withdraw</code> 两条路。</li>
 </ul>
 <h2 id="panel">面板与抽选</h2>
-<p>想从行会里抽判官的场所实现面板面。行会用 <code>engage</code> 把面板放上链：所服务的条款（<code>termsHash</code>）、成员数组、与成员一一对应且每项都等于行会约法字的平行数组、名单文档的字、到期时刻，以及可选的路由器。面板记录只增不减；案件在建案时冻结它所用的那一份，冻入案件的面板服务该案到底，包括逾期之后的重抽。</p>
-<p>有路由器时，每次抽选都核对路由器的代码哈希未变，以固定的 gas 调用 <code>route</code>，让返回的那位成员入座。路由器怎样挑人归行会。从不抽选的场所实现 <code>engage</code> 并回滚。</p>
+<p>想从行会里抽判官的场所实现面板面。行会用 <code class="nw">engage</code> 把面板放上链：所服务的条款（<code class="nw">termsHash</code>）、成员数组、与成员一一对应且每项都等于行会约法字的平行数组、名单文档的字、到期时刻，以及可选的路由器。面板记录只增不减；案件在建案时冻结它所用的那一份，冻入案件的面板服务该案到底，包括逾期之后的重抽。</p>
+<p>有路由器时，每次抽选都核对路由器的代码哈希未变，以固定的 gas 调用 <code class="nw">route</code>，让返回的那位成员入座。路由器怎样挑人归行会。从不抽选的场所实现 <code class="nw">engage</code> 并回滚。</p>
 <h2 id="doc">场所文档</h2>
-<p>兼容要求第十七条列出场所文档必须写明的事：案件 ID 怎样推出、何时记下，没有座位的案件何时结束，没有可用面板时案件怎样处理，状态怎样对应，哪些入座带着判官的同意，面板面在哪里、抽哪一种面板，没有路由器时的抽选规则，交给路由器的种子（以及当事人或出块者能左右它多少），<code>outcomeOf</code> 视为已做的接受与争议的形式，附加参数各字段的含义，报价怎样解码，每个角色对应哪个地址，别种币的费用，以及判官怎样取得条款的字节。</p>
+<p>兼容要求第十七条列出场所文档必须写明的事：案件 ID 怎样推出、何时记下，没有座位的案件何时结束，没有可用面板时案件怎样处理，状态怎样对应，哪些入座带着判官的同意，面板面在哪里、抽哪一种面板，没有路由器时的抽选规则，交给路由器的种子（以及当事人或出块者能左右它多少），<code class="nw">outcomeOf</code> 视为已做的接受与争议的形式，附加参数各字段的含义，报价怎样解码，每个角色对应哪个地址，别种币的费用，以及判官怎样取得条款的字节。</p>
 <h2 id="test">回放测试</h2>
-<p><code>venue-replay/</code> 是一个抽象的 Foundry 测试。在一个具体的测试合约里补上钩子（部署、是否抽选、入座是否等待接受、自己的建案与争议路径、一位当事人），运行 <code>forge test</code>，就能在本地链上把十五步回放一遍：每一步的落点、每条日志的形状、每个测得的金额都要如法文所述，每条断言都点名它所测的那一行。目录里的几份 Minimal 场所是测试自己的参照，证明回放在三种面板分支上都跑得通，不作实用。</p>
+<p><code class="nw">venue-replay/</code> 是一个抽象的 Foundry 测试。在一个具体的测试合约里补上钩子（部署、是否抽选、入座是否等待接受、自己的建案与争议路径、一位当事人），运行 <code class="nw">forge test</code>，就能在本地链上把十五步回放一遍：每一步的落点、每条日志的形状、每个测得的金额都要如法文所述，每条断言都点名它所测的那一行。目录里的几份 Minimal 场所是测试自己的参照，证明回放在三种面板分支上都跑得通，不作实用。</p>
 <h2 id="free">场所自己决定的事</h2>
 <p>托管与结算，费率表与报价的解码，没有路由器时的抽选算法，一案请几位判官，上诉链，证据清单之外的证据格式，当事人的账户形态，条款文件的结构，以及场所客户端想要的任何事件与视图。这些都不需要桌面的许可。</p>
 <p>判官声明场所时可以写地址项（一个部署）或标准项（一份代码的全部部署），报价按场所再按结算币分开写，见 Wiki 的<a href="../wiki/galeed-cases.html#standard">地址项与标准项</a>。一类事务用一份标准代码、一案一部署，最为干净。</p>
+<p>判官的家添过网络时，约法在各条链各声明场所，报价各链同写；新链上找得到的场所随约法带过去，找不到的在确认卡上点名。行会默认在各条链各承接一次，抽选只在案件所在的链上发。想让多条链上的判官都用，场所就在各条链各部署一份。</p>
 <div class="pn"><a href="galeed-contract.html"><span>上一页</span>登记合约与上链</a><a class="nx" href="galeed-formats.html"><span>下一页</span>文件与格式</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#idea">分工</a><a href="#immutable">代码不可变</a><a href="#abi">接口</a><a href="#seat">座位</a><a href="#rule">判决与退出</a><a href="#money">钱</a><a href="#panel">面板与抽选</a><a href="#doc">场所文档</a><a href="#test">回放测试</a><a href="#free">场所自己决定的事</a></nav></div>
 <script src="../../site.js?v=6895fc58" defer></script>
 </body>

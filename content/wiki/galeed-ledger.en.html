@@ -1,7 +1,7 @@
 <!--
 title: Ledger and anchoring
 -->
-<p class="lede">Each seat keeps a ledger of its own: a run of signed entries that only grows at the end. New entries wait in the anchoring queue, and one transaction takes the whole queue on chain; once anchored, anyone can check against the chain that the ledger held the entry at that moment.</p>
+<p class="lede">Each seat keeps a ledger of its own: a run of signed entries that only grows at the end. New entries wait in the anchoring queue, and on each chain one transaction takes the whole queue on chain; once anchored, anyone can check against the chain that the ledger held the entry at that moment.</p>
 <h2 id="entries">Entries</h2>
 <p>A ledger’s first entry is the genesis entry, its single root. The kinds of entry in a judge’s ledger (named as in the Ledger page’s type column):</p>
 <dl>
@@ -16,8 +16,8 @@ title: Ledger and anchoring
 </dl>
 <p>Dispatching a note on chain writes a dispatch entry, and broker declarations and client records are written as notes on entries. A kind of entry a reader does not know keeps its position and signature all the same.</p>
 <h2 id="anchor">Anchoring</h2>
-<p>New entries go into the anchoring queue and count as anchored once a transaction to the registry contract, on the identity’s network, takes them. The whole queue can go at once for the cost of one transaction. “Put all on chain” on the “Ledger” page shows a confirmation card with the cost and sends them in one transaction.</p>
-<p>The anchoring transaction carries each entry’s full bytes in its log, so the chain itself carries every entry and the ledger can be read back from it. Rulings go through the venue: in the transaction where the judge sends a ruling, the venue carries it out and anchors it at once.</p>
+<p>New entries go into the anchoring queue and count as anchored once a transaction to the registry contract takes them. Every new entry is anchored on the ledger root chain; on a home with added networks, successions, migrations and every covenant version are anchored on every chain, and a dispatch or resignation once more on the case’s chain. On each chain the whole queue can go at once for the cost of one transaction. “Put all on chain” on the “Ledger” page shows a confirmation card with the cost and sends one transaction per chain; when a chain cannot be reached for now, the entries are owed on that chain alone, and the queue and the entry page say which chain and why.</p>
+<p>The anchoring transaction carries each entry’s full bytes in its log, so the chain itself carries every entry and the ledger can be read back from it. Rulings go through the venue: in the transaction where the judge sends a ruling, the venue carries it out and anchors it at once; when the case is on a chain other than the ledger root chain, one more anchor goes on the ledger root chain.</p>
 <p>An entry’s time is the time of the block that carries it: once an entry is anchored, it and every entry before it existed by that block’s time at the latest.</p>
 <h2 id="page">The “Ledger” page</h2>
 <p>The toolbar has “All”, “Pending”, “Ledger check”, “Precedent search” and “More”.</p>
@@ -34,5 +34,5 @@ title: Ledger and anchoring
 <h2 id="proof">Proof kits</h2>
 <p>A proof kit holds all the evidence an anchor needs: block headers, the transaction and receipt, and their proofs within the block. With it, offline or with nodes that keep only recent receipts, the ledger can still prove the entry was anchored. When a judge’s ruling goes on chain through a venue, the desk keeps one automatically.</p>
 <h2 id="succession">Changing keys and handing over</h2>
-<p>A seat can move to a new key or be handed to someone else entirely. The new key carries on in the same ledger, and the whole history stays under the same root; a seat only goes to a brand-new key, and the old key steps out for good. The change is also recorded in the succession book on chain, where venues and readers learn the current key. See <a href="galeed-keys.html">Keys and backup</a>.</p>
+<p>A seat can move to a new key or be handed to someone else entirely. The new key carries on in the same ledger, and the whole history stays under the same root; a seat only goes to a brand-new key, and the old key steps out for good. The change is also recorded in the succession book on chain, where venues and readers learn the current key; on a home with added networks, the change is made on each chain. See <a href="galeed-keys.html">Keys and backup</a>.</p>
 <p>A judge can stop writing at any time; a ledger that stops needs no closing entry, and silence is the ordinary end.</p>

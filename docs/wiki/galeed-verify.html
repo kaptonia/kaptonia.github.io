@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/galeed-verify.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -33,7 +33,7 @@
 <h2 id="pass">核验通行单</h2>
 <p>「核验通行单」在口令门上（「忘记口令」下面），也在首次启动向导的第一步上，与本机数据互不相干。也可以把通行单的 PDF 或图片直接拖进解锁的窗口。</p>
 <ol>
-<li><b>通行单</b>：粘贴以 <code>galeed-pass:</code> 开头的内容，或拖入通行单 PDF、图片。</li>
+<li><b>通行单</b>：粘贴以 <code class="nw">galeed-pass:</code> 开头的内容，或拖入通行单 PDF、图片。</li>
 <li><b>判官</b>：判官的地址，手填，或从一份合同文件里读出。判官的地址总是由你给出，通行单只用来证明它出自这位判官。</li>
 <li><b>网络</b>：通行单所带的案件链，以及读它的节点、登记簿地址与起点块，只显示。两个开关：「核对验证人是否在名单上」与「读不到链时使用本机时间」。</li>
 <li>按「核验」。</li>
@@ -50,6 +50,7 @@
 <div><dt>账本已分叉</dt><dd>同一个位置签出了两份不同的内容，或出现别的硬伤。这个过错归账本主人的世系；自己的账本出现这种情况，应用把这一席转为只读。</dd></div>
 </dl>
 <p>审计的判法写在法文里，谁来审、用什么程序审，同样两项输入都得到同一份报告。陌生人在旁边锚的垃圾陷害不了任何人，因为成员资格只由签名决定。</p>
+<p>判官在几条链上经营时，审计照他判官文件声明的各条链各读一遍，读不成的那条链在页上写明。</p>
 <p>行会的入会审查、成员表现，判官自己的账本检查，验证人核对派遣书，用的都是这一套审计。审计说明的是账目完整、前后对得上；判官判得好不好，由读账的人自己衡量，见<a href="galeed-trust.html">一本账证明什么</a>。</p>
 <h2 id="cli">在命令行里核验</h2>
 <p>同样的核验都有命令行动词，适合交给程序或 AI 代理批量去做，见<a href="galeed-cli.html">命令行</a>。只读的核验免密钥，也可以经 MCP 直接调用。</p>

@@ -25,7 +25,7 @@ title: Files and formats
 <li>Judge document <code>galeed.judge/1</code>: judge address, time issued, the covenant entry offered, the ledger’s root and scan, and optional name, home page and remark.</li>
 <li>Guild covenant <code>galeed.guildamanah/1</code>: version, text, venues and quotes. A drawn seat freezes the SHA-256 of the text.</li>
 <li>Guild card <code>galeed.guildcard/1</code>: name, home page and remark.</li>
-<li>Broker declaration <code>galeed-desk.referral/1</code>, client record <code>galeed-desk.referral-client/1</code> and dues declaration <code>galeed-desk.dues/1</code>: the product’s own documents, with rules in <code>docs/referral-v1.md</code>.</li>
+<li>Broker declaration <code>galeed-desk.referral/1</code>, client record <code>galeed-desk.referral-client/1</code> and dues declaration <code>galeed-desk.dues/1</code>: the product’s own documents, with rules in <code>docs/referral-v1.md</code>; each carries a <code>chainId</code> and covers venues on that chain, and a home with added networks sends one on every chain.</li>
 </ul>
 <p>A guild pointer reads <code>galeed:guild:&lt;chain ID&gt;:&lt;guild address&gt;</code>; the roster’s content and place are read from the chain at use, so a pointer never goes stale. Quote keys are <code>&lt;chain ID&gt;</code>, <code>&lt;chain ID&gt;:&lt;venue address&gt;</code> or <code>&lt;chain ID&gt;:&lt;code hash&gt;</code>, the last two optionally followed by <code>:&lt;token address&gt;</code>, five forms in all; values are bytes ABI-encoded by the venue’s quote type.</p>
 <h2 id="evidence">Evidence manifests</h2>
@@ -43,6 +43,7 @@ title: Files and formats
 <tr><td>Whole-machine backup</td><td><code>galeed-backup-YYYY-MM-DD.galeed</code>, first line <code>galeed-backup/1</code></td></tr>
 <tr><td>Exported key file</td><td>Standard keystore v3, <code>UTC--&lt;time&gt;--&lt;address&gt;</code></td></tr>
 </tbody></table></div>
+<p>Signing a seat’s address into a Zikaron identity, the desktop and <code>face-consent</code> write a one-line consent: <code>zikaron-consent:&lt;identity root&gt;:&lt;seat address&gt;:&lt;role&gt;:&lt;signature&gt;</code>, the role one of <code>galeed-judge</code>, <code>galeed-guild</code>, <code>galeed-verifier</code> or <code>payout</code>, signed under the <code>zikaron.face/1</code> domain.</p>
 <p>The single-file container starts with <code>galeed-kit-file/1</code> and a newline, then name, length and bytes for each item, <code>manifest.json</code> first and the rest in byte order; at most 64 MiB and 4096 items.</p>
 <h2 id="proof">Proof kits</h2>
 <p>An anchor’s proof kit holds the chain ID, the hash claimed and the contract that emitted the log; the headers of the anchor’s block and the block before; the transaction with its proof in the transaction trie; the receipt with its proof in the receipt trie; and the sending address’s account proofs in both blocks’ state tries. It narrows chain-facing trust to two block hashes and outlives the history nodes keep.</p>

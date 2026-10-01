@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/ai.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -33,7 +33,7 @@
 <h2 id="mcp">经 MCP 接入</h2>
 <p>AI 代理支持 MCP（模型上下文协议）时，不用终端也能调用命令行。</p>
 <ol>
-<li><b>复制配置。</b>到「设置 › 命令行与 AI 控制」的「终端」一组，在「接入 AI 应用」一行按「复制配置」。配置里写着本机命令行的完整路径，用不着先打开「启用 zikaron 命令」。「经凭据操作」开着时，按下会过口令添一把程序钥，写进配置的 <code>env</code> 一并复制。</li>
+<li><b>复制配置。</b>到「设置 › 命令行与 AI 控制」的「终端」一组，在「接入 AI 应用」一行按「复制配置」。配置里写着本机命令行的完整路径，用不着先打开「启用 zikaron 命令」。「经凭据操作」开着时，按下会过口令添一把程序钥，写进配置的 <code class="nw">env</code> 一并复制。</li>
 <li><b>贴进 AI 代理。</b>把配置贴进 AI 代理的 MCP 服务器设置。</li>
 <li><b>照常设开关。</b>每次写入，开着「经凭据操作」即凭配置里的程序钥经凭据写，否则交给桌面写（桌面要开着并解锁），下面两节的做法照用；上链照「命令行上链」，选「自动发送」时会花这个身份的 gas。</li>
 </ol>
@@ -65,9 +65,9 @@
 <ol>
 <li><b>接上终端。</b>在「设置 › 命令行与 AI 控制」打开「启用 zikaron 命令」。</li>
 <li><b>授权凭据。</b>同一页「自动控制等级」里打开「经凭据操作」，输口令，有效期按 AI 代理要工作的时长设，按「打开」。</li>
-<li><b>添程序钥。</b>同一页「程序钥」里按「添加程序钥」，写一句备注（比如这个 AI 代理的名字）、输口令。钥以 <code>zkp_</code> 开头，只显示这一次，交给 AI 代理，让它每次起命令行时放进环境变量 <code>ZIKARON_CLI_PASS</code>。经 MCP 接入时，按「复制配置」即已带上。</li>
+<li><b>添程序钥。</b>同一页「程序钥」里按「添加程序钥」，写一句备注（比如这个 AI 代理的名字）、输口令。钥以 <code class="nw">zkp_</code> 开头，只显示这一次，交给 AI 代理，让它每次起命令行时放进环境变量 <code class="nw">ZIKARON_CLI_PASS</code>。经 MCP 接入时，按「复制配置」即已带上。</li>
 <li><b>选上链模式。</b>同一页「上链操作」里的「命令行上链」，两种模式的意思同上。</li>
-<li><b>找到账本文件夹。</b>「设置 › 本机数据」的「详细信息」里「数据目录」一行，是这个身份这一角色的数据目录；把其中 <code>ledger</code> 文件夹的路径告诉 AI 代理。要它做设置、身份与钥、网络与链这些本机的事，再告诉它机器目录，即同一页里金库所在的那个文件夹。</li>
+<li><b>找到账本文件夹。</b>「设置 › 本机数据」的「详细信息」里「数据目录」一行，是这个身份这一角色的数据目录；把其中 <code class="nw">ledger</code> 文件夹的路径告诉 AI 代理。要它做设置、身份与钥、网络与链这些本机的事，再告诉它机器目录，即同一页里金库所在的那个文件夹。</li>
 </ol>
 <p>把下面这段交给 AI 代理，换上这个路径：</p>
 <div class="cmd block"><code>你可以用 Zikaron 的命令行 zikaron 操作我的 Zikaron。
@@ -91,9 +91,9 @@
 <h2 id="standalone">纯命令行时</h2>
 <p>AI 代理用一把专用的密钥独立写一本账，用不着桌面；主机重启后照常工作，全程不用你管，地址里的钱不够时再充一点。重要的身份交给桌面托管，这里只用一把专用的钥。</p>
 <ol>
-<li>在你自己的终端里运行 <code>zikaron keygen</code>，把私钥那一串存进一个只有这个用户能读的文件。</li>
+<li>在你自己的终端里运行 <code class="nw">zikaron keygen</code>，把私钥那一串存进一个只有这个用户能读的文件。</li>
 <li>往地址里转一点 ETH，够付 gas 即可。</li>
-<li>建好账本目录（<code>zikaron init</code>），把三样东西告诉 AI 代理：账本目录、私钥文件的路径、节点地址。</li>
+<li>建好账本目录（<code class="nw">zikaron init</code>），把三样东西告诉 AI 代理：账本目录、私钥文件的路径、节点地址。</li>
 </ol>
 <p>把下面这段交给 AI 代理，换上这几样：</p>
 <div class="cmd block"><code>你可以用 Zikaron 的命令行 zikaron 操作一本专用的 Zikaron 账本。
@@ -109,8 +109,8 @@
 上链：zikaron anchor --ledger &quot;&lt;账本目录&gt;&quot; --key-file &quot;&lt;私钥文件&gt;&quot; --endpoint 1=&lt;节点地址&gt;，发这本账里还没上链的条目；攒几条一起发，一笔交易锚多条。
 每条命令在标准输出给一个 JSON 值，结论看退出码：0 完成；1 被拒或未通过；2 命令写错；3 部分结果；4 没有答案，例如连不上节点。
 上链被拒时，把原因告诉我；余额不够就请我充值。" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
-<p>这一路也可以经 MCP：AI 应用起 <code>zikaron mcp --key-file "&lt;私钥文件&gt;" --endpoint 1=&lt;节点地址&gt;</code>，存证、授权、撤销、注记、删除存证与上链这几个工具的 <code>home</code> 给账本目录，就走这把钥；其余工具照没有钥路时那样，走凭据或桌面。</p>
-<p>这把钥由 AI 代理使用，风险限于这本专用的账和地址里的 ETH。这本账日后可以用「导入密钥」和「收编已有账本目录」接进桌面；要让它在远程主机与你的电脑之间来回写，见<a href="cli.html#handover">交接账本</a>。私钥文件的保管办法见<a href="cli.html#plain">明文的文件</a>。0.1.x 时建的专用账本，写新条目之前先用 <code>migrate</code> 接到新法，见<a href="cli.html#standalone">纯命令行</a>。</p>
+<p>这一路也可以经 MCP：AI 应用起 <code>zikaron mcp --key-file "&lt;私钥文件&gt;" --endpoint 1=&lt;节点地址&gt;</code>，存证、授权、撤销、注记、删除存证与上链这几个工具的 <code class="nw">home</code> 给账本目录，就走这把钥；其余工具照没有钥路时那样，走凭据或桌面。</p>
+<p>这把钥由 AI 代理使用，风险限于这本专用的账和地址里的 ETH。这本账日后可以用「导入密钥」和「收编已有账本目录」接进桌面；要让它在远程主机与你的电脑之间来回写，见<a href="cli.html#handover">交接账本</a>。私钥文件的保管办法见<a href="cli.html#plain">明文的文件</a>。0.1.x 时建的专用账本，写新条目之前先用 <code class="nw">migrate</code> 接到新法，见<a href="cli.html#standalone">纯命令行</a>。</p>
 <h2 id="tasks">适合交给 AI 代理的事</h2>
 <dl>
 <div><dt>记录者</dt><dd>按时把作品的新版本存证，整理附注，攒几条一起上链，导出记录包，起草并签发授权、导出授权包，读被授权方的身份的面。</dd></div>

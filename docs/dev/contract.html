@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/dev/contract.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -38,7 +38,7 @@ function anchorMany(bytes32[] calldata hashes) external;</code><button class="cp
 
 function anchor(bytes32 hash) external;
 function anchorMany(bytes32[] calldata hashes) external;" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
-<p><code>anchor</code> 发出一条事件；<code>anchorMany</code> 为数组中的每个元素各发一条，空数组发出零条。事件中的 <code>author</code> 是调用者地址。合约零存储、零所有者、零升级入口，对所有调用者一视同仁。源码在 <code>base/zikaron-core/contracts/src/ZikaronRegistry.sol</code>，许可为 CC0-1.0。</p>
+<p><code class="nw">anchor</code> 发出一条事件；<code class="nw">anchorMany</code> 为数组中的每个元素各发一条，空数组发出零条。事件中的 <code class="nw">author</code> 是调用者地址。合约零存储、零所有者、零升级入口，对所有调用者一视同仁。源码在 <code>base/zikaron-core/contracts/src/ZikaronRegistry.sol</code>，许可为 CC0-1.0。</p>
 <p><b>撤销合约。</b>0.2.0 起签的授权带一个撤销成员，写明撤销告示发到哪条链的哪个撤销合约。撤销时，签发者的在任钥调用它：</p>
 <div class="cmd block"><code>event Anchored(address indexed author, bytes32 indexed hash);
 event Revoked(address indexed author, bytes32 indexed grant);
@@ -47,42 +47,42 @@ function revoke(bytes32 entry, bytes32 grant) external;</code><button class="cp"
 event Revoked(address indexed author, bytes32 indexed grant);
 
 function revoke(bytes32 entry, bytes32 grant) external;" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
-<p><code>revoke</code> 先发一条 <code>Anchored</code>，把撤销条目锚上链；再发一条 <code>Revoked</code>，即撤销告示。核验带撤销成员的授权时，「未被撤销」只看这份告示。合约同样零存储、零所有者、零升级入口，源码在 <code>ZikaronRevocation.sol</code>，许可为 CC0-1.0。</p>
-<p><b>换钥簿。</b>每条链一份，按根记着各身份此刻的在任钥：根钥宣告（<code>declare</code>）下一把钥，那把钥接任（<code>accede</code>），任何人按根读出现任（<code>current</code>）。签发授权、撤销、加密给一个根、换钥都要读它。它的源码不在这个仓库里，应用只按代码哈希钉住它。</p>
+<p><code class="nw">revoke</code> 先发一条 <code class="nw">Anchored</code>，把撤销条目锚上链；再发一条 <code class="nw">Revoked</code>，即撤销告示。核验带撤销成员的授权时，「未被撤销」只看这份告示。合约同样零存储、零所有者、零升级入口，源码在 <code class="nw">ZikaronRevocation.sol</code>，许可为 CC0-1.0。</p>
+<p><b>换钥簿。</b>每条链一份，按根记着各身份此刻的在任钥：根钥宣告（<code class="nw">declare</code>）下一把钥，那把钥接任（<code class="nw">accede</code>），任何人按根读出现任（<code class="nw">current</code>）。签发授权、撤销、加密给一个根、换钥都要读它。它的源码不在这个仓库里，应用只按代码哈希钉住它。</p>
 <h2 id="deployed">已知部署</h2>
 <p>应用内置四处部署，同一份钉定的构建，代码哈希相同；以太坊主网、Arbitrum One、OP Mainnet 三处还是同一个部署者、同一份部署字节、同一个地址：</p>
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>链号</th><th>登记合约</th><th>起始区块</th></tr></thead>
 <tbody>
-<tr><td>以太坊主网（向导与新建身份）</td><td>1</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>26087229</td></tr>
-<tr><td>Sepolia 测试网（测试模式）</td><td>11155111</td><td><code>0xC29410B882c4C3b77e33659d2f06ac563e7B08a3</code></td><td>11715660</td></tr>
-<tr><td>Arbitrum One（从前选过它的数据目录照用）</td><td>42161</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>511445184</td></tr>
-<tr><td>OP Mainnet（「添加网络」的预置）</td><td>10</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td>157735914</td></tr>
+<tr><td>以太坊主网（向导与新建身份）</td><td class="nw">1</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td class="nw">26087229</td></tr>
+<tr><td>Sepolia 测试网（测试模式）</td><td class="nw">11155111</td><td><code>0xC29410B882c4C3b77e33659d2f06ac563e7B08a3</code></td><td class="nw">11715660</td></tr>
+<tr><td>Arbitrum One（从前选过它的数据目录照用）</td><td class="nw">42161</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td class="nw">511445184</td></tr>
+<tr><td>OP Mainnet（「添加网络」的预置）</td><td class="nw">10</td><td><code>0x36Ea8A857a5FE813429d4D9947000C644A88809A</code></td><td class="nw">157735914</td></tr>
 </tbody></table></div>
 <p>起始区块是扫描的起点，早于这个合约上的第一条上链记录。每个数据目录有一组链：写入链、换链之后留下的先前的写入链，与添来看的链。「设为写入链」一键换链，只把换钥、迁移与旧账的收尾继任锚到新链，其余条目留在原链照读，也能换回。Arbitrum One 不再预置，从前选过它的数据目录照旧读写，要新用它就在「添加网络」的「自定义」里填。撤销合约与换钥簿也内置在应用里，按代码哈希钉住：</p>
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>撤销合约</th><th>起始区块</th><th>换钥簿</th><th>起始区块</th></tr></thead>
 <tbody>
-<tr><td>以太坊主网</td><td><code>0x0Af771f809358FcC2afd13Bdff98fb7cd6c9Fe42</code></td><td>26387028</td><td><code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code></td><td>26387027</td></tr>
-<tr><td>Sepolia 测试网</td><td><code>0x506E536d4b463f48BB053Fe7C3DF265BC21B02Fe</code></td><td>12101379</td><td><code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code></td><td>11998635</td></tr>
-<tr><td>Arbitrum One</td><td><code>0x0Af771f809358FcC2afd13Bdff98fb7cd6c9Fe42</code></td><td>523089554</td><td><code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code></td><td>523089291</td></tr>
-<tr><td>OP Mainnet</td><td><code>0x0Af771f809358FcC2afd13Bdff98fb7cd6c9Fe42</code></td><td>159372720</td><td><code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code></td><td>159372716</td></tr>
+<tr><td class="nw">以太坊主网</td><td><code>0x0Af771f809358FcC2afd13Bdff98fb7cd6c9Fe42</code></td><td class="nw">26387028</td><td><code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code></td><td class="nw">26387027</td></tr>
+<tr><td class="nw">Sepolia 测试网</td><td><code>0x506E536d4b463f48BB053Fe7C3DF265BC21B02Fe</code></td><td class="nw">12101379</td><td><code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code></td><td class="nw">11998635</td></tr>
+<tr><td class="nw">Arbitrum One</td><td><code>0x0Af771f809358FcC2afd13Bdff98fb7cd6c9Fe42</code></td><td class="nw">523089554</td><td><code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code></td><td class="nw">523089291</td></tr>
+<tr><td class="nw">OP Mainnet</td><td><code>0x0Af771f809358FcC2afd13Bdff98fb7cd6c9Fe42</code></td><td class="nw">159372720</td><td><code>0x3db7c505dd25361f1a66f6c5bd96b48df27f668c</code></td><td class="nw">159372716</td></tr>
 </tbody></table></div>
 <p>预置节点与选取标准见<a href="release.html#contract">发布 · 合约与网络</a>。</p>
 <h2 id="forms">上链形式</h2>
-<p>zikaron/2 只认一种上链形式（§9.1）：交易成功，且回执中有一条由登记合约发出的日志：恰有三个主题、数据为空；主题 0 为 <code>Anchored(address,bytes32)</code> 的 keccak256，主题 1 为交易发送者，主题 2 为指纹。同一指纹还须出现在交易的调用数据中，起始偏移为 32 的整数倍，或 4 加 32 的整数倍。撤销合约发出的 <code>Anchored</code> 同样是这一形式。</p>
-<p>核验方在自己的扫描范围里写明认可哪些登记合约地址、哪些发送者：扫描范围只有一个成员 <code>chains</code>，每条链一个对象，恰有 <code>chainId</code>、<code>fromBlock</code>、<code>toBlock</code>、<code>registries</code>、<code>senders</code>；<code>registries</code> 宜同时列出这条链的撤销合约。0.1.x 时还有一种自转账形式，旧账本里这样锚的记录由内嵌的 zikaron/1 核照旧读。</p>
+<p>zikaron/2 只认一种上链形式（§9.1）：交易成功，且回执中有一条由登记合约发出的日志：恰有三个主题、数据为空；主题 0 为 <code>Anchored(address,bytes32)</code> 的 keccak256，主题 1 为交易发送者，主题 2 为指纹。同一指纹还须出现在交易的调用数据中，起始偏移为 32 的整数倍，或 4 加 32 的整数倍。撤销合约发出的 <code class="nw">Anchored</code> 同样是这一形式。</p>
+<p>核验方在自己的扫描范围里写明认可哪些登记合约地址、哪些发送者：扫描范围只有一个成员 <code class="nw">chains</code>，每条链一个对象，恰有 <code class="nw">chainId</code>、<code class="nw">fromBlock</code>、<code class="nw">toBlock</code>、<code class="nw">registries</code>、<code class="nw">senders</code>；<code class="nw">registries</code> 宜同时列出这条链的撤销合约。0.1.x 时还有一种自转账形式，旧账本里这样锚的记录由内嵌的 zikaron/1 核照旧读。</p>
 <h2 id="sender">对发送者的三项要求</h2>
 <ul>
 <li>发送者是由交易签名恢复出的地址。经中继代发的交易，发送者为中继地址；由账户代码验证的交易，在法中发送者一项为空。</li>
 <li>发送地址在上链所在区块前后均为普通地址。带有代码或 EIP-7702 委托的地址发出的上链记录，一律作废。</li>
 <li>交易签名中写明链号。</li>
 </ul>
-<p>这三项保证一条上链记录始终可以读作「这把密钥本人所为」。此外，发送者须是这本账世系里、当时在任的钥；读不出它当时是否在任时，账本判作 <code>UNPROVEN</code>。</p>
+<p>这三项保证一条上链记录始终可以读作「这把密钥本人所为」。此外，发送者须是这本账世系里、当时在任的钥；读不出它当时是否在任时，账本判作 <code class="nw">UNPROVEN</code>。</p>
 <h2 id="codehash">代码哈希</h2>
 <p>登记合约的运行时字节码长 246 字节，撤销合约长 130 字节，各自的 keccak256 为：</p>
 <div class="kv"><div><span class="k">登记合约</span><span class="hash">0xfa97a1d9b22fab2b52f4e27c9a965b32734c40001b565ab365d05c887118f57d</span></div><div><span class="k">撤销合约</span><span class="hash">0x07a2fef228662aa2adc0a273a304ac4372898138ee1a8a8531760207988ddec2</span></div><div><span class="k">换钥簿（只钉哈希）</span><span class="hash">0xdb3293b42187b8b7270e62d5eaafee45af02c9caf3a0c8fe376cb4195f2f6aca</span></div></div>
-<p>它由固定的编译设置产生：solc 0.8.28，EVM 版本 cancun，开启优化（200 轮），开启 <code>via_ir</code>，字节码去除元数据。源码或设置的任何改动都会改变哈希。自行重算：</p>
+<p>它由固定的编译设置产生：solc 0.8.28，EVM 版本 cancun，开启优化（200 轮），开启 <code class="nw">via_ir</code>，字节码去除元数据。源码或设置的任何改动都会改变哈希。自行重算：</p>
 <div class="cmd block"><code>cd base/zikaron-core/contracts
 forge build
 cast keccak $(forge inspect ZikaronRegistry deployedBytecode)
@@ -90,7 +90,7 @@ cast keccak $(forge inspect ZikaronRevocation deployedBytecode)</code><button cl
 forge build
 cast keccak $(forge inspect ZikaronRegistry deployedBytecode)
 cast keccak $(forge inspect ZikaronRevocation deployedBytecode)" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
-<p><code>forge test</code> 跑三组共 75 项测试；forge-std 已随仓库放在 <code>base/contracts/lib</code>。</p>
+<p><code class="nw">forge test</code> 跑三组共 75 项测试；forge-std 已随仓库放在 <code class="nw">base/contracts/lib</code>。</p>
 <h2 id="deploy">自行部署</h2>
 <p>任何人都可以在任一已完成上海升级的 EVM 链上部署相同的字节。部署后核对链上代码哈希与上表一致，再在应用「设置 › 网络」按「添加网络」，在「自定义」里填名称、链 ID、起始区块、RPC 节点与三枚合约（登记合约、撤销合约、换钥簿）的地址；按「下一步」，应用逐枚按钉定的代码哈希检测，三枚都过才存为添来看的链，要往上写就再在那一组按「设为写入链」。所以一条链要在应用里用，三枚合约都要部署在上面。</p>
 <div class="cmd block"><code>forge create src/ZikaronRegistry.sol:ZikaronRegistry \
@@ -106,23 +106,23 @@ cast keccak $(cast code &lt;新地址&gt; --rpc-url &lt;节点&gt;)" aria-label=
 <div class="tw"><table>
 <thead><tr><th>调用</th><th>合约执行消耗的 gas</th><th>整笔交易的估算（以太坊主网）</th></tr></thead>
 <tbody>
-<tr><td><code>anchor</code></td><td>2,352</td><td>约 23,600</td></tr>
-<tr><td><code>anchorMany</code>，1 条</td><td>2,776</td><td>约 24,050</td></tr>
-<tr><td><code>anchorMany</code>，10 条</td><td>17,746</td><td>约 42,900</td></tr>
-<tr><td><code>anchorMany</code>，50 条</td><td></td><td>约 127,300</td></tr>
-<tr><td><code>anchorMany</code>，83 条</td><td></td><td>约 198,000</td></tr>
-<tr><td><code>anchorMany</code>，100 条</td><td>167,661</td><td>约 233,800</td></tr>
-<tr><td>撤销合约 <code>revoke</code></td><td>3,133</td><td></td></tr>
+<tr><td class="nw"><code class="nw">anchor</code></td><td class="nw">2,352</td><td class="nw">约 23,600</td></tr>
+<tr><td><code class="nw">anchorMany</code>，1 条</td><td class="nw">2,776</td><td class="nw">约 24,050</td></tr>
+<tr><td><code class="nw">anchorMany</code>，10 条</td><td class="nw">17,746</td><td class="nw">约 42,900</td></tr>
+<tr><td><code class="nw">anchorMany</code>，50 条</td><td class="nw"></td><td class="nw">约 127,300</td></tr>
+<tr><td><code class="nw">anchorMany</code>，83 条</td><td class="nw"></td><td class="nw">约 198,000</td></tr>
+<tr><td><code class="nw">anchorMany</code>，100 条</td><td class="nw">167,661</td><td class="nw">约 233,800</td></tr>
+<tr><td class="nw">撤销合约 <code class="nw">revoke</code></td><td class="nw">3,133</td><td class="nw"></td></tr>
 </tbody></table></div>
 <p>第二栏是在 forge 里测得的合约执行部分；第三栏是节点对整笔交易的估算，含 21,000 的基础费用与调用数据费用，随哈希的字节略有出入（哈希里每多一个零字节，约少 12 gas）。条数越多，单条分摊越少。</p>
-<p>应用与命令行按同一条规则定 gas：几个节点估数不同时取最大的，交易所带的额度是它的 1.5 倍（向上取整），最多 200,000；估数本身超过 200,000 即拒，整批留在队列里（应用里提示无法估算；命令行直发时答 <code>E_GAS_REFUSED</code>，发数据目录的队列时答 <code>E_SEND_REFUSED</code>，<code>token</code> 为 <code>GAS_REFUSED</code>）。所以在以太坊主网上，一笔交易稳妥装 83 条；84 条的估数贴着 200,000，过不过要看哈希里的零字节。出价上限是基础费的两倍加小费，小费取最近 20 块成交小费中位数的中位数（取中位数大于零的块，块块为零时取零），最高 1 gwei；读不到基础费时按保底 3 gwei 与 1 gwei 计，确认卡上注明「节点未给基础费，上限按保底值」。费率只读答的是这条链的节点。发前的余额检查在先到的两台节点里较低的那一块上问，两台答出同一个数才算数；命令行直发的 <code>anchor --key</code> 签名之前也过这道余额闸，不够即答 <code>E_SEND_REFUSED</code>，<code>token</code> 为 <code>INSUFFICIENT_FUNDS</code>。</p>
-<p><b>链上已有即不发。</b>应用的发送器、经桌面与经凭据的 <code>anchor</code>、以及命令行直发的 <code>anchor --form registry</code>，签名之前都先读这个登记合约的 <code>Anchored</code> 日志（从合约部署块到链头），问这把钥是否已锚过所给的哈希；有一条即一笔不发（应用提示「这一批里有存证已在链上，这一次一笔也没有发。」，命令行答 <code>E_ON_CHAIN</code>）。各节点一致读到链上已有的条目随后移出待上链队列，下一次只发其余的；只一处节点说有，不移。</p>
-<p><b>卡住的一批。</b>一批交易在节点池里迟迟不入块、而链上现价已高过它发出时的上限时，可以加价重发：以同一个 nonce 重签，两项费率各至少比原来高 10%（节点只在这样时才收替换），原来的与新的都继续盯，先入块的作数。这一批离开了节点池而 nonce 仍空着时，桌面在账本状态行给「按现价重发」由用户按，命令行与 MCP 可用 <code>anchor-resume</code> 接着等、用 <code>anchor-bump</code> 加价重发；经凭据的 <code>anchor --ledger</code> 在「自动发送」时在原 nonce 上照原样重签再发；nonce 已被别的交易用掉时，这一批作废，条目退回队列。一批至多重发 3 次。同一个 nonce 至多一笔能入块，所以一批只付一次费。</p>
+<p>应用与命令行按同一条规则定 gas：几个节点估数不同时取最大的，交易所带的额度是它的 1.5 倍（向上取整），最多 200,000；估数本身超过 200,000 即拒，整批留在队列里（应用里提示无法估算；命令行直发时答 <code class="nw">E_GAS_REFUSED</code>，发数据目录的队列时答 <code class="nw">E_SEND_REFUSED</code>，<code class="nw">token</code> 为 <code class="nw">GAS_REFUSED</code>）。所以在以太坊主网上，一笔交易稳妥装 83 条；84 条的估数贴着 200,000，过不过要看哈希里的零字节。出价上限是基础费的两倍加小费，小费取最近 20 块成交小费中位数的中位数（取中位数大于零的块，块块为零时取零），最高 1 gwei；读不到基础费时按保底 3 gwei 与 1 gwei 计，确认卡上注明「节点未给基础费，上限按保底值」。费率只读答的是这条链的节点。发前的余额检查在先到的两台节点里较低的那一块上问，两台答出同一个数才算数；命令行直发的 <code class="nw">anchor --key</code> 签名之前也过这道余额闸，不够即答 <code class="nw">E_SEND_REFUSED</code>，<code class="nw">token</code> 为 <code class="nw">INSUFFICIENT_FUNDS</code>。</p>
+<p><b>链上已有即不发。</b>应用的发送器、经桌面与经凭据的 <code class="nw">anchor</code>、以及命令行直发的 <code class="nw">anchor --form registry</code>，签名之前都先读这个登记合约的 <code class="nw">Anchored</code> 日志（从合约部署块到链头），问这把钥是否已锚过所给的哈希；有一条即一笔不发（应用提示「这一批里有存证已在链上，这一次一笔也没有发。」，命令行答 <code class="nw">E_ON_CHAIN</code>）。各节点一致读到链上已有的条目随后移出待上链队列，下一次只发其余的；只一处节点说有，不移。</p>
+<p><b>卡住的一批。</b>一批交易在节点池里迟迟不入块、而链上现价已高过它发出时的上限时，可以加价重发：以同一个 nonce 重签，两项费率各至少比原来高 10%（节点只在这样时才收替换），原来的与新的都继续盯，先入块的作数。这一批离开了节点池而 nonce 仍空着时，桌面在账本状态行给「按现价重发」由用户按，命令行与 MCP 可用 <code class="nw">anchor-resume</code> 接着等、用 <code class="nw">anchor-bump</code> 加价重发；经凭据的 <code class="nw">anchor --ledger</code> 在「自动发送」时在原 nonce 上照原样重签再发；nonce 已被别的交易用掉时，这一批作废，条目退回队列。一批至多重发 3 次。同一个 nonce 至多一笔能入块，所以一批只付一次费。</p>
 <h2 id="other">经其他合约上链</h2>
 <p>任何合约只要发出同样格式的日志，都可充当登记合约。以下三个条件同时成立，该日志才算上链记录：交易由账本密钥亲自发出；指纹出现在该交易自身的调用数据中，且位置符合上述规定；日志由被调用的合约自身发出。合约在内部转而调用登记合约时，日志记录的是那个合约的地址，对任何账本而言都只是一条普通日志。</p>
 <p>核验方只应把读过源码、代码固定的合约地址写入扫描范围。应用对每条链强制这一条：登记合约的代码哈希不等于钉定的那一个，就不读它。</p>
 <h2 id="proof">自含上链证明</h2>
-<p>zikaron/2 §9.6 定义了自含的上链证明：区块头，交易与回执各自的默克尔证明，以及发送地址在前后两个区块中的账户证明。凭这样一份证明，核验方只需两个可信的区块哈希即可验证一条上链记录；节点清理历史数据后，此类证明依然有效。自 0.2.0 起，导出不加密的记录包时，在包旁另写一个 <code>&lt;包名&gt;.proofs</code> 文件夹（格式 <code>zikaron.anchor-proofs/1</code>），每个所锚哈希一份；读包的应用有它就在本机核这些锚，没有就问节点，结论相同。</p>
+<p>zikaron/2 §9.6 定义了自含的上链证明：区块头，交易与回执各自的默克尔证明，以及发送地址在前后两个区块中的账户证明。凭这样一份证明，核验方只需两个可信的区块哈希即可验证一条上链记录；节点清理历史数据后，此类证明依然有效。自 0.2.0 起，导出不加密的记录包时，在包旁另写一个 <code class="nw">&lt;包名&gt;.proofs</code> 文件夹（格式 <code class="nw">zikaron.anchor-proofs/1</code>），每个所锚哈希一份；读包的应用有它就在本机核这些锚，没有就问节点，结论相同。</p>
 <div class="pn"><a href="zikaron-law.html"><span>上一页</span>法文与一致性套件</a><a class="nx" href="formats.html"><span>下一页</span>文件与格式</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#iface">接口</a><a href="#deployed">已知部署</a><a href="#forms">上链形式</a><a href="#sender">对发送者的三项要求</a><a href="#codehash">代码哈希</a><a href="#deploy">自行部署</a><a href="#gas">费用参考</a><a href="#other">经其他合约上链</a><a href="#proof">自含上链证明</a></nav></div>
 <script src="../../site.js?v=6895fc58" defer></script>
 </body>

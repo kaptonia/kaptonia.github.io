@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/dev/layout.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -34,54 +34,54 @@
 <div class="tw"><table>
 <thead><tr><th>路径</th><th>内容</th></tr></thead>
 <tbody>
-<tr><td><code>crates/zikaron</code></td><td>账本法的两个核：zikaron/2（<code>src/v2/</code>）与读旧账本用的 zikaron/1。规范字节、条目、签名、审计。</td></tr>
-<tr><td><code>crates/zikaron-kit</code></td><td>客户端文书法的两层：zikaron.kit/2（<code>v2</code>）与读旧件用的 kit/1。凭证载荷、记录包、授权包、授权六项核验。</td></tr>
-<tr><td><code>crates/zikaron-face</code></td><td>zikaron.face/1 的核：面条目的形状、地址同意、从根读出面表；只依赖 <code>zikaron</code>。</td></tr>
-<tr><td><code>crates/zikaron-store</code></td><td>账本的磁盘读写，只用标准库与 <code>zikaron-os</code>。</td></tr>
-<tr><td><code>crates/zikaron-net</code></td><td>传输：到节点、REST API 与远端文件的一趟 HTTP/HTTPS 问答，含代理、多地址拨号与连接复用，TLS 配置只在这一处，以及跑系统代理配置脚本的沙箱（QuickJS）。</td></tr>
-<tr><td><code>crates/zikaron-anchor</code></td><td>链上操作：扫描上链记录、JSON-RPC 与 REST API（<code>rest</code>）、估算与发送上链交易；读日志切段与问数上限（<code>action</code>）、已读定的日志（<code>settled</code>）、撤销合约（<code>revoke</code>）、换钥簿（<code>book</code>）、上链证据（<code>proofs</code>、<code>trie</code>）；几个节点之间怎样比对的判读表、限流时怎样再问的等待表、节点拒答的分类表，以及费用、gas 额度与加价重发的规则，都在这里，由应用与命令行共用。</td></tr>
-<tr><td><code>crates/zikaron-cli</code></td><td>命令行 <code>zikaron</code> 的动词、答与 MCP，是一个库，可执行件由 <code>crates/app</code> 编出：经桌面代做（<code>--home</code>）的一端，本机动词交给桌面动作的接口（<code>deskport.rs</code>）与只从文件读秘密（<code>secretfile.rs</code>），经凭据读写数据目录与发队列的一端，交接（<code>hand-over</code>、<code>take-over</code>），授权包（<code>grantpack.rs</code>）、写面条目的动词（<code>faceverbs.rs</code>），以及经模型上下文协议供 AI 应用调用的 <code>zikaron mcp</code>（<code>mcp.rs</code>、<code>mcptools.rs</code>）。</td></tr>
-<tr><td><code>crates/zikaron-glue</code></td><td>记录包与授权文件的读写、账本镜像、本机通道的报文格式、单文件容器（<code>.zkit</code>、<code>.zkgrant</code>、<code>.zkhand</code>）、一件记录的核验判法（<code>recordcheck</code>）、取出原件（<code>extract</code>）、加密记录包的格式常量与文件头识别（<code>addressed</code>）、文件夹存证的清单写法（<code>recording</code>）、面条目的读与写闸（<code>face</code>、<code>facegate</code>）、包旁的上链证据（<code>anchorproofs</code>）、撤销告示（<code>notices</code>）、经桌面的动词表与拒因表（<code>doorverbs</code>、<code>doorrules</code>）、换钥簿的读法（<code>book</code>），以及应用与命令行共用的约定。</td></tr>
-<tr><td><code>crates/zikaron-together</code></td><td>各链同时读：每条链在自己的线程上读、各有时限，读完一条交回一条，只用标准库。</td></tr>
-<tr><td><code>crates/zikaron-os</code></td><td>随操作系统而异的几样：系统随机数、只本人可读写的文件、落盘同步、替换式改名与只落在空名字上的落名、系统代理、只归本进程的锁、主目录与机器目录的位置、「启用 zikaron 命令」、抹去内存里的秘密、窗口底下的系统材质（macOS 的玻璃或活力材质、Windows 11 的 Mica）、系统的「减少动态效果」，以及命令行与桌面之间的本机通道。</td></tr>
-<tr><td><code>crates/zikaron-seal</code></td><td>应用与命令行共用的封存层：每个本机文件的加封与文件名、密钥库、数据目录里加封的账本、机器设置里两端都读的几项、命令行的程序钥凭据、收编与交接清单、明文导出件的名单（<code>exports</code>）、加密记录包的加密与打开（<code>addressed</code>）、数据目录的链集合（<code>ground</code>），以及把旧版只读网络表并进数据目录的读法（<code>readnets</code>）。</td></tr>
-<tr><td><code>crates/zikaron-send</code></td><td>发送器：桌面的待上链队列、经桌面的 <code>anchor --home</code> 与经凭据的 <code>anchor --ledger</code> 共用的一个；读链、出口检查、写闸、队列的锁与步骤、签发与等收据，以及命令行直发 <code>anchor</code> 的加密记录（<code>cli-sent/</code>）；已记的读数（<code>checked</code>）、签发前读链（<code>issue</code>）、撤销告示的发送与读回（<code>withdraw</code>）、面条目的发送（<code>face</code>）、换钥簿调用与单笔普通交易（<code>book</code>、<code>one</code>）；由根在链上找接收方公钥（<code>recipient</code>）与只读网络的指纹闸（<code>fingerprint</code>）。</td></tr>
-<tr><td><code>crates/zikaron-pack</code></td><td>打包件：第三方许可清单生成器，去掉包里构建机信息的几步，路径映射与复核，AppImage 运行时核对，以及 Windows 包的排布。</td></tr>
-<tr><td><code>crates/zikaron-ui</code></td><td>控件库与外观。</td></tr>
-<tr><td><code>crates/app</code></td><td>桌面应用，连同命令行可执行件 <code>zikaron</code>，含本机通道的桌面一端，以及本机动词到桌面动作的映射（<code>cli_local.rs</code>、<code>cli_port.rs</code>）。<code>crates/app/local-data-standard.md</code> 写明本机加密文件的格式。</td></tr>
-<tr><td><code>base/</code></td><td><code>base/docs/</code> 里的三部现行法文、审读记录与修订标准；参照实现与一致性语料；登记合约与撤销合约。</td></tr>
-<tr><td><code>BASE-LOCK.json</code></td><td>基底的锁：四个核摘要、合约代码哈希与 <code>base/</code> 各文件的 SHA-256，应用的测试对照它。</td></tr>
-<tr><td><code>contracts/</code></td><td>测试上链路径所用的合约变体。</td></tr>
-<tr><td><code>packaging/</code></td><td>macOS 与 Linux 的打包脚本、图标。</td></tr>
-<tr><td><code>.github/workflows/</code></td><td><code>test.yml</code> 在三个系统上以发布构建构建并测试，并复核发布构建里只有中性的路径名，另有不必过的 <code>nix</code> 作业（<code>nix build</code>），手动触发时只跑 <code>one</code> 作业，在指定系统上重跑一个测试；<code>package-windows.yml</code> 手动排出 Windows 包。</td></tr>
-<tr><td><code>rust-toolchain.toml</code></td><td>钉定 Rust 1.97.1，本地、持续集成与发布构建同用。</td></tr>
-<tr><td><code>flake.nix</code>、<code>flake.lock</code></td><td>供 Nix 在 x86_64 与 aarch64 的 Linux 上从源码构建 <code>zikaron-desk</code> 与 <code>zikaron</code>，连同许可与第三方许可。</td></tr>
-<tr><td><code>docs/manual/</code></td><td>使用手册，中英文各一份。</td></tr>
-<tr><td><code>CHANGELOG.md</code>、<code>CHANGELOG.en.md</code></td><td>各版本的更新记录，中英文各一份。</td></tr>
-<tr><td><code>CLI-SCHEMA.md</code></td><td>命令行的输出格式、退出码、拒绝原因与参数。</td></tr>
-<tr><td><code>.gitattributes</code></td><td><code>* -text</code>：任何系统上都不做换行转换，语料与法文按字节比对。</td></tr>
+<tr><td><code class="nw">crates/zikaron</code></td><td>账本法的两个核：zikaron/2（<code class="nw">src/v2/</code>）与读旧账本用的 zikaron/1。规范字节、条目、签名、审计。</td></tr>
+<tr><td><code class="nw">crates/zikaron-kit</code></td><td>客户端文书法的两层：zikaron.kit/2（<code class="nw">v2</code>）与读旧件用的 kit/1。凭证载荷、记录包、授权包、授权六项核验。</td></tr>
+<tr><td><code class="nw">crates/zikaron-face</code></td><td>zikaron.face/1 的核：面条目的形状、地址同意、从根读出面表；只依赖 <code class="nw">zikaron</code>。</td></tr>
+<tr><td><code class="nw">crates/zikaron-store</code></td><td>账本的磁盘读写，只用标准库与 <code class="nw">zikaron-os</code>。</td></tr>
+<tr><td><code class="nw">crates/zikaron-net</code></td><td>传输：到节点、REST API 与远端文件的一趟 HTTP/HTTPS 问答，含代理、多地址拨号与连接复用，TLS 配置只在这一处，以及跑系统代理配置脚本的沙箱（QuickJS）。</td></tr>
+<tr><td><code class="nw">crates/zikaron-anchor</code></td><td>链上操作：扫描上链记录、JSON-RPC 与 REST API（<code class="nw">rest</code>）、估算与发送上链交易；读日志切段与问数上限（<code class="nw">action</code>）、已读定的日志（<code class="nw">settled</code>）、撤销合约（<code class="nw">revoke</code>）、换钥簿（<code class="nw">book</code>）、上链证据（<code class="nw">proofs</code>、<code class="nw">trie</code>）；几个节点之间怎样比对的判读表、限流时怎样再问的等待表、节点拒答的分类表，以及费用、gas 额度与加价重发的规则，都在这里，由应用与命令行共用。</td></tr>
+<tr><td><code class="nw">crates/zikaron-cli</code></td><td>命令行 <code class="nw">zikaron</code> 的动词、答与 MCP，是一个库，可执行件由 <code class="nw">crates/app</code> 编出：经桌面代做（<code class="nw">--home</code>）的一端，本机动词交给桌面动作的接口（<code class="nw">deskport.rs</code>）与只从文件读秘密（<code class="nw">secretfile.rs</code>），经凭据读写数据目录与发队列的一端，交接（<code class="nw">hand-over</code>、<code class="nw">take-over</code>），授权包（<code class="nw">grantpack.rs</code>）、写面条目的动词（<code class="nw">faceverbs.rs</code>），以及经模型上下文协议供 AI 应用调用的 <code class="nw">zikaron mcp</code>（<code class="nw">mcp.rs</code>、<code class="nw">mcptools.rs</code>）。</td></tr>
+<tr><td><code class="nw">crates/zikaron-glue</code></td><td>记录包与授权文件的读写、账本镜像、本机通道的报文格式、单文件容器（<code class="nw">.zkit</code>、<code class="nw">.zkgrant</code>、<code class="nw">.zkhand</code>）、一件记录的核验判法（<code class="nw">recordcheck</code>）、取出原件（<code class="nw">extract</code>）、加密记录包的格式常量与文件头识别（<code class="nw">addressed</code>）、文件夹存证的清单写法（<code class="nw">recording</code>）、面条目的读与写闸（<code class="nw">face</code>、<code class="nw">facegate</code>）、包旁的上链证据（<code class="nw">anchorproofs</code>）、撤销告示（<code class="nw">notices</code>）、经桌面的动词表与拒因表（<code class="nw">doorverbs</code>、<code class="nw">doorrules</code>）、换钥簿的读法（<code class="nw">book</code>），以及应用与命令行共用的约定。</td></tr>
+<tr><td><code class="nw">crates/zikaron-together</code></td><td>各链同时读：每条链在自己的线程上读、各有时限，读完一条交回一条，只用标准库。</td></tr>
+<tr><td><code class="nw">crates/zikaron-os</code></td><td>随操作系统而异的几样：系统随机数、只本人可读写的文件、落盘同步、替换式改名与只落在空名字上的落名、系统代理、只归本进程的锁、主目录与机器目录的位置、「启用 zikaron 命令」、抹去内存里的秘密、窗口底下的系统材质（macOS 的玻璃或活力材质、Windows 11 的 Mica）、系统的「减少动态效果」，以及命令行与桌面之间的本机通道。</td></tr>
+<tr><td><code class="nw">crates/zikaron-seal</code></td><td>应用与命令行共用的封存层：每个本机文件的加封与文件名、密钥库、数据目录里加封的账本、机器设置里两端都读的几项、命令行的程序钥凭据、收编与交接清单、明文导出件的名单（<code class="nw">exports</code>）、加密记录包的加密与打开（<code class="nw">addressed</code>）、数据目录的链集合（<code class="nw">ground</code>），以及把旧版只读网络表并进数据目录的读法（<code class="nw">readnets</code>）。</td></tr>
+<tr><td><code class="nw">crates/zikaron-send</code></td><td>发送器：桌面的待上链队列、经桌面的 <code class="nw">anchor --home</code> 与经凭据的 <code class="nw">anchor --ledger</code> 共用的一个；读链、出口检查、写闸、队列的锁与步骤、签发与等收据，以及命令行直发 <code class="nw">anchor</code> 的加密记录（<code class="nw">cli-sent/</code>）；已记的读数（<code class="nw">checked</code>）、签发前读链（<code class="nw">issue</code>）、撤销告示的发送与读回（<code class="nw">withdraw</code>）、面条目的发送（<code class="nw">face</code>）、换钥簿调用与单笔普通交易（<code class="nw">book</code>、<code class="nw">one</code>）；由根在链上找接收方公钥（<code class="nw">recipient</code>）与只读网络的指纹闸（<code class="nw">fingerprint</code>）。</td></tr>
+<tr><td><code class="nw">crates/zikaron-pack</code></td><td>打包件：第三方许可清单生成器，去掉包里构建机信息的几步，路径映射与复核，AppImage 运行时核对，以及 Windows 包的排布。</td></tr>
+<tr><td><code class="nw">crates/zikaron-ui</code></td><td class="nw">控件库与外观。</td></tr>
+<tr><td class="nw"><code class="nw">crates/app</code></td><td>桌面应用，连同命令行可执行件 <code class="nw">zikaron</code>，含本机通道的桌面一端，以及本机动词到桌面动作的映射（<code class="nw">cli_local.rs</code>、<code class="nw">cli_port.rs</code>）。<code>crates/app/local-data-standard.md</code> 写明本机加密文件的格式。</td></tr>
+<tr><td class="nw"><code class="nw">base/</code></td><td><code class="nw">base/docs/</code> 里的三部现行法文、审读记录与修订标准；参照实现与一致性语料；登记合约与撤销合约。</td></tr>
+<tr><td><code class="nw">BASE-LOCK.json</code></td><td>基底的锁：四个核摘要、合约代码哈希与 <code class="nw">base/</code> 各文件的 SHA-256，应用的测试对照它。</td></tr>
+<tr><td class="nw"><code class="nw">contracts/</code></td><td>测试上链路径所用的合约变体。</td></tr>
+<tr><td class="nw"><code class="nw">packaging/</code></td><td>macOS 与 Linux 的打包脚本、图标。</td></tr>
+<tr><td><code class="nw">.github/workflows/</code></td><td><code class="nw">test.yml</code> 在三个系统上以发布构建构建并测试，并复核发布构建里只有中性的路径名，另有不必过的 <code class="nw">nix</code> 作业（<code class="nw">nix build</code>），手动触发时只跑 <code class="nw">one</code> 作业，在指定系统上重跑一个测试；<code class="nw">package-windows.yml</code> 手动排出 Windows 包。</td></tr>
+<tr><td><code class="nw">rust-toolchain.toml</code></td><td>钉定 Rust 1.97.1，本地、持续集成与发布构建同用。</td></tr>
+<tr><td><code class="nw">flake.nix</code>、<code class="nw">flake.lock</code></td><td>供 Nix 在 x86_64 与 aarch64 的 Linux 上从源码构建 <code class="nw">zikaron-desk</code> 与 <code class="nw">zikaron</code>，连同许可与第三方许可。</td></tr>
+<tr><td class="nw"><code class="nw">docs/manual/</code></td><td class="nw">使用手册，中英文各一份。</td></tr>
+<tr><td><code class="nw">CHANGELOG.md</code>、<code class="nw">CHANGELOG.en.md</code></td><td>各版本的更新记录，中英文各一份。</td></tr>
+<tr><td><code class="nw">CLI-SCHEMA.md</code></td><td>命令行的输出格式、退出码、拒绝原因与参数。</td></tr>
+<tr><td><code class="nw">.gitattributes</code></td><td><code class="nw">* -text</code>：任何系统上都不做换行转换，语料与法文按字节比对。</td></tr>
 </tbody></table></div>
 <h2 id="stack">四层结构</h2>
 <ol>
-<li><b>基底</b>（<code>base/</code>）。法文、冻结核、语料、合约、链面夹具，作为其余一切的参照。其中冻结核由法文写明的摘要钉住，合约由各自的代码哈希钉住；其余是工装，可以重建、替换或删除。</li>
-<li><b>核与存取</b>（<code>zikaron</code>、<code>zikaron-kit</code>、<code>zikaron-face</code>、<code>zikaron-store</code>、<code>zikaron-anchor</code>，以及其下的 <code>zikaron-net</code>、<code>zikaron-together</code>、<code>zikaron-os</code>）。全部判断在此做出。<code>zikaron</code> 不依赖工作区里的其他 crate，<code>zikaron-kit</code> 与 <code>zikaron-face</code> 只依赖 <code>zikaron</code>；连节点只经 <code>zikaron-net</code> 一处，系统随机数、只本人可读写的文件、落盘同步与替换式改名由 <code>zikaron-os</code> 提供，存储、传输、胶水、命令行与应用都经由它，主目录与机器目录的位置也由它一处给出。应用自己随系统而异的几样（选档框、写锁、时区、中文字体等）住在 <code>crates/app/src/platform/</code>。</li>
-<li><b>对接</b>（<code>zikaron-cli</code>、<code>zikaron-glue</code>、<code>zikaron-seal</code>、<code>zikaron-send</code>）。组装输入、调用核、原样传出结果；封存层与发送器在这一层，由应用与命令行共用。</li>
-<li><b>界面</b>（<code>zikaron-ui</code>、<code>app</code>）。呈现与交互。</li>
+<li><b>基底</b>（<code class="nw">base/</code>）。法文、冻结核、语料、合约、链面夹具，作为其余一切的参照。其中冻结核由法文写明的摘要钉住，合约由各自的代码哈希钉住；其余是工装，可以重建、替换或删除。</li>
+<li><b>核与存取</b>（<code class="nw">zikaron</code>、<code class="nw">zikaron-kit</code>、<code class="nw">zikaron-face</code>、<code class="nw">zikaron-store</code>、<code class="nw">zikaron-anchor</code>，以及其下的 <code class="nw">zikaron-net</code>、<code class="nw">zikaron-together</code>、<code class="nw">zikaron-os</code>）。全部判断在此做出。<code class="nw">zikaron</code> 不依赖工作区里的其他 crate，<code class="nw">zikaron-kit</code> 与 <code class="nw">zikaron-face</code> 只依赖 <code class="nw">zikaron</code>；连节点只经 <code class="nw">zikaron-net</code> 一处，系统随机数、只本人可读写的文件、落盘同步与替换式改名由 <code class="nw">zikaron-os</code> 提供，存储、传输、胶水、命令行与应用都经由它，主目录与机器目录的位置也由它一处给出。应用自己随系统而异的几样（选档框、写锁、时区、中文字体等）住在 <code class="nw">crates/app/src/platform/</code>。</li>
+<li><b>对接</b>（<code class="nw">zikaron-cli</code>、<code class="nw">zikaron-glue</code>、<code class="nw">zikaron-seal</code>、<code class="nw">zikaron-send</code>）。组装输入、调用核、原样传出结果；封存层与发送器在这一层，由应用与命令行共用。</li>
+<li><b>界面</b>（<code class="nw">zikaron-ui</code>、<code class="nw">app</code>）。呈现与交互。</li>
 </ol>
-<p>依赖自上而下：上层调用下层的公开接口，下层独立于上层。各 crate 都依据法文独立写成，与 <code>base/</code> 之间零路径依赖。<code>zikaron-pack</code> 在四层之外：它是应用的构建依赖兼打包工具，只用标准库，运行时没有任何东西依赖它。</p>
+<p>依赖自上而下：上层调用下层的公开接口，下层独立于上层。各 crate 都依据法文独立写成，与 <code class="nw">base/</code> 之间零路径依赖。<code class="nw">zikaron-pack</code> 在四层之外：它是应用的构建依赖兼打包工具，只用标准库，运行时没有任何东西依赖它。</p>
 <h2 id="rules">五条规则</h2>
 <dl>
-<div><dt>界面只呈现</dt><dd>条目是否合法、授权是否有效，由核给出结论，界面负责呈现。界面中出现自行判断语法的代码，应移入核。命令行经 <code>--home</code> 交来的请求，在桌面里走与点按同一条动作路径；本机动词经凭据（<code>--data</code>）时，<code>zikaron</code> 进程起一份不带窗口的桌面，走同一个动作。</dd></div>
+<div><dt>界面只呈现</dt><dd>条目是否合法、授权是否有效，由核给出结论，界面负责呈现。界面中出现自行判断语法的代码，应移入核。命令行经 <code class="nw">--home</code> 交来的请求，在桌面里走与点按同一条动作路径；本机动词经凭据（<code class="nw">--data</code>）时，<code class="nw">zikaron</code> 进程起一份不带窗口的桌面，走同一个动作。</dd></div>
 <div><dt>对接层只组装</dt><dd>命令行与胶水代码把参数组装成输入、调用核、选定退出码；核写出的字节原样传出，键名与取值保持不变。</dd></div>
 <div><dt>判据原样</dt><dd>四个冻结核由法文里的摘要钉住，登记合约、撤销合约与换钥簿由代码哈希钉住，这些字节保持原样。对其有异议，请提交议题，见<a href="compat.html">兼容与演进</a>。</dd></div>
 <div><dt>核验页只读链</dt><dd>核验授权、核验记录、查看他人账本三页读输入与链上数据，一笔交易也不发；写进本机的只有地址簿、快照、核验结果档、加密存放的读数与告示，以及用户按「取出原件」选定的文件夹里取出的原件。</dd></div>
 <div><dt>身份密钥只签账本</dt><dd>应用里的密钥只用于签署条目、签地址同意、发送上链交易（含撤销告示、换钥簿的申报与接任、带原文的面条目）、换钥后把旧钥余额转给新钥或所填的地址，以及解开加密给这个身份的记录包与授权包（只做一次密钥协商，一个字节也不签）；付款、钱包、委托等功能交由其他软件。</dd></div>
 </dl>
 <h2 id="one">一处实现，处处复用</h2>
-<p>同一判断只实现一次。授权的六项核验由 <code>zikaron-kit</code> 提供（<code>zikaron_kit::v2::read</code>），核验页、命令行与「我的授权」的定期复核共用这一实现，读数亦然。应用与命令行另外共用：授权文件的读法（<code>zikaron_glue::grantfile</code>）、账本镜像的布局（<code>zikaron_glue::mirror</code>）、记一份文件的约定（<code>zikaron_glue::recording</code>，<code>history --file</code> 用的就是它）、费用、估算 gas 与加价重发的规则（<code>zikaron-anchor</code>）、节点之间的判读表与限流再问表（<code>zikaron_anchor::judge</code>、<code>zikaron_anchor::patience</code>）、本机加密文件、密钥库与命令行的凭据（<code>zikaron-seal</code>）、待上链的发送（<code>zikaron-send</code>：桌面的队列、经桌面的 <code>anchor --home</code> 与经凭据的 <code>anchor --ledger</code> 同一个发送器）、一件记录的核验（<code>zikaron_glue::recordcheck</code>，桌面「核验记录」与 <code>kit-verify</code> 共用）、取出原件（<code>zikaron_glue::extract</code>，桌面「取出原件」与 <code>kit-verify --originals-to</code> 共用）、加密记录包的加密与打开（<code>zikaron_seal::addressed</code>）、由地址在链上找接收方公钥（<code>zikaron_send::recipient</code>）、只读网络的指纹闸（<code>zikaron_send::fingerprint</code>）、只读网络表的读法（<code>zikaron_seal::readnets</code>）、面条目的读与写闸（<code>zikaron_glue::face</code>、<code>facegate</code>，四条路同一道闸）、经桌面的动词与拒因（<code>zikaron_glue::doorverbs</code>、<code>doorrules</code>）、包旁的上链证据（<code>zikaron_glue::anchorproofs</code>）、明文导出件的名单（<code>zikaron_seal::exports</code>）、已记的读数与签发前读链（<code>zikaron_send::checked</code>、<code>issue</code>）、REST API、读日志切段、撤销合约与换钥簿（<code>zikaron_anchor::rest</code>、<code>action</code>、<code>revoke</code>、<code>book</code>）、单文件记录包、授权文件与交接件的容器（<code>zikaron_glue::container</code>）、本机通道的两端（<code>zikaron_glue::door</code>、<code>zikaron_os::door</code>）、机器目录的查找（<code>zikaron_os::machine</code>），以及唯一的一份 TLS 配置与代理选择（<code>zikaron-net</code>）。因此同一输入在任何入口都得到同一结论。</p>
-<p>存证、授权、撤销、注记、删除存证与面条目都有对应的写入子命令；换钥只在桌面上做，旧账接到新法在桌面用「升级到新法」、在命令行用 <code>migrate</code>。为应用新增操作时，先在命令行中跑通，再做界面。</p>
+<p>同一判断只实现一次。授权的六项核验由 <code class="nw">zikaron-kit</code> 提供（<code class="nw">zikaron_kit::v2::read</code>），核验页、命令行与「我的授权」的定期复核共用这一实现，读数亦然。应用与命令行另外共用：授权文件的读法（<code class="nw">zikaron_glue::grantfile</code>）、账本镜像的布局（<code class="nw">zikaron_glue::mirror</code>）、记一份文件的约定（<code class="nw">zikaron_glue::recording</code>，<code class="nw">history --file</code> 用的就是它）、费用、估算 gas 与加价重发的规则（<code class="nw">zikaron-anchor</code>）、节点之间的判读表与限流再问表（<code class="nw">zikaron_anchor::judge</code>、<code class="nw">zikaron_anchor::patience</code>）、本机加密文件、密钥库与命令行的凭据（<code class="nw">zikaron-seal</code>）、待上链的发送（<code class="nw">zikaron-send</code>：桌面的队列、经桌面的 <code class="nw">anchor --home</code> 与经凭据的 <code class="nw">anchor --ledger</code> 同一个发送器）、一件记录的核验（<code>zikaron_glue::recordcheck</code>，桌面「核验记录」与 <code class="nw">kit-verify</code> 共用）、取出原件（<code class="nw">zikaron_glue::extract</code>，桌面「取出原件」与 <code>kit-verify --originals-to</code> 共用）、加密记录包的加密与打开（<code class="nw">zikaron_seal::addressed</code>）、由地址在链上找接收方公钥（<code class="nw">zikaron_send::recipient</code>）、只读网络的指纹闸（<code>zikaron_send::fingerprint</code>）、只读网络表的读法（<code class="nw">zikaron_seal::readnets</code>）、面条目的读与写闸（<code class="nw">zikaron_glue::face</code>、<code class="nw">facegate</code>，四条路同一道闸）、经桌面的动词与拒因（<code class="nw">zikaron_glue::doorverbs</code>、<code class="nw">doorrules</code>）、包旁的上链证据（<code>zikaron_glue::anchorproofs</code>）、明文导出件的名单（<code class="nw">zikaron_seal::exports</code>）、已记的读数与签发前读链（<code class="nw">zikaron_send::checked</code>、<code class="nw">issue</code>）、REST API、读日志切段、撤销合约与换钥簿（<code class="nw">zikaron_anchor::rest</code>、<code class="nw">action</code>、<code class="nw">revoke</code>、<code class="nw">book</code>）、单文件记录包、授权文件与交接件的容器（<code class="nw">zikaron_glue::container</code>）、本机通道的两端（<code class="nw">zikaron_glue::door</code>、<code class="nw">zikaron_os::door</code>）、机器目录的查找（<code class="nw">zikaron_os::machine</code>），以及唯一的一份 TLS 配置与代理选择（<code class="nw">zikaron-net</code>）。因此同一输入在任何入口都得到同一结论。</p>
+<p>存证、授权、撤销、注记、删除存证与面条目都有对应的写入子命令；换钥只在桌面上做，旧账接到新法在桌面用「升级到新法」、在命令行用 <code class="nw">migrate</code>。为应用新增操作时，先在命令行中跑通，再做界面。</p>
 <h2 id="cite">法条与代码</h2>
-<p>源码几乎不带注释，代码以名字说明自己。要查一段实现依据哪条法，读 <code>base/docs/</code> 里的现行法文：zikaron/2、zikaron.kit/2 与 zikaron.face/1；修改实现之前，先读它所依的条文。</p>
+<p>源码几乎不带注释，代码以名字说明自己。要查一段实现依据哪条法，读 <code class="nw">base/docs/</code> 里的现行法文：zikaron/2、zikaron.kit/2 与 zikaron.face/1；修改实现之前，先读它所依的条文。</p>
 <div class="pn"><a href="build.html"><span>上一页</span>从源码构建</a><a class="nx" href="cli.html"><span>下一页</span>命令行</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#tree">目录</a><a href="#stack">四层结构</a><a href="#rules">五条规则</a><a href="#one">一处实现，处处复用</a><a href="#cite">法条与代码</a></nav></div>
 <script src="../../site.js?v=6895fc58" defer></script>
 </body>

@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/galeed-ai.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -32,13 +32,13 @@
 <div class="stream"><article class="art" data-slug="galeed-ai" data-prev="galeed-cli.html" data-next="galeed-alerts.html"><div class="kick">Wiki · <b class="zk">Galeed</b></div><h1>AI 代理</h1><p class="lede">AI 代理能经 MCP 直接接入，也能在终端里调用命令行，替判官、行会与验证人做大部分日常事务：读卷、核验、盯期限、起草文书。私钥始终留在你电脑的密钥库里，账本上的每一条、链上的每一笔，都由席位的钥签名才成立。</p>
 <h2 id="mcp">经 MCP 接入</h2>
 <ol>
-<li><b>复制配置。</b>到「设置 › 命令行与 AI 控制」，在「接入 AI 应用」一行按「复制配置」。配置里写着本机命令行的完整路径，用不着先打开「启用 galeed 命令」。「经凭据操作」开着时，按下会过口令添一把程序钥，写进配置的 <code>env</code> 一并复制。从磁盘映像或 AppImage 里直接开的应用，这一键灰着。</li>
+<li><b>复制配置。</b>到「设置 › 命令行与 AI 控制」，在「接入 AI 应用」一行按「复制配置」。配置里写着本机命令行的完整路径，用不着先打开「启用 galeed 命令」。「经凭据操作」开着时，按下会过口令添一把程序钥，写进配置的 <code class="nw">env</code> 一并复制。从磁盘映像或 AppImage 里直接开的应用，这一键灰着。</li>
 <li><b>贴进 AI 代理。</b>把配置贴进 AI 代理的 MCP 服务器设置。用哪一家的模型由你决定，Galeed 只提供接口。</li>
 <li><b>照常设开关。</b>每次写入，开着「经凭据操作」即凭配置里的程序钥写，否则交给桌面写（桌面要开着并解锁）。上链照「命令行上链」：选「自动发送」会花这个身份的 gas，选「仅加入队列」则每一笔由你在桌面上发出。</li>
 </ol>
-<p>接上之后，AI 代理得到一百四十多个工具。二十一个只读：核验派遣书、通行单、报告、拦阻记录与条款档，核验记录与证明包，读约法、读收款与分成声明，读命令行的契约。其余是写入工具：写约法、判决与批注，上链，发布名单与行会约法，签派遣书、通行单与报告，受理投诉，生成入会审查报告，读案件、钱包与提醒，等等；其中会发链上交易的工具都带着标记，AI 代理在调用前就知道它要花 gas。写入工具要给数据目录的完整路径，路径参数只收本机上的绝对路径。</p>
+<p>接上之后，AI 代理得到两百二十多个工具。二十一个只读：核验派遣书、通行单、报告、拦阻记录与条款档，核验记录与证明包，读约法、读收款与分成声明，读命令行的契约。其余是写入工具：写约法、判决与批注，上链，发布名单与行会约法，签派遣书、通行单与报告，受理投诉，生成入会审查报告，读案件、钱包与提醒，等等；其中会发链上交易的工具都带着标记，AI 代理在调用前就知道它要花 gas。经桌面做的工具要给数据目录的完整路径，其余工具收它那个动词自己的参数；路径参数只收本机上的绝对路径。</p>
 <h2 id="kept">留给人做的事</h2>
-<p>下面这些经 MCP 拿不到，留在桌面或终端里由你亲手做：生成、导入、导出与删除密钥，整机备份与恢复，桌面自己的设置、身份与数据目录，换钥与移交席位，加价重发卡住的交易，销毁案卷。任何工具都不收私钥。</p>
+<p>显示助记词（<code class="nw">key-words</code>）、设主身份（<code class="nw">key-primary</code>）、按本机标准重新加密密钥库（<code class="nw">vault-reseal</code>）要过口令，留在桌面上由你亲手做。其余每个动词都是一个工具，与命令行同权：生成、导入、导出与删除密钥，整机备份，换钥与移交席位，加价重发卡住的交易，销毁案卷，都可以交给 AI 代理。私钥只经钥档的路径交给工具，任何工具都不收私钥文字。</p>
 <h2 id="desk">经桌面 App 操作时</h2>
 <ol>
 <li>在「设置 › 命令行与 AI 控制」打开「启用 galeed 命令」；同一页「自动控制等级」里的「经桌面 App 操作」默认开着。</li>
@@ -47,22 +47,24 @@
 <li>选上链模式：「命令行上链」选「自动发送」，AI 代理可以从头做到尾；选「仅加入队列」，它只管写，每一笔上链由你确认。</li>
 </ol>
 <p>把下面这段交给 AI 代理，换上你的数据目录路径：</p>
-<div class="cmd block"><code>你可以用 GALEED 的命令行 galeed 协助我。
+<div class="cmd block"><code>你可以用 Galeed 的命令行 galeed 协助我。
 先运行 galeed contract，它列出全部动词、各自的参数和退出码。
 要写进我账本的操作，每条命令都带 --home &quot;&lt;数据目录&gt;&quot;，交给正在运行的桌面去做。
 每条命令在标准输出给一个 JSON 值，结论看退出码：0 肯定；1 否定或被拒；2 命令写错；3 部分结果，或已排进队列等我在桌面上发出；4 没有答案，例如连不上节点或桌面没有作答。
-每次要发链上交易之前，先告诉我要做什么、大约花多少。</code><button class="cp" type="button" data-copy="你可以用 GALEED 的命令行 galeed 协助我。
+每次要发链上交易之前，先告诉我要做什么、大约花多少。
+删除密钥、换钥、移交席位与销毁案卷之前，先问过我。</code><button class="cp" type="button" data-copy="你可以用 Galeed 的命令行 galeed 协助我。
 先运行 galeed contract，它列出全部动词、各自的参数和退出码。
 要写进我账本的操作，每条命令都带 --home &quot;&lt;数据目录&gt;&quot;，交给正在运行的桌面去做。
 每条命令在标准输出给一个 JSON 值，结论看退出码：0 肯定；1 否定或被拒；2 命令写错；3 部分结果，或已排进队列等我在桌面上发出；4 没有答案，例如连不上节点或桌面没有作答。
-每次要发链上交易之前，先告诉我要做什么、大约花多少。" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
+每次要发链上交易之前，先告诉我要做什么、大约花多少。
+删除密钥、换钥、移交席位与销毁案卷之前，先问过我。" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
 <h2 id="cred">经凭据操作时</h2>
 <ol>
 <li>在「设置 › 命令行与 AI 控制」打开「经凭据操作」：输口令，有效期由你选，也可以选不过期。</li>
-<li>在同一页「程序钥」里按「添加程序钥」，写一句备注、输口令。程序钥（<code>glp_</code> 开头）只显示这一次，请存进一个只有你自己能读的文件，告诉 AI 代理文件的路径；它每次起命令行时读出来，放进环境变量 <code>GALEED_DESK_CLI_PASS</code>，聊天和日志里只写路径。</li>
+<li>在同一页「程序钥」里按「添加程序钥」，写一句备注、输口令。程序钥（<code class="nw">glp_</code> 开头）只显示这一次，请存进一个只有你自己能读的文件，告诉 AI 代理文件的路径；它每次起命令行时读出来，放进环境变量 <code class="nw">GALEED_DESK_CLI_PASS</code>，聊天和日志里只写路径。</li>
 <li>用钥的命令以 <code>--vault "&lt;数据目录&gt;" --as &lt;席位地址&gt;</code> 代替钥文件；之后桌面可以关掉。</li>
 </ol>
-<p>凭据到期或被关掉时，命令答 <code>E_CREDENTIAL_EXPIRED</code> 或 <code>E_CREDENTIAL_MISSING</code>；程序钥没带上或已删，答 <code>E_CREDENTIAL_PASS_MISSING</code> 或 <code>E_CREDENTIAL_PASS_UNKNOWN</code>。这时请在桌面上重新打开「经凭据操作」，或添一把新的程序钥。</p>
+<p>凭据到期或被关掉时，命令答 <code class="nw">E_CREDENTIAL_EXPIRED</code> 或 <code class="nw">E_CREDENTIAL_MISSING</code>；程序钥没带上或已删，答 <code>E_CREDENTIAL_PASS_MISSING</code> 或 <code>E_CREDENTIAL_PASS_UNKNOWN</code>。这时请在桌面上重新打开「经凭据操作」，或添一把新的程序钥。</p>
 <h2 id="tasks">适合交给 AI 代理的事</h2>
 <dl>
 <div><dt>当事人一方</dt><dd>通读候选判官的约法与历史判决，摘出他在类似案子里的判法；签约前核对条款档的哈希摘要。</dd></div>

@@ -277,9 +277,9 @@ body.doc-page{background:var(--paper)}
 .art .cmp .h{font:12px var(--mono);color:var(--ink3)}
 .art .cmp .q{color:var(--ink3)}
 .art .cmp .o{color:var(--ink2)}
-.art dl{margin-top:18px;border-top:1px solid var(--line)}
-.art dl>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
-.art dt{font-weight:600}
+.art dl{margin-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:fit-content(15em) minmax(0,1fr);column-gap:20px}
+.art dl>div{grid-column:1/-1;display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-columns:subgrid;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.art dt{font-weight:600;min-width:120px}
 .art dd{margin:0;color:var(--ink2);line-height:1.8}
 .art dd .cl{margin:0}.art dd .cl+.cl{margin-top:10px}.art dd .cl b{font-weight:600;color:var(--ink)}
 .art .kv{margin-top:18px;border-top:1px solid var(--line)}
@@ -327,6 +327,7 @@ body.doc-page{background:var(--paper)}
   .dleft{gap:12px}
   .art .cmp{grid-template-columns:1fr}
   .art .cmp .h{display:none}
+  .art dl{display:block}
   .art dl>div,.art .kv>div{grid-template-columns:1fr;gap:4px}
 }
 @media (max-width:980px){
@@ -490,6 +491,12 @@ body.doc-page{background:var(--paper)}
 .art td:first-child{color:var(--ink);white-space:nowrap}
 .art td:last-child,.art th:last-child{padding-right:0}
 .art td code{white-space:nowrap}
+.art td.nw{white-space:nowrap}
+.art table.grp{border-top:0}
+.art .grp tr.gl th{padding:26px 0 20px;border-bottom:0;font:12px var(--mono);color:var(--ink3);letter-spacing:.04em;white-space:normal}
+.art .grp tr.gl.g0 th{padding-top:6px}
+.art .grp tr.gh th{border-top:1px solid var(--ink)}
+.art code.nw{display:inline-block}
 .call{margin-top:20px;padding:14px 18px;border-left:2px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;font-size:15px;line-height:1.8}
 .art p.call{margin-top:20px}
 .art ul.chk{list-style:none;padding-left:0}
@@ -517,7 +524,7 @@ body.doc-page{background:var(--paper)}
   .js .side-ii{min-height:0;overflow:hidden;padding:0 6px;opacity:0;visibility:hidden;transition:opacity 160ms ease,visibility 0s linear 320ms}
   .js .side.open .side-ii{padding:12px 6px 4px;opacity:1;visibility:visible;transition:opacity 260ms ease 60ms,visibility 0s}
   .art{padding-top:28px}
-  .art td:first-child{white-space:normal}
+  .art td:first-child:not(.nw){white-space:normal}
 }
 
 /* ═══ 英文:西文正文字距归零、行距收紧、栏略放宽;眉题换成中文名 ═══ */
@@ -539,7 +546,7 @@ html[lang="en"] .cap h2{letter-spacing:-.01em}
 html[lang="en"] .tool span{font-size:14px;line-height:1.5}
 html[lang="en"] .art p,html[lang="en"] .art dd,html[lang="en"] .art ul,html[lang="en"] .art ol{line-height:1.72}
 html[lang="en"] .art .lede{line-height:1.6}
-html[lang="en"] .art dl>div{grid-template-columns:168px minmax(0,1fr)}
+html[lang="en"] .art dt{min-width:168px}
 html[lang="en"] .steps-l li{line-height:1.62}
 html[lang="en"].portrait .page-cap p:not(.net):not(.tag){font-size:16px;line-height:1.6}
 html[lang="en"].portrait [data-scene="hero"] .hero-cap h1{font-size:29px}
@@ -548,7 +555,7 @@ html[lang="en"].portrait .etym-cap .scripture{font-size:14.5px;line-height:1.62}
 html[lang="en"].portrait .page-cap h2{font-size:21px}
 html[lang="en"].portrait .zcap .tag{font-size:18px}
 @media (max-width:560px){
-      html[lang="en"] .art dl>div{grid-template-columns:1fr}
+      html[lang="en"] .art dt{min-width:0}
 }
 
 /* 窄屏的顶栏:放得下语言键 */

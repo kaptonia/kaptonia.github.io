@@ -18,6 +18,7 @@ nav: Introduction
 <div><dt>Verifier</dt><dd>Goes on site when a judge dispatches them, signs passes and writes reports. See <a href="galeed-verifier.html">Verifiers</a>.</dd></div>
 </dl>
 <p>The parties open cases, sign terms and hand in evidence through the venue’s own interface; what they need to choose a judge is all public: the judge’s covenants, rulings and guilds. Anyone can check a pass with the app, with no identity and no passcode; see <a href="galeed-verify.html">Checking</a>.</p>
+<p>Each home is made on one ledger root chain and can later add networks: the covenant, judge document, rosters and cards it already has are carried over, and from then on every chain is read and published together. See <a href="galeed-alerts.html#network">Alerts and settings</a>.</p>
 <h2 id="open">Held by its participants</h2>
 <ul>
 <li>Each publication comes from the publisher’s own address; the registry contract on chain only broadcasts and has no owner.</li>
@@ -28,7 +29,7 @@ nav: Introduction
 </ul>
 <p>For why it is built this way, see <a href="galeed-trust.html">What a ledger proves</a>.</p>
 <h2 id="cost">Cost</h2>
-<p>The app is free and its source is open. Publishing a covenant or a roster, anchoring ledger entries and sending a ruling all cost gas on the chain, paid in ETH; several ledger entries can go on chain in one transaction. Judges’ and verifiers’ fees are credited by the venue as agreed, and the parties’ money moves only inside the venue.</p>
+<p>The app is free and its source is open. Publishing a covenant or a roster, anchoring ledger entries and sending a ruling all cost gas on the chain, paid in ETH; on any one chain, several ledger entries can go on chain in one transaction. Judges’ and verifiers’ fees are credited by the venue as agreed, and the parties’ money moves only inside the venue.</p>
 <h2 id="privacy">Your data</h2>
 <p>Ledgers, settings and dossiers are stored encrypted on your computer and opened with your passcode. Evidence is encrypted to the judge’s receiving key, which only the judge can open, and the chain records only the fingerprint of the evidence manifest. Covenants, rosters, cards and the full text of rulings are public: they go on chain with their transactions and stay public for good, so write them with care.</p>
 <h2 id="limits">Left to people</h2>
@@ -36,4 +37,4 @@ nav: Introduction
 <h2 id="name">The name</h2>
 <p>Galeed (Hebrew <span lang="he" dir="rtl">גַּלְעֵד</span>) means “heap of witness”. When Jacob and Laban made a covenant, they piled up stones as a witness and agreed that each would keep to his own side of the heap, in peace; Jacob called the heap Galeed (Genesis 31:44–52).</p>
 <h2 id="release">Version</h2>
-<p>The current version is Galeed 0.1.0. For the source and the command line, see the <a href="../dev/galeed-layout.html">Developer guide</a>. It is released under the MIT license.</p>
+<p>The current version is Galeed 0.1.1. For the source and the command line, see the <a href="../dev/galeed-layout.html">Developer guide</a>. It is released under the MIT license.</p>

@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/wiki/eravon-export.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -38,9 +38,9 @@
 </ol>
 <p>已完成订单页上的「导出」会打开本页并选中这一单。</p>
 <h2 id="dossier">案件卷宗</h2>
-<p>卷宗是一个目录：索引 <code>dossier.json</code>，旁边是商品清单、回执、判官的判决条目与附件，含条款、双方签名、每一笔交易与判词。写出之前，每一笔交易都与链上核对，卷宗的格式也会自检，自检不过即拒绝导出。</p>
+<p>卷宗是一个目录：索引 <code class="nw">dossier.json</code>，旁边是商品清单、回执、判官的判决条目与附件，含条款、双方签名、每一笔交易与判词。写出之前，每一笔交易都与链上核对，卷宗的格式也会自检，自检不过即拒绝导出。</p>
 <p>结果卡顶上写「卷宗已导出，链上逐笔相符」，或「卷宗已导出，下列几项不合或未重算」，附相符、不合、未重算三种计数；其下逐项列出条款与签名、交易记录、终局、公告板上架交易、附件、判词、合规页、链上核对与自检。写入的路径在结果卡的详细信息里。</p>
-<p>收到卷宗的人可以用任何合规的实现复算：卷宗法 <code>eravon.dossier/1</code> 写明了离线可查的每一项，以及对着链逐笔核对的程序。见开发者指南的<a href="../dev/eravon-law.html">法文与一致性套件</a>。</p>
+<p>收到卷宗的人可以用任何合规的实现复算：卷宗法 <code class="nw">eravon.dossier/1</code> 写明了离线可查的每一项，以及对着链逐笔核对的程序。见开发者指南的<a href="../dev/eravon-law.html">法文与一致性套件</a>。</p>
 <h2 id="statement">对账单</h2>
 <p>数据取自链上。结果列出终局、货款、判官费（从押金付）、押金、诉讼费与诉讼费的出处，再逐方列出买家所得、卖家所得、判官所得与卖家诉讼费归买家的部分；未结案的一单写「结案后定」。另列这一单的交易笔数。</p>
 <h2 id="compliance">合规页</h2>

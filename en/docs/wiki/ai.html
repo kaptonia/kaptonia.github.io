@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/ai.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -33,7 +33,7 @@
 <h2 id="mcp">Connecting through MCP</h2>
 <p>An AI Agent that speaks MCP (the Model Context Protocol) can call the command line without a terminal.</p>
 <ol>
-<li><b>Copy the config.</b> In the “Terminal” group of Settings › Command line and AI control, press “Copy config” on the “Connect an AI app” row. The config names this computer’s command line by its full path, so “Enable the zikaron command” can stay as it is. With “With a credential” on, pressing it asks for the passcode, adds a program key and copies it in the config’s <code>env</code>.</li>
+<li><b>Copy the config.</b> In the “Terminal” group of Settings › Command line and AI control, press “Copy config” on the “Connect an AI app” row. The config names this computer’s command line by its full path, so “Enable the zikaron command” can stay as it is. With “With a credential” on, pressing it asks for the passcode, adds a program key and copies it in the config’s <code class="nw">env</code>.</li>
 <li><b>Paste it into the AI Agent.</b> Paste the config into the AI Agent’s MCP server settings.</li>
 <li><b>Set the switches as usual.</b> For each write, with “With a credential” on it writes with the credential, using the program key in the config, and otherwise the desktop writes it (open and unlocked), so the two sections below apply as they stand; putting on chain follows “Putting on chain from the command line”, and “Send automatically” spends this identity’s gas.</li>
 </ol>
@@ -65,9 +65,9 @@ Each command prints one JSON value on standard output; the exit code gives the o
 <ol>
 <li><b>Put it in the terminal.</b> Turn on “Enable the zikaron command” in Settings › Command line and AI control.</li>
 <li><b>Grant the credential.</b> Under “Automation level” on the same page, turn on “With a credential”, enter the passcode, set how long it lasts to the time the AI Agent will work, and press “Turn on”.</li>
-<li><b>Add a program key.</b> Under “Program keys” on the same page, press “Add a program key”, write a note (the AI Agent’s name, say) and enter the passcode. The key starts with <code>zkp_</code> and shows this once; give it to the AI Agent, to put in the environment variable <code>ZIKARON_CLI_PASS</code> each time it starts the command line. Connecting through MCP, “Copy config” has already put it in.</li>
+<li><b>Add a program key.</b> Under “Program keys” on the same page, press “Add a program key”, write a note (the AI Agent’s name, say) and enter the passcode. The key starts with <code class="nw">zkp_</code> and shows this once; give it to the AI Agent, to put in the environment variable <code class="nw">ZIKARON_CLI_PASS</code> each time it starts the command line. Connecting through MCP, “Copy config” has already put it in.</li>
 <li><b>Choose a mode.</b> “Putting on chain from the command line” in “Anchoring” on the same page, its two modes as above.</li>
-<li><b>Find the ledger folder.</b> Under “Details” in Settings › Local data, the “Data folder” row is this role’s data folder for this identity; give the AI Agent the path of the <code>ledger</code> folder inside it. For local work on settings, identities and keys, networks and chains, give it the machine folder too, the folder on the same page that holds the vault.</li>
+<li><b>Find the ledger folder.</b> Under “Details” in Settings › Local data, the “Data folder” row is this role’s data folder for this identity; give the AI Agent the path of the <code class="nw">ledger</code> folder inside it. For local work on settings, identities and keys, networks and chains, give it the machine folder too, the folder on the same page that holds the vault.</li>
 </ol>
 <p>Hand the AI Agent this text, with that path filled in:</p>
 <div class="cmd block"><code>You can operate my Zikaron with the Zikaron command line, zikaron.
@@ -91,9 +91,9 @@ When the credential has expired or the program key opens nothing, tell me." aria
 <h2 id="standalone">With the command line on its own</h2>
 <p>The AI Agent writes a ledger of its own with a dedicated key, with no desktop involved. It keeps working after the machine restarts, so the whole lifecycle runs without you; add a little ETH when the address runs short. Important identities stay with the desktop; this uses a dedicated key alone.</p>
 <ol>
-<li>In your own terminal, run <code>zikaron keygen</code> and save the private key in a file only this user can read.</li>
+<li>In your own terminal, run <code class="nw">zikaron keygen</code> and save the private key in a file only this user can read.</li>
 <li>Send a little ETH to the address, enough for gas.</li>
-<li>Create the ledger folder (<code>zikaron init</code>) and tell the AI Agent three things: the ledger folder, the path of the key file and a node address.</li>
+<li>Create the ledger folder (<code class="nw">zikaron init</code>) and tell the AI Agent three things: the ledger folder, the path of the key file and a node address.</li>
 </ol>
 <p>Hand the AI Agent this text, with those filled in:</p>
 <div class="cmd block"><code>You can operate a dedicated Zikaron ledger with the Zikaron command line, zikaron.
@@ -109,8 +109,8 @@ Granting, revoking and putting on chain read the chain, so carry --endpoint 1=&l
 Put on chain: zikaron anchor --ledger &quot;&lt;ledger folder&gt;&quot; --key-file &quot;&lt;key file&gt;&quot; --endpoint 1=&lt;node address&gt;, which sends this ledger’s entries not yet on chain; send a few together, one transaction anchoring several.
 Each command prints one JSON value on standard output; the exit code gives the outcome: 0 done; 1 refused or failed; 2 the command is wrong; 3 a partial result; 4 no answer, such as nodes unreachable.
 When putting on chain is refused, tell me why; if the balance is short, ask me to top it up." aria-label="Copy" title="Copy"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
-<p>This way also works through MCP: the AI app starts <code>zikaron mcp --key-file "&lt;key file&gt;" --endpoint 1=&lt;node address&gt;</code>, the tools for recording, granting, revoking, notes, deleting records and anchoring take the ledger folder as <code>home</code> and go by that key; the other tools go as they do without a key, through the credential or the desktop.</p>
-<p>The AI Agent uses this key, and what is at stake is this dedicated ledger and the ETH at its address. The ledger can join the desktop later through “Import key” and “Adopt existing ledger folder”; to write it by turns on the remote machine and on your own computer, see <a href="cli.html#handover">Handing a ledger over</a>. How to keep the key file is under <a href="cli.html#plain">Plain files</a>. A dedicated ledger made under 0.1.x is carried over to the new law with <code>migrate</code> before new entries; see <a href="cli.html#standalone">The command line on its own</a>.</p>
+<p>This way also works through MCP: the AI app starts <code>zikaron mcp --key-file "&lt;key file&gt;" --endpoint 1=&lt;node address&gt;</code>, the tools for recording, granting, revoking, notes, deleting records and anchoring take the ledger folder as <code class="nw">home</code> and go by that key; the other tools go as they do without a key, through the credential or the desktop.</p>
+<p>The AI Agent uses this key, and what is at stake is this dedicated ledger and the ETH at its address. The ledger can join the desktop later through “Import key” and “Adopt existing ledger folder”; to write it by turns on the remote machine and on your own computer, see <a href="cli.html#handover">Handing a ledger over</a>. How to keep the key file is under <a href="cli.html#plain">Plain files</a>. A dedicated ledger made under 0.1.x is carried over to the new law with <code class="nw">migrate</code> before new entries; see <a href="cli.html#standalone">The command line on its own</a>.</p>
 <h2 id="tasks">Work that suits an AI Agent</h2>
 <dl>
 <div><dt>Recorders</dt><dd>Record each new version of a work on schedule, tidy the notes, gather a few entries to put on chain together, export record kits, draft and issue grants and export grant packages, read the grantee’s identity face.</dd></div>

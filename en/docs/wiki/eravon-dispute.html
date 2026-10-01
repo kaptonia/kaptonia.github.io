@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="zh" href="../../../docs/wiki/eravon-dispute.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<link rel="stylesheet" href="../../../style.css?v=01b2a133">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -38,7 +38,7 @@
 <p>The originals are encrypted to the recipient key the judge published in the judge’s own ledger and reach the judge through your own channel; the app neither delivers nor relays them.</p>
 <ol>
 <li>The “Evidence delivery” card on the Dispute tab shows whether a recipient key has been settled; if not read yet, press “Read the judge and recipient key”. The key is chosen from the judge’s ledger alone; when no single key can be chosen, the card says why, and nothing is exported or sent in the clear.</li>
-<li>After evidence is submitted (and likewise after a delivery), press “Export sealed package” and pick a folder: each file on the list and the list itself are sealed into a <code>.age</code> file each. If an original changed after it was submitted, the export is refused and not a byte is written.</li>
+<li>After evidence is submitted (and likewise after a delivery), press “Export sealed package” and pick a folder: each file on the list and the list itself are sealed into a <code class="nw">.age</code> file each. If an original changed after it was submitted, the export is refused and not a byte is written.</li>
 <li>Hand the package to the judge through your own channel; the judge opens it with the judge’s own key and checks it against the list.</li>
 </ol>
 <p>The “Judge” row opens “This case’s judge”: the seated judge’s details read fresh by address, the full covenant bound to this case and the quote frozen at opening. A judge drawn from a guild opens too, marked with the guild that drew the judge.</p>
