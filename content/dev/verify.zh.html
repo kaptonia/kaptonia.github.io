@@ -49,7 +49,7 @@ cd zikaron-{{VER}}/base/zikaron-conformance
 ./criterion-digest.sh
 }}
 <div class="kv"><div><span class="k">zikaron/2 · §12.5</span><span class="hash">{{CORE2}}</span></div><div><span class="k">zikaron.kit/2 · §10.5</span><span class="hash">{{KIT2}}</span></div><div><span class="k">zikaron.face/1 · §10.5</span><span class="hash">{{FACE1}}</span></div><div><span class="k">zikaron/1(内嵌)</span><span class="hash">{{CORE}}</span></div></div>
-<p>每个脚本读几个 Python 源文件，加上一行它所依的上游核的摘要，算出一个摘要；其中任一字节改动，摘要随之改变。前三个脚本还要核对旁边的法文写着那个上游摘要，所以要在解开的整份源码里运行。详见<a href="law.html">法文与一致性套件</a>。</p>
+<p>每个脚本读几个 Python 源文件，加上一行它所依的上游核的摘要，算出一个摘要；其中任一字节改动，摘要随之改变。前三个脚本还要核对旁边的法文写着那个上游摘要，所以要在解开的整份源码里运行。详见<a href="zikaron-law.html">法文与一致性套件</a>。</p>
 <h2 id="contract">登记合约</h2>
 <p>登记合约只做一件事：收到指纹，发出一条事件。应用内置四处部署，以太坊主网、Arbitrum One、OP Mainnet 三处是同一份构建、同一个地址。读取链上代码并算 keccak256，结果应等于下表的代码哈希：</p>
 {{cmd:cast keccak $(cast code <合约地址> --rpc-url <节点>)}}

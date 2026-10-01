@@ -891,19 +891,22 @@ NAV = {
              {"proj": "eravon", "parts": [(None, ["eravon", "eravon-start", "eravon-flow", "eravon-goods", "eravon-sell", "eravon-pay", "eravon-buy", "eravon-judges", "eravon-dispute", "eravon-deposit", "eravon-export", "eravon-keys", "eravon-cli", "eravon-ai", "eravon-alerts"])]},
              {"label": ("参考", "Reference"), "pages": ["faq", "glossary"]}],
     "dev": [{"label": ("开始", "Start"), "pages": ["index"]},
-            {"proj": "zikaron", "parts": [(("开发", "Build"), ["verify", "build", "layout", "cli", "law", "contract", "formats", "integrate"]),
-                                          (("维护", "Maintain"), ["contributing", "compat", "security", "release", "fork"])]},
+            {"proj": "zikaron", "parts": [(("开发", "Build"), ["verify", "build", "layout", "cli", "zikaron-law", "contract", "formats", "integrate"]),
+                                          (("维护", "Maintain"), ["contributing", "compat", "security", "release", "zikaron-fork"])]},
             {"proj": "galeed", "parts": [(("开发", "Build"), ["galeed-verify", "galeed-build", "galeed-layout", "galeed-cli", "galeed-law", "galeed-contract", "galeed-venue", "galeed-formats", "galeed-integrate"]),
                                          (("维护", "Maintain"), ["galeed-contributing", "galeed-compat", "galeed-security", "galeed-release", "galeed-fork"])]},
             {"proj": "eravon", "parts": [(("开发", "Build"), ["eravon-verify", "eravon-build", "eravon-layout", "eravon-cli", "eravon-law", "eravon-contract", "eravon-formats", "eravon-integrate"]),
                                          (("维护", "Maintain"), ["eravon-contributing", "eravon-compat", "eravon-security", "eravon-release", "eravon-fork"])]}],
     # 关于 Kaptonia:开发者本人的信息、链接与文章
-    "about": [{"label": ("关于 Kaptonia", "About Kaptonia"), "pages": ["index", "links"]},
+    "about": [{"label": ("关于 Kaptonia", "About Kaptonia"), "pages": ["index", "links"], "nokick": True},
               {"label": ("作品", "Works"), "pages": []},
               {"fold": "essays", "label": ("文章", "Essays"), "closed": True, "parts": [(None, ["essay-will", "essay-trust", "essay-bolshevik", "essay-natives", "essay-twilight", "essay-debt", "essay-scissors", "essay-cycle", "essay-state", "essay-gold"])]}],
 }
 def pages(space):
     return [x for g in NAV[space] for x in (g["pages"] if "pages" in g else [y for _, ss in g["parts"] for y in ss])]
+def kick_of(space, slug):   # 正文顶上的一行:空间 · 组名;组标了 nokick 的只写空间
+    g = next((g for g in NAV[space] if slug in pages_of(g)), None)
+    return t(*SPACE[space]) + ("" if g and g.get("nokick") else f" · {group_of(space, slug)}")
 def group_of(space, slug):
     for g in NAV[space]:
         if slug in pages_of(g): return Z(PROJ[g["proj"]]) if "proj" in g else t(*g["label"])
@@ -1002,7 +1005,7 @@ def docpage(space, slug):
   <nav class="nav"><a href="{h}index.html">{t("回到首页", "Back to home")}</a>{lang_link(rel, depth)}</nav>
 </div></header>
 <div class="dwrap"><aside class="side" data-space="{space}"><button class="side-t" type="button" aria-expanded="false" data-side><span>{t("目录", "Contents")}</span><b>{Z(labels[slug])}</b>{CHEV}</button><div class="side-in"><div class="side-ii">{sidebar(space, slug, labels, dates)}</div></div></aside>{keep}
-<div class="stream"><article class="art{' pa' if 'class="pr"' in inner else ''}" data-slug="{slug}"{f' data-prev="{prev}.html"' if prev else ""}{f' data-next="{nxt}.html"' if nxt else ""}><div class="kick">{t(*SPACE[space])} · {group_of(space, slug)}</div><h1>{Z(meta["title"])}</h1>{inner}{pn}</article></div>{toc_html}</div>
+<div class="stream"><article class="art{' pa' if 'class="pr"' in inner else ''}" data-slug="{slug}"{f' data-prev="{prev}.html"' if prev else ""}{f' data-next="{nxt}.html"' if nxt else ""}><div class="kick">{kick_of(space, slug)}</div><h1>{Z(meta["title"])}</h1>{inner}{pn}</article></div>{toc_html}</div>
 """ + close(depth, ("site.js",)))
 
 # ───────── 站上通用的小脚本(两语的话都在里面,按页面的 lang 取) ─────────
@@ -1275,9 +1278,9 @@ def write(rel, page):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(zh(page) if L == "zh" else page, encoding="utf-8")
 
-def moved(to):
+def moved(to, title=("使用", "Use")):
     """改名后的旧地址:带着地址里的 # 跳到新页"""
-    return (f'<!doctype html><html lang="{t("zh-CN", "en")}"><head><meta charset="utf-8"><title>{t("使用", "Use")}</title>'
+    return (f'<!doctype html><html lang="{t("zh-CN", "en")}"><head><meta charset="utf-8"><title>{t(*title)}</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}">'
             f'<script>location.replace("{to}"+location.hash)</script></head><body><p><a href="{to}">{to}</a></p></body></html>\n')
 
@@ -1308,5 +1311,8 @@ if __name__ == "__main__":
         for space in NAV:
             for slug in pages(space):
                 write(f"docs/{space}/{slug}.html", docpage(space, slug))
+        # Zikaron 的法文与分叉两页改名带上产品名;旧地址带着 # 跳过去
+        write("docs/dev/law.html", moved("zikaron-law.html", ("法文与一致性套件", "The law and the conformance suite")))
+        write("docs/dev/fork.html", moved("zikaron-fork.html", ("分叉与另起实现", "Forks and independent implementations")))
     (HERE / "404.html").write_text(zh(lost()), encoding="utf-8")
     print("ok")

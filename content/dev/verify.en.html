@@ -49,7 +49,7 @@ cd zikaron-{{VER}}/base/zikaron-conformance
 ./criterion-digest.sh
 }}
 <div class="kv"><div><span class="k">zikaron/2 · §12.5</span><span class="hash">{{CORE2}}</span></div><div><span class="k">zikaron.kit/2 · §10.5</span><span class="hash">{{KIT2}}</span></div><div><span class="k">zikaron.face/1 · §10.5</span><span class="hash">{{FACE1}}</span></div><div><span class="k">zikaron/1 (embedded)</span><span class="hash">{{CORE}}</span></div></div>
-<p>Each script reads a few Python source files, adds a line with the digest of the core it builds on, and computes one digest; change any byte of them and the digest changes. The first three also check that the law text beside them names that digest, so run them in the whole unpacked source. See <a href="law.html">The law and the conformance suite</a>.</p>
+<p>Each script reads a few Python source files, adds a line with the digest of the core it builds on, and computes one digest; change any byte of them and the digest changes. The first three also check that the law text beside them names that digest, so run them in the whole unpacked source. See <a href="zikaron-law.html">The law and the conformance suite</a>.</p>
 <h2 id="contract">The registry contract</h2>
 <p>The registry contract does one thing: it receives a fingerprint and emits an event. The app comes with four deployments, of which Ethereum mainnet, Arbitrum One and OP Mainnet are the same build at the same address. Read the code on chain and compute its keccak256, and the result should equal the code hash below:</p>
 {{cmd:cast keccak $(cast code <contract address> --rpc-url <node>)}}
