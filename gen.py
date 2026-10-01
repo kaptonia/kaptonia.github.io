@@ -230,7 +230,7 @@ def index():
     tools = cap("tools", "L", f"""<h2>{t("工具", "Tools")}</h2>
   <div class="tools t4">
     <a class="tool" href="zikaron.html"><b class="zk">Zikaron</b><span>{t("留证基础设施", "Evidence infrastructure")}</span><em>{go}</em></a>
-    <a class="tool" href="galeed.html"><b class="zk">Galeed</b><span>{t("契约与仲裁基础设施", "Contract and arbitration infrastructure")}</span><em>{go}</em></a>
+    <a class="tool" href="galeed.html"><b class="zk">Galeed</b><span>{t("契约与仲裁基础设施", "Covenant and arbitration infrastructure")}</span><em>{go}</em></a>
     <a class="tool" href="eravon.html"><b class="zk">Eravon</b><span>{t("托管交易基础设施", "Escrow trade infrastructure")}</span><em>{go}</em></a>
     <div class="tool soon"><b>{t("还有更多", "More to come")}</b></div>
   </div>""")
@@ -272,7 +272,7 @@ GLOSS = ("名词,阳性:纪念,纪念物,使人记起的记号;现代希伯来�
 
 # ───────── GALEED ─────────
 GPAGES = [
-    (("契约与仲裁基础设施", "Contract and arbitration infrastructure"),
+    (("契约与仲裁基础设施", "Covenant and arbitration infrastructure"),
      ("去中心化法权体系的独立仲裁与执行协议。任何需要第三方判断、判断之后还要结果落地的约定，都可以接进 Galeed：执行交给区块链上的无主场所，判断交给当事人亲自挑选的判官，记录交给判官名下只增不改的账本；规则、判断与记录各有主人，主权始终在参与者手里。",
       "The independent arbitration and enforcement protocol of the Decentralized Infrastructure of Right. Any agreement that needs a third party to judge it, and needs that judgment carried out afterwards, can be brought into Galeed: enforcement goes to an ownerless venue on the blockchain, judgment to a judge the parties choose themselves, and the record to a ledger in the judge’s name that only ever grows; rules, judgments and records each have their own keeper, and sovereignty stays with the participants.")),
     ("g1", ("判官与账本", "Judges and ledgers"),
@@ -963,7 +963,7 @@ def download(prod):
                     t("新版本发布时，AI Agent 照提示词第 5 条告诉你，经你同意后升级。", "When a new version comes out, the AI Agent tells you by step 5 of the prompt and upgrades once you agree.")),
           "next": (("docs/wiki/start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (REPO, t("源码", "Source"), "GitHub · kaptonia/zikaron"))}
     GL = {"p": "galeed", "i": "galeed-", "repo": GREPO, "ver": GVER, "minor": GMINOR, "files": GFILES, "dl": GAPP,
-          "name": '<span class="zk">Galeed</span>', "tag": t("契约与仲裁基础设施", "Contract and arbitration infrastructure"),
+          "name": '<span class="zk">Galeed</span>', "tag": t("契约与仲裁基础设施", "Covenant and arbitration infrastructure"),
           "install": gl_install, "side": gl_side, "prompts": {"cloud": rd("galeed-prompt"), "local": rd("galeed-prompt-local")},
           "needs": {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
                     "local": t("交给你电脑上的 AI Agent，它会带你装好客户端，再把自己接上。", "Give it to the AI Agent on your computer; it walks you through the app, then connects itself to it.")},
