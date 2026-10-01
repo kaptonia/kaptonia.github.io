@@ -496,6 +496,22 @@ body.doc-page{background:var(--paper)}
 .art .grp tr.gl th{padding:26px 0 20px;border-bottom:0;font:12px var(--mono);color:var(--ink3);letter-spacing:.04em;white-space:normal}
 .art .grp tr.gl.g0 th{padding-top:6px}
 .art .grp tr.gh th{border-top:1px solid var(--ink)}
+/* 手机上分组表每行上下排:第一行动词与 MCP 标签,第二行说明占满整行 */
+@media (max-width:560px){
+  .art table.grp,.art .grp tbody{display:block}
+  .art .grp tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;border-bottom:1px solid var(--line)}
+  .art .grp td,.art .grp th{border:0;padding:0}
+  .art .grp tr:not(.gl){padding:11px 0}
+  .art .grp tr>:first-child{grid-column:1;grid-row:1}
+  .art .grp tr>:last-child{grid-column:2;grid-row:1;text-align:right}
+  .art .grp tr>:nth-child(2):not(:last-child){grid-column:1/-1;grid-row:2;margin-top:4px}
+  .art .grp tr.gh>:nth-child(2):not(:last-child){display:none}
+  .art .grp tr.gl{border-bottom:0}
+  .art .grp tr.gl th{grid-column:1/-1;padding:26px 0 20px;text-align:left}
+  .art .grp tr.gl.g0 th{padding-top:6px}
+  .art .grp tr.gh{border-top:1px solid var(--ink);padding:0}
+  .art .grp tr.gh th{padding:10px 0;border-top:0}
+}
 .art code.nw{display:inline-block}
 .call{margin-top:20px;padding:14px 18px;border-left:2px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;font-size:15px;line-height:1.8}
 .art p.call{margin-top:20px}

@@ -100,7 +100,7 @@ def Z(s): return s.replace("Zikaron", '<b class="zk">Zikaron</b>').replace("Gale
 SITE = "https://kaptonia.github.io/"   # 站的公开地址,转发预览图与页面地址要写全
 ZPAGES_REL = ("zikaron", "start", "persona", "ledger", "grants", "kits", "verify", "evidence", "keys", "cli", "ai", "alerts")
 def card(rel):   # 转发预览图:Zikaron 的页面用河石堆那张,其余用首屏的锚
-    z = rel == "zikaron.html" or (rel.startswith("docs/dev/") and rel != "docs/dev/index.html" and not rel.startswith("docs/dev/galeed") and not rel.startswith("docs/dev/eravon")) or \
+    z = rel in ("zikaron.html", "use/zikaron.html") or (rel.startswith("docs/dev/") and rel != "docs/dev/index.html" and not rel.startswith("docs/dev/galeed") and not rel.startswith("docs/dev/eravon")) or \
         (rel.startswith("docs/wiki/") and rel[len("docs/wiki/"):-5] in ZPAGES_REL)
     return f"{SITE}ill/og/{'zikaron' if z else 'site'}.{L}.jpg"
 DESC = ("一组开源的协议与工具:押下的钱由合约看管,争议由双方事先挑定的人裁断,证据由每个人自己留存、任何人都能核验。",
@@ -150,7 +150,7 @@ def lang_link(rel, depth):
 
 def top(rel, depth, on="", proj=None):   # proj:在某个产品的介绍页上,「使用」直接打开这个产品的那一栏
     h = home(depth)
-    items = (("tools", t("工具", "Tools"), f"{h}index.html#tools"), ("download", t("使用", "Use"), f"{h}use.html" + (f"#{proj}" if proj else "")), ("wiki", "Wiki", f"{h}docs/wiki/index.html"), ("dev", DEV(), f"{h}docs/dev/index.html"), ("about", ABOUT(), f"{h}docs/about/index.html"))
+    items = (("tools", t("工具", "Tools"), f"{h}index.html#tools"), ("download", t("使用", "Use"), f"{h}use/{proj}.html" if proj else f"{h}use.html"), ("wiki", "Wiki", f"{h}docs/wiki/index.html"), ("dev", DEV(), f"{h}docs/dev/index.html"), ("about", ABOUT(), f"{h}docs/about/index.html"))
     nav = "".join(f'<a href="{u}"{" class=on" if k == on else ""}>{n}</a>' for k, n, u in items)
     return f"""<header class="top"><div class="frame-w">
   <a class="handle" href="{h}index.html">@kaptonia</a>
@@ -314,13 +314,13 @@ EGLOSS = ("名词，阳性：当头，交到对方手里、日后凭以兑现的
 PRODUCTS = {
     "zikaron": {"name": "Zikaron", "pages": ZPAGES, "hero": "zhero", "end": "zend",
                 "he": "זִכָּרוֹן", "tr": "zikkārôn", "gloss": GLOSS, "scripture": [SCRIPTURE], "cite": ("约书亚记 4:4–7", "Joshua 4:4–7"),
-                "cards": ((("使用", "Use"), "use.html#zikaron"), (("Wiki", "Wiki"), "docs/wiki/zikaron.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#map"))},
+                "cards": ((("使用", "Use"), "use/zikaron.html"), (("Wiki", "Wiki"), "docs/wiki/zikaron.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#map"))},
     "galeed": {"name": "Galeed", "pages": GPAGES, "hero": "ghero", "end": "gend",
                "he": "גַּלְעֵד", "tr": "gal‘ēd", "gloss": GGLOSS, "scripture": GSCRIPTURE, "cite": ("创世记 31:44–49", "Genesis 31:44–49"),
-               "cards": ((("使用", "Use"), "use.html#galeed"), (("Wiki", "Wiki"), "docs/wiki/galeed.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#galeed"))},
+               "cards": ((("使用", "Use"), "use/galeed.html"), (("Wiki", "Wiki"), "docs/wiki/galeed.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#galeed"))},
     "eravon": {"name": "Eravon", "pages": EPAGES, "hero": "ehero", "end": "eend",
                "he": "עֵרָבוֹן", "tr": "‘ērābôn", "gloss": EGLOSS, "scripture": ESCRIPTURE, "cite": ("创世记 38:17–18，24–26", "Genesis 38:17–18, 24–26"),
-               "cards": ((("使用", "Use"), "use.html#eravon"), (("Wiki", "Wiki"), "docs/wiki/eravon.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#eravon"))},
+               "cards": ((("使用", "Use"), "use/eravon.html"), (("Wiki", "Wiki"), "docs/wiki/eravon.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#eravon"))},
 }
 
 def product(key):
@@ -378,17 +378,18 @@ PICON = {"macos": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 
 PNAME = {"macos": "macOS", "windows": "Windows", "linux": "Linux"}
 def plat(k):   # 每种包属于哪个系统;源码包各系统都列
     return {"dmg": "macos", "pkg": "macos", "zip": "windows", "deb": "linux", "appimage": "linux"}.get(k)
-# ERAVON 的发布物,照 v0.1.0 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 用的是同一张 Kaptonia 自签证书
+# ERAVON 的发布物,照 v0.1.1 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 用的是同一张 Kaptonia 自签证书
 # 六个文件连同发布清单的指纹记进项目的 Zikaron 账本,一笔交易上链(主网第 26497715 块)
-EVER = "0.1.0"
-EAPP = "ERAVON"                 # macOS 上是 ERAVON.app;Linux 的窗口程序是 eravon-app,命令行是 eravon
-E_ANCHOR_TX = "https://etherscan.io/tx/0x02b9be9bb51bb187f25b8ac839dcbc25303b4442375728607b1f286d3c228e00"
-EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "28.5 MB", "d9ba7f6a1632490c0cb24522b26d9ae88b3aa8f8395627259b48c5ce99badbb0", "dmg", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-macos-arm64.pkg", "33.6 MB", "2a6528f31561e825d80c5b06651bdbfbefe1ab79672364523e1a7d0e14789546", "pkg", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-windows-x86_64.zip", "41.9 MB", "ff42d990d097b43cb1498646e502733d58f99df51824aff120be1a243f89dc81", "zip", E_ANCHOR_TX),
-          (f"eravon-app_{EVER}_amd64.deb", "35.2 MB", "28d83c4944f6f1d040aef743d421b8e049d7709c34fcfb4a94547afaf0478b12", "deb", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-x86_64.AppImage", "33.5 MB", "5fa24e5927ba439975f40d35a79e57d972dfcec79a93d2f6b4f09499b4bf455d", "appimage", E_ANCHOR_TX),
-          (f"eravon-{EVER}-src.tar.gz", "14.7 MB", "f32e2f25c93686f2e8b43ff5d50b21ac21cd72d69bf270327bd10f2fe194ae1d", "src", E_ANCHOR_TX)]
+EVER = "0.1.1"
+EAPP = "Eravon"                 # macOS 上是 Eravon.app;Linux 的窗口程序是 eravon-app,命令行是 eravon;Windows 的命令行是 eravon-cli.exe
+EDIR = "ERAVON"                 # 本机数据目录名照旧
+E_ANCHOR_TX = "https://etherscan.io/tx/0x63deec9a4e4d13ea841354937abe91e648459b1c34137b624d2957650b0b4742"
+EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "34.6 MB", "c7269ed303a85dc6102b488a810b580eef344a18b068e833a9b1dfe30bb5a279", "dmg", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-macos-arm64.pkg", "43.4 MB", "0eb6be99f955d61f10992831d35f9bd0a9b5ada3503c8e550c529d22424728eb", "pkg", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-windows-x86_64.zip", "56.4 MB", "33dba5532fe746f560f7d5b53837fde47c2d792a33012c5c6d7d3aefb59d9553", "zip", E_ANCHOR_TX),
+          (f"eravon-app_{EVER}_amd64.deb", "41.2 MB", "35409215bf3ead5233f3804381205e1b430781bdff399aceb8786e6a61bb9302", "deb", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-x86_64.AppImage", "39.0 MB", "9ca180944f99ef64d3f524fbc30373a84988384d8aba3b72e62cb16d81677002", "appimage", E_ANCHOR_TX),
+          (f"eravon-{EVER}-src.tar.gz", "18.1 MB", "954dd0503fe2d6bb2b6cea0b636bdfe6bb624ea2f6688b49229915c5aca1dd81", "src", E_ANCHOR_TX)]
 # GALEED 的发布物,照 v0.1.1 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
 # 六个包、zip 里的两个程序、发布清单与公开仓的提交,十条记录同在一笔交易里上链(主网第 26554684 块)
 GVER = "0.1.1"
@@ -400,8 +401,8 @@ GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "28.3 MB", "897990333d2e18198817c0c
           (f"galeed-desk_{GVER}_amd64.deb", "35.0 MB", "978108e9e2330698db94545118f7b8a1e275d53d68703ab3478df3551160b338", "deb", G_ANCHOR_TX),
           (f"GALEED-{GVER}-x86_64.AppImage", "33.5 MB", "047f033a4a17a8de0c6272d91a8bcfed63ab3d2daf6e444a4520fb11d81406b6", "appimage", G_ANCHOR_TX),
           (f"galeed-{GVER}-src.tar.gz", "15.4 MB", "1996c73312d1ecf91dcbc82d142632f8b7cf92cdb2c3f3bab11c301b732c5223", "src", G_ANCHOR_TX)]
-def download():
-    rel = "use.html"
+def download(prod):
+    rel = f"use/{prod}.html"
     def rd(n): return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", f"{n}.{L}.txt"), encoding="utf-8").read().strip("\n")
     path = t("命令里的路径按你实际下载的位置改。", "Change the paths to wherever you downloaded the files.")
     need = {"macos": t("需要 Apple 芯片的 Mac，macOS 11 或更新的版本。", "Needs a Mac with Apple silicon and macOS 11 or later."),
@@ -660,8 +661,8 @@ def download():
     </ol>"""
             why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
                     f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
-            up = t(f"本机数据在 ~/Library/Application Support/{EAPP}/,与应用分开存放。eravon:// 付款链接由 {EAPP}.app 登记,点一下即交给它打开。",
-                   f"Local data lives in ~/Library/Application Support/{EAPP}/, apart from the app. {EAPP}.app registers eravon:// payment links, so clicking one opens it there.")
+            up = t(f"本机数据在 ~/Library/Application Support/{EDIR}/,与应用分开存放。eravon:// 付款链接由 {EAPP}.app 登记,点一下即交给它打开。升级时,用新版覆盖安装即可,0.1.0 的数据照用;升级之后请一直用新版打开:新版第一次打开一个家时把它的设置改写成新形,0.1.0 读不对。",
+                   f"Local data lives in ~/Library/Application Support/{EDIR}/, apart from the app. {EAPP}.app registers eravon:// payment links, so clicking one opens it there. To upgrade, install the new version over the old one; 0.1.0 data carries over. After upgrading, keep opening your data with the new version: the first time it opens a home, it rewrites the home’s settings in a new form that 0.1.0 cannot read.")
             return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "windows":
@@ -669,13 +670,13 @@ def download():
             steps = f"""<ol class="steps">
       <li><b>{t("在 PowerShell 里核对 SHA-256,结果应与下方「核对」里列出的一致:", "In PowerShell, check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"Get-FileHash ~\\Downloads\\{z} -Algorithm SHA256")}<p class="t">{t("PowerShell 用大写字母显示,比对时不分大小写。", "PowerShell prints the value in capitals; compare it without regard to case.")}</p></li>
       <li><b>{t("解压到任意文件夹,双击 eravon-app.exe。", "Unzip it to any folder and double-click eravon-app.exe.")}</b>
-        <p class="t">{t("不用安装,程序自带运行库。命令行是同一文件夹里的 eravon.exe,要在终端里运行:在文件夹空白处按住 Shift 再右键,选「在终端中打开」(Windows 10 为「在此处打开 PowerShell 窗口」),输入 .\\eravon.exe 加动词和参数。在资源管理器里双击它,只会一闪而过。", "There is nothing to install, and the runtime comes with the program. The command line is eravon.exe in the same folder and runs in a terminal: hold Shift, right-click an empty spot in the folder, choose “Open in Terminal” (“Open PowerShell window here” on Windows 10), then type .\\eravon.exe with a verb and its flags. Double-clicked in Explorer, it only flashes a window.")}</p></li>
+        <p class="t">{t("不用安装,程序自带运行库。命令行是同一文件夹里的 eravon-cli.exe,要在终端里运行:在文件夹空白处按住 Shift 再右键,选「在终端中打开」(Windows 10 为「在此处打开 PowerShell 窗口」),输入 .\\eravon-cli.exe 加动词和参数。在资源管理器里双击它,只会一闪而过。", "There is nothing to install, and the runtime comes with the program. The command line is eravon-cli.exe in the same folder and runs in a terminal: hold Shift, right-click an empty spot in the folder, choose “Open in Terminal” (“Open PowerShell window here” on Windows 10), then type .\\eravon-cli.exe with a verb and its flags. Double-clicked in Explorer, it only flashes a window.")}</p></li>
       <li><b>{t("首次打开时如果提示「Windows 已保护你的电脑」,按「更多信息」,再按「仍要运行」。", "If the first launch shows “Windows protected your PC”, click More info, then Run anyway.")}</b></li>
     </ol>"""
             why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
                     "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
-            up = t(f"本机数据在 %LOCALAPPDATA%\\{EAPP}\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。eravon:// 付款链接由客户端每次启动时为当前用户登记。要在任何终端里直接敲 eravon,打开应用「设置 › 命令行与 AI 控制」的「启用 eravon 命令」,它把命令行所在的文件夹加进本用户的 PATH。",
-                   f"Local data lives in %LOCALAPPDATA%\\{EAPP}\\, apart from the unzipped folder, so deleting that folder leaves it in place. The app registers eravon:// payment links for the current user each time it starts. To type eravon in any terminal, turn on “Enable the eravon command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH.")
+            up = t(f"本机数据在 %LOCALAPPDATA%\\{EDIR}\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。eravon:// 付款链接由客户端每次启动时为当前用户登记。要在任何终端里直接敲 eravon-cli,打开应用「设置 › 命令行与 AI 控制」的「启用 eravon 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.0 的数据照用;0.1.0 的 eravon.exe 改名为 eravon-cli.exe,脚本里照改。升级之后请一直用新版打开:新版第一次打开一个家时把它的设置改写成新形,0.1.0 读不对。",
+                   f"Local data lives in %LOCALAPPDATA%\\{EDIR}\\, apart from the unzipped folder, so deleting that folder leaves it in place. The app registers eravon:// payment links for the current user each time it starts. To type eravon-cli in any terminal, turn on “Enable the eravon command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; 0.1.0 data carries over, and 0.1.0’s eravon.exe is now eravon-cli.exe, so change it in your scripts. After upgrading, keep opening your data with the new version: the first time it opens a home, it rewrites the home’s settings in a new form that 0.1.0 cannot read.")
             return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
         d, a = f["deb"], f["appimage"]
         def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"sha256sum ~/Downloads/{g}")}</li>'
@@ -691,8 +692,8 @@ def download():
     </ol>"""
         why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk,两者都在 .deb 的推荐依赖里。",
                 "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; the .deb lists both as recommended.")
-        upl = t(f"本机数据在 ~/.local/share/{EAPP}/。eravon:// 付款链接由客户端每次启动时为当前用户登记。",
-                f"Local data lives in ~/.local/share/{EAPP}/. The app registers eravon:// payment links for the current user each time it starts.")
+        upl = t(f"本机数据在 ~/.local/share/{EDIR}/。eravon:// 付款链接由客户端每次启动时为当前用户登记。升级时,用新版装新版即可,0.1.0 的数据照用;升级之后请一直用新版打开:新版第一次打开一个家时把它的设置改写成新形,0.1.0 读不对。",
+                f"Local data lives in ~/.local/share/{EDIR}/. The app registers eravon:// payment links for the current user each time it starts. To upgrade, install the new version; 0.1.0 data carries over. After upgrading, keep opening your data with the new version: the first time it opens a home, it rewrites the home’s settings in a new form that 0.1.0 cannot read.")
         other = t('别的架构或发行版:按<a href="docs/dev/eravon-build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/eravon-build.html">Developer guide · Building from source</a>.')
         return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
@@ -704,7 +705,7 @@ def download():
                     f'{cmd(f"codesign -dvv /Applications/{EAPP}.app")}'
                     f'<p class="t">{t("pkg 以 SHA-256 核对。", "Check the pkg by its SHA-256.")}{er_more}</p>')
         if p == "windows":
-            return (f'<p class="t">{t("程序没有签名,以 SHA-256 核对。解压出的文件夹里有 eravon-app.exe、eravon.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The program is unsigned; check it by its SHA-256. The unzipped folder holds eravon-app.exe, eravon.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{er_more}</p>')
+            return (f'<p class="t">{t("程序没有签名,以 SHA-256 核对。解压出的文件夹里有 eravon-app.exe、eravon-cli.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The program is unsigned; check it by its SHA-256. The unzipped folder holds eravon-app.exe, eravon-cli.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{er_more}</p>')
         return (f'<p class="t">{t("两个包都没有签名,以 SHA-256 核对。把发布清单和下载的文件放在同一个文件夹,可以一次核对:", "Neither package is signed; check them by their SHA-256. With the release list and the downloads in one folder, check them all at once:")}</p>'
                 f'{cmd("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p class="t">{er_more}</p>')
     # ── GALEED 的安装步骤与核对 ──
@@ -874,12 +875,31 @@ def download():
                     t("想让钱包留在自己电脑上，装上", "To keep the wallet on your own computer, install the ") + '<button type="button" class="tomode" data-mode="desktop">' + t("桌面客户端", "desktop app") + "</button>" + t("，再让 AI Agent 经桌面或凭据替你做。提示词第 6 条写了它怎样带你换过去：导出整机备份，在桌面上恢复，再换钥。", " and let the AI Agent work for you through the desktop or with a credential. Step 6 of the prompt has it walk you through the switch: export a whole-machine backup, restore it on the desktop, then change keys."),
                     t("新版本发布时，AI Agent 照提示词第 5 条告诉你，经你同意后升级。", "When a new version comes out, the AI Agent tells you by step 5 of the prompt and upgrades once you agree.")),
           "next": (("docs/wiki/eravon-start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/eravon-verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (EREPO, t("源码", "Source"), "GitHub · kaptonia/eravon"))}
+    # 每个产品一页,地址各自独立;页签是三页之间的链接,当前一页的那个点亮
+    D = {"zikaron": ZK, "galeed": GL, "eravon": ER}[prod]
+    tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if x == prod else "false"}" tabindex="0" data-p="{x}" data-href="{x}.html">{Z(PROJ[x])}</button>' for x in PROJ)
+    pane_ = re.sub(r'<section data-p="(\w+)">', lambda y: f'<section class="pane" role="tabpanel" data-p="{y.group(1)}">', pane(D), count=1)
     body = f"""<main class="dl" data-scene="dl" data-mode="agent" data-low="agent" data-pv="cloud"><div class="frame-w">
 <h1 class="rise" style="--k:0">{t("使用", "Use")}</h1>
-{projtabs(f'<div class="proj">{pane(ZK)}{pane(GL)}{pane(ER)}</div><!--/proj-->')}
+<div class="proj" data-fixed="{prod}"><div class="ptabs pline" role="tablist" aria-label="{t("产品", "Product")}"><span class="pind" aria-hidden="true"></span>{tabs}</div>{pane_}</div>
 </div></main>
 """
-    return head(f'{t("使用", "Use")} · {t(*TITLE)}', rel, 0, canvas=canvas("download", 0), desc=t("通过 AI Agent 使用，或下载桌面客户端。", "Use it through an AI Agent, or download the desktop app.")) + top(rel, 0, "download") + body + close(0, ("paint.js", "scenes.js", "sand.js", "site.js"))
+    # 这一页在 use/ 下,比站根深一层:正文里指向站内的相对地址都往上走一层
+    body = re.sub(r'(?<![\w-])(href|src)="(?!https?:|#|/|\.\./|mailto:|data:|eravon:)', r'\1="../', body)
+    return head(f'{t("使用", "Use")} {PROJ[prod]} · {t(*TITLE)}', rel, 1, canvas=canvas("download", 1), desc=t("通过 AI Agent 使用，或下载桌面客户端。", "Use it through an AI Agent, or download the desktop app.")) + top(rel, 1, "download", prod) + body + close(1, ("paint.js", "scenes.js", "sand.js", "site.js"))
+
+def use_hub():
+    """旧地址 use.html:地址里带产品名(#galeed、#galeed-files)的去那一页;带 Zikaron 的锚(#install、#check 等)去 Zikaron;
+    只带用法或系统(#desktop、#macos)或什么都不带的,去上次看的那一个,没有就去 Zikaron。# 后面的照带过去"""
+    js = ("var P=['zikaron','galeed','eravon'],K=['agent','desktop','macos','windows','linux',''],h=location.hash.slice(1),p=null;"
+          "P.forEach(function(x){if(h===x||h.indexOf(x+'-')===0)p=x});"
+          "if(!p&&K.indexOf(h)<0)p='zikaron';"
+          "if(!p){try{p=localStorage.getItem('proj')}catch(e){}if(P.indexOf(p)<0)p='zikaron'}"
+          "location.replace('use/'+p+'.html'+(h&&h!==p?'#'+h:''))")
+    return (f'<!doctype html><html lang="{t("zh-CN", "en")}"><head><meta charset="utf-8"><title>{t("使用", "Use")}</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="use/zikaron.html">'
+            f'<script>{js}</script><noscript><meta http-equiv="refresh" content="0; url=use/zikaron.html"></noscript></head>'
+            f'<body><p><a href="use/zikaron.html">Zikaron</a> · <a href="use/galeed.html">Galeed</a> · <a href="use/eravon.html">Eravon</a></p></body></html>\n')
 
 # ───────── 文档:两个空间,一页一档 ─────────
 # 每组:(中文组名, 英文组名, [页名…]);页的标题写在各档档头
@@ -1060,7 +1080,8 @@ function pset(box,p,anim){var ts=[].slice.call(box.querySelectorAll('.ptabs [rol
 ts.forEach(function(b){var s=b.getAttribute('data-p')===p;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});
 [].forEach.call(box.querySelectorAll('.pane'),function(pn){var s=pn.getAttribute('data-p')===p;if(s&&pn.hidden){pn.hidden=false;if(anim){pn.classList.remove('in');void pn.offsetWidth;pn.classList.add('in')}}else if(!s)pn.hidden=true});
 [].forEach.call(document.querySelectorAll('.toc a[data-p]'),function(a){a.hidden=a.getAttribute('data-p')!==p});pmove(box,anim)}
-function pinit(root){[].forEach.call(root.querySelectorAll('.proj'),function(box){var st=null;try{st=localStorage.getItem(PK)}catch(e){}var first=box.querySelector('.ptabs [role=tab]'),hp=location.hash.slice(1),he=hp&&document.getElementById(hp),hpn=he&&he.closest&&he.closest('.pane');if(!first)return;var hs=hp&&box.querySelector('.ptabs [role=tab][data-p="'+hp+'"]')?hp:hpn&&box.contains(hpn)?hpn.getAttribute('data-p'):null;if(hs){st=hs;try{localStorage.setItem(PK,hs)}catch(e){}}pset(box,st||first.getAttribute('data-p'),false);
+function pfixed(box){var fx=box.getAttribute('data-fixed');try{localStorage.setItem(PK,fx)}catch(e){}pmove(box,false);box.querySelector('.ptabs').addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(!b||b.getAttribute('data-p')===fx)return;var h=location.hash.slice(1);location.href=b.getAttribute('data-href')+(/^(agent|desktop|macos|windows|linux)$/.test(h)?'#'+h:'')})}
+function pinit(root){[].forEach.call(root.querySelectorAll('.proj'),function(box){if(box.hasAttribute('data-fixed'))return pfixed(box);var st=null;try{st=localStorage.getItem(PK)}catch(e){}var first=box.querySelector('.ptabs [role=tab]'),hp=location.hash.slice(1),he=hp&&document.getElementById(hp),hpn=he&&he.closest&&he.closest('.pane');if(!first)return;var hs=hp&&box.querySelector('.ptabs [role=tab][data-p="'+hp+'"]')?hp:hpn&&box.contains(hpn)?hpn.getAttribute('data-p'):null;if(hs){st=hs;try{localStorage.setItem(PK,hs)}catch(e){}}pset(box,st||first.getAttribute('data-p'),false);
 var bar=box.querySelector('.ptabs');bar.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(!b)return;var p=b.getAttribute('data-p');pset(box,p,true);try{localStorage.setItem(PK,p)}catch(x){}});
 bar.addEventListener('keydown',function(e){var ts=[].slice.call(bar.querySelectorAll('[role=tab]')),i=ts.indexOf(document.activeElement);if(i<0)return;var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?ts.length-1:null;if(j==null)return;e.preventDefault();j=(j+ts.length)%ts.length;ts[j].focus();ts[j].click()})})}
 pinit(document);
@@ -1332,7 +1353,9 @@ if __name__ == "__main__":
         write("index.html", index())
         for key in PRODUCTS:
             write(f"{key}.html", product(key))
-        write("use.html", download())
+        for key in PRODUCTS:
+            write(f"use/{key}.html", download(key))
+        write("use.html", use_hub())
         write("download.html", moved("use.html"))
         for space in NAV:
             for slug in pages(space):
