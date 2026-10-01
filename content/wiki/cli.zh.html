@@ -9,8 +9,9 @@ title: 命令行
 <div><dt>Windows</dt><dd>解压出的文件夹里有 <code>zikaron.exe</code>，在终端里运行。</dd></div>
 </dl>
 <p>在「设置 › 命令行与 AI 控制」的「终端」里打开「启用 zikaron 命令」，之后在终端里直接敲 <code>zikaron</code> 就能用。用 <code>.pkg</code> 或 <code>.deb</code> 安装的，装完就已经可以；用 AppImage 的，要用命令行请装 <code>.deb</code>。Windows 上的 <code>zikaron.exe</code> 要在终端里运行。</p>
+<p>本机数据默认在平台的默认位置。设了环境变量 <code>ZIKARON_DATA</code>(一个文件夹的完整路径)时，命令行与窗口都只读写那个文件夹，两边设同一个值；写成相对路径即答 <code>E_ARGS</code>(退出码 2)，一字不写。见<a href="keys.html#data">数据放在哪里</a>。</p>
 <p>同一页的「自动控制等级」决定命令行怎样写桌面封存的数据：「经桌面 App 操作」(默认开)是用法一，「经凭据操作」(默认关)是用法二。「经凭据操作」开着时，「经桌面 App 操作」变灰，任何时候只有一条路开着；两个都关着时，封存的数据只由桌面自己写。纯命令行写它自己的账本目录，与这两个开关无关。</p>
-<p>同一页「终端」一组里还有「接入 AI 应用」：按「复制配置」，把配置贴进 AI 代理的 MCP 设置，AI 代理不经终端也能调用命令行(<code>zikaron mcp</code>)。每次写入照这一页的开关走用法一或用法二；「经凭据操作」开着时，按「复制配置」会过口令添一把程序钥，写进配置一并复制。见<a href="ai.html#mcp">经 MCP 接入</a>。</p>
+<p>同一页「终端」一组里还有「接入 AI 应用」：按「复制配置」，把配置贴进 AI 代理的 MCP 设置，AI 代理不经终端也能调用命令行(<code>zikaron mcp</code>)。每次写入照这一页的开关走用法一或用法二；「经凭据操作」开着时，按「复制配置」会过口令添一把程序钥，写进配置一并复制；窗口带着 <code>ZIKARON_DATA</code> 打开时，配置里也带上它。见<a href="ai.html#mcp">经 MCP 接入</a>。</p>
 <p>运行 <code>zikaron contract</code>，列出全部子命令、各自的参数和退出码。每条命令的写法见<a href="../dev/cli.html">开发者指南 · 命令行</a>。</p>
 <h2 id="desk">用法一：经桌面 App 操作</h2>
 <p>桌面开着并已解锁时，命令带上数据目录 <code>--home "&lt;数据目录&gt;"</code>，就交给正在运行的 Zikaron 去做。桌面用你的身份签名，写进它的账本，走的是与你亲手点按同一条路：同样的检查，同样的提示，窗口里随即更新。私钥和口令一直留在桌面里，命令行只递请求。</p>
@@ -102,7 +103,7 @@ title: 命令行
 <div><dt>账本</dt><dd><code>init</code> 建账本，<code>history</code> 存证一份内容或文件，<code>annotate</code> 写注记，<code>retract</code> 删除一条存证，<code>show</code> 读一条条目。</dd></div>
 <div><dt>授权</dt><dd><code>grant</code> 签发授权，<code>revoke</code> 撤销授权，<code>grant-package</code> 导出或核验授权包，<code>check-grant</code> 六项核验一份授权，<code>chain-check</code> 逐跳核验转授权链。</dd></div>
 <div><dt>上链与审计</dt><dd><code>anchor</code> 上链，<code>scan</code> 读链上的锚，<code>audit</code> 对着链审计一本账。</dd></div>
-<div><dt>记录包</dt><dd><code>kit-export</code> 导出记录包，<code>kit-verify</code> 逐条核验记录包并可取出原件，<code>clean</code> 清理留在明处的导出件。</dd></div>
+<div><dt>记录包</dt><dd><code>kit-export</code> 导出记录包，<code>kit-verify</code> 逐条核验记录包并可取出原件，经桌面或经凭据时加 <code>--file</code> 比对一份原件(<code>--kit</code> 给的是原件这类别的文件时答 <code>E_NOT_A_RECORD</code>)，<code>clean</code> 清理留在明处的导出件。</dd></div>
 <div><dt>身份的面</dt><dd><code>face-table</code> 读面表，<code>face-account</code> 关联平台账号，<code>face-key</code> 关联地址，<code>face-name</code> 设显示名，<code>face-release</code> 解除关联。</dd></div>
 <div><dt>其他</dt><dd><code>keygen</code> 生成密钥，<code>hand-over</code> 与 <code>take-over</code> 交接账本，<code>migrate</code> 把旧法账本接到新法。</dd></div>
 <div><dt>本机的事</dt><dd>经桌面或经凭据走窗口的同一个动作：设置(<code>auto-anchor</code>、<code>proxy-set</code>、<code>endpoints-set</code> 等)，身份与钥(<code>key-new</code>、<code>key-import</code>、<code>identity-switch</code> 等)，整机备份(<code>vault-backup</code>)，本家(<code>network-choose</code>、<code>adopt</code>、<code>mirror-export</code> 等)，上链队列与检查(<code>anchor-estimate</code>、<code>anchor-bump</code>、<code>tail-check</code> 等)，链(<code>chain-list</code>、<code>chain-add</code>、<code>chain-move</code> 等)，发布与副本，git 仓库，持有授权库，他人账本与尽调(<code>book-read</code>、<code>diligence</code>)，以及 <code>face-consent</code> 签同意书。</dd></div>

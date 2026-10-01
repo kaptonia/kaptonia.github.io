@@ -67,7 +67,7 @@
 <p>When interface code meets a question such as “is this entry valid” or “is this grant in force right now”, call the core and use its conclusion. A judgment rewritten in the interface will drift from the original. Likewise, the command line passes a core’s output on unchanged.</p>
 <h2 id="test">Rules for tests</h2>
 <dl>
-<div><dt>Temporary directories</dt><dd>Every test creates its machine folder and data folder in its own temporary directory and clears it at the end.</dd></div>
+<div><dt>Temporary directories</dt><dd>Every test creates its machine folder and data folder in its own temporary directory and clears it at the end. To name a data folder for a program under test, set <code class="nw">ZIKARON_DATA</code> on its child process; the repository’s <code class="nw">.cargo/config.toml</code> keeps it empty in processes cargo starts, so tests take only the values they set.</dd></div>
 <div><dt>Test keys</dt><dd>Keys are generated in the test or taken from the corpus; real recovery words and private keys stay outside the repository.</dd></div>
 <div><dt>A local chain</dt><dd>Tests that touch anchoring run against a local anvil or recordings; public nodes are for manual trials.</dd></div>
 <div><dt>Both sides</dt><dd>Every refusal rule comes with one input that should be refused and one that should be accepted.</dd></div>

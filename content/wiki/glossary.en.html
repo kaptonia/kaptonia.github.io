@@ -21,7 +21,7 @@ title: Glossary
 <dl>
 <div><dt>Putting on chain</dt><dd>Sending new entries in a transaction on a blockchain. From then on anyone can check that they existed by that moment.</dd></div>
 <div><dt>Pending</dt><dd>Entries written to your ledger and waiting for you to send them.</dd></div>
-<div><dt>Gas</dt><dd>The fee a chain charges for a transaction, paid in ETH.</dd></div>
+<div><dt>Gas</dt><dd>The fee a chain charges for a transaction, paid in that chain’s own coin. On Ethereum mainnet, OP Mainnet, Base, Arbitrum One and their testnets it is ETH, and the app says fees and balances in ETH; on other chains it gives a bare number.</dd></div>
 <div><dt>Network</dt><dd>The set of chains a data folder uses. When you make an identity, you choose its writing chain: Ethereum mainnet, or a chain filled in under “Custom” (such as OP Mainnet); “Test mode” uses the Sepolia testnet.</dd></div>
 <div><dt>Writing chain</dt><dd>The chain your records go to; one for each data folder.</dd></div>
 <div><dt>Earlier writing chain</dt><dd>The writing chain left behind by a move of chain, still read, and one you can move back to.</dd></div>
@@ -50,6 +50,7 @@ title: Glossary
 <div><dt>Encrypted record kit</dt><dd>A record kit that opens for one recipient alone, exported to that recipient’s address or public key.</dd></div>
 <div><dt>Public key</dt><dd>A shareable number worked out from the key in office, under “Details” in Settings › Identity key; others use it to encrypt a record kit to you. It changes with a key change.</dd></div>
 <div><dt>Taking out originals</dt><dd>After a record kit or grant package is verified, copying the originals that match their records, under their own names, to a folder you choose.</dd></div>
+<div><dt>Checking an original</dt><dd>Putting a file, folder or Git repository in the “File” row of Verify record, which fingerprints it as when it was signed and shows which record in the kit it matches.</dd></div>
 <div><dt>Clear plain exports</dt><dd>Deleting the unchanged plain record kits, grant packages and ledger mirrors this computer wrote.</dd></div>
 <div><dt>Published address</dt><dd>The https address where you place a record kit in folder form online.</dd></div>
 </dl>
@@ -72,6 +73,7 @@ title: Glossary
 <div><dt>Whole-machine backup</dt><dd>One encrypted file with every identity, ledger and setting, opened with the backup password.</dd></div>
 <div><dt>Command-line credential</dt><dd>A time-limited file the desktop writes in the machine folder when “With a credential” is turned on; with it the command line writes this computer’s sealed ledgers and sends their pending queues, and does this computer’s local work too, such as settings, identities and keys, and whole-machine backups. It ends when the switch goes off, it expires, or the master key changes.</dd></div>
 <div><dt>Program key</dt><dd>With a credential, one key per program, added in Settings › Command line and AI control and shown once; the program passes it in the environment variable <code>ZIKARON_CLI_PASS</code> when it runs the command line. Deleting one voids that one alone.</dd></div>
+<div><dt>ZIKARON_DATA</dt><dd>An environment variable. Set to a folder’s full path, it holds this machine’s data for the window, the command line and MCP; unset, the default place is used.</dd></div>
 </dl>
 </section><section data-p="galeed">
 <h2 id="g-roles">Roles</h2>

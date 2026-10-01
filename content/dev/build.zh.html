@@ -64,12 +64,12 @@ cd base/zikaron-conformance
 }}
 <p>用候选实现跑一致性语料的方法，见<a href="zikaron-law.html#run">测试一份实现</a>。</p>
 <h2 id="safe">用独立数据试用</h2>
-<p>在 macOS 与 Linux 上，应用从 <code>HOME</code> 找机器目录，密钥库也只住在那里。把 <code>HOME</code> 指向一个空目录后启动，机器目录、密钥库与账本都落在其中，与日常数据隔离：</p>
+<p>环境变量 <code>ZIKARON_DATA</code> 设成一个文件夹的完整路径，指针文件与机器目录都落在那个文件夹里，密钥库、账本与设置随之在其中，平台的默认位置不读不写，文件夹不在即建。源码版与装好的正式版各设一个值，数据即各归各：</p>
 {{code:
 T=$(mktemp -d)
-HOME=$T ./target/release/app
+ZIKARON_DATA=$T ./target/release/app
 }}
-<p>Windows 上先读 <code>USERPROFILE</code>：把它指向一个空目录后启动，机器数据落在其中的 <code>AppData\Local\ZIKARON\</code>，同样与日常数据隔离。命令行按同一规则找机器目录(<code>--home</code>、凭据、收编与交接清单、<code>cli-sent/</code>、<code>cli-read/</code> 都在那里)，隔离试用时给它同一个 <code>HOME</code> 或 <code>USERPROFILE</code>。「启用 zikaron 命令」写入的位置，可以用环境变量 <code>ZIKARON_CLI_LINK_DIR</code> 改到别处。</p>
+<p>命令行按同一规则找机器目录(<code>--home</code>、凭据、收编与交接清单、<code>cli-sent/</code>、<code>cli-read/</code> 都在那里)，所以窗口与命令行给同一个值；Windows 上同样写完整路径，如 <code>C:\zk-test</code>。写成相对路径时，窗口不打开并说明原因，命令行答 <code>E_ARGS</code>，退出码 2。仓库的 <code>.cargo/config.toml</code> 在 cargo 起的进程里把 <code>ZIKARON_DATA</code> 设为空，测试只用自己给的值；要用它，直接运行 <code>target/release/</code> 下的程序。把 <code>HOME</code>(Windows 上是 <code>USERPROFILE</code>)指向一个空目录，同样能隔离。「启用 zikaron 命令」写入的位置，可以用环境变量 <code>ZIKARON_CLI_LINK_DIR</code> 改到别处。</p>
 <p>试用时，在向导或「新建身份」的「网络」下面打开「测试模式」，用的是 Sepolia 测试网，见 Wiki 的<a href="../wiki/ledger.html#networks">网络</a>。测试用的密钥用 <code>zikaron keygen</code> 现场生成，用后即弃。</p>
 <h2 id="fonts">内嵌字体</h2>
 <p>界面的西文字体 Inter(常规、中等、半粗三个字重)与等宽字体 JetBrains Mono(常规与粗体)内嵌于应用；中等与半粗两种文字里的西文字母、数字与符号取 Inter 的对应字重，中文随后取各角色自己的字体。中文在 macOS 上取自系统的苹方，在 Windows 上取自系统的微软雅黑（Microsoft YaHei UI，加粗用它的粗体），找不到时用内嵌的 Noto Sans SC，在 Linux 上用内嵌的 Noto Sans SC；所以 Noto Sans SC 只随 Windows 与 Linux 的构建内嵌。内嵌字体都以 SIL OFL 1.1 发布，许可文本在 <code>crates/zikaron-ui/fonts/</code>。</p>

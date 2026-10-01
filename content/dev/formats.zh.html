@@ -19,7 +19,7 @@ title: 文件与格式
 <h2 id="ledgerdir">命令行的账本目录</h2>
 <p>一个明文文件夹，每条条目一个文件，文件名为条目编号的 64 位十六进制加 <code>.entry</code>，从建起就只有本人能读写。<code>zikaron</code> 写的就是这种目录；读的子命令另外也收桌面数据目录里的账本(经凭据)、账本镜像与记录包(<code>.zkit</code> 文件或文件夹)，见<a href="cli.html#sealed">命令行</a>。严格读取时，长度为零的条目文件具名报出。<code>migrate</code> 之后，同一个目录里有 <code>zikaron/1</code> 与 <code>zikaron/2</code> 两段条目。</p>
 <h2 id="machine">机器目录</h2>
-<p>每台机器一个。在 macOS 与 Linux 上，默认位置是 <code>~/.zikaron-desk.d/</code>，指针文件 <code>~/.zikaron-desk</code> 可以把它指到别处：一行路径，以一个换行结尾，只本人可读写；机器目录在指针所在文件夹之内时写相对那个文件夹的路径，之外时写绝对路径。在 Windows 上，指针文件与默认机器目录都在 <code>%LOCALAPPDATA%\ZIKARON\</code> 里：<code>.zikaron-desk</code> 与 <code>.zikaron-desk.d\</code>。应用每次启动时把指针写成所用的机器目录，已指向它且写法相符时原样留着，早先版本写的绝对路径即改写成相对路径。机器目录是从别处拷来的时，窗口提示「数据从 … 搬来,今读写在此处」。机器目录只在这两处找：先看指针，再看默认位置；命令行按同样的次序找。</p>
+<p>每台机器一个。在 macOS 与 Linux 上，默认位置是 <code>~/.zikaron-desk.d/</code>，指针文件 <code>~/.zikaron-desk</code> 可以把它指到别处：一行路径，以一个换行结尾，只本人可读写；机器目录在指针所在文件夹之内时写相对那个文件夹的路径，之外时写绝对路径。在 Windows 上，指针文件与默认机器目录都在 <code>%LOCALAPPDATA%\ZIKARON\</code> 里：<code>.zikaron-desk</code> 与 <code>.zikaron-desk.d\</code>。应用每次启动时把指针写成所用的机器目录，已指向它且写法相符时原样留着，早先版本写的绝对路径即改写成相对路径。机器目录是从别处拷来的时，窗口提示「数据从 … 搬来,今读写在此处」。机器目录只在这两处找：先看指针，再看默认位置；命令行按同样的次序找。设了环境变量 <code>ZIKARON_DATA</code>(一个完整的文件夹路径)时，指针文件与默认机器目录都在那个文件夹里：<code>.zikaron-desk</code> 与 <code>.zikaron-desk.d/</code>，那个文件夹不在即建，上面说的位置不读不写；窗口与命令行设同一个值。</p>
 <div class="tw"><table>
 <thead><tr><th>文件</th><th>内容</th></tr></thead>
 <tbody>
@@ -28,7 +28,7 @@ title: 文件与格式
 <tr><td><code>machine.json</code></td><td>机器设置，格式 <code>zikaron-desk/machine/1</code>，明文，开锁前要读，只有语言 <code>lang</code> 与外观 <code>appearance</code> 两项；别的成员不读，下次保存即去掉</td></tr>
 <tr><td><code>machine-anchor.sealed</code></td><td>加密的机器设置(种类 <code>machine-sealed</code>，格式 <code>zikaron-desk/machine/1</code>)，开锁后才读：自动锁定、新建身份时默认选中的网络 <code>network</code>、代理 <code>proxy</code>(<code>system</code>、<code>none</code> 或一处代理地址，连同用户名与密码)、命令行上链 <code>cli_anchor</code>(<code>queue</code> 为仅加入队列，缺省即自动发送)、经桌面 App 操作 <code>cli_desktop</code>(缺省开)、经凭据操作 <code>cli_alone</code>(凭据的有效秒数或 <code>never</code>，缺省关)、用过的数据目录 <code>homes</code>、上次整机备份 <code>backup</code> 与上次备份失败的时刻 <code>backup_failed</code>、REST API 的钥 <code>rest_keys</code>(按服务)；其余成员原样保留</td></tr>
 <tr><td><code>machine-mark</code></td><td>本机的机器标，32 位小写十六进制加一个换行，明文，首次用到时生成；数据目录的写者标拿它比对</td></tr>
-<tr><td><code>read-networks.json</code></td><td>旧版的只读网络表，格式 <code>zikaron.read-networks/1</code>，明文。0.2.1 只在一个旧形的数据目录头一次以写者打开时读它，把其中的链并进那个数据目录添来看的链，原表留着；此后应用不再写它，命令行也不读</td></tr>
+<tr><td><code>read-networks.json</code></td><td>旧版的只读网络表，格式 <code>zikaron.read-networks/1</code>，明文。自 0.2.1 起，应用只在一个旧形的数据目录头一次以写者打开时读它，把其中的链并进那个数据目录添来看的链，原表留着；此后应用不再写它，命令行也不读</td></tr>
 <tr><td><code>checked/</code></td><td>已核对事实 <code>facts.json</code>(格式 <code>zikaron.checked-facts/2</code>)、已读定的链上日志 <code>logs.json</code> 与 <code>logs-&lt;段&gt;.json</code>(记到链头往下 64 块)、已读回的撤销告示 <code>noticed.json</code>、账本检查的结果 <code>audit-&lt;十六进制&gt;.json</code>，都加密，不进任何镜像、备份或导出件</td></tr>
 <tr><td><code>kits/index.json</code></td><td>记录包索引，明文，见下文</td></tr>
 <tr><td><code>kits/links.json</code></td><td>手填的记录包取处，加密</td></tr>
@@ -45,7 +45,7 @@ title: 文件与格式
 <tr><td><code>keys-anchor.lock</code></td><td>密钥库的锁文件</td></tr>
 <tr><td><code>set-aside/</code></td><td>主钥已失、永久封存的文件，字节原样，按 1、2、3 编号平铺；目录已有时为 <code>set-aside-2</code>、<code>-3</code></td></tr>
 </tbody></table></div>
-<p>在 macOS 与 Linux 上，机器目录从 <code>HOME</code> 算起；在 Windows 上从 <code>USERPROFILE</code> 算起(未设时取系统的用户配置文件夹)：它就是系统的用户配置文件夹时在 <code>%LOCALAPPDATA%\ZIKARON\</code>，否则在它下面的 <code>AppData\Local\ZIKARON\</code>。应用只用自己的密钥库，系统钥匙串保持原样。</p>
+<p>没设 <code>ZIKARON_DATA</code> 时，在 macOS 与 Linux 上机器目录从 <code>HOME</code> 算起；在 Windows 上从 <code>USERPROFILE</code> 算起(未设时取系统的用户配置文件夹)：它就是系统的用户配置文件夹时在 <code>%LOCALAPPDATA%\ZIKARON\</code>，否则在它下面的 <code>AppData\Local\ZIKARON\</code>。应用只用自己的密钥库，系统钥匙串保持原样。</p>
 <h2 id="folder">数据目录</h2>
 <p>每个身份的每种角色一个，默认放在机器目录下，角色子目录为 <code>author</code>(记录者)或 <code>grantee</code>(使用方)。数据目录里不存任何绝对路径，整个复制到别处或别台机器，原样读回。里面四个子目录：</p>
 <dl>
@@ -159,7 +159,7 @@ kit-3fa9c2e1/
 <p>新身份是第 0 代。以「同一组助记词的下一代」换钥，世代加一；换成一组新助记词，从第 0 代起。从助记词恢复时搜到第 64 代。</p>
 <h2 id="conv">约定的字面量</h2>
 <dl>
-<div><dt><code>bytes-sha256/1</code></dt><dd>存证的方式标记，文件、文件夹与 Git 仓库共用这一个，表示内容指纹是一串字节的 SHA-256。对文件，这串字节是文件的全部字节；对文件夹，是按相对路径排序的规范 JSON <code>{"files":[{"path":…,"sha256":…}…]}</code>(符号链接与特殊文件略过并计数，空文件夹拒收)；路径里的各级名字在任何系统上都以 <code>/</code> 连接，同一棵树在哪里算都是同一个指纹；核对时也认早先版本在 Windows 上以 <code>\</code> 连接写下的记录，签名只写 <code>/</code> 这一种；对 Git 仓库，是当前提交对象去掉 <code>commit &lt;长度&gt;\0</code> 头之后的字节，与 <code>git cat-file commit HEAD | shasum -a 256</code> 相同。与之配对的 <code>toolchain</code> 是这个字面量本身的 SHA-256：<code>0xb7f3c4a226684d6da684b0ac82d36ed5bcba7bb61d09c955bff9437f84a52a4d</code>。</dd></div>
+<div><dt><code>bytes-sha256/1</code></dt><dd>存证的方式标记，文件、文件夹与 Git 仓库共用这一个，表示内容指纹是一串字节的 SHA-256。对文件，这串字节是文件的全部字节；对文件夹，是按相对路径排序的规范 JSON <code>{"files":[{"path":…,"sha256":…}…]}</code>(文件夹里的符号链接与特殊文件略过并计数，空文件夹拒收；所给的路径本身是符号链接时，照它所指的文件或文件夹算)；路径里的各级名字在任何系统上都以 <code>/</code> 连接，同一棵树在哪里算都是同一个指纹；核对时也认早先版本在 Windows 上以 <code>\</code> 连接写下的记录，签名只写 <code>/</code> 这一种；对 Git 仓库，是当前提交对象去掉 <code>commit &lt;长度&gt;\0</code> 头之后的字节，与 <code>git cat-file commit HEAD | shasum -a 256</code> 相同。与之配对的 <code>toolchain</code> 是这个字面量本身的 SHA-256：<code>0xb7f3c4a226684d6da684b0ac82d36ed5bcba7bb61d09c955bff9437f84a52a4d</code>。</dd></div>
 <div id="retraction"><dt><code>retraction</code></dt><dd>删除条目的类型名，在 <code>zikaron/2</code> 里是法定类型(§6.8)。正文中 <code>subject</code> 必填，为本账本里一条存证的编号，<code>0x</code> 加 64 位小写十六进制；<code>note_md</code> 可选。<code>zikaron/1</code> 旧段里的仍是约定类型，别的工具把它列为未知类型(<code>UNKNOWN_TYPE</code>)，账本结论照旧；本应用的读法写在 <code>zikaron_glue::retraction</code>，应用与命令行共用。</dd></div>
 <div><dt><code>for</code></dt><dd>存证正文的可选成员，<code>zikaron/2</code> §6.2 法定：<code>app</code>、<code>identity</code>(hex20)、<code>ref</code>，另有可选的 <code>seat</code>。</dd></div>
 <div><dt><code>upstream</code>、<code>ledger</code></dt><dd>授权正文的可选成员，<code>zikaron/2</code> §6.3 法定：<code>upstream</code> 为上游授权的编号，<code>zikaron.kit/2</code> 据它读转授权链；<code>ledger</code> 为签发者账本的根。</dd></div>
