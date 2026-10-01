@@ -6,9 +6,9 @@ title: An order, step by step
 <ol>
 <li><b>The seller publishes.</b> The app writes a terms document for the product: price, settlement token, delivery window, confirmation window, refund tiers and candidate judges. The seller signs one offer per candidate and posts the terms with every offer on the on-chain board in one transaction; a product going to several chains is signed and sent chain by chain.</li>
 <li><b>The payment link.</b> It looks like <code>eravon://open?e=…</code> and holds only the chain id, the board transaction and the digest of the posted listing. The seller sends the link or its QR code to the buyer; a product on sale on several chains has one link per chain.</li>
-<li><b>The buyer checks.</b> The buyer’s app reads the terms from the board and checks them one by one: the terms match the link, the seller posted them personally, the product is still on sale, the judge’s details and quote can be read, the key that signed the offer is still the seller’s current key, and the entries that decide the judge’s ledger are proved.</li>
+<li><b>The buyer checks.</b> The buyer’s app reads the terms from the board and checks them one by one: the terms match the link, the seller posted them personally, the product is still on sale and has not expired, the judge’s details and quote can be read, the key that signed the offer is still the seller’s current key, and the entries that decide the judge’s ledger are proved.</li>
 <li><b>Signing the order.</b> The buyer picks a candidate, fills in a refund address and signs the order. Once it is signed, the address of this order’s contract is fixed.</li>
-<li><b>Payment.</b> The buyer pays the order amount to that address. No contract code is there yet, and the money already belongs to this order alone.</li>
+<li><b>Payment.</b> The buyer pays the order amount to that address. No contract code is there yet, and the money already belongs to this order alone. When several are bought at once, each is an order of its own.</li>
 </ol>
 <h2 id="open">Opening the case</h2>
 <p>Opening the case deploys the order’s contract instance at the order address and checks both signatures. The seller’s app opens it as soon as the money arrives (when the product has “Open on payment” on); where the terms allow, the buyer can open it too. At opening the contract does three things:</p>
@@ -30,7 +30,7 @@ title: An order, step by step
 <p>When a deadline passes and nobody moves the order on, it reads “Acceptance overdue”, “Delivery overdue”, “Confirmation closed” or “Ruling overdue” by the chain’s time, and says which step the chain still takes. Past the confirmation window the buyer can still confirm receipt and can no longer request a refund.</p><h2 id="dispute">Dispute and ruling</h2>
 <ol>
 <li>The buyer asks for a refund within the confirmation window and advances the litigation fee. The request names no tier; the judge rules over all the refund tiers in the terms.</li>
-<li>Each side submits evidence. The chain records only the digest of the evidence list; the originals, encrypted, reach the judge by themselves on each party’s private line with the judge.</li>
+<li>Each side submits evidence, at any time from the opening of the case until it ends. The chain records only the digest of the evidence list; the originals, encrypted, reach the judge by themselves on each party’s private line with the judge.</li>
 <li>The two sides can settle during the dispute: the seller offers a refund share, the buyer accepts, and the contract closes the order at that share.</li>
 <li>Within the ruling window the judge picks one tier and sends the ruling with the judge’s own key. The full text of the ruling goes on chain in that transaction and into the judge’s ledger, and the contract pays out by that tier.</li>
 </ol>
@@ -46,4 +46,4 @@ title: An order, step by step
 </dl>
 <p>Each ending is a path in the contract; once its window has passed, anyone can give it a push to finish it. After the end, whatever is left of the deposit goes back to the seller’s vault, and the buyer can take back settlement tokens paid in excess and other tokens sent to the order address by mistake; native ETH sent there cannot be recovered.</p>
 <h2 id="series">Installments</h2>
-<p>When one sale is delivered in installments, each installment is its own product, order and contract, and each later order points to the one before it. A later installment can open only after the one before it ended with a zero share to the buyer, meaning the seller received the whole amount; if the one before refunded a share to the buyer, the money for the later installment goes back. Every installment uses the same judge.</p>
+<p>When one sale is delivered in installments, each installment is its own product, order and contract, and each later order points to the one before it. A later installment can open only after the one before it ended with a zero share to the buyer, meaning the seller received the whole amount; if the one before refunded a share to the buyer, the later installment will not open, and the buyer can cancel it at once and take the money back. Every installment uses the same judge.</p>

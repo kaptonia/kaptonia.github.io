@@ -40,7 +40,7 @@
 <tr><td class="nw">构建</td><td>工具链钉在 <code class="nw">rust-toolchain.toml</code>，构建与测试都带 <code class="nw">--locked</code>。</td></tr>
 <tr><td class="nw">测试</td><td><code>cargo test --workspace --locked --no-fail-fast</code> 全绿。</td></tr>
 <tr><td class="nw">命令行契约</td><td>动词、参数、退出码与拒因都在 <code class="nw">eravon-cli</code> 的闭表里；改它们要同时改 <code class="nw">CLI-SCHEMA.md</code>，回答的形状由测试冻结。</td></tr>
-<tr><td class="nw">界面字串</td><td>中英成对写在一张表里，两种语言同时改。</td></tr>
+<tr><td class="nw">界面字串</td><td>中英成对写在一张表里，两种语言同时改；安卓的西班牙文、阿拉伯文、法文与印度尼西亚文在 <code>crates/eravon-vault/src/tongue/</code>，测试要求每个字串在四种语言里各有一条。</td></tr><tr><td class="nw">分支</td><td><code class="nw">main</code> 是开发中的，稳定版在 <code class="nw">stable</code>；持续集成在推送到这两条分支时与每个合并请求上跑。</td></tr>
 <tr><td class="nw">合约</td><td>源码或编译设置改动任何一处，就是新的一代；<code class="nw">identity.sh</code> 复算十二个身份值，<code class="nw">CODEHASH.md</code> 与应用的预置链表要一并更新。</td></tr>
 <tr><td class="nw">消融特性</td><td>每个 <code class="nw">ablate-*</code> 特性故意弄坏一处行为，开着它时相应的测试必须失败；新加的行为最好配一个。</td></tr>
 <tr><td class="nw">安卓</td><td><code class="nw">android/</code> 下每个 Gradle 依赖的哈希钉在 <code>verification-metadata.xml</code>，加依赖时一并记下；改了手机库的接口，运行 <code class="nw">./gradlew bindingsWrite</code> 重写 Kotlin 绑定并一起提交，<code class="nw">bindingsCheck</code> 核对二者逐字节相同；持续集成的安卓一格要过，Kotlin 宿主的单元测试（<code>./gradlew :app:testDebugUnitTest</code>）也在其中。</td></tr><tr><td class="nw">许可</td><td><code class="nw">base/</code> 之外的代码与文档以 MIT 许可（<code class="nw">LICENSE</code>）；<code class="nw">base/</code> 下版权属 Kaptonia 的材料以 CC0 1.0 归入公有领域（<code class="nw">LICENSE-CC0</code>），其中的第三方材料保留原有许可；<code class="nw">LICENSE-NOTICE</code> 写明这一划分。</td></tr>
