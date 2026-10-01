@@ -418,7 +418,15 @@ EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "83.5 MB", "76ab2682e8dba503b00dc0d
           (f"eravon-{EVER}-linux-aarch64-musl.tar.gz", "27.3 MB", "c38730c008160a427c1eda926cc829ab2edecafd6f0f38c332adc72f24169a1b", "srv:aarch64", E_ANCHOR_TX),
           (EAPK, "100.7 MB", "f52426c882ca2f454a23af70cb29488a8fc79c8cdd211ad70a1dbc2e8d939cac", "apk", E_ANCHOR_TX),
           (f"eravon-{EVER}-src.tar.gz", "23.3 MB", "0cc73eb58ace620ba81208a00672278c03dc9055c43a8214c4f15ea7d2872dda", "src", E_ANCHOR_TX)]
-EMINOR = None
+EMINOR = {"ver": "0.1.7.1",
+          "files": [("ERAVON-0.1.7.1-macos-arm64.dmg", "85.0 MB", "dmg"),
+                    ("ERAVON-0.1.7.1-macos-arm64.pkg", "116.5 MB", "pkg"),
+                    ("ERAVON-0.1.7.1-windows-x86_64.msi", "81.2 MB", "msi"),
+                    ("ERAVON-0.1.7.1-windows-x86_64.zip", "91.5 MB", "zip"),
+                    ("eravon-app_0.1.7.1_amd64.deb", "84.0 MB", "deb"),
+                    ("ERAVON-0.1.7.1-x86_64.AppImage", "79.4 MB", "appimage"),
+                    ("eravon-0.1.7.1-linux-x86_64-musl.tar.gz", "29.4 MB", "srv"),
+                    ("eravon-0.1.7.1-linux-aarch64-musl.tar.gz", "28.0 MB", "srv:aarch64")]}
 E_APK_CERT = "e4b071b90a428fd9fefead645897279fb16ac514eafdb8921bf7763252065f5d"   # 安卓 APK 签名证书的 SHA-256,Zikaron 与 Eravon 同一张(apksigner verify --print-certs 所印)
 # GALEED 的发布物,照 v0.1.6 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
 # 九个包、zip 里的两个程序、发布清单与公开仓的提交,十三条记录同在一笔交易里上链(主网第 26748846 块)
