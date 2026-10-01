@@ -13,7 +13,7 @@ nav: Introduction
 <h2 id="roles">Three seats</h2>
 <p>Galeed is an app on your own computer, with a command line. One identity holds three seats, switched at the top of the left column, each with its own key, address and ledger:</p>
 <dl>
-<div><dt>Judge</dt><dd>Publishes a covenant, takes cases in their venues, rules, dispatches verifiers and withdraws fees.</dd></div>
+<div><dt>Judge</dt><dd>Publishes a covenant, takes cases in their venues, exchanges case messages with the parties, rules, dispatches verifiers and withdraws fees.</dd></div>
 <div><dt>Guild</dt><dd>Reviews and vouches for a group of judges, publishes the roster, takes complaints, and engages members on venues for drawing. See <a href="galeed-guild.html">Guilds</a>.</dd></div>
 <div><dt>Verifier</dt><dd>Goes on site when a judge dispatches them, signs passes and writes reports. See <a href="galeed-verifier.html">Verifiers</a>.</dd></div>
 </dl>
@@ -31,10 +31,10 @@ nav: Introduction
 <h2 id="cost">Cost</h2>
 <p>The app is free and its source is open. Publishing a covenant or a roster, anchoring ledger entries and sending a ruling all cost gas on the chain, paid in ETH; on any one chain, several ledger entries can go on chain in one transaction. On OP-stack chains such as OP Mainnet, the fee also carries the transaction’s L1 data fee, counted in the fee cap, the balance check, the confirmation card and a resend at a higher fee; if the data fee cannot be read, nothing is sent. Judges’ and verifiers’ fees are credited by the venue as agreed, and the parties’ money moves only inside the venue.</p>
 <h2 id="privacy">Your data</h2>
-<p>Ledgers, settings and dossiers are stored encrypted on your computer and opened with your passcode. Evidence is encrypted to the judge’s receiving key, which only the judge can open, and the chain records only the fingerprint of the evidence manifest. Covenants, rosters, cards and the full text of rulings are public: they go on chain with their transactions and stay public for good, so write them with care.</p>
+<p>Ledgers, settings and dossiers are stored encrypted on your computer and opened with your passcode. Evidence is encrypted to the judge’s receiving key, which only the judge can open, and the chain records only the fingerprint of the evidence manifest. Covenants, rosters, cards and the full text of rulings are public: they go on chain with their transactions and stay public for good, so write them with care. Once case messages are set up, the seat’s messaging address is public too.</p>
 <h2 id="limits">Left to people</h2>
 <p>Whether a ruling is fair, how much a piece of evidence weighs and whether a judge deserves trust are for the readers of the ledger to weigh. What Galeed guarantees is that every record they need for it is in plain view.</p>
 <h2 id="name">The name</h2>
 <p>Galeed (Hebrew <span lang="he" dir="rtl">גַּלְעֵד</span>) means “heap of witness”. When Jacob and Laban made a covenant, they piled up stones as a witness and agreed that each would keep to his own side of the heap, in peace; Jacob called the heap Galeed (Genesis 31:44–52).</p>
 <h2 id="release">Version</h2>
-<p>The current version is Galeed 0.1.4. For the source and the command line, see the <a href="../dev/galeed-layout.html">Developer guide</a>. It is released under the MIT license.</p>
+<p>The current version is Galeed 0.1.5. For the source and the command line, see the <a href="../dev/galeed-layout.html">Developer guide</a>. The code and documents are under the MIT license; the specification texts, standard contracts and reference implementations under <code>base/</code> in the source are dedicated to the public domain under CC0 1.0, with third-party material there keeping its own license.</p>
