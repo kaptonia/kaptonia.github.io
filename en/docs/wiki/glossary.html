@@ -50,13 +50,13 @@
 <div><dt>Putting on chain</dt><dd>Sending new entries in a transaction on a blockchain. From then on anyone can check that they existed by that moment.</dd></div>
 <div><dt>Pending</dt><dd>Entries written to your ledger and waiting for you to send them.</dd></div>
 <div><dt>Gas</dt><dd>The fee a chain charges for a transaction, paid in that chain’s own coin. On Ethereum mainnet, OP Mainnet, Base, Arbitrum One and their testnets it is ETH, and the app says fees and balances in ETH; on other chains it gives a bare number. On layer-2 networks such as OP Mainnet a transaction also pays an L1 data fee, and the app’s estimates, caps and balance checks include it.</dd></div>
-<div><dt>Network</dt><dd>The set of chains a data folder uses. When you make an identity, you choose its writing chain: Ethereum mainnet, or a chain filled in under “Custom” (such as OP Mainnet); “Test mode” uses the Sepolia testnet.</dd></div>
+<div><dt>Network</dt><dd>The set of chains a data folder uses. When you make an identity, you choose its writing chain: Ethereum mainnet, or a chain filled in under “Custom” (such as OP Mainnet); “Test mode” uses the Sepolia and OP Sepolia testnets.</dd></div>
 <div><dt>Writing chain</dt><dd>The chain your records go to; one for each data folder.</dd></div>
 <div><dt>Earlier writing chain</dt><dd>The writing chain left behind by a move of chain, still read, and one you can move back to.</dd></div>
 <div><dt>Watched chain</dt><dd>A chain added with “Add network” to read and never write, for verifying records others anchored there. Each data folder keeps its own.</dd></div>
-<div><dt>Move chain</dt><dd>Making an added chain the writing chain. Only successions and migrations go on the new chain; the other entries stay on the chain before, which becomes an earlier writing chain.</dd></div>
-<div><dt>Test mode</dt><dd>A switch when you make an identity: on, it uses the Sepolia testnet, free to try with test coins. A data folder made this way neither adds nor moves chains.</dd></div>
-<div><dt>Node</dt><dd>A server the app uses to read the chain and send transactions. The app comes with public ones; with “REST API mode” on, an Etherscan or Blockscout API counts as one too.</dd></div>
+<div><dt>Move chain</dt><dd>Making an added chain the writing chain. Only successions and migrations go on the new chain; the other entries stay on the chain before, which becomes an earlier writing chain.</dd></div><div><dt>Bridge deposit</dt><dd>Moving ETH from Ethereum mainnet over the official bridge to OP Mainnet or Arbitrum One (in test mode, from Sepolia to OP Sepolia) under Settings › Network, for gas on the layer-2 network.</dd></div>
+<div><dt>Test mode</dt><dd>A switch when you make an identity: on, it uses testnets, free to try with test coins, writing to Sepolia and watching OP Sepolia. A data folder made this way neither adds nor moves chains, and keeps both.</dd></div>
+<div><dt>Node</dt><dd>A server the app uses to read the chain and send transactions. The app comes with public ones; with “REST API mode” on, an Etherscan or Blockscout API counts as one too.</dd></div><div><dt>Log index node</dt><dd>A node asked for logs alone, which each chain can have; logs are read from it first, and every other fact from the nodes. Ethereum mainnet, OP Mainnet and the two testnets each have a preset one.</dd></div>
 <div><dt>Ledger check</dt><dd>The app’s regular comparison of your ledger with the chain; “Confirmed” rests on it.</dd></div>
 </dl>
 <h2 id="grant">Grants</h2>
@@ -96,7 +96,7 @@
 <div><dt>Move to a new root</dt><dd>Moving the faces to a brand new root when the root key is lost or has leaked; ledger and grants stay with the old root.</dd></div>
 <div><dt>Primary identity</dt><dd>The identity whose recovery words, or a key file it exported, set a new passcode when you forget yours. By default the first one made on this computer; change it in Settings › Identity key.</dd></div>
 <div><dt>Recovery words</dt><dd>12 English words that recreate your keys. Keep them on paper; after a key change to new recovery words, keep the new set.</dd></div>
-<div><dt>Passcode</dt><dd>8 letters or digits that open the keys and data on this computer.</dd></div>
+<div><dt>Passcode</dt><dd>8 letters or digits that open the keys and data on this computer.</dd></div><div><dt>Passcode file</dt><dd>On a machine with no window, the file holding the passcode, readable by you alone; the command line and MCP open the key store with it through <code class="nw">--passcode-file</code>.</dd></div>
 <div><dt>Key file</dt><dd>One key exported with a file password, readable by other wallets too.</dd></div>
 <div><dt>Whole-machine backup</dt><dd>One encrypted file with every identity, ledger and setting, opened with the backup password.</dd></div>
 <div><dt>Command-line credential</dt><dd>A time-limited file the desktop writes in the machine folder when “With a credential” is turned on; with it the command line writes this computer’s sealed ledgers and sends their pending queues, and does this computer’s local work too, such as settings, identities and keys, and whole-machine backups. It ends when the switch goes off, it expires, or the master key changes.</dd></div>
@@ -207,6 +207,6 @@
 </dl>
 </section></div>
 <div class="pn"><a href="faq.html"><span>Previous</span>Common questions</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#ledger" data-p=zikaron>Records</a><a href="#chain" data-p=zikaron>On chain</a><a href="#grant" data-p=zikaron>Grants</a><a href="#verify" data-p=zikaron>Presenting and verifying</a><a href="#key" data-p=zikaron>Identities and backups</a><a href="#g-roles" data-p=galeed hidden>Roles</a><a href="#g-venue" data-p=galeed hidden>Venues and cases</a><a href="#g-ledger" data-p=galeed hidden>The ledger</a><a href="#g-papers" data-p=galeed hidden>Papers</a><a href="#g-registry" data-p=galeed hidden>The registry</a><a href="#g-identity" data-p=galeed hidden>Identity</a><a href="#e-roles" data-p=eravon hidden>Roles</a><a href="#e-order" data-p=eravon hidden>Orders</a><a href="#e-money" data-p=eravon hidden>Money</a><a href="#e-steps" data-p=eravon hidden>Steps</a></nav></div>
-<script src="../../../site.js?v=bf1eb6ff" defer></script>
+<script src="../../../site.js?v=79b5c8e5" defer></script>
 </body>
 </html>

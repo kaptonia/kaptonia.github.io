@@ -54,7 +54,7 @@
 </ol>
 <h2 id="check">提交前检查</h2>
 <ul class="chk">
-<li>工具链由 <code class="nw">rust-toolchain.toml</code> 钉在 Rust 1.97.1。<code>cargo test --workspace --locked --no-fail-fast --release</code> 全部通过；合并请求上的持续集成在 macOS、Linux 与 Windows 上以发布构建构建并测试，macOS 与 Linux 两格必须通过，这两格还按发布的方式构建两个程序，并用 <code class="nw">zikaron-pack no-paths</code> 确认二进制里只有中性的路径名。</li>
+<li>工具链由 <code class="nw">rust-toolchain.toml</code> 钉在 Rust 1.97.1。<code>cargo test --workspace --locked --no-fail-fast --release</code> 全部通过；合并请求上的持续集成在 macOS、Linux 与 Windows 上以发布构建构建并测试，macOS 与 Linux 两格必须通过，这两格还按发布的方式构建两个程序，并用 <code class="nw">zikaron-pack no-paths</code> 确认二进制里只有中性的路径名；Linux 一格另以 <code class="nw">--no-default-features</code> 编一次只有命令行的 <code class="nw">zikaron</code>。</li>
 <li><code>cargo build --release --locked</code> 通过；依赖有增减时，一并提交 <code class="nw">Cargo.lock</code>，第三方许可清单在构建时随之重生成。</li>
 <li>修改了 <code class="nw">zikaron</code>、<code class="nw">zikaron-kit</code> 或 <code class="nw">zikaron-face</code>：比对器在种子 1 至 6 的语料上零分歧，语料在仓库之外的副本中生成。</li>
 <li>修改了 <code class="nw">zikaron-anchor</code>：用 <code class="nw">zikaron scan --fixture</code> 回放链面录制，结果一致。</li>
@@ -87,6 +87,6 @@
 <h2 id="private">保持仓库干净</h2>
 <p>提交中只放产品源码与文档；本机路径、邮箱、密钥、节点访问令牌、个人测试数据都留在仓库之外。提交前请检查差异。</p>
 <div class="pn"><a href="integrate.html"><span>上一页</span>接入</a><a class="nx" href="compat.html"><span>下一页</span>兼容与演进</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#where">改动的去向</a><a href="#flow">流程</a><a href="#check">提交前检查</a><a href="#judge">判断放在核中</a><a href="#test">测试规范</a><a href="#ui">界面约定</a><a href="#words">文字</a><a href="#private">保持仓库干净</a></nav></div>
-<script src="../../site.js?v=bf1eb6ff" defer></script>
+<script src="../../site.js?v=79b5c8e5" defer></script>
 </body>
 </html>

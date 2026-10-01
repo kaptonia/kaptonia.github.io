@@ -68,6 +68,6 @@
 <h2 id="cost">费用</h2>
 <p>上链花的是所在链的 gas。几条账本条目可以用 <code class="nw">anchorCarriedMany</code> 一笔发出；文档整份写在调用数据里，大小决定费用。发交易的动词都先估算，余额不够这一笔即拒，一笔不发。承接与推介、会费声明与 ETH 跨链另有只估一形（<code class="nw">--estimate on</code>）。链在 <code>0x420000000000000000000000000000000000000F</code> 有 L1 数据费合约时（如 OP Mainnet），应用再以这一笔未签名的交易问合约的 <code class="nw">getL1Fee</code>，把数据费算进费用上限、余额核对、确认卡与加价重发的报价；那里没有合约的链，数据费为零；读不到即一笔不发。</p>
 <div class="pn"><a href="galeed-law.html"><span>上一页</span>法文与一致性套件</a><a class="nx" href="galeed-venue.html"><span>下一页</span>写一个场所</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#registry">登记合约</a><a href="#anchor">锚的形式</a><a href="#book">继任簿</a><a href="#router">标准路由器</a><a href="#build">编译设置</a><a href="#verify">核对链上的代码</a><a href="#cost">费用</a></nav></div>
-<script src="../../site.js?v=bf1eb6ff" defer></script>
+<script src="../../site.js?v=79b5c8e5" defer></script>
 </body>
 </html>

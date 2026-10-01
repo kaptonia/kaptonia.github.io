@@ -4,10 +4,11 @@
     python3 _ai/pack.py --out DIR     writes DIR/ai/<product>/ for every product
     python3 _ai/pack.py --check       prints changed=true|false (does the live site lag a release?)
 
-Every file comes from the product's latest release: the Linux package, SHA256SUMS.txt,
-the Linux third-party licenses, and the documents inside the source archive. The package
-and the source archive must match the release's SHA256SUMS.txt; any gap or mismatch stops
-the build with a non-zero exit, so the site keeps the pack it already has.
+Every file comes from the product's latest release: the Linux package, the Linux server
+packages when the release has them, SHA256SUMS.txt, the Linux third-party licenses, and the
+documents inside the source archive. The packages and the source archive must match the
+release's SHA256SUMS.txt; any gap or mismatch stops the build with a non-zero exit, so the
+site keeps the pack it already has.
 Needs only python3, curl and the standard library. GH_TOKEN, when set, is sent to the API.
 """
 import argparse, hashlib, html, io, json, os, re, subprocess, sys, tarfile, tempfile
@@ -111,13 +112,22 @@ def build(p, out, work):
              "deb": one(r".+_amd64\.deb", "Linux .deb"),
              "src": one(r".+-src\.tar\.gz", "source archive"),
              "lic": one(r"THIRD-PARTY-LICENSES-linux\.txt", "Linux third-party licenses")}
+    # Server packages (the command line alone, static), one per architecture, when the release has them.
+    server = {}
+    for n in assets:
+        m = re.fullmatch(r".+-linux-(x86_64|aarch64)-musl\.tar\.gz", n)
+        if m:
+            if m.group(1) in server:
+                die(f"{p} {tag}: two server packages for {m.group(1)}")
+            server[m.group(1)] = n
+            names[f"srv-{m.group(1)}"] = n
     w = work / p
     w.mkdir(parents=True)
     for n in names.values():
         if not curl(assets[n]["browser_download_url"], w / n):
             die(f"{p} {tag}: download failed: {n}")
     listed = sums((w / names["sums"]).read_text(encoding="utf-8"))
-    for k in ("deb", "src"):  # the licenses file is not in SHA256SUMS.txt; it comes over the same HTTPS as the list
+    for k in ["deb", "src"] + [f"srv-{a}" for a in server]:  # the licenses file is not in SHA256SUMS.txt; it comes over the same HTTPS as the list
         n = names[k]
         if n not in listed:
             die(f"{p} {tag}: {n} is not in SHA256SUMS.txt")
@@ -159,29 +169,40 @@ def build(p, out, work):
         with gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0) as g:
             g.write(buf.getvalue())
 
-    for k in ("deb", "sums", "lic"):
+    for k in ["deb", "sums", "lic"] + [f"srv-{a}" for a in server]:
         os.replace(w / names[k], d / names[k])
 
     base = f"{SITE}/ai/{p}/"
     deb = names["deb"]
     files = sorted(str(x.relative_to(d)) for x in d.rglob("*") if x.is_file())
     meta = {"product": p, "version": ver, "tag": tag, "published": rel.get("published_at"),
-            "release": rel.get("html_url"), "base": base, "package": deb,
+            "release": rel.get("html_url"), "base": base, "package": deb, **({"server": server} if server else {}),
             "files": {f: {"size": (d / f).stat().st_size, "sha256": sha256(d / f)} for f in files}}
     head = {rp: heading(docs[rp]) for rp in docs}
-    write_guides(p, ver, tag, rel.get("html_url"), base, deb, d, docs, head, meta)
+    write_guides(p, ver, tag, rel.get("html_url"), base, deb, server, d, docs, head, meta)
     (d / "latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_index(p, ver, base, deb, d)
     return {"product": p, "version": ver, "base": base}
 
 
-def write_guides(p, ver, tag, url, base, deb, d, docs, head, meta):
+def write_guides(p, ver, tag, url, base, deb, server, d, docs, head, meta):
     P = p.upper()
+    srv = ""
+    if server:  # the file name with the architecture left to uname -m on the machine itself
+        name = re.sub(r"-linux-(x86_64|aarch64)-musl", "-linux-$ARCH-musl", next(iter(server.values())))
+        folder = name[:-len(".tar.gz")]
+        archs = " / ".join(sorted(server))
+        srv = (f"ARCH=$(uname -m)   # {archs}\ncurl -fLO {base}{name}\ncurl -fLO {base}SHA256SUMS.txt\n"
+               f"sha256sum -c --ignore-missing SHA256SUMS.txt\ntar xzf {name}\n./{folder}/{p} contract")
     install = (f"curl -fLO {base}{deb}\ncurl -fLO {base}SHA256SUMS.txt\n"
                f"sha256sum -c --ignore-missing SHA256SUMS.txt\n"
                f"sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -o Dpkg::Options::=--force-confold ./{deb}")
     alldocs = f"curl -fLO {base}docs.tar.gz\ntar xzf docs.tar.gz"
     rows = "\n".join(f"| [{f}]({f}) | {size(v['size'])} | `{v['sha256']}` |" for f, v in meta["files"].items())
+    srvzh = (f"## 安装（Linux 服务器，没有窗口）\n\n服务器包只有命令行 `{p}`，静态链接，不依赖系统库，有 {archs} 两种；解开即用，不用 sudo。"
+             f"在这类机器上建密钥库、给口令，见使用手册里「没有窗口的机器」一段。\n\n```\n{srv}\n```\n\n") if server else ""
+    srven = (f"## Install (Linux server, no window)\n\nThe server package holds only the `{p}` command line, statically linked with no system libraries to depend on, for {archs.replace(' / ', ' and ')}; unpack it and it runs, with no sudo. "
+             f"For building the vault and giving the passcode on such a machine, see the user manual's section on machines with no window.\n\n```\n{srv}\n```\n\n") if server else ""
     for lg in ("zh", "en"):
         read = [rp for rp in sorted(docs, key=order) if lang(rp) in ("", lg)]
         lines = "\n".join(f"{i}. [{rp}]({rp})" + (f"：{head[rp]}" if lg == "zh" else f": {head[rp]}") * bool(head[rp])
@@ -189,7 +210,7 @@ def write_guides(p, ver, tag, url, base, deb, d, docs, head, meta):
         if lg == "zh":
             text = f"""# {P} {ver} · 给 AI 的文档与安装包
 
-这里收着 {P} {ver} 的说明文档与 Linux 安装包，取自 GitHub 上的发布 {tag}（{url}），每个文件都对过那一版的 SHA256SUMS.txt。访问不了 GitHub 时，从这里取就够了。新版本发布后，这里随之换成新版。
+这里收着 {P} {ver} 的说明文档与 Linux 安装包{"（另有没有窗口的机器用的服务器包）" if server else ""}，取自 GitHub 上的发布 {tag}（{url}），每个文件都对过那一版的 SHA256SUMS.txt。访问不了 GitHub 时，从这里取就够了。新版本发布后，这里随之换成新版。
 
 - 这一处：{base}
 - 版本与每个文件的 SHA-256：[latest.json](latest.json)
@@ -208,7 +229,7 @@ def write_guides(p, ver, tag, url, base, deb, d, docs, head, meta):
 {alldocs}
 ```
 
-## 安装（Linux x86_64）
+{srvzh}## 安装（Linux x86_64{"，带窗口" if server else ""}）
 
 ```
 {install}
@@ -224,7 +245,7 @@ def write_guides(p, ver, tag, url, base, deb, d, docs, head, meta):
         else:
             text = f"""# {P} {ver} · Docs and packages for AI agents
 
-This folder holds the documents and the Linux package of {P} {ver}, taken from the GitHub release {tag} ({url}); every file was checked against that release's SHA256SUMS.txt. When GitHub is out of reach, everything you need is here. When a new version is released, this folder moves to it.
+This folder holds the documents and the Linux package{" (and the server packages for machines with no window)" if server else ""} of {P} {ver}, taken from the GitHub release {tag} ({url}); every file was checked against that release's SHA256SUMS.txt. When GitHub is out of reach, everything you need is here. When a new version is released, this folder moves to it.
 
 - This folder: {base}
 - The version and every file's SHA-256: [latest.json](latest.json)
@@ -243,7 +264,7 @@ Links to github.com in the release notes and documents have their files here und
 {alldocs}
 ```
 
-## Install (Linux x86_64)
+{srven}## Install (Linux x86_64{", with the window" if server else ""})
 
 ```
 {install}

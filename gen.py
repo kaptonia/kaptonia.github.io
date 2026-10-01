@@ -50,20 +50,22 @@ FACE1 = "0xc82c356c829fd0f88b543fc15a49deeb8088bc57635523372822e18b8ae53e8d"
 # 撤销合约与换钥簿:应用内置,按代码哈希钉住
 REVOKE = ("0x0Af771f809358FcC2afd13Bdff98fb7cd6c9Fe42", "0x506E536d4b463f48BB053Fe7C3DF265BC21B02Fe")   # 主网、Arbitrum One、OP Mainnet 同址;Sepolia
 REVOKE_HASH = "0x07a2fef228662aa2adc0a273a304ac4372898138ee1a8a8531760207988ddec2"
-BOOK = "0x3db7c505dd25361f1a66f6c5bd96b48df27f668c"   # 四条链同址
+BOOK = "0x3db7c505dd25361f1a66f6c5bd96b48df27f668c"   # 五条链同址(含 OP Sepolia)
 BOOK_HASH = "0xdb3293b42187b8b7270e62d5eaafee45af02c9caf3a0c8fe376cb4195f2f6aca"
 CODEHASH = "0xfa97a1d9b22fab2b52f4e27c9a965b32734c40001b565ab365d05c887118f57d"
-VER = "0.2.3"
+VER = "0.2.4"
 # 当前版本的发布物,照发布清单 SHA256SUMS.txt 与实物抄录:(文件名, 大小, SHA-256, 种类, 指纹上链的那笔交易)
 # 最后一项是这个版本记入项目的 Zikaron 账本、上链的那笔交易在区块浏览器上的地址;没有时这一格写一道横线
-ANCHOR_TX = "https://etherscan.io/tx/0x7ca82333d87face5e66f35e3eb65228be6fe27b0e6e7be52d2e8805e69c227ed"   # 这个版本的指纹上链的那笔交易:一笔锚定十一条存证
-FILES = [(f"ZIKARON-{VER}-macos-arm64.dmg", "22.8 MB", "7febb6eefae36a1f45e37fe7e7439a5d534c1910fe360ec994a78412f0d9cd17", "dmg", ANCHOR_TX),
-         (f"ZIKARON-{VER}-macos-arm64.pkg", "28.3 MB", "60fa90152b7a606498eb140db6e47e608f2ce9c92bb72ae5f835ca13a6afb607", "pkg", ANCHOR_TX),
-         (f"ZIKARON-{VER}-windows-x86_64.msi", "33.2 MB", "bd820cb95f368cddb055d4e8a5a4e107fab04ec6ff2b10ba0502ca80de12da86", "msi", ANCHOR_TX),
-         (f"ZIKARON-{VER}-windows-x86_64.zip", "36.6 MB", "e23276e04ab28ead64e93fca85f18344a1353eee7efe3b0e88e4786671b93ca8", "zip", ANCHOR_TX),
-         (f"zikaron-desk_{VER}_amd64.deb", "29.2 MB", "f4b8c6b346d936807374cadc40e129740b8c35b0b49e5a5ee1a19703b33a019e", "deb", ANCHOR_TX),
-         (f"ZIKARON-{VER}-x86_64.AppImage", "28.2 MB", "14ab7a31a7b904802ce4debf1274662576b3363720bc6ff974f96e4996df06b4", "appimage", ANCHOR_TX),
-         (f"zikaron-{VER}-src.tar.gz", "14.8 MB", "56a7866c9cc236f1870853858df85457a76a3e5f4ae3218be6ec03ba157fa960", "src", ANCHOR_TX)]
+ANCHOR_TX = "https://etherscan.io/tx/0xd91dcf2d1a8999e0b67617d7dedf0942c463322bc4e50899df0d4983c8e50595"   # 这个版本的指纹上链的那笔交易:一笔锚定十三条存证
+FILES = [(f"ZIKARON-{VER}-macos-arm64.dmg", "23.3 MB", "7121cc01995b37a8f7586a22ece0019da15551340da94c1985f5155e3d11927f", "dmg", ANCHOR_TX),
+         (f"ZIKARON-{VER}-macos-arm64.pkg", "29.1 MB", "25a95eaaec87cbb18546c479848dd21259fa313051822650f76ae6777a515b07", "pkg", ANCHOR_TX),
+         (f"ZIKARON-{VER}-windows-x86_64.msi", "33.8 MB", "b4173e7982bbc4cd72960a9a0283f8d4e7abba67fb1b1d47d1aac8ac87eda88e", "msi", ANCHOR_TX),
+         (f"ZIKARON-{VER}-windows-x86_64.zip", "37.3 MB", "f1a94d711fa4ad25e05e07f7c97463edbc728b31fd26a22b6fd5770de40946a7", "zip", ANCHOR_TX),
+         (f"zikaron-desk_{VER}_amd64.deb", "29.8 MB", "5e8b63d34e0491a8356a7bda8f384be3fded277b6c664ba4817660916a81d12c", "deb", ANCHOR_TX),
+         (f"ZIKARON-{VER}-x86_64.AppImage", "28.7 MB", "6000124d702de36cdfb6b05fbf8e0bdb52aa18b8e4c9d57044837812ebb02b7b", "appimage", ANCHOR_TX),
+         (f"zikaron-{VER}-linux-x86_64-musl.tar.gz", "8.4 MB", "18f93e597ced804c290415de13d8af33b6d3d0b56589adc258a68d49d0db2824", "srv", ANCHOR_TX),
+         (f"zikaron-{VER}-linux-aarch64-musl.tar.gz", "7.8 MB", "2c53057e7afdc20496aca5dd75647b75f9fecd5140b8d0abb55d5b13039a2cc8", "srv:aarch64", ANCHOR_TX),
+         (f"zikaron-{VER}-src.tar.gz", "14.9 MB", "9560bd6833310953ce50551d57727709815ba29cd3fd22912c2dbc937f5e9371", "src", ANCHOR_TX)]
 # 登记合约的已知部署(应用内置,README 与手册附录 A):主网、Arbitrum One、OP Mainnet 同一个地址
 MAINNET = ("0x36Ea8A857a5FE813429d4D9947000C644A88809A", "26087229")
 SEPOLIA = ("0xC29410B882c4C3b77e33659d2f06ac563e7B08a3", "11715660")
@@ -375,6 +377,8 @@ def kind(k):   # 种类的说法:(类型, 小注, 挑这个包时的说法)
             "zip": (t("压缩包", "Zip archive"), "x86_64", t(".zip 压缩包,解压即用", ".zip archive, unzip and run")),
             "deb": (t("软件包", "Package"), "x86_64", t(".deb 软件包,连同命令行", ".deb package, with the command line")),
             "appimage": ("AppImage", "x86_64", t("AppImage,不用安装", "AppImage, no install")),
+            "srv": (t("服务器包", "Server package"), "x86_64", t("服务器包,只有命令行", "Server package, command line only")),
+            "srv:aarch64": (t("服务器包", "Server package"), "aarch64", t("服务器包,只有命令行", "Server package, command line only")),
             "apk": ("APK", "arm64", t("APK 安装包", "APK package")),
             "src": (t("源码", "Source"), "tar.gz", t("源码包", "Source archive"))}[k]
 # 各系统的标志,只用图形,不带字(苹果与企鹅取自 Simple Icons,CC0;视窗是四块方格;安卓画一部手机)
@@ -384,7 +388,7 @@ PICON = {"macos": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 
          "android": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.5h8A2.5 2.5 0 0 1 18.5 4v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5zM7.5 4.5v13.5h9V4.5zM10.6 19.4h2.8a.7.7 0 0 1 0 1.4h-2.8a.7.7 0 0 1 0-1.4z"/></svg>'}
 PNAME = {"macos": "macOS", "windows": "Windows", "linux": "Linux", "android": "Android"}
 def plat(k):   # 每种包属于哪个系统;源码包各系统都列
-    return {"dmg": "macos", "pkg": "macos", "msi": "windows", "zip": "windows", "deb": "linux", "appimage": "linux", "apk": "android"}.get(k)
+    return {"dmg": "macos", "pkg": "macos", "msi": "windows", "zip": "windows", "deb": "linux", "appimage": "linux", "srv": "linux", "srv:aarch64": "linux", "apk": "android"}.get(k)
 # ERAVON 的发布物,照 v0.1.4 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 用的是同一张 Kaptonia 自签证书
 # 八个包、zip 里的两个程序、发布清单与公开仓的提交,十二条记录同在一笔交易里上链(主网第 26621914 块)
 EVER = "0.1.4"
@@ -488,19 +492,22 @@ def download(prod):
         plats = [p for p in ("macos", "windows", "linux", "android") if any(plat(x[3]) == p for x in FS)]
         first = plats[0]
         pkgs = lambda p: [x for x in FS if plat(x[3]) == p]
+        def lab(k, n):   # 种类的说法;同一系统里有同名的(服务器包分两种架构),后面注上架构
+            same = [x for x in FS if plat(x[3]) == plat(k) and kind(x[3])[n] == kind(k)[n]]
+            return kind(k)[n] + (f" · {kind(k)[1]}" if len(same) > 1 else "")
         def panel(p, inner): return f'<div class="pl" data-plat="{p}"{"" if p == first else " hidden"}>{inner}</div>'
         def variants(p):
             pk = pkgs(p)
             out = ""
             for n, (f, size, _, k, _) in enumerate(pk):
-                alt = "".join(f'<button type="button" data-to="{g}">{kind(gk)[2]}</button>' for g, _, _, gk, _ in pk if g != f)
+                alt = "".join(f'<button type="button" data-to="{g}">{lab(gk, 2)}</button>' for g, _, _, gk, _ in pk if g != f)
                 out += (f'<div class="get-v" data-f="{f}" data-pk="{k}"{"" if n == 0 else " hidden"}>'
                         f'<div class="os">{PNAME[p]} · {kind(k)[1]} · {kind(k)[2]}</div>'
                         f'<a class="btn" href="{url(f)}"><span>{ARROW}{t("下载", "Download")} {D["dl"]}</span><span class="sz">{size}</span></a>'
                         f'<div class="fn">{f}</div>'
                         f'<div class="alt">{"<span>" + t("另有", "Also") + "</span>" + alt if alt else ""}<a href="#{I}files">{t("全部文件", "All files")}</a></div></div>')
             return out
-        cards = '<div class="get rise" style="--k:3">' + "".join(panel(p, variants(p) + f'<p class="need">{need[p]}</p>') for p in plats) + '</div>'
+        cards = '<div class="get rise" style="--k:3">' + "".join(panel(p, variants(p) + f'<p class="need">{D.get("need", {}).get(p, need[p])}</p>') for p in plats) + '</div>'
         bar = (f'<div class="plats" style="--i:0;--n:{len(plats)}" role="tablist" aria-label="' + t("系统", "System") + '">'
                + '<span class="lens" aria-hidden="true"></span>'
                + "".join(f'<button type="button" role="tab" data-plat="{p}" aria-label="{PNAME[p]}" title="{PNAME[p]}" aria-selected="{"true" if p == first else "false"}">{PICON[p]}</button>' for p in plats) + '</div>')
@@ -515,12 +522,14 @@ def download(prod):
         tables = "".join(panel(p, f'<div class="tbl">{head_row}{rows(p)}</div>{sums_line(p)}') for p in plats)
         def seg(p, label):   # 一个系统有两种包时,安装分两页
             pk = pkgs(p)
-            tabs = "".join(f'<button type="button" role="tab" data-pk="{k}" aria-selected="{"true" if n == 0 else "false"}">{".dmg" if k == "dmg" else ".pkg" if k == "pkg" else ".msi" if k == "msi" else ".zip" if k == "zip" else ".deb" if k == "deb" else "AppImage"}</button>' for n, (_, _, _, k, _) in enumerate(pk))
+            grp = list(dict.fromkeys(x[3].split(":")[0] for x in pk))
+            name = {"dmg": ".dmg", "pkg": ".pkg", "msi": ".msi", "zip": ".zip", "deb": ".deb", "appimage": "AppImage", "srv": t("服务器", "Server")}
+            tabs = "".join(f'<button type="button" role="tab" data-pk="{k}" aria-selected="{"true" if n == 0 else "false"}">{name[k]}</button>' for n, k in enumerate(grp))
             return f'<div class="seg" role="tablist" aria-label="{label}">{tabs}</div>'
         def osp(k, inner, n): return f'<div class="osp" data-pk="{k}"{"" if n == 0 else " hidden"}>{inner}</div>'
         installs = "".join(panel(p, D["install"](p, {x[3]: x[0] for x in FS}, seg, osp)) for p in plats)
         def sums(p):
-            return "".join(f'<div><span class="k">{kind(k)[0]}</span><span class="hash">{h}</span></div>' for f, size, h, k, u in FS if plat(k) == p or k == "src")
+            return "".join(f'<div><span class="k">{lab(k, 0)}</span><span class="hash">{h}</span></div>' for f, size, h, k, u in FS if plat(k) == p or k == "src")
         vmains = "".join(panel(p, f'<div class="kv sha">{sums(p)}</div>') for p in plats)
         vsides = "".join(panel(p, D["side"](p)) for p in plats)
         prompts = D["prompts"]   # 交给 AI Agent 的提示词:云端电脑一份,本机一份,各只此一份
@@ -611,7 +620,7 @@ def download(prod):
     </ol>"""
             why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
                     f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
-            up = t("升级时,用新版覆盖安装即可,0.2.2、0.2.1、0.2.0 与 0.1.3 至 0.1.5 的机器目录与数据目录照用。从 0.1.x 升级的,第一次打开时照提示把账本升级到新法。从 0.2.0 升级的,升级之后请一直用新版打开,整机备份也用新版恢复:0.2.0 读不出 0.2.1 起写的链设置。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 ~/.zikaron-desk.d/ 连同指针文件 ~/.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。", "To upgrade, install the new version over the old one; the machine folder and data folders of 0.2.2, 0.2.1, 0.2.0 and 0.1.3 to 0.1.5 carry on as they are. Coming from 0.1.x, on first opening move the ledger to the new law as the app asks. Coming from 0.2.0, keep opening it with the new version from then on, and restore whole-machine backups with it too: 0.2.0 cannot read the chain settings written since 0.2.1. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder ~/.zikaron-desk.d/ aside together with the pointer file ~/.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
+            up = t("升级时,用新版覆盖安装即可,0.2.3、0.2.2、0.2.1、0.2.0 与 0.1.3 至 0.1.5 的机器目录与数据目录照用。从 0.2.3 升级的,升级之后请一直用新版打开:0.2.3 一保存设置就丢掉各链的日志索引节点,也不认跨链存入的记录。从 0.1.x 升级的,第一次打开时照提示把账本升级到新法。从 0.2.0 升级的,升级之后请一直用新版打开,整机备份也用新版恢复:0.2.0 读不出 0.2.1 起写的链设置。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 ~/.zikaron-desk.d/ 连同指针文件 ~/.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。", "To upgrade, install the new version over the old one; the machine folder and data folders of 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.3 to 0.1.5 carry on as they are. Coming from 0.2.3, keep opening it with the new version from then on: 0.2.3 drops each chain’s log index nodes when it saves settings and does not know bridge deposit records. Coming from 0.1.x, on first opening move the ledger to the new law as the app asks. Coming from 0.2.0, keep opening it with the new version from then on, and restore whole-machine backups with it too: 0.2.0 cannot read the chain settings written since 0.2.1. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder ~/.zikaron-desk.d/ aside together with the pointer file ~/.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
             return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "windows":
@@ -620,7 +629,7 @@ def download(prod):
             msi = f"""<ol class="steps">
       {wsum(m)}
       <li><b>{t("双击安装,选为这台机器的所有用户装或只为自己装。", "Double-click it and choose to install for all users of this machine or for yourself only.")}</b>
-        <p class="t">{t("为所有用户装要管理员权限。安装向导是简体中文;「附加任务」一页有「添加到 PATH」与「创建桌面快捷方式」两个勾选框,默认都勾上。装好后开始菜单里有「Zikaron」;加进了 PATH 的,新开的终端里直接敲 zikaron。", "Installing for all users needs administrator rights. The wizard is in Simplified Chinese; its “附加任务” (Additional Tasks) page has two checkboxes, “添加到 PATH” (Add to PATH) and “创建桌面快捷方式” (Create a desktop shortcut), both checked. Once installed, the Start menu has “Zikaron”; with PATH added, zikaron works in any new terminal.")}</p></li>
+        <p class="t">{t("为所有用户装要管理员权限。安装向导随 Windows 的显示语言用简体中文或英文;「附加任务」一页有「添加到 PATH」与「创建桌面快捷方式」两个勾选框,默认都勾上。装好后开始菜单里有「Zikaron」;加进了 PATH 的,新开的终端里直接敲 zikaron。", "Installing for all users needs administrator rights. The wizard follows the Windows display language, Simplified Chinese or English; its “Additional Tasks” page has two checkboxes, “Add to PATH” and “Create a desktop shortcut”, both checked. Once installed, the Start menu has “Zikaron”; with PATH added, zikaron works in any new terminal.")}</p></li>
       <li><b>{t("如果提示「Windows 已保护你的电脑」,按「更多信息」,再按「仍要运行」。", "If it shows “Windows protected your PC”, click More info, then Run anyway.")}</b></li>
     </ol>
     <p class="t">{t("升级时运行新版安装包,它换下旧版,沿用上一回的选择。卸载去掉程序、开始菜单项、桌面快捷方式与 PATH 那一项,机器数据留着。原先用 zip 的:在旧版里开过「启用 zikaron 命令」的,先在「设置 › 命令行与 AI 控制」把它关掉,再退出、删掉解压出的文件夹,然后运行安装包。", "To upgrade, run the new installer; it replaces the old version and keeps the choices made before. Uninstalling removes the programs, the Start menu item, the desktop shortcut and the PATH entry, and keeps the machine data. Coming from the zip: if you turned on “Enable the zikaron command” in the old version, turn it off under Settings › Command line and AI control first, then quit, delete the unzipped folder and run the installer.")}</p>"""
@@ -633,11 +642,12 @@ def download(prod):
     <p class="t">{t("开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 zikaron,打开应用「设置 › 命令行与 AI 控制」的「启用 zikaron 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的。", "Start menu entries and desktop shortcuts are up to you; to type zikaron in any terminal, turn on “Enable the zikaron command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one.")}</p>"""
             why = t("为什么有这一步:安装包与程序都没有签名。为所有用户装时系统还要确认一次,发布者显示为「未知」。Windows 11 开着「智能应用控制」时,未签名的安装包与程序会被直接拦下,没有「仍要运行」,也不能单独放行;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
                     "Why this step: the installer and the programs are unsigned. Installing for all users, Windows asks once more and shows the publisher as unknown. On Windows 11 with Smart App Control on, unsigned installers and programs are blocked outright, with no Run anyway and no way to allow just this one; to use them, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
-            up = t("本机数据在 %LOCALAPPDATA%\\ZIKARON\\,两种装法用同一处,与程序分开存放。0.2.2、0.2.1、0.2.0 与 0.1.3 至 0.1.5 的机器目录与数据目录照用。从 0.1.x 升级的,第一次打开时照提示把账本升级到新法。从 0.2.0 升级的,升级之后请一直用新版打开,整机备份也用新版恢复:0.2.0 读不出 0.2.1 起写的链设置。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk.d\\ 连同指针文件 %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。",
-                   "Local data lives in %LOCALAPPDATA%\\ZIKARON\\, the same place for both ways of installing, apart from the programs. The machine folder and data folders of 0.2.2, 0.2.1, 0.2.0 and 0.1.3 to 0.1.5 carry on as they are. Coming from 0.1.x, on first opening move the ledger to the new law as the app asks. Coming from 0.2.0, keep opening it with the new version from then on, and restore whole-machine backups with it too: 0.2.0 cannot read the chain settings written since 0.2.1. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk.d\\ aside together with the pointer file %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
+            up = t("本机数据在 %LOCALAPPDATA%\\ZIKARON\\,两种装法用同一处,与程序分开存放。0.2.3、0.2.2、0.2.1、0.2.0 与 0.1.3 至 0.1.5 的机器目录与数据目录照用。从 0.2.3 升级的,升级之后请一直用新版打开:0.2.3 一保存设置就丢掉各链的日志索引节点,也不认跨链存入的记录。从 0.1.x 升级的,第一次打开时照提示把账本升级到新法。从 0.2.0 升级的,升级之后请一直用新版打开,整机备份也用新版恢复:0.2.0 读不出 0.2.1 起写的链设置。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk.d\\ 连同指针文件 %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。",
+                   "Local data lives in %LOCALAPPDATA%\\ZIKARON\\, the same place for both ways of installing, apart from the programs. The machine folder and data folders of 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.3 to 0.1.5 carry on as they are. Coming from 0.2.3, keep opening it with the new version from then on: 0.2.3 drops each chain’s log index nodes when it saves settings and does not know bridge deposit records. Coming from 0.1.x, on first opening move the ledger to the new law as the app asks. Coming from 0.2.0, keep opening it with the new version from then on, and restore whole-machine backups with it too: 0.2.0 cannot read the chain settings written since 0.2.1. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk.d\\ aside together with the pointer file %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
             return (seg(p, t("安装包", "Package")) + osp("msi", msi, 0) + osp("zip", zipped, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
-        d, a = f["deb"], f["appimage"]
+        d, a, sx, sa = f["deb"], f["appimage"], f["srv"], f["srv:aarch64"]
+        sd = sx[:-len(".tar.gz")]
         def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"sha256sum ~/Downloads/{g}")}</li>'
         deb = f"""<ol class="steps">
       {sumstep(d)}
@@ -649,11 +659,19 @@ def download(prod):
       <li><b>{t("加上可执行权限,再运行:", "Make it executable, then run it:")}</b>{cmd(f"chmod +x ~/Downloads/{a}" + chr(10) + f"~/Downloads/{a}", True)}
         <p class="t">{t("不用安装,打开的是窗口程序。系统没有 FUSE 时,在命令后面加 --appimage-extract-and-run。包里的命令行不能直接调用,要用命令行请装 .deb。", "There is nothing to install; it opens the window program. If the system lacks FUSE, add --appimage-extract-and-run to the command. The command line inside cannot be called directly; for the command line, install the .deb.")}</p></li>
     </ol>"""
-        why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk;没有门户时,可以把文件直接拖进窗口。Wayland 会话里窗口自己收拖进来的文件和文件夹;只有关掉 XWayland 的 GNOME 上拖放到不了窗口,请用选档框。",
-                "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; without a portal, drag files straight into the window. In a Wayland session the window takes dropped files and folders itself; only on GNOME with XWayland turned off do drops miss the window, so use the file dialog there.")
-        upl = t("升级时,装新版即可,0.2.2、0.2.1、0.2.0 与 0.1.3 至 0.1.5 的机器目录与数据目录照用。从 0.1.x 升级的,第一次打开时照提示把账本升级到新法。从 0.2.0 升级的,升级之后请一直用新版打开,整机备份也用新版恢复:0.2.0 读不出 0.2.1 起写的链设置。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 ~/.zikaron-desk.d/ 连同指针文件 ~/.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。", "To upgrade, install the new version; the machine folder and data folders of 0.2.2, 0.2.1, 0.2.0 and 0.1.3 to 0.1.5 carry on as they are. Coming from 0.1.x, on first opening move the ledger to the new law as the app asks. Coming from 0.2.0, keep opening it with the new version from then on, and restore whole-machine backups with it too: 0.2.0 cannot read the chain settings written since 0.2.1. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder ~/.zikaron-desk.d/ aside together with the pointer file ~/.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
+        srv = f"""<ol class="steps">
+      <li><b>{t("取包并核对 SHA-256,结果应与下方「核对」里列出的一致:", "Fetch the package and check its SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"curl -fLO {REPO}/releases/download/v{VER}/{sx}" + chr(10) + f"sha256sum {sx}", True)}
+        <p class="t">{t(f"这是 x86_64 的包;uname -m 答 aarch64 的机器换用 {sa}。", f"This is the x86_64 package; on a machine where uname -m answers aarch64, use {sa} instead.")}</p></li>
+      <li><b>{t("解开,把命令行放上 PATH：", "Unpack it and put the command line on the PATH:")}</b>{cmd(f"tar xzf {sx}" + chr(10) + f"sudo install {sd}/zikaron /usr/local/bin/", True)}
+        <p class="t">{t("只有命令行 zikaron,静态链接,不带窗口,不依赖系统库;文件夹里另有许可文本。", "It holds only the zikaron command line, statically linked, with no window and no system libraries to depend on; the folder also holds the licence texts.")}</p></li>
+      <li><b>{t("建本机的密钥库:", "Build this machine’s vault:")}</b>{cmd("zikaron vault-init --passcode-file <口令文件> --mnemonic-out <助记词文件> --label <身份名> --statement <陈述>" if L == "zh" else "zikaron vault-init --passcode-file <passcode file> --mnemonic-out <words file> --label <identity name> --statement <statement>")}
+        <p class="t">{t("口令是 8 位字母或数字,口令文件与助记词文件只许本账户读。--mnemonic-out 新生成 12 个助记词写进文件;已有身份的,改用 --mnemonic-file 导入。--name 选网络,不给即以太坊主网,给测试网即测试模式。之后凡要开密钥库的动词都加 --passcode-file。口令连错 5 次密钥库即锁定,要在桌面版凭助记词恢复。", "The passcode is 8 letters or digits, and the passcode file and the words file must be readable by this account only. --mnemonic-out writes 12 new recovery words to the file; for an existing identity, import it with --mnemonic-file instead. --name picks the network: Ethereum mainnet when left out, test mode when given a test network. From then on, every verb that opens the vault takes --passcode-file. Five wrong passcodes in a row lock the vault, which the desktop app then restores from the recovery words.")}</p></li>
+    </ol>"""
+        why = t("这几个包都没有签名,以 SHA-256 核对。窗口程序的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk;没有门户时,可以把文件直接拖进窗口。Wayland 会话里窗口自己收拖进来的文件和文件夹;只有关掉 XWayland 的 GNOME 上拖放到不了窗口,请用选档框。",
+                "None of these packages is signed; check them by their SHA-256. The window program’s file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; without a portal, drag files straight into the window. In a Wayland session the window takes dropped files and folders itself; only on GNOME with XWayland turned off do drops miss the window, so use the file dialog there.")
+        upl = t("升级时,装新版即可,0.2.3、0.2.2、0.2.1、0.2.0 与 0.1.3 至 0.1.5 的机器目录与数据目录照用。从 0.2.3 升级的,升级之后请一直用新版打开:0.2.3 一保存设置就丢掉各链的日志索引节点,也不认跨链存入的记录。从 0.1.x 升级的,第一次打开时照提示把账本升级到新法。从 0.2.0 升级的,升级之后请一直用新版打开,整机备份也用新版恢复:0.2.0 读不出 0.2.1 起写的链设置。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 ~/.zikaron-desk.d/ 连同指针文件 ~/.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。", "To upgrade, install the new version; the machine folder and data folders of 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.3 to 0.1.5 carry on as they are. Coming from 0.2.3, keep opening it with the new version from then on: 0.2.3 drops each chain’s log index nodes when it saves settings and does not know bridge deposit records. Coming from 0.1.x, on first opening move the ledger to the new law as the app asks. Coming from 0.2.0, keep opening it with the new version from then on, and restore whole-machine backups with it too: 0.2.0 cannot read the chain settings written since 0.2.1. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder ~/.zikaron-desk.d/ aside together with the pointer file ~/.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
         other = t('别的架构或发行版:按<a href="docs/dev/build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/build.html">Developer guide · Building from source</a>.')
-        return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
+        return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1) + osp("srv", srv, 2)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
     zk_more = t('终端里的更多核对方法,见<a href="docs/dev/verify.html">开发者指南 · 校验</a>。', 'For more checks in the terminal, see <a href="docs/dev/verify.html">Developer guide · Checksums</a>.')
     def zk_side(p):
@@ -663,9 +681,9 @@ def download(prod):
                     f'{cmd(f"codesign -dvv /Applications/{APP}.app")}'
                     f'<p class="t">{t("pkg 以 SHA-256 核对。", "Check the pkg by its SHA-256.")}{zk_more}</p>')
         if p == "windows":
-            return (f'<p class="t">{t("安装包与程序都没有签名,以 SHA-256 核对。zip 解压出的文件夹里有 zikaron-desk.exe、zikaron.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The installer and the programs are unsigned; check them by their SHA-256. The unzipped folder of the zip holds zikaron-desk.exe, zikaron.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{zk_more}</p>')
-        return (f'<p class="t">{t("两个包都没有签名,以 SHA-256 核对。把发布清单和下载的文件放在同一个文件夹,可以一次核对:", "Neither package is signed; check them by their SHA-256. With the release list and the downloads in one folder, check them all at once:")}</p>'
-                f'{cmd("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p class="t">{zk_more}</p>')
+            return (f'<p class="t">{t("安装包与程序都没有签名,以 SHA-256 核对。zip 解压出的文件夹里有 zikaron-desk.exe、zikaron.exe、THIRD-PARTY-LICENSES.txt 与本应用的三份许可 LICENSE-NOTICE.txt、LICENSE.txt、LICENSE-CC0.txt。", "The installer and the programs are unsigned; check them by their SHA-256. The unzipped folder of the zip holds zikaron-desk.exe, zikaron.exe, THIRD-PARTY-LICENSES.txt and the app’s three licence files, LICENSE-NOTICE.txt, LICENSE.txt and LICENSE-CC0.txt.")}{zk_more}</p>')
+        return (f'<p class="t">{t("这几个包都没有签名,以 SHA-256 核对。把发布清单和下载的文件放在同一个文件夹,可以一次核对:", "None of these packages is signed; check them by their SHA-256. With the release list and the downloads in one folder, check them all at once:")}</p>'
+                f'{cmd("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p class="t">{t("服务器包解开是一个文件夹,里面有 zikaron、THIRD-PARTY-LICENSES.txt 与本应用的三份许可。", "A server package unpacks to one folder holding zikaron, THIRD-PARTY-LICENSES.txt and the app’s three licence files.")}{zk_more}</p>')
     # ── ERAVON 的安装步骤与核对 ──
     def er_install(p, f, seg, osp):
         if p == "macos":
@@ -900,6 +918,7 @@ def download(prod):
     ZK = {"p": "zikaron", "i": "", "repo": REPO, "ver": VER, "files": FILES, "dl": APP,
           "name": '<span class="zk">Zikaron</span>', "tag": t("留证基础设施", "Evidence infrastructure"),
           "install": zk_install, "side": zk_side, "prompts": {"cloud": rd("agent-prompt"), "local": rd("agent-prompt-local")},
+          "need": {"linux": t("桌面版需要 x86_64 的 Linux，glibc 2.31 或更新（Ubuntu 20.04、Debian 11 起）。服务器包有 x86_64 与 aarch64 两种，静态链接，不依赖系统库。", "The desktop app needs x86_64 Linux with glibc 2.31 or later (Ubuntu 20.04, Debian 11 and up). The server package comes for x86_64 and aarch64, statically linked, with no system libraries to depend on.")},
           "needs": {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
                     "local": t("交给你电脑上的 AI Agent，它会带你装好客户端，再把自己接上。", "Give it to the AI Agent on your computer; it walks you through the app, then connects itself to it.")},
           "ai": ("docs/wiki/ai.html", t("AI 代理与远程操作", "AI Agents and remote operation")),
@@ -1345,7 +1364,7 @@ var h=location.hash.slice(1);set(have.indexOf(h)>=0?h:guess(),false);
 addEventListener('hashchange',function(){var h=location.hash.slice(1);if(have.indexOf(h)>=0)set(h,false)});
 })();
 var gv=document.querySelectorAll('.get [data-f]');if(gv.length)(function(){
-function pk(o){[].forEach.call(document.querySelectorAll('.seg'),function(g){if(!g.querySelector('[data-pk="'+o+'"]'))return;[].forEach.call(g.querySelectorAll('[data-pk]'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-pk')===o)});[].forEach.call(g.parentNode.querySelectorAll('.osp[data-pk]'),function(p){p.hidden=p.getAttribute('data-pk')!==o})});
+function pk(o){var q=o.split(':')[0];[].forEach.call(document.querySelectorAll('.seg'),function(g){if(!g.querySelector('[data-pk="'+q+'"]'))return;[].forEach.call(g.querySelectorAll('[data-pk]'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-pk')===q)});[].forEach.call(g.parentNode.querySelectorAll('.osp[data-pk]'),function(p){p.hidden=p.getAttribute('data-pk')!==q})});
 [].forEach.call(document.querySelectorAll('.get .pl'),function(pl){var v=pl.querySelector('.get-v[data-pk="'+o+'"]');if(v)[].forEach.call(pl.querySelectorAll('.get-v'),function(x){x.hidden=x!==v})})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-to]');if(b){e.preventDefault();var v=document.querySelector('.get [data-f="'+b.getAttribute('data-to')+'"]');if(v)pk(v.getAttribute('data-pk'));return}
 var s=e.target.closest&&e.target.closest('.seg [data-pk]');if(s)pk(s.getAttribute('data-pk'))});

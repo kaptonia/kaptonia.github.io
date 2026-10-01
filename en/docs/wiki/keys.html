@@ -42,7 +42,7 @@
 <h2 id="pin">Passcode and locking</h2>
 <ul>
 <li>The passcode is 8 letters or digits, case-sensitive. One that is too simple (eight identical characters, or digits alone in a run or like a date) is refused.</li>
-<li>After 5 wrong tries in a row the passcode gate locks, and the way on is “Recover”: with the primary identity’s recovery words or key file, or a whole-machine backup.</li>
+<li>After 5 wrong tries in a row the passcode gate locks, and the way on is “Recover”: with the primary identity’s recovery words or key file, or a whole-machine backup.</li><li>On a machine with no window, where a passcode file opens the key store, 5 wrong tries in a row lock it the same way; see <a href="cli.html#headless">Machines with no window</a>.</li>
 <li>“Lock” in the sidebar, or ⌘L (Ctrl+L on Windows and Linux), locks at once. After 15 idle minutes the app locks on its own; change the time in Settings › Identity key.</li>
 </ul>
 <h2 id="forgot">A forgotten passcode</h2>
@@ -77,6 +77,6 @@
 <h2 id="data">Where your data lives</h2>
 <p>Ledgers, settings and received grants are kept encrypted on your computer and open with your passcode; the language and appearance the passcode gate needs are kept in plain on this computer; exported record kits, grant packages and credentials (for showing a grant) left unencrypted are ordinary files, ready to hand to others, and once done with them “Clear plain exports” in Settings › Local data deletes them; REST API keys are kept encrypted in this computer’s settings. To move it elsewhere, use “Move to an empty folder” under “Advanced options” in Settings › Local data. To have the app use local data in another place altogether (a build from source kept apart from the installed release, say), set the environment variable <code class="nw">ZIKARON_DATA</code> to a folder’s full path before starting, the same value for the window and the command line: the window, the command line and MCP then keep this machine’s data in that folder alone, making it when it is missing. Unset or empty, the default place is used; given as a relative path, the window only says why, and the command line answers <code class="nw">E_ARGS</code>. When the same data sits on a synced disk with two computers open, one of them writes; the other shows a bar at the top, and “Write from this machine” moves writing to it.</p>
 <div class="pn"><a href="evidence.html"><span>Previous</span>What a record proves</a><a class="nx" href="cli.html"><span>Next</span>Command line</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#keep">Three things to keep safe</a><a href="#pin">Passcode and locking</a><a href="#forgot">A forgotten passcode</a><a href="#backup">Whole-machine backup</a><a href="#identities">Several identities</a><a href="#handover">Changing key</a><a href="#rules">Using your identity key safely</a><a href="#data">Where your data lives</a></nav></div>
-<script src="../../../site.js?v=bf1eb6ff" defer></script>
+<script src="../../../site.js?v=79b5c8e5" defer></script>
 </body>
 </html>

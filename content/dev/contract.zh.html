@@ -20,26 +20,26 @@ function revoke(bytes32 entry, bytes32 grant) external;
 <p><code>revoke</code> 先发一条 <code>Anchored</code>，把撤销条目锚上链；再发一条 <code>Revoked</code>，即撤销告示。核验带撤销成员的授权时，「未被撤销」只看这份告示。合约同样零存储、零所有者、零升级入口，源码在 <code>ZikaronRevocation.sol</code>，许可为 CC0-1.0。</p>
 <p><b>换钥簿。</b>每条链一份，按根记着各身份此刻的在任钥：根钥宣告(<code>declare</code>)下一把钥，那把钥接任(<code>accede</code>)，任何人按根读出现任(<code>current</code>)。签发授权、撤销、加密给一个根、换钥都要读它。它的源码不在这个仓库里，应用只按代码哈希钉住它。</p>
 <h2 id="deployed">已知部署</h2>
-<p>应用内置四处部署，同一份钉定的构建，代码哈希相同；以太坊主网、Arbitrum One、OP Mainnet 三处还是同一个部署者、同一份部署字节、同一个地址：</p>
+<p>应用内置五处部署，同一份钉定的构建，代码哈希相同；以太坊主网、Arbitrum One、OP Mainnet 三处还是同一个部署者、同一份部署字节、同一个地址，OP Sepolia 也在这个地址上：</p>
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>链号</th><th>登记合约</th><th>起始区块</th></tr></thead>
 <tbody>
 <tr><td>以太坊主网(向导与新建身份)</td><td>1</td><td><code>{{MAINNET}}</code></td><td>26087229</td></tr>
 <tr><td>Sepolia 测试网(测试模式)</td><td>11155111</td><td><code>{{SEPOLIA}}</code></td><td>11715660</td></tr>
 <tr><td>Arbitrum One(从前选过它的数据目录照用)</td><td>42161</td><td><code>{{MAINNET}}</code></td><td>511445184</td></tr>
-<tr><td>OP Mainnet(「添加网络」的预置)</td><td>10</td><td><code>{{MAINNET}}</code></td><td>157735914</td></tr>
+<tr><td>OP Mainnet(「添加网络」的预置)</td><td>10</td><td><code>{{MAINNET}}</code></td><td>157735914</td></tr><tr><td>OP Sepolia 测试网(测试模式的观察链)</td><td>11155420</td><td><code>{{MAINNET}}</code></td><td>52436763</td></tr>
 </tbody></table></div>
-<p>起始区块是扫描的起点，早于这个合约上的第一条上链记录。每个数据目录有一组链：写入链、换链之后留下的先前的写入链，与添来看的链。「设为写入链」一键换链，只把换钥、迁移与旧账的收尾继任锚到新链，其余条目留在原链照读，也能换回。Arbitrum One 不再预置，从前选过它的数据目录照旧读写，要新用它就在「添加网络」的「自定义」里填。撤销合约与换钥簿也内置在应用里，按代码哈希钉住：</p>
+<p>起始区块是扫描的起点，早于这个合约上的第一条上链记录。每个数据目录有一组链：写入链、换链之后留下的先前的写入链，与添来看的链。「设为写入链」一键换链，只把换钥、迁移与旧账的收尾继任锚到新链，其余条目留在原链照读，也能换回。Arbitrum One 不再预置，从前选过它的数据目录照旧读写，要新用它就在「添加网络」的「自定义」里填。测试模式以 Sepolia 写入、OP Sepolia 观察，测试模式下这两条链都留着，关闭测试模式时 OP Sepolia 随之移除。撤销合约与换钥簿也内置在应用里，按代码哈希钉住：</p>
 <div class="tw"><table>
 <thead><tr><th>网络</th><th>撤销合约</th><th>起始区块</th><th>换钥簿</th><th>起始区块</th></tr></thead>
 <tbody>
 <tr><td>以太坊主网</td><td><code>{{REVOKE}}</code></td><td>26387028</td><td><code>{{BOOK}}</code></td><td>26387027</td></tr>
 <tr><td>Sepolia 测试网</td><td><code>{{REVOKE_SEP}}</code></td><td>12101379</td><td><code>{{BOOK}}</code></td><td>11998635</td></tr>
 <tr><td>Arbitrum One</td><td><code>{{REVOKE}}</code></td><td>523089554</td><td><code>{{BOOK}}</code></td><td>523089291</td></tr>
-<tr><td>OP Mainnet</td><td><code>{{REVOKE}}</code></td><td>159372720</td><td><code>{{BOOK}}</code></td><td>159372716</td></tr>
+<tr><td>OP Mainnet</td><td><code>{{REVOKE}}</code></td><td>159372720</td><td><code>{{BOOK}}</code></td><td>159372716</td></tr><tr><td>OP Sepolia 测试网</td><td><code>{{REVOKE}}</code></td><td>52436769</td><td><code>{{BOOK}}</code></td><td>52436766</td></tr>
 </tbody></table></div>
 <p>预置节点与选取标准见<a href="release.html#contract">发布 · 合约与网络</a>。</p>
-<h2 id="forms">上链形式</h2>
+<h2 id="bridges">跨链存入</h2><p>「存入 ETH」只调用两家二层链自己的官方桥。这些合约由 OP 与 Arbitrum 部署与维护，属第三方，应用按地址内置，存入一笔只签一笔交易：</p><div class="tw"><table><thead><tr><th>路线</th><th>调用</th><th>到账怎样认出</th></tr></thead><tbody><tr><td>以太坊主网 → OP Mainnet</td><td>L1StandardBridge <code>0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1</code> 的 <code>bridgeETH(uint32,bytes)</code>，最低 gas 200,000，附言为空</td><td>回执里 OptimismPortal <code>0xbEb5Fc579115071764c7423A4f12eDde41f106Ed</code> 的 <code>TransactionDeposited</code> 算出 OP 上那一笔的哈希；它的回执成功，且 <code>0x4200000000000000000000000000000000000010</code> 发出 <code>ETHBridgeFinalized</code></td></tr><tr><td>以太坊主网 → Arbitrum One</td><td>Inbox <code>0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f</code> 的 <code>depositEth()</code></td><td>回执里同一合约的 <code>InboxMessageDelivered</code> 算出 Arbitrum 上那一笔的哈希，它的回执成功</td></tr><tr><td>Sepolia → OP Sepolia(测试模式)</td><td>L1StandardBridge <code>0xFBb0621E0B23b5478B630BD55a5f21f67730B0F1</code> 的 <code>bridgeETH(uint32,bytes)</code></td><td>OptimismPortal <code>0x16Fc5058F25648194471939df75CF27A2fdC48BC</code>，判法同 OP Mainnet</td></tr></tbody></table></div><p>预计到账 OP 30 分钟、Arbitrum 60 分钟，过时标为到账超时；同一路线上一笔没到账时不收下一笔。只有这三条路线，从二层链提回不在其列。</p><h2 id="forms">上链形式</h2>
 <p>zikaron/2 只认一种上链形式(§9.1)：交易成功，且回执中有一条由登记合约发出的日志：恰有三个主题、数据为空；主题 0 为 <code>Anchored(address,bytes32)</code> 的 keccak256，主题 1 为交易发送者，主题 2 为指纹。同一指纹还须出现在交易的调用数据中，起始偏移为 32 的整数倍，或 4 加 32 的整数倍。撤销合约发出的 <code>Anchored</code> 同样是这一形式。</p>
 <p>核验方在自己的扫描范围里写明认可哪些登记合约地址、哪些发送者：扫描范围只有一个成员 <code>chains</code>，每条链一个对象，恰有 <code>chainId</code>、<code>fromBlock</code>、<code>toBlock</code>、<code>registries</code>、<code>senders</code>；<code>registries</code> 宜同时列出这条链的撤销合约。0.1.x 时还有一种自转账形式，旧账本里这样锚的记录由内嵌的 zikaron/1 核照旧读。</p>
 <h2 id="sender">对发送者的三项要求</h2>

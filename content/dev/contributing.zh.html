@@ -26,7 +26,7 @@ title: 参与贡献
 </ol>
 <h2 id="check">提交前检查</h2>
 <ul class="chk">
-<li>工具链由 <code>rust-toolchain.toml</code> 钉在 Rust 1.97.1。<code>cargo test --workspace --locked --no-fail-fast --release</code> 全部通过；合并请求上的持续集成在 macOS、Linux 与 Windows 上以发布构建构建并测试，macOS 与 Linux 两格必须通过，这两格还按发布的方式构建两个程序，并用 <code>zikaron-pack no-paths</code> 确认二进制里只有中性的路径名。</li>
+<li>工具链由 <code>rust-toolchain.toml</code> 钉在 Rust 1.97.1。<code>cargo test --workspace --locked --no-fail-fast --release</code> 全部通过；合并请求上的持续集成在 macOS、Linux 与 Windows 上以发布构建构建并测试，macOS 与 Linux 两格必须通过，这两格还按发布的方式构建两个程序，并用 <code>zikaron-pack no-paths</code> 确认二进制里只有中性的路径名；Linux 一格另以 <code>--no-default-features</code> 编一次只有命令行的 <code>zikaron</code>。</li>
 <li><code>cargo build --release --locked</code> 通过；依赖有增减时，一并提交 <code>Cargo.lock</code>，第三方许可清单在构建时随之重生成。</li>
 <li>修改了 <code>zikaron</code>、<code>zikaron-kit</code> 或 <code>zikaron-face</code>：比对器在种子 1 至 6 的语料上零分歧，语料在仓库之外的副本中生成。</li>
 <li>修改了 <code>zikaron-anchor</code>：用 <code>zikaron scan --fixture</code> 回放链面录制，结果一致。</li>

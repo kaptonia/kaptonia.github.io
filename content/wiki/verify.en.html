@@ -31,7 +31,7 @@ title: Verifying
 <h2 id="record">Verifying a record kit</h2>
 <p>Open Verify › Verify record and drop the kit (a <code>.zkit</code> file or a folder) or a grant package onto “Drop a record kit or record file”; the check starts as soon as it lands. Anything else dropped there, an original say, is answered at once with “This is not a record kit or a record file.”; put an original in the “File” row, as <a href="#file">Checking an original</a> describes. The conclusion is one of three:</p>
 <ul>
-<li><b>Record kit intact, signatures valid:</b> the kit passed its check, the originals match, and every record is on chain. For a single record file, a pass reads “All match”.</li>
+<li><b>Record kit intact, signatures valid:</b> the kit passed its check, the originals match, and every record is on chain. For a single record file, a pass reads “All match”. A whole ledger folder goes in too; when a few records alone cannot settle whether they are on chain, those records read “Cannot be verified alone · Provide the ledger folder or record kit”.</li>
 <li><b>N mismatches.:</b> something does not line up; confirm with the other side before accepting it. Each record not on chain counts as one, and so does an original given whose work the kit holds no record of. When a chain could not be read, the conclusion follows the kit alone: the “On-chain state” row reads “Not compared with the chain”, or “Not added” when the kit’s network has not been added, and records on a chain not read read “Chain not read”.</li>
 <li><b>Record kit check failed:</b> followed by the reason; the kit itself does not hold.</li>
 </ul>

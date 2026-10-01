@@ -54,7 +54,7 @@
 </ol>
 <h2 id="check">Checks before submitting</h2>
 <ul class="chk">
-<li>The toolchain is pinned at Rust 1.97.1 by <code class="nw">rust-toolchain.toml</code>. <code>cargo test --workspace --locked --no-fail-fast --release</code> passes; continuous integration on the pull request builds and tests release builds on macOS, Linux and Windows, and the macOS and Linux cells must pass; those two cells also build both programs the way a release does and run <code class="nw">zikaron-pack no-paths</code> to confirm the binaries carry neutral path names alone.</li>
+<li>The toolchain is pinned at Rust 1.97.1 by <code class="nw">rust-toolchain.toml</code>. <code>cargo test --workspace --locked --no-fail-fast --release</code> passes; continuous integration on the pull request builds and tests release builds on macOS, Linux and Windows, and the macOS and Linux cells must pass; those two cells also build both programs the way a release does and run <code class="nw">zikaron-pack no-paths</code> to confirm the binaries carry neutral path names alone; the Linux cell also builds the command line alone with <code class="nw">--no-default-features</code>.</li>
 <li><code>cargo build --release --locked</code> passes; when dependencies are added or removed, commit <code class="nw">Cargo.lock</code> with the change, and the third-party license list regenerates with the build.</li>
 <li>If <code class="nw">zikaron</code>, <code class="nw">zikaron-kit</code> or <code class="nw">zikaron-face</code> changed: the comparer shows zero divergences on corpora from seeds 1 to 6, generated in a copy outside the repository.</li>
 <li>If <code class="nw">zikaron-anchor</code> changed: replaying the chain-facing recordings with <code class="nw">zikaron scan --fixture</code> gives the same results.</li>
@@ -87,6 +87,6 @@
 <h2 id="private">Keeping the repository clean</h2>
 <p>Commits hold product source and documents alone; local paths, e-mail addresses, keys, node access tokens and personal test data stay outside the repository. Read the diff before you commit.</p>
 <div class="pn"><a href="integrate.html"><span>Previous</span>Integration</a><a class="nx" href="compat.html"><span>Next</span>Compatibility and evolution</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#where">Where a change goes</a><a href="#flow">Process</a><a href="#check">Checks before submitting</a><a href="#judge">Judgment belongs in the cores</a><a href="#test">Rules for tests</a><a href="#ui">Interface conventions</a><a href="#words">Wording</a><a href="#private">Keeping the repository clean</a></nav></div>
-<script src="../../../site.js?v=bf1eb6ff" defer></script>
+<script src="../../../site.js?v=79b5c8e5" defer></script>
 </body>
 </html>
