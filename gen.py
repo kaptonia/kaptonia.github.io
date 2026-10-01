@@ -952,7 +952,7 @@ NAV = {
     # 关于 Kaptonia:开发者本人的信息、链接与文章
     "about": [{"label": ("关于 Kaptonia", "About Kaptonia"), "pages": ["index", "links"], "nokick": True},
               {"label": ("作品", "Works"), "pages": []},
-              {"fold": "essays", "label": ("文章", "Essays"), "closed": True, "parts": [(None, ["essay-will", "essay-trust", "essay-bolshevik", "essay-natives", "essay-twilight", "essay-debt", "essay-scissors", "essay-cycle", "essay-state", "essay-gold"])]}],
+              {"fold": "essays", "label": ("文章", "Essays"), "closed": True, "parts": [(None, ["essay-subprime", "essay-will", "essay-trust", "essay-bolshevik", "essay-natives", "essay-twilight", "essay-debt", "essay-scissors", "essay-cycle", "essay-state", "essay-gold"])]}],
 }
 def pages(space):
     return [x for g in NAV[space] for x in (g["pages"] if "pages" in g else [y for _, ss in g["parts"] for y in ss])]
