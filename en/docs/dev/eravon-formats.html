@@ -42,7 +42,7 @@
 <div><dt>What is sold</dt><dd><code class="nw">goods_md</code> or <code class="nw">goodsHash</code>, <code class="nw">delivery_md</code> or <code class="nw">deliveryHash</code>, one of each pair: the text on chain, or only its SHA-256 with the text handed over separately.</dd></div>
 <div><dt>Outcomes</dt><dd><code class="nw">ladder</code>: 2 to 16 rungs, each with <code class="nw">buyerBps</code>, <code class="nw">sellerBps</code> and <code class="nw">feeBearer</code> (litigation fee on the buyer, the seller, or half each), the first rung giving the buyer 0, the last 10000, never decreasing.</dd></div>
 <div><dt>Candidates</dt><dd><code class="nw">judges</code> (named judges: address, covenant entry id, quote digest, optional source guild) and <code class="nw">guilds</code> (pointer <code>galeed:guild:&lt;chain id&gt;:&lt;address&gt;</code>, SHA-256 of the guild covenant text, quote digest).</dd></div>
-<div><dt>The rest</dt><dd><code class="nw">nonce</code> (the seller’s own document number), optional <code class="nw">compliance_md</code> (legal identities, tax numbers, governing law and invoicing rule, members chosen by the parties) and <code class="nw">series</code> (staged delivery: series id, stage, number of stages).</dd></div>
+<div><dt>The rest</dt><dd><code class="nw">nonce</code> (the seller’s own document number), optional <code class="nw">compliance_md</code> (legal identities, tax numbers, governing law and invoicing rule, members chosen by the parties) and <code class="nw">series</code> (installments: series id, installment, number of installments).</dd></div>
 </dl>
 <h2 id="quote">The quote</h2>
 <p>A judge, in the <code class="nw">quotes</code> member of a covenant entry, and a guild, in its guild covenant, write one quote per settlement token under the key <code>&lt;chain id&gt;:&lt;instance runtime hash&gt;:&lt;token address&gt;</code>; Eravon clients read that key alone. A quote is 480 bytes, fifteen words: token, judge fee basis points, reference token and two price sources, maximum staleness of a price in seconds, the litigation fee’s fixed part, basis points, floor and ceiling, per-order cap, ruling window, acceptance window, resignation terms (0 money to the seller, 1 half each, 2 full refund), and whether to accept automatically. Judge fee = price × basis points; litigation fee = fixed part + price × basis points, kept between floor and ceiling.</p>
@@ -50,7 +50,7 @@
 <p>Two EIP-712 structures, with domain name <code class="nw">ERAVON</code> and version <code class="nw">1</code>:</p>
 <ul>
 <li><b>Offer, <code class="nw">Offer</code></b>: the seller signs one per candidate under a domain whose contract is the logic; it holds no buyer field, so it can be signed in advance.</li>
-<li><b>Order, <code class="nw">OrderTerms</code></b>: the offer plus <code class="nw">buyerKey</code>, <code class="nw">buyerPayout</code> (the refund address), <code class="nw">openBy</code> and <code class="nw">prev</code> (the previous stage’s instance address in staged delivery, zero for the first stage), under a domain whose contract is the order’s instance address. Its struct hash is the case id.</li>
+<li><b>Order, <code class="nw">OrderTerms</code></b>: the offer plus <code class="nw">buyerKey</code>, <code class="nw">buyerPayout</code> (the refund address), <code class="nw">openBy</code> and <code class="nw">prev</code> (the previous installment’s instance address, zero for the first installment), under a domain whose contract is the order’s instance address. Its struct hash is the case id.</li>
 </ul>
 <p>A signature is a 65-byte secp256k1 signature, or an empty slot meaning that side consents by calling the contract personally or by a consent registered on the logic. ERC-1271 is not read.</p>
 <h2 id="link">Traveling documents</h2>
@@ -69,6 +69,8 @@
 <div><dt>Complaint file</dt><dd><code>complaint-&lt;first 8 hex of the instance&gt;-&lt;time&gt;.json</code>, format <code class="nw">eravon.complaint/1</code>: chain id, instance, case id, logic, judge, guild pointer, complainant and role, text, time and attachments, signed under EIP-191. The format is in <code class="nw">docs/complaint.md</code> and belongs to the app.</dd></div>
 <div><dt>QR code</dt><dd><code>&lt;product id&gt;-v&lt;version&gt;.png</code>, written into a folder you choose, never overwriting a file of the same name.</dd></div>
 </dl>
+<h2 id="no">Order numbers</h2>
+<p>An order number is the month and the order’s place in it, as in <code class="nw">202612-007</code>. On chains other than Ethereum mainnet, it starts with the chain’s short name: <code class="nw">SEP-</code> for Sepolia, <code class="nw">OP-</code> for OP Mainnet, and the chain id for a custom chain.</p>
 <h2 id="refs">Product page and images</h2>
 <p>The goods text can end with a <code class="nw">```eravon.goods-refs/1</code> fenced block: at most one line <code class="nw">page &lt;URL&gt;</code> and any number of lines <code>image &lt;SHA-256 as 64 lowercase hex digits&gt; &lt;name&gt;</code>. It is hashed and frozen with the goods text; a block breaking its rules shows as plain text and is never refused. This is the app’s own convention.</p>
 <h2 id="local">Local files</h2>
@@ -78,8 +80,9 @@
 <li>Exported key files: Web3 Secret Storage version 3, named <code class="nw">UTC--…--&lt;address&gt;</code>.</li>
 <li>Whole-machine backup: <code>eravon-backup-YYYY-MM-DD.eravon</code>, format <code class="nw">eravon-backup/1</code>.</li>
 <li>Local door frames: a 4-byte big-endian length plus one canonical JSON value (<code class="nw">eravon-door/1</code>), at most 1 MiB.</li>
+<li>Each home’s settings keep its set of chains in a <code class="nw">chains</code> member: each chain’s id, name, judge registry, from block, nodes and REST rows. The first time 0.1.1 opens a home writable, it rewrites the older form into this one, which 0.1.0 cannot read right.</li>
 </ul>
-<div class="pn"><a href="eravon-contract.html"><span>Previous</span>The standard contracts</a><a class="nx" href="eravon-integrate.html"><span>Next</span>Integration</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#canon">Canonical JSON</a><a href="#terms">The terms document</a><a href="#quote">The quote</a><a href="#sig">Signatures</a><a href="#link">Traveling documents</a><a href="#export">Exported files</a><a href="#refs">Product page and images</a><a href="#local">Local files</a></nav></div>
+<div class="pn"><a href="eravon-contract.html"><span>Previous</span>The standard contracts</a><a class="nx" href="eravon-integrate.html"><span>Next</span>Integration</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#canon">Canonical JSON</a><a href="#terms">The terms document</a><a href="#quote">The quote</a><a href="#sig">Signatures</a><a href="#link">Traveling documents</a><a href="#export">Exported files</a><a href="#no">Order numbers</a><a href="#refs">Product page and images</a><a href="#local">Local files</a></nav></div>
 <script src="../../../site.js?v=f6aaefca" defer></script>
 </body>
 </html>

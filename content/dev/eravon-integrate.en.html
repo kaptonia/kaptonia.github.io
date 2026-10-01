@@ -9,6 +9,7 @@ title: Integration
 <li><b>Post.</b> Post the <code>eravon.listing/1</code> listing on the board with <code>post</code>, keyed by the terms digest, from the terms’ own <code>sellerKey</code>, which must still be current when it posts; the payment link points to that transaction and the listing’s SHA-256.</li>
 <li><b>Open.</b> On receiving a receipt, compute the case id and instance address, wait until the full amount has arrived, deploy the instance through the public deployer and call <code>init</code>. The seller’s funding address must have given the logic enough allowance beforehand.</li>
 </ol>
+<p>One product can sell on several chains at once: each chain gets its own terms (its own <code>chainId</code> and that chain’s settlement token), its own offers and its own posting, and so its own payment link.</p>
 <h2 id="buyer">A buyer’s client</h2>
 <ol>
 <li><b>Resolve the link.</b> Take the chain id, transaction and listing digest from the link, read that transaction’s <code>Posted</code> log, accepting only an account whose code hash is the board code hash, compare the SHA-256, then check the listing and signatures, the seller’s current key and revocation as the link law sets out.</li>
@@ -25,6 +26,6 @@ title: Integration
 <h2 id="cli">Driving the command line</h2>
 <p>Every answer of the command line is one canonical JSON value, the exit code gives the verdict, and refusal reasons come from a closed table; <code>eravon contract</code> prints verbs, flags and exit codes as one value. Three ways: directly, through the desktop (<code>--desktop</code>), or with a credential (a program key in the environment). See <a href="eravon-cli.html">Command line</a>.</p>
 <h2 id="mcp">AI apps</h2>
-<p><code>eravon mcp</code> serves AI apps over MCP: 128 tools, 35 read-only, 32 that send transactions and are marked; the vault, passcode, backups and key rotation are left to a person. A program working for a person that recognizes a payment link hands it to the app on the machine, where the person decides on the desktop; agents never hold the wallet or keys. “Connect an AI app” under Settings › Command line and AI control copies a ready config.</p>
+<p><code>eravon mcp</code> serves AI apps over MCP: 150 tools, 43 read-only, 32 that send transactions and are marked; the vault, passcode, backups and key rotation are left to a person. A program working for a person that recognizes a payment link hands it to the app on the machine, where the person decides on the desktop; agents never hold the wallet or keys. “Connect an AI app” under Settings › Command line and AI control copies a ready config.</p>
 <h2 id="contract">A contract as seller</h2>
 <p>A seller can be a contract, a multisig for example: the terms give the contract’s address as <code>sellerKey</code>, the signature slot stays empty, and the contract calls in person or registers its consent on the logic beforehand with <code>consent</code>. The deposit can also sit at another address, as long as it has bound itself to this seller with <code>acceptFunding</code>. A contract party’s consent is always expressed by a transaction from its address; ERC-1271 is not read.</p>

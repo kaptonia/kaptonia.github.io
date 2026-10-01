@@ -3,17 +3,17 @@ title: Paying
 -->
 <p class="lede">The buyer hands the payment link to the app, by clicking or pasting it. The app reads the terms from the board and checks them item by item; you pick a judge, sign the order and pay the order amount to the order’s own address. Everything happens in the app, with no web page.</p>
 <h2 id="ready">Before paying</h2>
-<p>The buyer seat’s wallet uses the current key: send the settlement token to its address, plus a little ETH for gas. Where the terms allow, the app opens the case right after payment, and the two transactions for that are paid by the same key.</p>
+<p>The buyer seat’s wallet uses the current key: on the chain the payment link is on, send the settlement token to its address, plus a little ETH for gas. Where the terms allow, the app opens the case right after payment, and the two transactions for that are paid by the same key.</p>
 <h2 id="open">Opening the link</h2>
-<p>On the buyer seat’s Payment link page, under the “Pay” tab, paste <code>eravon://open?e=…</code> and press “Open link”. A link you click lands here directly.</p>
+<p>On the buyer seat’s Payment link page, under the “Pay” tab, paste <code>eravon://open?e=…</code> and press “Open link”. A link you click lands here directly.</p><p>When the link’s chain is not added to this home, the app refuses it by name with “Add this chain”; open the link again once the chain is added. A home in test mode takes only its own chain.</p>
 <h2 id="check">Checks</h2>
 <p>The “Checks” group marks each item “Passed” or “Failed” with the reason:</p>
 <ol>
 <li>Link content, Terms, Terms match: the link can be read, the terms on the board are well formed, and they are byte for byte the ones the link points to.</li>
 <li>Succession book, Posted by the seller: the listing came from the seller’s current key. A posting made after the seller handed over the record does not count.</li>
 <li>Not revoked: the seller has not taken this version off sale on chain.</li>
-<li>No order yet for this stage: for goods in stages, you have no order yet for this stage.</li>
-<li>Judge details, Quotes, Standard: the details and quotes of the judges or guilds can be read, and the standard contract’s code hash matches.</li>
+<li>No order yet for this installment: for goods in installments, you have no order yet for this installment.</li>
+<li>Judge details, Quotes, Standard: the details and quotes of the judges or guilds can be read, and the standard contract’s code hash matches. The judge’s ledger is proved on the entries that decide the verdict; when one cannot be proved it says “Undecided”, and payment stops at this step by name. Where the judge declared a chain this home has not added, the candidate’s row also says “First chain not read” with the chain’s name, each missing chain with a key that adds it.</li>
 <li>Price source, Seller registration, Offer key current: the price sources of a reference-token quote are fresh; where an offer consents by call, the seller has registered that consent on the contract; the offer was signed by the seller’s current key.</li>
 <li>Seller deposit, Checks at opening: the seller’s vault can cover this order, and the checks made before opening pass.</li>
 </ol>
@@ -25,7 +25,7 @@ title: Paying
 <div><dt>Refund tiers</dt><dd>Each tier shows the buyer’s refund, the seller’s share and who bears the litigation fee; the key points of the terms follow, with the full terms folded below.</dd></div>
 </dl>
 <h2 id="judge">Choosing the judge</h2>
-<p>Under “Judge”, pick a candidate. Each row shows the ruling window, judge fee, litigation fee (advanced only if you ask for a refund) and seller deposit; a row you cannot pick is grayed with the reason. Candidates quoting in a reference token are marked “priced at opening”. When you pick a guild, its covenant appears below: signing this seat accepts that covenant, and both its text and its quote are read from the chain. The “Resignation terms” section shows, for each candidate, where the money goes if that judge fails to act.</p>
+<p>Under “Judge”, pick a candidate. Each row shows the ruling window, judge fee, litigation fee (advanced only if you ask for a refund) and seller deposit; a row you cannot pick is grayed with the reason. Candidates quoting in a reference token are marked “priced at opening”. When you pick a guild, “Guild covenant” appears below with the quote and covenant text read from the chain; signing this seat accepts that covenant. The “Resignation terms” section shows, for each candidate, where the money goes if that judge fails to act.</p>
 <p>The “Refund address” defaults to the current key’s address; enter another and press “Use this address” to apply it. Refunds and settlements pay you there.</p>
 <h2 id="pay">Paying</h2>
 <p>“Pay” opens a confirmation card: item, amount, windows, the judge chosen, resignation terms, paying from, judge fee, litigation fee and seller deposit. Press “Pay” on the card:</p>
@@ -36,6 +36,6 @@ title: Paying
 <li>where the terms let the buyer open, the case opens right away.</li>
 </ol>
 <p>The result reads “Paid and opened”, or says where it stopped, such as a short balance, a short seller deposit, a stale price source or a product taken off sale. When the balance is short, the order is already signed: pay it from another wallet under Orders, which shows a QR code and the address for the amount owed, scannable by any wallet.</p>
-<p>Later stages of a staged sale are signed in order: while the stage before has not ended, the page says this stage opens only after the stage before ends with a zero share to you; if the stage before refunds you a share, or this stage expires, the money comes back.</p>
+<p>Later installments are signed in order: while the one before has not ended, the page says this installment opens only after the one before ends with a zero share to you; if the one before refunds you a share, or this installment expires, the money comes back.</p>
 <h2 id="import">Importing an order</h2>
 <p>The “Import” tab takes an order file: drop it into the box, or click to choose it, then press “Import”. The order’s buyer key must be on this machine. Dropping an order file anywhere in the buyer seat’s window opens this tab.</p>

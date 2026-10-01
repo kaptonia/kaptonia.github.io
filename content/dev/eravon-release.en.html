@@ -3,17 +3,17 @@ title: Releasing
 -->
 <p class="lede">A release is one commit: packages for each platform are built from that commit, checksum lists computed, and the public source exported. The workspace has a single version number that every crate inherits.</p>
 <h2 id="version">The version number</h2>
-<p>The version lives in the workspace <code>Cargo.toml</code>, now 0.1.0; the program’s About and the macOS bundle info both take it from there. Dates in the packages are the time of the commit built. About also shows the source commit and digest of <code>BASE-LOCK.json</code>, naming the frozen base this release rests on.</p>
+<p>The version lives in the workspace <code>Cargo.toml</code>, now 0.1.1; the program’s About and the macOS bundle info both take it from there. Dates in the packages are the time of the commit built. About also shows the source commit and digest of <code>BASE-LOCK.json</code>, naming the frozen base this release rests on.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>Run all tests on a clean commit: <code>cargo test --workspace --locked --no-fail-fast</code>.</li>
 <li>On macOS run <code>packaging/macos/build.sh --identity &lt;signing identity&gt;</code> for the dmg, the pkg and <code>SHA256SUMS-macos-arm64.txt</code>.</li>
-<li>On Linux run <code>packaging/linux/build.sh</code>, or on a Mac <code>packaging/linux/cross-build.sh</code>, for the deb, the AppImage and <code>SHA256SUMS-linux-x86_64.txt</code>.</li>
+<li>On Linux run <code>packaging/linux/build.sh</code>, or on a Mac <code>packaging/linux/cross-build.sh</code>, for the deb, the AppImage and <code>SHA256SUMS-linux-x86_64.txt</code>; before packaging, the script checks both binaries with <code>eravon-pack no-paths</code> and <code>eravon-pack elf-needed</code>.</li>
 <li>On Windows run <code>cargo run --release --locked -p eravon-pack -- windows --out dist</code> and zip the folder it lays out for release.</li>
 <li>Export the public source tree: files taken from this commit by a whitelist, with no commit history, and <code>Cargo.lock</code> regenerated; then scan it for absolute paths, emails and user names, stopping at any leftover.</li>
 <li>Publish: merge the platforms’ lists, with the Windows archive and the source archive, into one <code>SHA256SUMS.txt</code>, and put it on the releases page with the packages and third-party licenses.</li>
 </ol>
-<p>Continuous integration runs a release build and path check on every push; the Windows packaging workflow is triggered by hand.</p>
+<p>Continuous integration runs a release build and path check on every push; the test workflow can also be started by hand to rerun given tests on one chosen platform; the Windows packaging workflow is triggered by hand.</p>
 <h2 id="neutral">What stays in a package</h2>
 <p>Paths, dates, owners and toolchain strings inside packages are neutralized; see <a href="eravon-build.html#neutral">Building from source</a>. Every package carries a <code>THIRD-PARTY-LICENSES.txt</code> generated for its target, embedded fonts’ licenses included; the program’s About embeds one too.</p>
 <h2 id="sign">Signing</h2>

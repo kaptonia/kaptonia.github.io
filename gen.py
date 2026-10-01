@@ -37,6 +37,7 @@ E_VERIFIER_HASH = "0x2bbc633e66fd4b81e7660302716aec28dc978145093b7cb3cd2f399ad1c
 E_BOARD = "0x62D4040839c4d4b9480f0Fb60028b257acEf6420"
 E_BOARD_HASH = "0xac601fba7fc2b8f38d9116c746dd485944f06d5306c4ed6930321b82b6035353"
 E_SEPOLIA_START = "12010682"
+E_OP_START = "160086565"           # OP Mainnet 上逻辑合约的部署块
 E_MAINNET_START = "26496124"
 E_TRIAL = "0x092d6f5B8078441958cD165919041e3AeEA01Bca"
 CORE = "0xbecfb6f0d0f8b71c314f1b2efef414abfb6df74b711ca8f81efdef685d0132fc"
@@ -102,7 +103,8 @@ ZPAGES_REL = ("zikaron", "start", "persona", "ledger", "grants", "kits", "verify
 def card(rel):   # 转发预览图:Zikaron 的页面用河石堆那张,其余用首屏的锚
     z = rel in ("zikaron.html", "use/zikaron.html") or (rel.startswith("docs/dev/") and rel != "docs/dev/index.html" and not rel.startswith("docs/dev/galeed") and not rel.startswith("docs/dev/eravon")) or \
         (rel.startswith("docs/wiki/") and rel[len("docs/wiki/"):-5] in ZPAGES_REL)
-    return f"{SITE}ill/og/{'zikaron' if z else 'site'}.{L}.jpg"
+    k = {"use/galeed.html": "galeed", "use/eravon.html": "eravon", "galeed.html": "galeed", "eravon.html": "eravon"}.get(rel, "zikaron" if z else "site")   # 产品页与使用页各用自己产品的首图
+    return f"{SITE}ill/og/{k}.{L}.jpg"
 DESC = ("一组开源的协议与工具:押下的钱由合约看管,争议由双方事先挑定的人裁断,证据由每个人自己留存、任何人都能核验。",
         "A set of open-source protocols and tools: staked money is held by a smart contract, disputes are decided by someone both sides picked beforehand, and evidence is kept by each person and checkable by anyone.")
 
@@ -964,7 +966,7 @@ def projtabs(body):
     return re.sub(r'<div class="proj">(.*?)</div><!--/proj-->', rep, body, flags=re.S)
 SPACE = {"wiki": ("Wiki", "Wiki"), "dev": ("开发者指南", "Developer guide"), "about": ("关于", "About")}
 VARS = {"REPO": REPO, "CORE": CORE, "KIT": KIT, "CORE2": CORE2, "KIT2": KIT2, "FACE1": FACE1, "REVOKE": REVOKE[0], "REVOKE_SEP": REVOKE[1], "REVOKE_HASH": REVOKE_HASH, "BOOK": BOOK, "BOOK_HASH": BOOK_HASH, "CODEHASH": CODEHASH, "VER": VER, "FILE0": FILES[0][0], "MAINNET": MAINNET[0], "SEPOLIA": SEPOLIA[0],
-        "Z": '<b class="zk">Zikaron</b>', "G": '<b class="zk">Galeed</b>', "GREPO": GREPO, "E": '<b class="zk">Eravon</b>', "EREPO": EREPO, "E_TERMS": E_TERMS, "E_LINK": E_LINK, "E_DOSSIER": E_DOSSIER, "E_LOGIC": E_LOGIC, "E_LOGIC_INIT": E_LOGIC_INIT, "E_PROXY_HASH": E_PROXY_HASH, "E_PANEL": E_PANEL, "E_PANEL_HASH": E_PANEL_HASH, "E_VERIFIER": E_VERIFIER, "E_VERIFIER_HASH": E_VERIFIER_HASH, "E_BOARD": E_BOARD, "E_BOARD_HASH": E_BOARD_HASH, "E_SEPOLIA_START": E_SEPOLIA_START, "E_MAINNET_START": E_MAINNET_START, "E_TRIAL": E_TRIAL,
+        "Z": '<b class="zk">Zikaron</b>', "G": '<b class="zk">Galeed</b>', "GREPO": GREPO, "E": '<b class="zk">Eravon</b>', "EREPO": EREPO, "E_TERMS": E_TERMS, "E_LINK": E_LINK, "E_DOSSIER": E_DOSSIER, "E_LOGIC": E_LOGIC, "E_LOGIC_INIT": E_LOGIC_INIT, "E_PROXY_HASH": E_PROXY_HASH, "E_PANEL": E_PANEL, "E_PANEL_HASH": E_PANEL_HASH, "E_VERIFIER": E_VERIFIER, "E_VERIFIER_HASH": E_VERIFIER_HASH, "E_BOARD": E_BOARD, "E_BOARD_HASH": E_BOARD_HASH, "E_SEPOLIA_START": E_SEPOLIA_START, "E_OP_START": E_OP_START, "E_MAINNET_START": E_MAINNET_START, "E_TRIAL": E_TRIAL,
         "G_CORE": G_CORE, "G_ROSTER": G_ROSTER, "G_PAPERS": G_PAPERS, "G_EVIDENCE": G_EVIDENCE, "G_VENUE": G_VENUE, "G_REGISTRY": G_REGISTRY, "G_REGISTRY_HASH": G_REGISTRY_HASH, "G_SEPOLIA_START": G_SEPOLIA_START, "G_MAINNET_START": G_MAINNET_START, "G_ROUTER_HASH": G_ROUTER_HASH, "G_ROUTER_INIT": G_ROUTER_INIT}
 
 def load(space, slug):

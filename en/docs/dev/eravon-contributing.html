@@ -42,7 +42,7 @@
 <tr><td>Command line contract</td><td>Verbs, flags, exit codes and refusal reasons sit in <code class="nw">eravon-cli</code>’s closed tables; changing them means changing <code class="nw">CLI-SCHEMA.md</code> too, and answer shapes are frozen by tests.</td></tr>
 <tr><td>Interface strings</td><td>Chinese and English are written as pairs in one table and change together.</td></tr>
 <tr><td class="nw">Wiring</td><td>Every visible surface maps to the code doing its work, the code supplying what it shows and the code building what it needs; see <code class="nw">docs/wiring-audit.md</code>.</td></tr>
-<tr><td class="nw">Contracts</td><td>Any change to the source or compiler settings is a new generation; <code class="nw">identity.sh</code> recomputes the twelve identity values, and <code class="nw">CODEHASH.md</code> and the app’s network table are updated with it.</td></tr>
+<tr><td class="nw">Contracts</td><td>Any change to the source or compiler settings is a new generation; <code class="nw">identity.sh</code> recomputes the twelve identity values, and <code class="nw">CODEHASH.md</code> and the app’s preset chain table are updated with it.</td></tr>
 <tr><td>Ablation features</td><td>Each <code class="nw">ablate-*</code> feature deliberately breaks one behavior, and the matching tests must fail with it on; a new behavior is best paired with one.</td></tr>
 </tbody></table></div>
 <h2 id="issue">Issues</h2>

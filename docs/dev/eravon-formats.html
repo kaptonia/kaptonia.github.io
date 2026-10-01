@@ -42,7 +42,7 @@
 <div><dt>卖什么</dt><dd><code class="nw">goods_md</code> 或 <code class="nw">goodsHash</code>，<code class="nw">delivery_md</code> 或 <code class="nw">deliveryHash</code>，各取其一：正文上链，或只上正文的 SHA-256、正文另交。</dd></div>
 <div><dt>结局</dt><dd><code class="nw">ladder</code>：2 到 16 档，每档 <code class="nw">buyerBps</code>、<code class="nw">sellerBps</code> 与 <code class="nw">feeBearer</code>（诉讼费由买家、卖家或双方各半承担），首档买家 0，末档买家 10000，逐档不减。</dd></div>
 <div><dt>候选</dt><dd><code class="nw">judges</code>（点名判官：地址、约法条目 ID、报价摘要，可选的来源行会）与 <code class="nw">guilds</code>（行会：指针 <code class="nw">galeed:guild:&lt;链号&gt;:&lt;地址&gt;</code>、行会约法正文的 SHA-256、报价摘要）。</dd></div>
-<div><dt>其余</dt><dd><code class="nw">nonce</code>（卖家自己的文档编号），可选的 <code class="nw">compliance_md</code>（法定身份、税号、管辖法律与开票规则，成员由双方自定）与 <code class="nw">series</code>（分段交付：系列号、第几段、共几段）。</dd></div>
+<div><dt>其余</dt><dd><code class="nw">nonce</code>（卖家自己的文档编号），可选的 <code class="nw">compliance_md</code>（法定身份、税号、管辖法律与开票规则，成员由双方自定）与 <code class="nw">series</code>（分期交付：系列号、第几期、共几期）。</dd></div>
 </dl>
 <h2 id="quote">报价</h2>
 <p>判官在约法条目的 <code class="nw">quotes</code> 成员里、行会在行会约法里，为每种结算币各写一份报价，键为 <code class="nw">&lt;链号&gt;:&lt;实例运行码哈希&gt;:&lt;币种地址&gt;</code>；Eravon 的客户端只读这一种键。报价是 480 字节，15 个字：币种、判官费的万分比、参考币与两个价源、价源最长陈旧秒数、诉讼费的固定额、万分比、下限与上限、单笔上限、判决期、接单期、辞任条款（0 货款归卖家，1 各得一半，2 全额退款），以及是否自动接单。判官费 = 价格 × 万分比；诉讼费 = 固定额 + 价格 × 万分比，再夹在下限与上限之间。</p>
@@ -50,7 +50,7 @@
 <p>两种 EIP-712 结构，签名域名为 <code class="nw">ERAVON</code>、版本 <code class="nw">1</code>：</p>
 <ul>
 <li><b>要约 <code class="nw">Offer</code></b>：卖家对每位候选签一份，签名域的合约地址为逻辑合约，不含任何买家字段，所以可以事先签好。</li>
-<li><b>订单 <code class="nw">OrderTerms</code></b>：要约加上 <code class="nw">buyerKey</code>、<code class="nw">buyerPayout</code>（退款地址）、<code class="nw">openBy</code> 与 <code class="nw">prev</code>（分段交付时前一段的实例地址，第一段为零），签名域的合约地址为这一单的实例地址。它的结构哈希就是案号。</li>
+<li><b>订单 <code class="nw">OrderTerms</code></b>：要约加上 <code class="nw">buyerKey</code>、<code class="nw">buyerPayout</code>（退款地址）、<code class="nw">openBy</code> 与 <code class="nw">prev</code>（分期交付时前一期的实例地址，第一期为零），签名域的合约地址为这一单的实例地址。它的结构哈希就是案号。</li>
 </ul>
 <p>签名是 65 字节的 secp256k1 签名，或者留空，表示这一方以亲自调用合约、或在逻辑合约上登记的方式同意。不读 ERC-1271。</p>
 <h2 id="link">随身文书</h2>
@@ -69,6 +69,8 @@
 <div><dt>投诉档</dt><dd><code>complaint-&lt;实例前 8 位&gt;-&lt;时刻&gt;.json</code>，格式 <code class="nw">eravon.complaint/1</code>：链号、实例、案号、逻辑合约、判官、行会指针、投诉人与身份、正文、时刻与附件，以 EIP-191 签名。格式写在 <code class="nw">docs/complaint.md</code>，属应用自己的文档。</dd></div>
 <div><dt>二维码</dt><dd><code class="nw">&lt;商品编号&gt;-v&lt;版本&gt;.png</code>，写进你选的文件夹，不覆盖同名文件。</dd></div>
 </dl>
+<h2 id="no">订单号</h2>
+<p>订单号由月份与当月序号组成，形如 <code class="nw">202612-007</code>。以太坊主网之外的链，订单号前带链的简写：Sepolia 为 <code class="nw">SEP-</code>，OP Mainnet 为 <code class="nw">OP-</code>，自定义链为它的链号。</p>
 <h2 id="refs">商品页面与图片</h2>
 <p>商品说明的末尾可以有一个 <code class="nw">```eravon.goods-refs/1</code> 围栏块：至多一行 <code class="nw">page &lt;网址&gt;</code>，任意行 <code>image &lt;64 位小写十六进制的 SHA-256&gt; &lt;名&gt;</code>。它随说明正文一起算哈希、一起冻结；块不合规矩时当普通文字显示，不拒。这是应用自己的写法。</p>
 <h2 id="local">本机文件</h2>
@@ -78,8 +80,9 @@
 <li>导出的密钥文件：Web3 Secret Storage 第 3 版，文件名 <code class="nw">UTC--…--&lt;地址&gt;</code>。</li>
 <li>整机备份：<code>eravon-backup-YYYY-MM-DD.eravon</code>，格式 <code class="nw">eravon-backup/1</code>。</li>
 <li>本地门的帧：4 字节大端长度加一个规范 JSON（<code class="nw">eravon-door/1</code>），至多 1 MiB。</li>
+<li>每个家的设置用 <code class="nw">chains</code> 成员记着它的链集合：每条链的链号、名称、判官登记簿、起始区块、节点与 REST 行。0.1.1 第一次以可写方式打开一个家时把旧形改写成这一形，0.1.0 读不对。</li>
 </ul>
-<div class="pn"><a href="eravon-contract.html"><span>上一页</span>标准合约</a><a class="nx" href="eravon-integrate.html"><span>下一页</span>接入</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#canon">规范 JSON</a><a href="#terms">条款文档</a><a href="#quote">报价</a><a href="#sig">签名</a><a href="#link">随身文书</a><a href="#export">导出的文件</a><a href="#refs">商品页面与图片</a><a href="#local">本机文件</a></nav></div>
+<div class="pn"><a href="eravon-contract.html"><span>上一页</span>标准合约</a><a class="nx" href="eravon-integrate.html"><span>下一页</span>接入</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#canon">规范 JSON</a><a href="#terms">条款文档</a><a href="#quote">报价</a><a href="#sig">签名</a><a href="#link">随身文书</a><a href="#export">导出的文件</a><a href="#no">订单号</a><a href="#refs">商品页面与图片</a><a href="#local">本机文件</a></nav></div>
 <script src="../../site.js?v=f6aaefca" defer></script>
 </body>
 </html>

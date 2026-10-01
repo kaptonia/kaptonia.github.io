@@ -14,7 +14,7 @@ title: 法文与一致性套件
 <p>每部法各有一份纯 Python、仅依赖标准库的参照实现：条款法的核是 <code>terms-py/</code> 下的四个文件，链接法的核是 <code>link-py/</code> 下的两个文件，卷宗法的核是 <code>dossier-py/</code> 下的三个文件。把这些文件各自的 SHA-256 连同文件名排成若干行，取一次 SHA-256，即法文中写明的发布摘要；链接法另添一行条款法的核摘要，卷宗法另添一行链接法的核摘要，三个核一层套一层。</p>
 <div class="kv"><div><span class="k">eravon.terms/1 · §10.5</span><span class="hash">{{E_TERMS}}</span></div><div><span class="k">eravon.link/1 · §11.5</span><span class="hash">{{E_LINK}}</span></div><div><span class="k">eravon.dossier/1 · §7.5</span><span class="hash">{{E_DOSSIER}}</span></div></div>
 <p>摘要写入法文之后，核即为判据，法文是对它的阐述；理解有分歧时，以核在该输入上的输出为准。三个核各自带着所需的 galeed/1 规范形式、哈希与签名，没有一个嵌入 {{G}} 的核。</p>
-<p>自己复算一遍，在仓库的克隆里运行(一致性套件自提交 <code>131f347</code> 起随仓库完整提供，v0.1.0 的源码包带的是法文、合约源码与部分语料)：</p>
+<p>自己复算一遍，在仓库的克隆或 0.1.1 的源码包里运行：</p>
 {{code:
 cd base/eravon-conformance
 sh criterion-digest-terms.sh

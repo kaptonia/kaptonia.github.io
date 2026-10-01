@@ -37,7 +37,7 @@
 <div><dt>Export</dt><dd>“Export key file” and “Show recovery phrase”, both behind the passcode.</dd></div>
 <div><dt>Identity</dt><dd>Primary, Set as primary, Switch identity, New identity, Import key, Rename, Rotate key, and “Sign this address into a Zikaron identity”.</dd></div>
 </dl>
-<p>At the foot is “Delete identity”, which deletes the current key; the primary identity cannot be deleted. An identity you create or import comes back only from its own 12 words, so keep it in a whole-machine backup. Import takes only recovery words this app made; raw private keys and key files are refused.</p>
+<p>At the foot is “Delete identity”, which deletes the current key; the primary identity cannot be deleted. An identity you create or import comes back only from its own 12 words, so keep it in a whole-machine backup. Import takes only recovery words this app made; raw private keys and key files are refused.</p><p>The new-identity and import sheets carry an “Ethereum mainnet” row (and the custom chain, where the home was made on one) and the “Test mode” switch, setting the chain this key’s home is made on; with none chosen, Ethereum mainnet.</p>
 <h2 id="lock">Passcode and locking</h2>
 <ul>
 <li>The passcode is exactly 8 letters or digits, case-sensitive.</li>
@@ -59,12 +59,12 @@
 <div><dt>Whole-machine backup</dt><dd>“Export backup” under Settings › Local data writes every identity and all local data to one file, protected by a backup password of at least 8 characters. While exporting, the sheet reports each stage (collecting, encryption, writing, reading back) and closes when done. “View backup” lists only when it was made and what it holds; “Restore from backup” replaces this machine’s identities and data with it, and whatever the backup lacks is lost. “Last backup” gives the time and the number of changes since.</dd></div>
 </dl>
 <h2 id="rotate">Rotating keys</h2>
-<p>If you fear a key has leaked, rotate it under Settings › Identity key. Turn on “Keep identity” and the app first lists what this rotation will do: the transactions to send, cases in flight moving to the new key, paid orders and products on sale to register again, deposits to come from the new key. Each paid order not yet opened can be set to refund at its deadline instead, and each product on sale can be taken down instead. Once confirmed, on the chain where this seat’s home lives, the old key declares and the new key takes over, for both seats together; the new key’s 12 words are shown only this once and from then on are this identity’s recovery words.</p>
+<p>If you fear a key has leaked, rotate it under Settings › Identity key. Turn on “Keep identity” and the app first lists what this rotation will do: the transactions to send, cases in flight moving to the new key, paid orders and products on sale to register again, deposits to come from the new key. Each paid order not yet opened can be set to refund at its deadline instead, and each product on sale can be taken down instead. Once confirmed, on every chain the home has added, the old key declares and the new key takes over, for both seats together, the list grouped by chain with how far each seat went and where it stopped; the new key’s 12 words are shown only this once and from then on are this identity’s recovery words.</p>
 <ul>
 <li>Receipts, confirmations and settlements the old key signed but nobody submitted become void after the takeover.</li>
 <li>The old key’s history links publicly to the new key, for good.</li>
 <li>If the seller key still holds tokens, the app says so first: send them out from the wallet beforehand, or press “Change anyway” and bring them back from “On former keys” afterward.</li>
-<li>A rotation stopped halfway shows “Resume rotation” and finishes as normal.</li>
+<li>A chain the rotation stopped on shows “Resume rotation”, and going on does only what is left.</li>
 </ul>
 <p>Without “Keep identity”, a new key is added as a new identity, with no link to the old one.</p>
 <div class="pn"><a href="eravon-export.html"><span>Previous</span>Dossiers and statements</a><a class="nx" href="eravon-cli.html"><span>Next</span>Command line</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#identity">Identities</a><a href="#lock">Passcode and locking</a><a href="#recover">Forgotten passcode</a><a href="#backup">Three ways back</a><a href="#rotate">Rotating keys</a></nav></div>

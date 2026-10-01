@@ -36,7 +36,7 @@
 <li><b>Paste it into the agent.</b> Paste the config into the AI agent’s MCP server settings. Which model to use is up to you; Eravon only provides the interface.</li>
 <li><b>Set the switches as usual.</b> Each write goes with the program key in the config when “With a credential” is on, and through the desktop otherwise (the desktop must be open and unlocked). Signing and sending follow “Putting on chain from the command line”: with “Send automatically”, the agent’s requests are signed and sent at once; with “Queue only”, every request to sign or send waits on the desktop for your approval.</li>
 </ol>
-<p>Once connected, the agent has 128 tools. 35 are read-only: reading orders, products, candidate judges, the wallet and notifications, checking terms and payment links, reading everything a key has on chain, reading the command line’s contract. The rest write: saving product drafts, publishing, opening cases, delivering, paying, confirming, requesting refunds, settling, submitting evidence, exporting dossiers, changing settings and so on; 32 of them send on-chain transactions and are marked, so the agent knows before calling that it will spend gas. Write tools take the full path of the data folder.</p>
+<p>Once connected, the agent has 150 tools. 43 are read-only: reading orders, products, candidate judges, the wallet and notifications, checking terms and payment links, reading everything a key has on chain, listing the home’s chains and checking a chain’s contracts, measuring the home, running the self-check, reading the command line’s contract. The rest write: saving product drafts, publishing, opening cases, delivering, paying, confirming, requesting refunds, settling, submitting evidence, exporting dossiers, adding and removing chains, changing settings and so on; 32 of them send on-chain transactions and are marked, so the agent knows before calling that it will spend gas. Write tools take the full path of the data folder.</p>
 <h2 id="kept">Left for you</h2>
 <p>These are out of reach through MCP and stay with you in the desktop or a terminal: creating the vault, importing, changing the passcode, recovery, showing the recovery words, creating and deleting identities, setting the payout address, whole-machine backup and restore, key rotation, bumping the fee of a stuck transaction, checking and voiding direct sends, and importing order files. No tool takes a passcode, private key or recovery words.</p>
 <h2 id="links">Payment links go to the desktop</h2>
@@ -48,17 +48,19 @@
 <li>Settings › Local data shows the data folder’s path; give it to the agent.</li>
 <li>Choose how signing goes: with “Send automatically” the agent can work from start to finish; with “Queue only” it makes requests and you approve each one on the desktop.</li>
 </ol>
-<p>Hand the agent this text, with your data folder’s path filled in:</p>
-<div class="cmd block"><code>You can help me with ERAVON&#x27;s command line, eravon.
+<p>Hand the agent this text, with your data folder’s path filled in; on Windows the command is eravon-cli:</p>
+<div class="cmd block"><code>You can help me with Eravon&#x27;s command line, eravon.
 First run eravon contract; it lists every verb, its flags and the exit codes.
 Seller verbs start with seller- and buyer verbs with buyer-. Add --desktop &quot;&lt;data folder&gt;&quot; to every command so the running desktop does the work, and give --now as the current Unix time in seconds.
 Verbs that send transactions only build them by default; add --send true to send.
+When the home has several chains and an answer asks for --chain, give that chain&#x27;s ID.
 Each command writes one JSON value to standard output, and the exit code gives the verdict: 0 yes; 1 no or refused; 2 malformed command; 3 partway, or waiting on the desktop for my signature; 4 no answer, for example the nodes cannot be reached or the desktop did not answer.
 When you see an eravon://open?e= link, hand it to the desktop and let me decide whether to pay.
-Before sending any on-chain transaction, tell me what you are about to do and roughly what it costs.</code><button class="cp" type="button" data-copy="You can help me with ERAVON&#x27;s command line, eravon.
+Before sending any on-chain transaction, tell me what you are about to do and roughly what it costs.</code><button class="cp" type="button" data-copy="You can help me with Eravon&#x27;s command line, eravon.
 First run eravon contract; it lists every verb, its flags and the exit codes.
 Seller verbs start with seller- and buyer verbs with buyer-. Add --desktop &quot;&lt;data folder&gt;&quot; to every command so the running desktop does the work, and give --now as the current Unix time in seconds.
 Verbs that send transactions only build them by default; add --send true to send.
+When the home has several chains and an answer asks for --chain, give that chain&#x27;s ID.
 Each command writes one JSON value to standard output, and the exit code gives the verdict: 0 yes; 1 no or refused; 2 malformed command; 3 partway, or waiting on the desktop for my signature; 4 no answer, for example the nodes cannot be reached or the desktop did not answer.
 When you see an eravon://open?e= link, hand it to the desktop and let me decide whether to pay.
 Before sending any on-chain transaction, tell me what you are about to do and roughly what it costs." aria-label="Copy" title="Copy"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>

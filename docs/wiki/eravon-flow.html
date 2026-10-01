@@ -32,9 +32,9 @@
 <div class="stream"><article class="art" data-slug="eravon-flow" data-prev="eravon-start.html" data-next="eravon-goods.html"><div class="kick">Wiki · <b class="zk">Eravon</b></div><h1>一笔订单</h1><p class="lede">一笔订单从卖家发布商品开始，到合约把资金分给各方结束。每一步由谁来做、期限多长、过期之后怎样，都在条款与标准合约里写定。</p>
 <h2 id="before">付款之前</h2>
 <ol>
-<li><b>卖家发布。</b>应用为商品生成一份条款文档，写明价格、结算币、交付期限、确认期限、退款档位与候选判官；卖家对每位候选签一份要约，把条款连同全部要约以一笔交易发上链上的公告板。</li>
-<li><b>付款链接。</b>链接形如 <code class="nw">eravon://open?e=…</code>，里面只写链号、公告板上那一笔交易与上板清单的哈希摘要。卖家把链接或它的二维码发给买家。</li>
-<li><b>买家核验。</b>买家的应用从公告板读出条款，逐项核对：条款与链接相符，是卖家自己登的板，商品没有下架，判官资料与报价读得到，卖家的要约钥仍是现行的钥。</li>
+<li><b>卖家发布。</b>应用为商品生成一份条款文档，写明价格、结算币、交付期限、确认期限、退款档位与候选判官；卖家对每位候选签一份要约，把条款连同全部要约以一笔交易发上链上的公告板；一件商品发往几条链时，逐链各签各发。</li>
+<li><b>付款链接。</b>链接形如 <code class="nw">eravon://open?e=…</code>，里面只写链号、公告板上那一笔交易与上板清单的哈希摘要。卖家把链接或它的二维码发给买家；商品在几条链上架时，每条链各有一条链接。</li>
+<li><b>买家核验。</b>买家的应用从公告板读出条款，逐项核对：条款与链接相符，是卖家自己登的板，商品没有下架，判官资料与报价读得到，卖家的要约钥仍是现行的钥，判官账本里决定结论的那几条都证得到。</li>
 <li><b>签下订单。</b>买家选定一位候选，填好退款地址，签下订单。订单一签，这一单合约的地址就已确定。</li>
 <li><b>付款。</b>买家把货款付到这个地址。此时那里还没有合约代码，钱已经只属于这一单。</li>
 </ol>
@@ -73,9 +73,9 @@
 <div><dt>逾期</dt><dd>判官在判决期内没有判决、在争议中辞任，或者判官辞任之后买家再申请退款：照辞任条款结案。</dd></div>
 </dl>
 <p>每一种结局都是合约里的一条路径，只要期限到了，任何人都可以推一下，让它走完。结案之后，没有付出去的押金退回卖家的金库，多付的结算币与误转进订单地址的其他代币可以由买家取回；转进去的 ETH 原生币拿不回来。</p>
-<h2 id="series">分段交付</h2>
-<p>一笔买卖分几段交付时，每段各是一件商品、一笔订单、一份合约，后一段的订单指向前一段。前一段以买家零份额结束，也就是卖家拿到了全部货款，后一段才开得了案；前一段退了买家份额，后一段的钱退回。各段用同一位判官。</p>
-<div class="pn"><a href="eravon-start.html"><span>上一页</span>上手</a><a class="nx" href="eravon-goods.html"><span>下一页</span>商品与付款链接</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#before">付款之前</a><a href="#open">开案</a><a href="#judge">判官接案</a><a href="#deliver">交付与确认</a><a href="#dispute">争议与判决</a><a href="#end">六种结局</a><a href="#series">分段交付</a></nav></div>
+<h2 id="series">分期交付</h2>
+<p>一笔买卖分几期交付时，每期各是一件商品、一笔订单、一份合约，后一期的订单指向前一期。前一期以买家零份额结束，也就是卖家拿到了全部货款，后一期才开得了案；前一期退了买家份额，后一期的钱退回。各期用同一位判官。</p>
+<div class="pn"><a href="eravon-start.html"><span>上一页</span>上手</a><a class="nx" href="eravon-goods.html"><span>下一页</span>商品与付款链接</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#before">付款之前</a><a href="#open">开案</a><a href="#judge">判官接案</a><a href="#deliver">交付与确认</a><a href="#dispute">争议与判决</a><a href="#end">六种结局</a><a href="#series">分期交付</a></nav></div>
 <script src="../../site.js?v=f6aaefca" defer></script>
 </body>
 </html>

@@ -15,8 +15,8 @@ title: 从源码构建
 cargo build --release --locked -p app -p eravon-cli --features app/real-notify
 }}
 <div class="tw"><table><thead><tr><th>产物</th><th>是什么</th></tr></thead><tbody>
-<tr><td><code>target/release/eravon-app</code></td><td>桌面窗口；在 macOS 上装进 <code>ERAVON.app</code></td></tr>
-<tr><td><code>target/release/eravon</code></td><td>命令行</td></tr>
+<tr><td><code>target/release/eravon-app</code></td><td>桌面窗口；在 macOS 上装进 <code>Eravon.app</code></td></tr>
+<tr><td><code>target/release/eravon</code></td><td>命令行；Windows 的压缩包里叫 <code>eravon-cli.exe</code></td></tr>
 </tbody></table></div>
 <p><code>app/real-notify</code> 特性让程序调用系统通知，macOS 与 Linux 的打包构建都开着它；不开时，通知逐行写进数据目录的 <code>notify.log</code>。构建整个工作区用 <code>cargo build --workspace --locked --release</code>，另外会得到各个库的入口程序(<code>era</code>、<code>ert</code>、<code>erl</code>、<code>erd</code> 等)，见<a href="eravon-layout.html">仓库结构</a>。</p>
 <p>大多数包带着 <code>ablate-*</code> 特性，每一个故意弄坏一处行为，用来证明测试抓得住它。发布构建永远不开这些特性。</p>
@@ -24,17 +24,17 @@ cargo build --release --locked -p app -p eravon-cli --features app/real-notify
 {{code:
 target/release/eravon-app window --data <数据目录> [--lang en] [--url <链接>]
 }}
-<p><code>--data</code> 是存放金库、钥、设置、订单与操作日志的目录，每次用同一个；<code>--url</code> 交给它一条 <code>eravon://open?e=</code> 链接，同一数据目录的窗口已经开着时，链接交给开着的那一个。在 macOS 上，<code>eravon-app bundle --at &lt;目录&gt; --data &lt;数据目录&gt;</code> 写出一个未签名、供本机使用的 <code>ERAVON.app</code>，它记住数据目录，并登记 <code>eravon://</code> 链接。</p>
+<p><code>--data</code> 是存放金库、钥、设置、订单与操作日志的目录，每次用同一个；<code>--url</code> 交给它一条 <code>eravon://open?e=</code> 链接，同一数据目录的窗口已经开着时，链接交给开着的那一个。在 macOS 上，<code>eravon-app bundle --at &lt;目录&gt; --data &lt;数据目录&gt;</code> 写出一个未签名、供本机使用的 <code>Eravon.app</code>，它记住数据目录，并登记 <code>eravon://</code> 链接。</p>
 <h2 id="test">测试</h2>
 {{code:
 cargo test --workspace --locked --no-fail-fast
 }}
-<p>工作区的测试用录好的链上读数，不需要本地链。持续集成在 macOS 与 Ubuntu 上必过，Windows 上照跑。</p>
+<p>工作区的测试用录好的链上读数，不需要本地链。持续集成在 macOS 与 Ubuntu 上必过，Windows 上照跑；某个测试在一次提交上失败时，可手动触发测试工作流，在选定的平台上只重跑它。</p>
 <h2 id="pack">打包</h2>
 <dl>
-<div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity <签名身份>}}不给 <code>--identity</code> 即临时签名。脚本建 <code>ERAVON.app</code>(最低 macOS 11)，签名，再做 <code>.dmg</code> 与 <code>.pkg</code>：pkg 把应用装进 <code>/Applications</code>、命令行装到 <code>/usr/local/bin/eravon</code>。输出 <code>dist/ERAVON-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>、<code>.pkg</code> 与 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。</dd></div>
-<div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}在 Linux 上建 <code>.deb</code> 与 AppImage；AppImage 用钉住哈希的运行时，只钉了 x86_64。输出 <code>dist/eravon-app_&lt;版本&gt;_&lt;架构&gt;.deb</code>、<code>dist/ERAVON-&lt;版本&gt;-&lt;架构&gt;.AppImage</code> 与 <code>SHA256SUMS-linux-&lt;架构&gt;.txt</code>。在 Mac 上可以用 <code>packaging/linux/cross-build.sh</code> 经 zig 交叉构建 x86_64 包，glibc 2.31 起。</dd></div>
-<div><dt>Windows</dt><dd>{{cmd:cargo run --release --locked -p eravon-pack -- windows --out dist}}在 Windows 上用 MSVC 构建，排出文件夹 <code>ERAVON-&lt;版本&gt;-windows-x86_64/</code>：<code>eravon-app.exe</code>、<code>eravon.exe</code>、<code>LICENSE.txt</code> 与 <code>THIRD-PARTY-LICENSES.txt</code>；发布页上的 zip 由这个文件夹压成。</dd></div>
+<div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity <签名身份>}}不给 <code>--identity</code> 即临时签名。脚本建 <code>Eravon.app</code>(最低 macOS 11)，签名，再做 <code>.dmg</code> 与 <code>.pkg</code>：pkg 把应用装进 <code>/Applications</code>、命令行装到 <code>/usr/local/bin/eravon</code>。输出 <code>dist/ERAVON-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>、<code>.pkg</code> 与 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。</dd></div>
+<div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}在 Linux 上建 <code>.deb</code> 与 AppImage；AppImage 用钉住哈希的运行时，只钉了 x86_64。输出 <code>dist/eravon-app_&lt;版本&gt;_&lt;架构&gt;.deb</code>、<code>dist/ERAVON-&lt;版本&gt;-&lt;架构&gt;.AppImage</code> 与 <code>SHA256SUMS-linux-&lt;架构&gt;.txt</code>。出包之前，<code>eravon-pack elf-needed</code> 核对两个二进制所需的动态库都在一张闭表里。在 Mac 上可以用 <code>packaging/linux/cross-build.sh</code> 经 zig 交叉构建 x86_64 包，glibc 2.31 起。</dd></div>
+<div><dt>Windows</dt><dd>{{cmd:cargo run --release --locked -p eravon-pack -- windows --out dist}}在 Windows 上用 MSVC 构建，排出文件夹 <code>ERAVON-&lt;版本&gt;-windows-x86_64/</code>：<code>eravon-app.exe</code>、<code>eravon-cli.exe</code>、<code>LICENSE.txt</code> 与 <code>THIRD-PARTY-LICENSES.txt</code>；发布页上的 zip 由这个文件夹压成。</dd></div>
 </dl>
 <h2 id="neutral">中性化</h2>
 <p>包里不留构建机器的痕迹：</p>

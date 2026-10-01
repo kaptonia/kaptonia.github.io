@@ -9,24 +9,24 @@ title: 仓库结构与分层
 <tr><td><code>base/eravon-standard/</code></td><td>标准合约的 Solidity 源码、forge 测试、<code>CODEHASH.md</code> 与复算身份的 <code>identity.sh</code></td></tr>
 <tr><td><code>base/galeed-conformance/</code>、<code>base/galeed-core/</code></td><td>所依的 {{G}} 一致性套件与链侧参照，与 {{G}} 公开仓里的同一份</td></tr>
 <tr><td><code>base/contracts/lib/</code></td><td>forge 测试所用的 forge-std</td></tr>
-<tr><td><code>crates/</code></td><td>Rust 工作区的 41 个包，见下文</td></tr>
+<tr><td><code>crates/</code></td><td>Rust 工作区的 42 个包，见下文</td></tr>
 <tr><td><code>vendor/</code></td><td>{{G}} 的几个库与 {{Z}} 核心包的只读快照，构建时以路径依赖引入</td></tr>
 <tr><td><code>docs/</code></td><td>用户手册(中英两版)、投诉档的格式 <code>complaint.md</code>，以及把每个可见面对到做事代码的接线审计</td></tr>
 <tr><td><code>CLI-SCHEMA.md</code></td><td>命令行的完整契约：输出形状、退出码、拒因、参数、经桌面、经凭据与 MCP</td></tr>
 <tr><td><code>BASE-LOCK.json</code></td><td>出生声明：构建所依的冻结基底的各项摘要，原样记录；「关于」里显示它的来源提交与摘要</td></tr>
 <tr><td><code>packaging/</code></td><td>图标与 macOS、Linux 的打包脚本</td></tr>
 <tr><td><code>rust-toolchain.toml</code>、<code>Cargo.lock</code></td><td>钉住工具链与依赖，构建与测试都带 <code>--locked</code></td></tr>
-<tr><td><code>.github/workflows/</code></td><td>持续集成：测试、发布构建与路径检查，以及手动触发的 Windows 打包</td></tr>
+<tr><td><code>.github/workflows/</code></td><td>持续集成：测试、发布构建与路径检查，手动触发的单项重测，以及手动触发的 Windows 打包</td></tr>
 </tbody></table></div>
 <h2 id="crates">各个包</h2>
 <p>依赖由下往上：</p>
 <dl>
 <div><dt>平台与基础</dt><dd><code>eravon</code>(规范 JSON、十六进制、代币与追踪)、<code>eravon-os</code>(随机源、只许主人读写的文件、原子替换、本地门、系统代理设置；macOS 与 Linux 共用一份实现，Windows 一份)、<code>eravon-net</code>(唯一的传输：HTTP/1.1 经 TCP 与 TLS，时限、回答上限与代理)、<code>eravon-qr</code>(二维码生成与回读)。</dd></div>
-<div><dt>法的实现</dt><dd><code>eravon-terms</code>、<code>eravon-link</code>、<code>eravon-dossier</code> 分别实现三部法；<code>eravon-galeed</code>、<code>eravon-galeed-scan</code>、<code>eravon-roster</code>、<code>eravon-evidence</code> 读 {{G}} 的账本、锚、名单与证据清单；<code>eravon-face</code> 与 <code>eravon-zikaron</code> 读 {{Z}} 的身份的面与记录包；<code>eravon-literals</code> 是全部固定字面量与网络表。</dd></div>
-<div><dt>链</dt><dd><code>eravon-standard</code>(标准合约 ABI 的唯一适配器)、<code>eravon-chain</code>(节点表、多节点对照、链头、gas)、<code>eravon-scan</code>(扫描器)、<code>eravon-send</code>(发送与后台核查)。</dd></div>
-<div><dt>本机数据</dt><dd><code>eravon-store</code>(数据目录、设置、身份目录、原子写与锁)、<code>eravon-glue</code>(加密层之下的存储原语)、<code>eravon-seal</code>(钥匣、口令派生、本机加密信封、命令行凭据)、<code>eravon-vault</code>(金库、口令、钥、锁定、助记词恢复与派生)。</dd></div>
+<div><dt>法的实现</dt><dd><code>eravon-terms</code>、<code>eravon-link</code>、<code>eravon-dossier</code> 分别实现三部法；<code>eravon-galeed</code>、<code>eravon-galeed-scan</code>、<code>eravon-roster</code>、<code>eravon-evidence</code> 读 {{G}} 的账本、锚、名单与证据清单；<code>eravon-face</code> 与 <code>eravon-zikaron</code> 读 {{Z}} 的身份的面与记录包；<code>eravon-literals</code> 是全部固定字面量、预置链表与价源表。</dd></div>
+<div><dt>链</dt><dd><code>eravon-together</code>(几条链同时读，每条链一个线程、各有时限，读到一条落一条)、<code>eravon-standard</code>(标准合约 ABI 的唯一适配器)、<code>eravon-chain</code>(节点表、多节点对照、链头、gas)、<code>eravon-scan</code>(扫描器)、<code>eravon-send</code>(发送与后台核查)。</dd></div>
+<div><dt>本机数据</dt><dd><code>eravon-store</code>(数据目录、设置、身份目录、原子写与锁)、<code>eravon-glue</code>(加密层之下的存储原语)、<code>eravon-seal</code>(钥匣、口令派生、本机加密信封、命令行凭据)、<code>eravon-vault</code>(金库、口令、钥、锁定、助记词恢复与派生，以及每个家的链集合)。</dd></div>
 <div><dt>业务</dt><dd>一个领域一个包：<code>eravon-goods</code>(商品、条款、要约、付款链接)、<code>eravon-cands</code>(候选判官与行会)、<code>eravon-payways</code>(付款方式与开案设置)、<code>eravon-pay</code>(买家付款)、<code>eravon-watch</code>(到款与开案)、<code>eravon-deliver</code>(交付清单)、<code>eravon-dispute</code>(退款、证据、和解、投诉、证据加密)、<code>eravon-after</code>(买家的售后)、<code>eravon-orders</code>、<code>eravon-import</code>、<code>eravon-home</code>、<code>eravon-wallet</code>、<code>eravon-export</code>、<code>eravon-statement</code>、<code>eravon-recheck</code>(卷宗对链复核)。</dd></div>
-<div><dt>命令行与桌面</dt><dd><code>eravon-cli</code>(一个二进制两个席位，175 个动词的闭表与冻结的回答形状)、<code>eravon-ui</code>(控件库，内嵌 Inter、JetBrains Mono，在非 macOS 上另嵌 Noto Sans SC)与 <code>app</code>(窗口程序 <code>eravon-app</code>)。</dd></div>
+<div><dt>命令行与桌面</dt><dd><code>eravon-cli</code>(两个席位的动词：197 个动词的闭表与冻结的回答形状)、<code>eravon-ui</code>(控件库，内嵌 Inter、JetBrains Mono，在非 macOS 上另嵌 Noto Sans SC)与 <code>app</code>(窗口程序 <code>eravon-app</code> 与命令行程序 <code>eravon</code>)。</dd></div>
 <div><dt>工具</dt><dd><code>eravon-pack</code>：打包、路径中性化与第三方许可，不进任何包。</dd></div>
 </dl>
 <p>一些库各带一个入口程序，供一致性测试与排查用：<code>era</code>(标准合约)、<code>ert</code>(条款)、<code>erl</code>(链接)、<code>erd</code>(卷宗)、<code>erk</code>(卷宗复核)、<code>erj</code>(名单)、<code>erv</code>(证据清单)、<code>erx</code>(扫描)、<code>erc</code>(节点)、<code>ers</code>(金库)、<code>erz</code>(读 {{Z}})、<code>erq</code>(候选)、<code>evf</code>(身份的面)。除 <code>evf</code> 之外，它们的输出约定写在 <code>CLI-SCHEMA-PEERS.md</code>：法的入口 <code>ert</code>、<code>erl</code>、<code>erd</code>、<code>erj</code>、<code>erv</code> 照判据的约定，每个回答都退 0、用法错退 2；其余照 <code>eravon</code> 的五种退出码。</p>

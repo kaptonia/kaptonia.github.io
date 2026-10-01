@@ -39,16 +39,17 @@
 <h2 id="add">Adding and reading</h2>
 <p>On the seller’s Judges and guilds page, the “Judges” and “Guilds” segments each have “Add judge” or “Add guild”: enter the address or pointer and a label. Each row shows the label, a short address, a one-line summary and a status. Click a row for details:</p>
 <dl>
-<div><dt>Overview</dt><dd>The name, homepage and self-description the details give, the full address they were read from, and whether that address is a contract with code or a key without. Where the address has changed, “Addresses followed” lists each hop; succession declarations not yet in force or already replaced are listed as “Succession attempts”, verbatim, for you to judge.</dd></div>
+<div><dt>Overview</dt><dd>The name, homepage and self-description the details give, and the full address they were read from. Where the address has changed, “Addresses followed” lists each hop; succession declarations not yet in force or already replaced are listed as “Succession attempts”, verbatim, for you to judge.</dd></div>
 <div><dt>Covenant</dt><dd>The full text of the standard the judge or guild judges by.</dd></div>
 <div><dt>Quotes</dt><dd>Judge fee, litigation fee, acceptance window, ruling window, resignation terms, per-order cap and whether cases are accepted automatically, with sample amounts.</dd></div>
-<div><dt>Records or Members</dt><dd>The judge’s ledger records; each member on the guild’s roster with the address it succeeded to.</dd></div>
+<div><dt>Records or Members</dt><dd>The judge’s ledger records; each member on the guild’s roster with the address it succeeded to.</dd></div><div><dt>Ledger</dt><dd>A judge’s “Ledger” row proves only the entries that decide the verdict: the covenant entry the document offers, the first entry and every entry handing on authority; it says “Verified”, “Not verified” or “Undecided”. A chain the judge declared that this home has not added is listed under “First chain not read”, each with a key that adds it in Settings. “Audit” at the row’s end reads the whole ledger in the background without holding up anything else: while it runs it says “Auditing” and the block reached, and when done the label and the counts of entries, discarded and unchecked; the result stays on this machine, and it can be pressed again.</dd></div>
 </dl>
 <h2 id="status">Statuses</h2>
 <p>Only candidates marked “Selectable” can go into a product. The other statuses:</p>
 <ul>
 <li>“No quote”: no quote for this standard and this settlement token.</li>
-<li>“Order window too short”: the guild’s acceptance window is shorter than this chain needs for a draw.</li>
+<li>“Order window too short”: the guild’s acceptance window is shorter than this chain needs for a draw.</li><li>“No guild lane”: this chain has no guild lane, so a guild that draws by lot cannot be picked on it; named judges and members the buyer picks stand.</li>
+<li>“Undecided”: an entry that decides the judge’s ledger could not be proved, or the judge declared a chain this home has not added.</li>
 <li>“Needs re-signing”: the candidate’s details changed, and links that use it will be signed again; when the quote changed, you confirm with “Confirm the new fees and re-sign” on the product page.</li>
 <li>“Malformed”, “Not verified”: the details were read but are badly formed or fail their checks.</li>
 <li>“Closed”, “Retired”: not accepting cases for now, or gone for good.</li>
@@ -64,7 +65,7 @@
 <h2 id="lapse">Resignation terms</h2>
 <p>Every quote says where the money goes when the judge fails to act, one of three: money to the seller, half each, or a full refund. It covers three cases: the judge stays silent through the ruling window, the judge resigns during the dispute, or the buyer asks for a refund after the judge has resigned. Every row the seller picks from, and every row the buyer sees before paying, shows that candidate’s resignation terms.</p>
 <h2 id="complaint">Complaints</h2>
-<p>When an order has a seated judge, the order page’s actions include “Complain about the judge”: write the complaint, attach what you have, pick a folder, and “Generate complaint file” signs a complaint file with this seat’s current key. Where it goes is read from the order itself: for a case drawn from a guild, that guild; for a named judge, the guild whose roster lists the judge. You send the file through the contacts on the guild’s card; the app sends nothing. The guild decides whether to discipline the judge. A judge in no guild gets no file.</p>
+<p>When an order has a seated judge, the order page’s actions include “Complain about the judge”: write the complaint, attach what you have, pick a folder, and “Generate complaint file” signs a complaint file with this seat’s current key. Where it goes is read from the order itself: for a case drawn from a guild, that guild; for a named judge, the guilds whose roster lists the judge, among those this order’s listing names and those in your candidates. You send the file through the contacts on the guild’s card; the app sends nothing. The guild decides whether to discipline the judge. Where none of them lists the judge, the app says “No known guild has this judge” and makes no file.</p>
 <div class="pn"><a href="eravon-buy.html"><span>Previous</span>After the purchase</a><a class="nx" href="eravon-dispute.html"><span>Next</span>Disputes and settlement</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#two">Two kinds of candidate</a><a href="#add">Adding and reading</a><a href="#status">Statuses</a><a href="#fees">How a quote works</a><a href="#lapse">Resignation terms</a><a href="#complaint">Complaints</a></nav></div>
 <script src="../../../site.js?v=f6aaefca" defer></script>
 </body>

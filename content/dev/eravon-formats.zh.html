@@ -14,7 +14,7 @@ title: 文件与格式
 <div><dt>卖什么</dt><dd><code>goods_md</code> 或 <code>goodsHash</code>，<code>delivery_md</code> 或 <code>deliveryHash</code>，各取其一：正文上链，或只上正文的 SHA-256、正文另交。</dd></div>
 <div><dt>结局</dt><dd><code>ladder</code>：2 到 16 档，每档 <code>buyerBps</code>、<code>sellerBps</code> 与 <code>feeBearer</code>(诉讼费由买家、卖家或双方各半承担)，首档买家 0，末档买家 10000，逐档不减。</dd></div>
 <div><dt>候选</dt><dd><code>judges</code>(点名判官：地址、约法条目 ID、报价摘要，可选的来源行会)与 <code>guilds</code>(行会：指针 <code>galeed:guild:&lt;链号&gt;:&lt;地址&gt;</code>、行会约法正文的 SHA-256、报价摘要)。</dd></div>
-<div><dt>其余</dt><dd><code>nonce</code>(卖家自己的文档编号)，可选的 <code>compliance_md</code>(法定身份、税号、管辖法律与开票规则，成员由双方自定)与 <code>series</code>(分段交付：系列号、第几段、共几段)。</dd></div>
+<div><dt>其余</dt><dd><code>nonce</code>(卖家自己的文档编号)，可选的 <code>compliance_md</code>(法定身份、税号、管辖法律与开票规则，成员由双方自定)与 <code>series</code>(分期交付：系列号、第几期、共几期)。</dd></div>
 </dl>
 <h2 id="quote">报价</h2>
 <p>判官在约法条目的 <code>quotes</code> 成员里、行会在行会约法里，为每种结算币各写一份报价，键为 <code>&lt;链号&gt;:&lt;实例运行码哈希&gt;:&lt;币种地址&gt;</code>；Eravon 的客户端只读这一种键。报价是 480 字节，15 个字：币种、判官费的万分比、参考币与两个价源、价源最长陈旧秒数、诉讼费的固定额、万分比、下限与上限、单笔上限、判决期、接单期、辞任条款(0 货款归卖家，1 各得一半，2 全额退款)，以及是否自动接单。判官费 = 价格 × 万分比；诉讼费 = 固定额 + 价格 × 万分比，再夹在下限与上限之间。</p>
@@ -22,7 +22,7 @@ title: 文件与格式
 <p>两种 EIP-712 结构，签名域名为 <code>ERAVON</code>、版本 <code>1</code>：</p>
 <ul>
 <li><b>要约 <code>Offer</code></b>：卖家对每位候选签一份，签名域的合约地址为逻辑合约，不含任何买家字段，所以可以事先签好。</li>
-<li><b>订单 <code>OrderTerms</code></b>：要约加上 <code>buyerKey</code>、<code>buyerPayout</code>(退款地址)、<code>openBy</code> 与 <code>prev</code>(分段交付时前一段的实例地址，第一段为零)，签名域的合约地址为这一单的实例地址。它的结构哈希就是案号。</li>
+<li><b>订单 <code>OrderTerms</code></b>：要约加上 <code>buyerKey</code>、<code>buyerPayout</code>(退款地址)、<code>openBy</code> 与 <code>prev</code>(分期交付时前一期的实例地址，第一期为零)，签名域的合约地址为这一单的实例地址。它的结构哈希就是案号。</li>
 </ul>
 <p>签名是 65 字节的 secp256k1 签名，或者留空，表示这一方以亲自调用合约、或在逻辑合约上登记的方式同意。不读 ERC-1271。</p>
 <h2 id="link">随身文书</h2>
@@ -41,6 +41,8 @@ title: 文件与格式
 <div><dt>投诉档</dt><dd><code>complaint-&lt;实例前 8 位&gt;-&lt;时刻&gt;.json</code>，格式 <code>eravon.complaint/1</code>：链号、实例、案号、逻辑合约、判官、行会指针、投诉人与身份、正文、时刻与附件，以 EIP-191 签名。格式写在 <code>docs/complaint.md</code>，属应用自己的文档。</dd></div>
 <div><dt>二维码</dt><dd><code>&lt;商品编号&gt;-v&lt;版本&gt;.png</code>，写进你选的文件夹，不覆盖同名文件。</dd></div>
 </dl>
+<h2 id="no">订单号</h2>
+<p>订单号由月份与当月序号组成，形如 <code>202612-007</code>。以太坊主网之外的链，订单号前带链的简写：Sepolia 为 <code>SEP-</code>，OP Mainnet 为 <code>OP-</code>，自定义链为它的链号。</p>
 <h2 id="refs">商品页面与图片</h2>
 <p>商品说明的末尾可以有一个 <code>```eravon.goods-refs/1</code> 围栏块：至多一行 <code>page &lt;网址&gt;</code>，任意行 <code>image &lt;64 位小写十六进制的 SHA-256&gt; &lt;名&gt;</code>。它随说明正文一起算哈希、一起冻结；块不合规矩时当普通文字显示，不拒。这是应用自己的写法。</p>
 <h2 id="local">本机文件</h2>
@@ -50,4 +52,5 @@ title: 文件与格式
 <li>导出的密钥文件：Web3 Secret Storage 第 3 版，文件名 <code>UTC--…--&lt;地址&gt;</code>。</li>
 <li>整机备份：<code>eravon-backup-YYYY-MM-DD.eravon</code>，格式 <code>eravon-backup/1</code>。</li>
 <li>本地门的帧：4 字节大端长度加一个规范 JSON(<code>eravon-door/1</code>)，至多 1 MiB。</li>
+<li>每个家的设置用 <code>chains</code> 成员记着它的链集合：每条链的链号、名称、判官登记簿、起始区块、节点与 REST 行。0.1.1 第一次以可写方式打开一个家时把旧形改写成这一形，0.1.0 读不对。</li>
 </ul>
