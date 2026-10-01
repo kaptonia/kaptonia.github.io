@@ -67,11 +67,11 @@ FILES = [(f"ZIKARON-{VER}-macos-arm64.dmg", "23.3 MB", "7121cc01995b37a8f7586a22
          (f"zikaron-{VER}-linux-aarch64-musl.tar.gz", "7.8 MB", "2c53057e7afdc20496aca5dd75647b75f9fecd5140b8d0abb55d5b13039a2cc8", "srv:aarch64", ANCHOR_TX),
          (f"zikaron-{VER}-src.tar.gz", "14.9 MB", "9560bd6833310953ce50551d57727709815ba29cd3fd22912c2dbc937f5e9371", "src", ANCHOR_TX)]
 # 最新预览版:只在首屏下面放一条,正式版各处不动。每出一个预览版换版本号与各包;下一个正式版发布时整个改回 None
-MINOR = {"ver": "0.2.4.1",
-         "files": [("ZIKARON-0.2.4.1-macos-arm64.dmg", "23.6 MB", "dmg"), ("ZIKARON-0.2.4.1-macos-arm64.pkg", "29.4 MB", "pkg"),
-                   ("ZIKARON-0.2.4.1-windows-x86_64.msi", "33.9 MB", "msi"), ("ZIKARON-0.2.4.1-windows-x86_64.zip", "37.4 MB", "zip"),
-                   ("zikaron-desk_0.2.4.1_amd64.deb", "29.9 MB", "deb"), ("ZIKARON-0.2.4.1-x86_64.AppImage", "28.9 MB", "appimage"),
-                   ("zikaron-0.2.4.1-linux-x86_64-musl.tar.gz", "8.5 MB", "srv"), ("zikaron-0.2.4.1-linux-aarch64-musl.tar.gz", "7.9 MB", "srv:aarch64")]}
+MINOR = {"ver": "0.2.4.2",
+         "files": [("ZIKARON-0.2.4.2-macos-arm64.dmg", "23.6 MB", "dmg"), ("ZIKARON-0.2.4.2-macos-arm64.pkg", "29.5 MB", "pkg"),
+                   ("ZIKARON-0.2.4.2-windows-x86_64.msi", "33.9 MB", "msi"), ("ZIKARON-0.2.4.2-windows-x86_64.zip", "37.4 MB", "zip"),
+                   ("zikaron-desk_0.2.4.2_amd64.deb", "30.0 MB", "deb"), ("ZIKARON-0.2.4.2-x86_64.AppImage", "28.9 MB", "appimage"),
+                   ("zikaron-0.2.4.2-linux-x86_64-musl.tar.gz", "8.5 MB", "srv"), ("zikaron-0.2.4.2-linux-aarch64-musl.tar.gz", "7.9 MB", "srv:aarch64")]}
 # 登记合约的已知部署(应用内置,README 与手册附录 A):主网、Arbitrum One、OP Mainnet 同一个地址
 MAINNET = ("0x36Ea8A857a5FE813429d4D9947000C644A88809A", "26087229")
 SEPOLIA = ("0xC29410B882c4C3b77e33659d2f06ac563e7B08a3", "11715660")
