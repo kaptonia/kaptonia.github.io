@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>密钥与备份 · Wiki</title>
+<meta name="description" content="每个身份是一组签名密钥，三个席位各一把。本机的全部数据用一把主钥加密，主钥由口令开启。助记词、整机备份与密钥文件，是把这一切找回来的三条路。">
+<meta property="og:title" content="密钥与备份 · Wiki">
+<meta property="og:description" content="每个身份是一组签名密钥，三个席位各一把。本机的全部数据用一把主钥加密，主钥由口令开启。助记词、整机备份与密钥文件，是把这一切找回来的三条路。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/wiki/galeed-keys.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/wiki/galeed-keys.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html" class=on>Wiki</a><a href="../dev/index.html">开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/wiki/galeed-keys.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>密钥与备份</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">原理<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">导言</a><a href="principles-cost.html">代价高昂的秩序</a><a href="principles-failure.html">当国家不再履行职能</a><a href="principles-apart.html">法权的去中心化</a><a href="principles-now.html">为什么是现在？</a><a href="principles-truth.html">由每个人承担真相的责任</a><a href="principles-river.html">如水一般流动的秩序市场</a><a href="principles-rules.html">不可退让的原则</a><a href="principles-limits.html">秩序的现实边界</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">简介</a><a href="start.html">上手</a><a href="persona.html">身份</a><a href="ledger.html">存证与上链</a><a href="grants.html">授权</a><a href="kits.html">出示</a><a href="verify.html">核验</a><a href="evidence.html">一条记录证明什么</a><a href="keys.html">密钥与备份</a><a href="cli.html">命令行</a><a href="ai.html">AI 代理与远程操作</a><a href="alerts.html">设置与提醒</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><a href="galeed.html">简介</a><a href="galeed-start.html">上手</a><a href="galeed-cases.html">场所与案件</a><a href="galeed-judge.html">判官</a><a href="galeed-guild.html">行会</a><a href="galeed-verifier.html">验证人</a><a href="galeed-verify.html">核验</a><a href="galeed-ledger.html">账本与上链</a><a href="galeed-trust.html">一本账证明什么</a><a href="galeed-referral.html">分成与会费</a><a href="galeed-keys.html" class=on aria-current=page>密钥与备份</a><a href="galeed-cli.html">命令行</a><a href="galeed-ai.html">AI 代理</a><a href="galeed-alerts.html">提醒与设置</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><a href="eravon.html">简介</a><a href="eravon-start.html">上手</a><a href="eravon-flow.html">一笔订单</a><a href="eravon-goods.html">商品与付款链接</a><a href="eravon-sell.html">接单与交付</a><a href="eravon-pay.html">付款</a><a href="eravon-buy.html">收货与售后</a><a href="eravon-judges.html">判官与行会</a><a href="eravon-dispute.html">争议与和解</a><a href="eravon-deposit.html">押金与钱包</a><a href="eravon-export.html">卷宗与对账单</a><a href="eravon-keys.html">身份、钥与备份</a><a href="eravon-cli.html">命令行</a><a href="eravon-ai.html">AI 代理</a><a href="eravon-alerts.html">通知与设置</a></div></div></div></div><div class="sg"><div class="g">参考</div><a href="faq.html">常见问题</a><a href="glossary.html">词汇表</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-keys" data-prev="galeed-referral.html" data-next="galeed-cli.html"><div class="kick">Wiki · <b class="zk">Galeed</b></div><h1>密钥与备份</h1><p class="lede">每个身份是一组签名密钥，三个席位各一把。本机的全部数据用一把主钥加密，主钥由口令开启。助记词、整机备份与密钥文件，是把这一切找回来的三条路。</p>
+<h2 id="identity">身份</h2>
+<dl>
+<div><dt>助记词身份</dt><dd>由 12 个助记词推出三把钥：判官、行会、验证人各一把，地址各不相同。</dd></div>
+<div><dt>本机身份</dt><dd>导入的私钥或密钥文件，只占导入时选定的那一个席位。</dd></div>
+</dl>
+<p>一台电脑上可以有多个身份。第一个建成的身份默认是主身份；忘记口令时，只有主身份的助记词或密钥文件能重设口令。主身份可以在「设置 › 身份密钥」里「更换主身份」。钥只存在应用自己的密钥库里。</p>
+<h2 id="passcode">口令与锁定</h2>
+<ul>
+<li>口令是 8 位字母或数字，区分大小写。连错 5 次密钥库锁定，只能走恢复；错误次数记在盘上，重开应用不清零。</li>
+<li>「设置 › 身份密钥」的「自动锁定」出厂开着，闲置时长可选 1、5、15、30、60 分钟，缺省 15 分钟。左栏底部的「锁定」或 ⌘L（Linux 等为 Ctrl+L）立即锁定。</li>
+<li>锁定清掉内存里的主钥，关上数据目录，屏上的数据与助记词一并清掉；已经发出的交易不受影响。</li>
+<li>「修改启动口令」换口令，凭据与备份照旧有效。</li>
+</ul>
+<h2 id="forgot">忘记口令</h2>
+<p>在口令门上按「忘记口令」，输入主身份的助记词（或用主身份导出的密钥文件）重设口令；次要身份的凭据会被拒。也可以从整机备份恢复。</p>
+<h2 id="backup">整机备份</h2>
+<p>「设置 › 本机数据」的「导出整机备份」把所有身份与密钥、全部本机数据与设置写进一个文件 <code>galeed-backup-年-月-日.galeed</code>，用你另设的备份密码（至少 8 位）加密。备份密码忘了，这份备份就打不开。</p>
+<ul>
+<li>「查看备份」用备份密码读开一份备份，只看不改。</li>
+<li>「从整机备份恢复」把身份、密钥和数据整份换成备份里的，全成或全不变；口令门上与首次启动的第 3 步也有这个入口。</li>
+<li>只有助记词而没有整机备份时，能找回身份与密钥，以及链上读得到的数据；本机加密存放的账本与设置要从整机备份取回。</li>
+</ul>
+<p>判官与验证人席另有「导出归档」（只含这一席的账本记录，不含密钥）、「从归档恢复」与「导入旧账本」。</p>
+<h2 id="export">导出密钥</h2>
+<p>「写出密钥文件」把当前席位的钥写成标准 keystore 文件，文件密码至少 8 位；主身份导出的密钥文件可以在口令门上用来恢复口令。「本身份的助记词」输口令后显示 12 个词。本机身份用密钥文件备份。</p>
+<h2 id="rotate">更换签名密钥</h2>
+<p>「设置 › 身份密钥」的「更换签名密钥」把一个席位交给一把新钥：账本里写一条继任，链上的继任簿记下新钥，全部历史仍归在同一个根之下。席位只交给一把全新的钥，旧钥从此退出。场所与读者从继任簿得知现任的钥。换钥之后旧钥上还有余额时，判官席「钱包」页顶列出「旧钥余额」，可以转出或留下。</p>
+<h2 id="handover">移交账本</h2>
+<p>判官与验证人席的「移交账本」把这一席的整本账写成一个交接档，此后本机这一席只读；另一处用「收下账本」收下，接着写。任何时候一本账只有一处在写。命令行用 <code>account-hand-over</code>、<code>account-take-over</code> 交接桌面管的家，用 <code>hand-over</code>、<code>take-over</code> 交接自己的账本目录，见<a href="galeed-cli.html#handoff">命令行</a>。</p>
+<h2 id="local">本机数据</h2>
+<p>机器目录由指针文件 <code>~/.galeed-desk-pointer</code> 给出，缺省为 <code>~/.galeed-desk.d/</code>；Windows 上在 <code>%LOCALAPPDATA%\galeed-desk\</code>。账本条目、设置、待上链队列、身份登记与已核对的链上事实，都用主钥派生的本机数据钥加密（XChaCha20-Poly1305），文件名也由本机钥算出。被替换下来或打不开的旧数据原样挪到机器目录的 <code>set-aside</code> 文件夹，不删除。</p>
+<p>「设置 › 本机数据」里还可以更换数据目录、计算用量、设用量上限、迁移到空文件夹，以及「全部重新核对」。</p>
+<div class="pn"><a href="galeed-referral.html"><span>上一页</span>分成与会费</a><a class="nx" href="galeed-cli.html"><span>下一页</span>命令行</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#identity">身份</a><a href="#passcode">口令与锁定</a><a href="#forgot">忘记口令</a><a href="#backup">整机备份</a><a href="#export">导出密钥</a><a href="#rotate">更换签名密钥</a><a href="#handover">移交账本</a><a href="#local">本机数据</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!--
+title: 校验
+-->
+<p class="lede">发布包、签名、法的摘要与合约的代码哈希，每个数值都可以自行复算。</p>
+<h2 id="release">发布包</h2>
+<p>每个版本的发布物与一份发布清单 <code>SHA256SUMS.txt</code> 一起放在<a href="{{GREPO}}/releases">发布页</a>上：macOS 的 <code>.dmg</code> 与 <code>.pkg</code>，Linux 的 <code>.deb</code> 与 AppImage，Windows 的压缩包，以及源码，清单逐行列出这六个文件。把清单和下载的文件放在同一个文件夹里，一次核对全部：</p>
+<dl>
+<div><dt>macOS</dt><dd>{{cmd:shasum -a 256 -c --ignore-missing SHA256SUMS.txt}}</dd></div>
+<div><dt>Linux</dt><dd>{{cmd:sha256sum -c --ignore-missing SHA256SUMS.txt}}</dd></div>
+<div><dt>Windows</dt><dd>{{cmd:Get-FileHash <压缩包> -Algorithm SHA256}}PowerShell 用大写字母显示，比对时不分大小写。</dd></div>
+</dl>
+<p>每个包里都带一份按目标平台生成的 <code>THIRD-PARTY-LICENSES.txt</code>，包内的用户名、属主、主机与日期都已中性化，见<a href="galeed-release.html">发布</a>。</p>
+<h2 id="sign">签名</h2>
+<p>macOS 的应用用 Kaptonia 的自签证书签名，未经 Apple 公证；Linux 包与 Windows 程序没有签名，以 SHA-256 核对。装好之后查看应用的签名，输出里的 <code>Authority</code> 应为 Kaptonia：</p>
+{{cmd:codesign -dvv /Applications/GALEED.app}}
+<p>打开之前，先在「终端」里去掉下载时带上的隔离标记：</p>
+{{cmd:xattr -d com.apple.quarantine ~/Downloads/<下载的 dmg 或 pkg>}}
+<h2 id="anchored">{{Z}} 证明</h2>
+<p>每次发布的代码是一次提交。发布时，项目用 {{Z}} 账本记下这次提交和各发布物的指纹，锚定到以太坊主网，写下即定，带有区块时间；下载表的「Zikaron 证明」一栏链到那笔交易。0.1.0 的十条存证一并锚定在下面这一笔交易里：</p>
+<div class="kv"><div><span class="k">交易</span><span class="hash"><a href="https://etherscan.io/tx/0x461a8ed2ac29b15b0eee63eef90fed336c67a12e4d049af5c194ae22669eec5f">0x461a8ed2ac29b15b0eee63eef90fed336c67a12e4d049af5c194ae22669eec5f</a></span></div><div><span class="k">区块</span><span>26498871 · 2026-11-26 10:47:35 UTC</span></div><div><span class="k">记录者地址</span><span class="hash">0x3be672658efa08b9820bbebaf7c4f0e77433f878</span></div><div><span class="k">登记合约</span><span class="hash">{{MAINNET}}</span></div></div>
+<p>项目账本里的十条存证(条目编号、记录名称与内容指纹)：</p>
+<div class="tw"><table><thead><tr><th>条目</th><th>记录</th><th>内容指纹</th></tr></thead><tbody><tr><td>#21</td><td><code>GALEED-0.1.0-macos-arm64.dmg</code></td><td><span class="hash">0x270538a06443fec153dcafcd86adf805fe4dc539050fe0386e1d9a8df23792f4</span></td></tr><tr><td>#22</td><td><code>GALEED-0.1.0-macos-arm64.pkg</code></td><td><span class="hash">0xea75f2dfffe4724838d5c514b89d81045fc52f78d5137523c4224d3dba07b9c6</span></td></tr><tr><td>#23</td><td><code>galeed-desk_0.1.0_amd64.deb</code></td><td><span class="hash">0x49dae4d96aead887d4f4f05ed7f0910d4e997284043c39f1e21b074f3948283e</span></td></tr><tr><td>#24</td><td><code>GALEED-0.1.0-x86_64.AppImage</code></td><td><span class="hash">0x62fd9afc123ef746f082e532903f4bf354085edba0dd3d03dc2c4de44287cebf</span></td></tr><tr><td>#25</td><td><code>galeed-0.1.0-src.tar.gz</code></td><td><span class="hash">0xc85a1c17d958873d4236db9409ce8b5acf06bba73cda1e3c229ad911ad360547</span></td></tr><tr><td>#26</td><td><code>GALEED-0.1.0-windows-x86_64.zip</code></td><td><span class="hash">0x24ad2d139f111968d91210de1b27c061f98c304af1e80ef6ab2477409bd6be10</span></td></tr><tr><td>#27</td><td><code>Galeed-CLI-0.1.0-Windows.exe</code>，即 zip 里的 <code>galeed.exe</code></td><td><span class="hash">0x01a9969dbad852706358fdcac96f89dced3b4e0cef813fb40a90354b34eab561</span></td></tr><tr><td>#28</td><td><code>Galeed-Desk-0.1.0-Windows.exe</code>，即 zip 里的 <code>galeed-desk.exe</code></td><td><span class="hash">0x9b5c120168cc338b95acd7595a1e799e93c223c9eaa9b1fc8dc9dc2b3355988e</span></td></tr><tr><td>#29</td><td><code>Galeed 0.1.0 SHA256</code>，即 <code>SHA256SUMS.txt</code></td><td><span class="hash">0xdd3458e2655d4b6ecb4b5c07c2f6a6b9a944f8c8f9a7e23a97464c438951fb5d</span></td></tr><tr><td>#30</td><td><code>Galeed 0.1.0 github repo</code>，即提交 <code>b3c52ec</code></td><td><span class="hash">0x14bf512e9001cd871a8ab79eaf641b83b74817f5d41bc7a4741e13a5ea750cda</span></td></tr></tbody></table></div>
+<p>文件的内容指纹是文件字节的 SHA-256；Windows 的两个程序另外各记一条，解开 zip 后可以逐个核对。仓库那一条的指纹是这次提交对象的 SHA-256，在仓库的克隆里运行：</p>
+{{cmd:git cat-file commit v0.1.0 | shasum -a 256}}
+<p>链上锚定的是这十条条目的条目 ID(条目全部字节的 SHA-256)，条目里记着上面这些指纹。各条的条目 ID：</p>
+<div class="kv"><div><span class="k">#21</span><span class="hash">0x584db855211cb6749a982017bc355e531feaaa08e14b9cf8a6e455f65d5c1a67</span></div><div><span class="k">#22</span><span class="hash">0xe6f8cc2c9e4e142749589bb581eaef2665189b4584c326760a1d031cdcc15a7e</span></div><div><span class="k">#23</span><span class="hash">0xf16cc53ee8aac116383ac25f17dc7a6d30cef9de195b90fc0e4328ac4f146d12</span></div><div><span class="k">#24</span><span class="hash">0x06d6f925bc1308d2e74b23b53371c86dca480a96196800d4b30b320311492d81</span></div><div><span class="k">#25</span><span class="hash">0x1171cebf515184f2d0d549ed3ffe62fb4998e553688c46aa7d0c24c2c9dad55f</span></div><div><span class="k">#26</span><span class="hash">0x9c3794a728b6281d3a17791027a01b9c325f18b6029c4e1ec2ba705df99cff69</span></div><div><span class="k">#27</span><span class="hash">0x70d3500afd050e1e7fae3a1435b88b2ac44ed72d834009ebc1233a653df32ff3</span></div><div><span class="k">#28</span><span class="hash">0xdd56e9078ec1a32ed55d2b441904ef2a8a2417a83d4bcb2f77db39d3dd5d281b</span></div><div><span class="k">#29</span><span class="hash">0xd3f733215b2615431791d75d3614fb8a19a96128883288f56d5e3f7e492358a8</span></div><div><span class="k">#30</span><span class="hash">0xab0f78cb82b5101078a5ff880f44a862d3f2cf9a650a3378294d5f54665344a1</span></div></div>
+<h2 id="law">法的摘要</h2>
+<p>四部法的冻结核与场所接口的身份，在仓库的克隆里运行即可复算，结果应与下表一致(一致性套件自提交 <code>03e23f9</code> 起随仓库提供)：</p>
+{{code:
+cd base/galeed-conformance
+sh criterion-digest.sh
+sh criterion-digest-roster.sh
+sh criterion-digest-papers.sh
+sh criterion-digest-evidence.sh
+sh venue-digest.sh
+}}
+<div class="kv"><div><span class="k">galeed/1 · §12.5</span><span class="hash">{{G_CORE}}</span></div><div><span class="k">galeed.roster/1 · §10.5</span><span class="hash">{{G_ROSTER}}</span></div><div><span class="k">galeed.papers/1 · §13.5</span><span class="hash">{{G_PAPERS}}</span></div><div><span class="k">courtevidence/1 · §8.5</span><span class="hash">{{G_EVIDENCE}}</span></div><div><span class="k">galeed.venue/1 · §10</span><span class="hash">{{G_VENUE}}</span></div></div>
+<p>前四个脚本各读几个 Python 源文件，另外三部法再添一行所依的 galeed/1 核的摘要，算出一个摘要；第五个是场所接口文件的 SHA-256。其中任一字节改动，摘要随之改变。详见<a href="galeed-law.html">法文与一致性套件</a>。</p>
+<h2 id="contract">合约</h2>
+<p>读取链上代码并算 keccak256，结果应等于下表的代码哈希：</p>
+{{cmd:cast keccak $(cast code <合约地址> --rpc-url <节点>)}}
+<div class="kv"><div><span class="k">登记合约代码哈希</span><span class="hash">{{G_REGISTRY_HASH}}</span></div><div><span class="k">登记合约 · 以太坊主网、Sepolia 测试网</span><span class="hash">{{G_REGISTRY}}</span></div><div><span class="k">继任簿代码哈希</span><span class="hash">{{BOOK_HASH}}</span></div><div><span class="k">继任簿 · 主网、Sepolia</span><span class="hash">{{BOOK}}</span></div><div><span class="k">标准路由器运行码哈希</span><span class="hash">{{G_ROUTER_HASH}}</span></div></div>
+<p>以太坊主网与 Sepolia 测试网用同样的两份合约，地址相同。路由器由各个行会自己部署，地址各不相同，运行码哈希都相同。见<a href="galeed-contract.html">登记合约与上链</a>。</p>
+<h2 id="ledger">一本账</h2>
+<p>任何一位判官的账本都可以自己审计：给出他的根地址与扫描范围，从链上读出全部锚，按账本法审一遍。同样两项输入，在每个合规实现里得到逐字节相同的报告。</p>
+{{cmd:galeed audit --data <工作目录> --root <判官地址> --doc <判官文件> --rpc <节点 A> --rpc <节点 B>}}
+<p>判官文件里写着他的账本所依的根与扫描范围，所以给它就够了；也可以用 <code>--basis</code> 自己写一份扫描范围。读不到链答退出码 4，与审计不通过分开。</p>

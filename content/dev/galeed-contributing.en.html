@@ -1,0 +1,23 @@
+<!--
+title: Contributing
+-->
+<p class="lede">Before changing anything, check which layer the change belongs to: the law only gains new versions, the tooling can change at any time. Changes to the tooling go in a pull request; objections to the law go in an issue.</p>
+<h2 id="layers">Two layers</h2>
+<dl>
+<div><dt>The law</dt><dd>The five law texts under <code>base/docs/</code> and the frozen cores under <code>base/galeed-conformance/</code>. A frozen core stays as it is; the prose can be revised for clarity while the core’s digest stays the same. A change of rules belongs to the next version of the law.</dd></div>
+<div><dt>The tooling</dt><dd>Everything else: the law’s implementations in Rust, the command line, the desktop, tests, packaging and documents. It can be changed or rewritten, provided it shows zero divergences from the frozen cores on the conformance corpus.</dd></div>
+</dl>
+<h2 id="rules">Ground rules</h2>
+<div class="tw"><table><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>Building</td><td>The toolchain is pinned in <code>rust-toolchain.toml</code>; builds and tests run with <code>--locked</code>.</td></tr>
+<tr><td>Tests</td><td><code>cargo test --workspace --locked --no-fail-fast --release</code> all green.</td></tr>
+<tr><td>unsafe</td><td>Only in <code>galeed-os</code> and the window program’s platform module; every other package forbids it at its root, guarded by a test.</td></tr>
+<tr><td>The command-line contract</td><td>Verbs, flags, exit codes and refusal reasons live in closed tables in <code>galeed-cli</code>; change them together with <code>CLI-SCHEMA.md</code>, and a test checks the two agree.</td></tr>
+<tr><td>Interface strings</td><td>Written in pairs, Chinese and English, in one table, and changed in both languages at once.</td></tr>
+<tr><td>Contracts</td><td>Any change to source or compiler settings changes the code hash; update the hash pinned in the app with it, and say why.</td></tr>
+<tr><td>Venues</td><td>New venues are accepted with the replay test in <code>venue-replay/</code>; see <a href="galeed-venue.html#test">Writing a venue</a>.</td></tr>
+</tbody></table></div>
+<h2 id="issue">Issues</h2>
+<p>File issues in the repository with the version, platform, steps to reproduce, and the expected and actual results. For an objection to the law, cite the section and give a concrete input; two implementations diverging outside the corpus is exactly where the corpus should grow.</p>
+<h2 id="security">Security problems</h2>
+<p>Please report them privately; see <a href="galeed-security.html#report">Security</a>.</p>

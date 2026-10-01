@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>安全 · 开发者指南</title>
+<meta name="description" content="私钥只在本机的密钥库里，本机数据全部加密，读链靠多台节点互相对照，把事实带出本机之前先重读一遍链。下面逐项说明每一道防线和它挡的是什么。">
+<meta property="og:title" content="安全 · 开发者指南">
+<meta property="og:description" content="私钥只在本机的密钥库里，本机数据全部加密，读链靠多台节点互相对照，把事实带出本机之前先重读一遍链。下面逐项说明每一道防线和它挡的是什么。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/dev/galeed-security.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/dev/galeed-security.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/dev/galeed-security.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>安全</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="verify.html">校验</a><a href="build.html">从源码构建</a><a href="layout.html">仓库结构与分层</a><a href="cli.html">命令行</a><a href="law.html">法文与一致性套件</a><a href="contract.html">登记合约与上链</a><a href="formats.html">文件与格式</a><a href="integrate.html">接入</a><div class="g2">维护</div><a href="contributing.html">参与贡献</a><a href="compat.html">兼容与演进</a><a href="security.html">安全</a><a href="release.html">发布</a><a href="fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="galeed-verify.html">校验</a><a href="galeed-build.html">从源码构建</a><a href="galeed-layout.html">仓库结构与分层</a><a href="galeed-cli.html">命令行</a><a href="galeed-law.html">法文与一致性套件</a><a href="galeed-contract.html">登记合约与上链</a><a href="galeed-venue.html">写一个场所</a><a href="galeed-formats.html">文件与格式</a><a href="galeed-integrate.html">接入</a><div class="g2">维护</div><a href="galeed-contributing.html">参与贡献</a><a href="galeed-compat.html">兼容与演进</a><a href="galeed-security.html" class=on aria-current=page>安全</a><a href="galeed-release.html">发布</a><a href="galeed-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="eravon-verify.html">校验</a><a href="eravon-build.html">从源码构建</a><a href="eravon-layout.html">仓库结构与分层</a><a href="eravon-cli.html">命令行</a><a href="eravon-law.html">法文与一致性套件</a><a href="eravon-contract.html">标准合约</a><a href="eravon-formats.html">文件与格式</a><a href="eravon-integrate.html">接入</a><div class="g2">维护</div><a href="eravon-contributing.html">参与贡献</a><a href="eravon-compat.html">兼容与演进</a><a href="eravon-security.html">安全</a><a href="eravon-release.html">发布</a><a href="eravon-fork.html">分叉与另起实现</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-security" data-prev="galeed-compat.html" data-next="galeed-release.html"><div class="kick">开发者指南 · <b class="zk">Galeed</b></div><h1>安全</h1><p class="lede">私钥只在本机的密钥库里，本机数据全部加密，读链靠多台节点互相对照，把事实带出本机之前先重读一遍链。下面逐项说明每一道防线和它挡的是什么。</p>
+<h2 id="threats">威胁与对策</h2>
+<div class="tw"><table><thead><tr><th>威胁</th><th>对策</th></tr></thead><tbody>
+<tr><td>电脑被别人拿到</td><td>本机数据全部用主钥派生的本机数据钥加密，主钥由口令开启；口令连错 5 次即锁，错误次数记在盘上。闲置自动锁定，锁定即清掉内存里的主钥。</td></tr>
+<tr><td>本机的另一个用户</td><td>私密文件只许主人读写（Unix 上 0600，Windows 上只授权当前用户的访问控制表）。经桌面的本地门是机器目录里的套接字或只有本用户够得着的命名管道，连上后核对对方的系统用户。</td></tr>
+<tr><td>说谎的节点</td><td>同一读数问所有节点，两台给出同一答案才成立；落后链头 64 块以上的节点视为落后；只有一台作答时标明单源。读不到链是没有答案，与「答案为无」分开。</td></tr>
+<tr><td>账本落后于链就往外发东西</td><td>出口闸：上链、判决、发布判官文件、签发与导出派遣书、导出判决与证据包之前，重读链并审计一遍，链上锚到的每一条都对得上才放行。</td></tr>
+<tr><td>别人冒用判官的签名</td><td>判官钥是裸 secp256k1 外部账户，只签 Galeed 自己的几个签名域；签名强制 low-s，签名域互不相容，所以一个签名无法在别的域下被当作有效消息。判官钥从不响应任何应用的通用签名请求，也不授权 EIP-7702 委托；提醒页发现委托标记即提示清除。</td></tr>
+<tr><td>场所被人从中间插手</td><td>场所只接受判官现任钥的直接调用：等于交易发起者，调用时无代码。中继、批处理、合约钱包都不算。</td></tr>
+<tr><td>陌生人在旁边乱锚</td><td>账本的成员资格只由签名决定，世系之外的钥锚的东西进不了账本；它们只出现在报告的信息栏里。</td></tr>
+<tr><td>证据被截获</td><td>证据用 age 加密给判官账本里的收件绑定，链上只留清单的哈希摘要。账本有缺口或分叉时选不出唯一的收件人，工具不替人选，列出候选交你决定，加密给你选的那一把；它始终只加密给判官账本里指名过的钥。</td></tr>
+<tr><td>AI 应用或脚本越权</td><td>私钥从不进命令行参数，也从不是 MCP 的工具参数；密钥、口令、备份、换钥与销毁案卷留给人。命令行凭据按程序发钥，删一把只停那一个程序；「命令行上链」可设为只入队列。</td></tr>
+<tr><td>代理与网络环境</td><td>代理的自动配置脚本在 QuickJS 沙箱里跑，限内存、限时；TLS 用 rustls 与内置的根证书。本机节点从不经代理。</td></tr>
+<tr><td>构建环境泄露</td><td>发布的二进制做路径中性化，构建后检查残留；包内日期取提交时刻，属主中性化。</td></tr>
+</tbody></table></div>
+<h2 id="keys">密钥库</h2>
+<p>密钥库是机器目录里的 <code>keys-anchor.json</code>。主钥 32 字节随机；口令经 scrypt（N=2<sup>18</sup>、r=8、p=1）派生，主钥用 AES-128-CTR 封装，MAC 为 keccak256，另有一道绑定种类、标签与参数的哈希；各身份的私钥槽以主钥封装。加密参数被改低时，口令门照实提示，这一次不计错次。导入 keystore 时对 scrypt 与 pbkdf2 的参数设了上界，超界即拒，不做派生。</p>
+<p>助记词是 BIP39 的 12 个词，三席的钥按路径 <code>m/44'/60'/1'/0/0</code>（判官）、<code>…/1</code>（行会）、<code>…/2</code>（验证人）推出。</p>
+<h2 id="local">本机加密</h2>
+<p>本机数据钥 = HKDF-SHA256（主钥， "galeed/local/v1"）。每个加密文件以 <code>galeed-local/2</code> 开头，用 XChaCha20-Poly1305 加密，整个文件头作附加数据；明文里再带主人与逻辑名，所以文件被调换或换主都读得出来。只读写现行格式，明文与旧格式一律拒读。命令行凭据、交接与收编的盲化清单、导出给别人的文件与 <code>machine.json</code>（只有语言与外观）不经本机加密，凭据文件本身只许主人读写。</p>
+<h2 id="backup">整机备份</h2>
+<p>备份密码经 scrypt（N=2<sup>18</sup>、r=8、p=1）派生，XChaCha20-Poly1305 加密，首两行（格式名与参数）作附加数据。备份里没有主钥、口令与错误次数。</p>
+<h2 id="report">报告漏洞</h2>
+<p>发现安全问题，请私下报告：发邮件到 <a href="mailto:kaptonia@tuta.io">kaptonia@tuta.io</a>，或在 Session 上联系，地址见 Wiki 的<a href="../wiki/faq.html">常见问题</a>。请写明版本、平台与复现步骤。</p>
+<div class="pn"><a href="galeed-compat.html"><span>上一页</span>兼容与演进</a><a class="nx" href="galeed-release.html"><span>下一页</span>发布</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#threats">威胁与对策</a><a href="#keys">密钥库</a><a href="#local">本机加密</a><a href="#backup">整机备份</a><a href="#report">报告漏洞</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

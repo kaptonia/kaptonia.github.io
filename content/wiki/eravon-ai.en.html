@@ -1,0 +1,46 @@
+<!--
+title: AI agents
+-->
+<p class="lede">An AI agent can connect directly through MCP or call the command line in a terminal, and handle most of a seller’s and a buyer’s routine work: tidying products, watching deadlines, checking orders, drafting settlements and notes on evidence. The wallet and the keys stay in the vault on your computer, and every transaction counts only once your key signs it.</p>
+<h2 id="mcp">Connecting through MCP</h2>
+<ol>
+<li><b>Copy the config.</b> Under Settings › Command line and AI control, press “Copy config” on the “Connect an AI app” row. The config holds the full path of this machine’s command line, so “Enable the eravon command” is not needed first. With “With a credential” on, pressing it asks for the passcode, adds a program key, and copies it inside the config’s <code>env</code>. For an app opened straight from a disk image or an AppImage, the key is grayed.</li>
+<li><b>Paste it into the agent.</b> Paste the config into the AI agent’s MCP server settings. Which model to use is up to you; Eravon only provides the interface.</li>
+<li><b>Set the switches as usual.</b> Each write goes with the program key in the config when “With a credential” is on, and through the desktop otherwise (the desktop must be open and unlocked). Signing and sending follow “Putting on chain from the command line”: with “Send automatically”, the agent’s requests are signed and sent at once; with “Queue only”, every request to sign or send waits on the desktop for your approval.</li>
+</ol>
+<p>Once connected, the agent has 128 tools. 35 are read-only: reading orders, products, candidate judges, the wallet and notifications, checking terms and payment links, reading everything a key has on chain, reading the command line’s contract. The rest write: saving product drafts, publishing, opening cases, delivering, paying, confirming, requesting refunds, settling, submitting evidence, exporting dossiers, changing settings and so on; 32 of them send on-chain transactions and are marked, so the agent knows before calling that it will spend gas. Write tools take the full path of the data folder.</p>
+<h2 id="kept">Left for you</h2>
+<p>These are out of reach through MCP and stay with you in the desktop or a terminal: creating the vault, importing, changing the passcode, recovery, showing the recovery words, creating and deleting identities, setting the payout address, whole-machine backup and restore, key rotation, bumping the fee of a stuck transaction, checking and voiding direct sends, and importing order files. No tool takes a passcode, private key or recovery words.</p>
+<h2 id="links">Payment links go to the desktop</h2>
+<p>A program working for a person that recognizes an <code>eravon://open?e=</code> link hands it to the app on the machine: <code>eravon-app window --url &lt;link&gt;</code>, or a command line verb through <code>--desktop</code>. The app runs the checks, and you decide on the desktop whether to pay. AI agents never hold the wallet or the keys.</p>
+<h2 id="desk">Working through the desktop app</h2>
+<ol>
+<li>Turn on “Enable the eravon command” under Settings › Command line and AI control; “Through the desktop app” under “Automation level” on the same page is on by default.</li>
+<li>Open and unlock the desktop app and pick the seat at the top of the sidebar. The desktop must stay open and unlocked while the agent works; after the idle time it locks itself and the channel closes, so lengthen the idle time for long sessions.</li>
+<li>Settings › Local data shows the data folder’s path; give it to the agent.</li>
+<li>Choose how signing goes: with “Send automatically” the agent can work from start to finish; with “Queue only” it makes requests and you approve each one on the desktop.</li>
+</ol>
+<p>Hand the agent this text, with your data folder’s path filled in:</p>
+{{code:
+You can help me with ERAVON's command line, eravon.
+First run eravon contract; it lists every verb, its flags and the exit codes.
+Seller verbs start with seller- and buyer verbs with buyer-. Add --desktop "<data folder>" to every command so the running desktop does the work, and give --now as the current Unix time in seconds.
+Verbs that send transactions only build them by default; add --send true to send.
+Each command writes one JSON value to standard output, and the exit code gives the verdict: 0 yes; 1 no or refused; 2 malformed command; 3 partway, or waiting on the desktop for my signature; 4 no answer, for example the nodes cannot be reached or the desktop did not answer.
+When you see an eravon://open?e= link, hand it to the desktop and let me decide whether to pay.
+Before sending any on-chain transaction, tell me what you are about to do and roughly what it costs.
+}}
+<h2 id="cred">Working with a credential</h2>
+<ol>
+<li>Turn on “With a credential” under Settings › Command line and AI control: enter the passcode and choose a validity, or no expiry.</li>
+<li>Under “Program keys” on the same page, press “Add a program key”, write a note and enter the passcode. The program key (starting <code>evp_</code>) is shown only this once; save it in a file only you can read and tell the agent the file’s path. The agent reads it each time it starts the command line and puts it in the environment variable <code>ERAVON_CLI_PASS</code>, writing only the path in chats and logs.</li>
+<li>Commands use <code>--data "&lt;data folder&gt;"</code> and drop <code>--desktop</code>. This way writes only while the desktop app does not hold that data folder; while it does, commands answer <code>E_CREDENTIAL_DESKTOP_HOLDS</code>.</li>
+</ol>
+<p>When the credential has expired or was turned off, commands answer <code>E_CREDENTIAL_EXPIRED</code> or <code>E_CREDENTIAL_MISSING</code>; when the program key is missing or deleted, <code>E_CREDENTIAL_PASS_MISSING</code> or <code>E_CREDENTIAL_PASS_UNKNOWN</code>. Turn “With a credential” on again on the desktop, or add a new program key.</p>
+<h2 id="tasks">Work that suits an agent</h2>
+<dl>
+<div><dt>Sellers</dt><dd>Draft goods descriptions and delivery notes from your brief, compare candidate judges’ covenants, quotes and resignation terms, watch each order’s delivery window, assemble delivery file lists, draft settlement offers, export dossiers and statements.</dd></div>
+<div><dt>Buyers</dt><dd>Read the terms and the candidate judges’ covenants and pull out the key points and risks, check the seller’s history on chain, watch the confirmation window, gather evidence and the note to the judge.</dd></div>
+<div><dt>Either side</dt><dd>Read a judge’s past rulings and summarize how the judge decided similar cases; check a dossier against the chain transaction by transaction.</dd></div>
+</dl>
+<p>An AI agent extends your will and always answers to someone: it does the work, you sign, and the responsibility rests with the person who signs for it.</p>

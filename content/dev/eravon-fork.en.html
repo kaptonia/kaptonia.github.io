@@ -1,0 +1,32 @@
+<!--
+title: Forks and independent implementations
+-->
+<p class="lede">The law texts are open to everyone to read, and the standard contracts have no owner. Independent implementations in any language are welcome, as are other clients and other seller or buyer tools on the same standard. One request only: keep differences visible.</p>
+<h2 id="license">License</h2>
+<p>The license is as stated in the repository’s <code>LICENSE</code> and the license section of its README. The widget kit <code>eravon-ui</code> is under the MIT license, embedded fonts are each under SIL OFL 1.1, and third-party crates are under their own licenses, listed in the <code>THIRD-PARTY-LICENSES.txt</code> inside every package.</p>
+<h2 id="impl">Writing another implementation</h2>
+<p>The law texts are self-contained: every decision a reader needs is written in them. Write an implementation from the texts in any language and accept it with the conformance suite; with zero divergence from the frozen cores it is a conforming implementation, of the same standing as this repository’s. Each of the three laws already had three independent implementations, in Rust, Node.js and Python, when it froze; every further implementation written from the text alone is one more chance to find an ambiguity in it.</p>
+<h2 id="client">Writing another client</h2>
+<p>The Eravon app is one reference client written to the law and the standard. Anyone can write their own: a shopfront for sellers only, a payment tool for buyers only, an integration into an existing business system, or a client made for AI. As long as it conforms, the orders it signs are byte for byte those this app signs, the cases it opens land on the same standard contracts, and judges accept and rule on them the same way.</p>
+<h2 id="fork">Forking this app</h2>
+<p>Changing the interface, adding features and changing defaults are all tooling, free to do. Mind three things:</p>
+<dl>
+<div><dt>A different name</dt><dd>So users can tell the two programs apart.</dd></div>
+<div><dt>A different machine folder and local literals</dt><dd>Change the data folders <code>ERAVON</code> and <code>.eravon-desk</code>, the local door’s name prefix (<code>eravon-door-</code>), the program key prefix and environment variable (<code>evp_</code>, <code>ERAVON_CLI_PASS</code>), the command line’s link name, and the registration of <code>eravon://</code> links; otherwise the two programs’ keyboxes, doors, command lines and links collide.</dd></div>
+<div><dt>Conformance with the law</dt><dd>Orders and documents your fork signs can be read by the original, and those the original signs by your fork.</dd></div>
+</dl>
+<h2 id="rules">Changing the rules</h2>
+<p>A change of rules has to be visible to every reader: use new format names and signature domains, so signatures under the two sets of rules stay independent. The literals <code>eravon.terms/1</code>, <code>eravon.link/1</code>, <code>eravon.dossier/1</code> and the domain <code>ERAVON</code> version <code>1</code> always mean these laws. Publish your law texts and cores, with their digests.</p>
+<p>Anyone may propose a new law or a new standard, and each person decides whether to adopt it: sellers choose which law their terms follow, judges which standard they declare, parties which one they accept at signing, client authors which ones they support.</p>
+<h2 id="contracts">Contracts</h2>
+<p>The standard contracts are shared by everyone and deployed by whoever first needs them. Anyone can deploy the same bytes through the public CREATE2 deployer on an EVM chain at or after the Cancun upgrade and get the same addresses and code hashes; for judges to take cases on that chain, {{G}}’s succession book must be there too. Changing the contracts makes another standard: new addresses, a new instance runtime hash, and judges declaring it separately.</p>
+<h2 id="govern">Who decides what</h2>
+<dl>
+<div><dt>The law</dt><dd>The frozen cores decide. Maintainers, like anyone, can only start a new version.</dd></div>
+<div><dt>The contracts</dt><dd>The deployed bytes decide.</dd></div>
+<div><dt>This repository</dt><dd>The maintainers decide which pull requests to merge. When you disagree with their choices, a fork is a legitimate way forward.</dd></div>
+<div><dt>Which judge or guild</dt><dd>The seller chooses the candidates and the buyer picks among them.</dd></div>
+<div><dt>Users’ data and keys</dt><dd>The users themselves decide; the project holds only the source.</dd></div>
+</dl>
+<h2 id="words">Saying it plainly</h2>
+<p>When you present your fork or implementation, say truthfully which version of the law it conforms to, which generation of the standard contracts it uses, and which nodes it connects to by default. Users judge from this whether orders signed by the two programs can be checked against each other.</p>

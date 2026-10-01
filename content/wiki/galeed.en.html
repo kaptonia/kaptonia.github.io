@@ -1,0 +1,39 @@
+<!--
+title: Galeed
+nav: Introduction
+-->
+<p class="lede">Galeed is an independent adjudication system held by the people who take part in it. Anything that needs an independent third party to judge, with a result that has to take effect afterward, can plug in: judges keep a public ledger and rule, and a venue contract on chain carries out the ruling.</p>
+<h2 id="split">Three parts</h2>
+<p>Whether a shipment meets the spec, whether a piece of work was delivered as agreed, whether a loss falls within the cover, whether one work copies another, whether a community member broke the rules they signed up to: these share one shape. Both sides agree in advance on a few possible outcomes, later ask someone they both accept which one happened, and the matching outcome takes effect. Galeed splits a ruling into three tasks and gives each to a different party:</p>
+<dl>
+<div><dt>The venue carries it out</dt><dd>A venue is a contract on chain where the parties open a case and place what they entrust. It states in advance which outcomes exist and how each one pays out. Anyone can write one; see <a href="galeed-cases.html">Venues and cases</a>.</dd></div>
+<div><dt>The judge decides</dt><dd>The judge picks one of the outcomes the venue offers and sends the ruling with their own key, and the venue carries out that outcome. See <a href="galeed-judge.html">Judges</a>.</dd></div>
+<div><dt>The ledger records</dt><dd>Every judge keeps a ledger of their own: each covenant they published, each ruling, each case they left, anchored on chain for anyone to check. See <a href="galeed-ledger.html">Ledger and anchoring</a>.</dd></div>
+</dl>
+<h2 id="roles">Three seats</h2>
+<p>Galeed Desk is an app on your own computer, with a command line. One identity holds three seats, switched at the top of the left column, each with its own key, address and ledger:</p>
+<dl>
+<div><dt>Judge</dt><dd>Publishes a covenant, takes cases in their venues, rules, dispatches verifiers and withdraws fees.</dd></div>
+<div><dt>Guild</dt><dd>Reviews and vouches for a group of judges, publishes the roster, takes complaints, and engages members on venues for drawing. See <a href="galeed-guild.html">Guilds</a>.</dd></div>
+<div><dt>Verifier</dt><dd>Goes on site when a judge dispatches them, signs passes and writes reports. See <a href="galeed-verifier.html">Verifiers</a>.</dd></div>
+</dl>
+<p>The parties open cases, sign terms and hand in evidence through the venue’s own interface; what they need to choose a judge is all public: the judge’s covenants, rulings and guilds. Anyone can check a pass with the app, with no identity and no passcode; see <a href="galeed-verify.html">Checking</a>.</p>
+<h2 id="open">Held by its participants</h2>
+<ul>
+<li>Each publication comes from the publisher’s own address; the registry contract on chain only broadcasts and has no owner.</li>
+<li>A venue’s code is fixed once deployed: the rules read when signing are the rules that run.</li>
+<li>The rules are written as public law texts, frozen on a digest; a change means a new version, and old records are read under the old law for good.</li>
+<li>Judges are chosen, and kept unranked; the app ships with an empty guild list, and you add the first guild yourself.</li>
+<li>Venues, covenants, guild admission, verification procedures and settlement tokens are each decided by the participant they belong to.</li>
+</ul>
+<p>For why it is built this way, see <a href="galeed-trust.html">What a ledger proves</a>.</p>
+<h2 id="cost">Cost</h2>
+<p>The app is free and its source is open. Publishing a covenant or a roster, anchoring ledger entries and sending a ruling all cost gas on the chain, paid in ETH; several ledger entries can go on chain in one transaction. Judges’ and verifiers’ fees are credited by the venue as agreed, and the parties’ money moves only inside the venue.</p>
+<h2 id="privacy">Your data</h2>
+<p>Ledgers, settings and dossiers are stored encrypted on your computer and opened with your passcode. Evidence is encrypted to the judge’s receiving key, which only the judge can open, and the chain records only the fingerprint of the evidence manifest. Covenants, rosters, cards and the full text of rulings are public: they go on chain with their transactions and stay public for good, so write them with care.</p>
+<h2 id="limits">Left to people</h2>
+<p>Whether a ruling is fair, how much a piece of evidence weighs and whether a judge deserves trust are for the readers of the ledger to weigh. What Galeed guarantees is that every record they need for it is in plain view.</p>
+<h2 id="name">The name</h2>
+<p>Galeed (Hebrew <span lang="he" dir="rtl">גַּלְעֵד</span>) means “heap of witness”. When Jacob and Laban made a covenant, they piled up stones as a witness and agreed that each would keep to his own side of the heap, in peace; Jacob called the heap Galeed (Genesis 31:44–52).</p>
+<h2 id="release">Version</h2>
+<p>The current version is Galeed Desk 0.1.0. For the source and the command line, see the <a href="../dev/galeed-layout.html">Developer guide</a>. It is released under the MIT license.</p>

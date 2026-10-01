@@ -1,0 +1,44 @@
+<!--
+title: AI agents
+-->
+<p class="lede">An AI agent can connect directly through MCP, or call the command line in a terminal, and take on most of the daily work of judges, guilds and verifiers: reading files, checking, watching deadlines, drafting papers. Private keys stay in the key store on your computer, and every ledger entry and every transaction counts only once the seat’s key signs it.</p>
+<h2 id="mcp">Connecting through MCP</h2>
+<ol>
+<li><b>Copy the config.</b> Under Settings › Command line and AI control, press “Copy config” on the “Connect an AI app” row. The config carries the full path of the command line on this machine, so “Enable the galeed command” can stay off. With “With a credential” on, pressing it adds a program key after the passcode and copies it into the config’s <code>env</code>. In an app opened straight from a disk image or an AppImage, the button is gray.</li>
+<li><b>Paste it into the agent.</b> Paste the config into the agent’s MCP server settings. Which model you use is up to you; Galeed only provides the interface.</li>
+<li><b>Set the switches as usual.</b> Each write goes through the credential with the program key in the config when “With a credential” is on, and to the desktop otherwise (open and unlocked). Anchoring follows “Putting on chain from the command line”: “Send automatically” spends this identity’s gas, and with “Queue only” you send each one from the desktop.</li>
+</ol>
+<p>Once connected, the agent has over a hundred and forty tools. Twenty-one are read-only: checking dispatch notes, passes, reports, refusal records and terms files, checking entries and proof kits, reading covenants, payouts and broker declarations, and reading the command line’s contract. The rest write: covenants, rulings and annotations, anchoring, publishing rosters and guild covenants, signing dispatch notes, passes and reports, taking in complaints, writing admission reports, reading cases, wallets and alerts, and more; the tools that send transactions carry a mark, so the agent knows before calling that gas will be spent. Write tools take the full path of the data folder, and path arguments take absolute paths on this machine only.</p>
+<h2 id="kept">Left to you</h2>
+<p>These stay out of MCP’s reach, for you to do by hand on the desktop or in a terminal: making, importing, exporting and deleting keys, whole-machine backup and restore, the desktop’s own settings, identities and data folders, key changes and seat handovers, resending a stuck transaction at a higher fee, and destroying dossiers. Private keys are never a tool argument.</p>
+<h2 id="desk">Through the desktop app</h2>
+<ol>
+<li>Turn on “Enable the galeed command” under Settings › Command line and AI control; “Through the desktop app” under “Automation level” on the same page is on by default.</li>
+<li>Open and unlock the desktop, and choose the identity and seat at the top of the left column. Keep the desktop open and unlocked while the agent works; after the idle time it locks itself and the channel closes, so lengthen the idle time for long work.</li>
+<li>Settings › Local data shows the data folder’s path; give it to the agent.</li>
+<li>Choose how anchoring goes: with “Send automatically” the agent can see a job through; with “Queue only” it writes, and you confirm each anchoring.</li>
+</ol>
+<p>Hand the agent this text, with your data folder’s path filled in:</p>
+{{code:
+You can use GALEED's command line, galeed, to help me.
+First run galeed contract; it lists every verb with its flags and exit codes.
+For anything written to my ledger, give each command --home "<data folder>", so the running desktop does it.
+Each command writes one JSON value to standard output, and the exit code carries the verdict: 0 affirmative; 1 negative or refused; 2 misused; 3 partial, or queued for me to send from the desktop; 4 no answer, such as unreachable nodes or a desktop that did not answer.
+Before sending any transaction on chain, tell me what it does and roughly what it costs.
+}}
+<h2 id="cred">With a credential</h2>
+<ol>
+<li>Turn on “With a credential” under Settings › Command line and AI control: enter the passcode and choose a validity, which can also be no expiry.</li>
+<li>Under “Program keys” on the same page, press “Add a program key”, write a note and enter the passcode. The program key (starting <code>glp_</code>) is shown this once; save it in a file only you can read and give the agent the file’s path. It reads the key from there each time it starts the command line and puts it in the environment variable <code>GALEED_DESK_CLI_PASS</code>, writing only the path in chat and logs.</li>
+<li>Commands that use a key take <code>--vault "&lt;data folder&gt;" --as &lt;seat address&gt;</code> in place of a key file; the desktop can then be closed.</li>
+</ol>
+<p>When the credential expires or is turned off, commands answer <code>E_CREDENTIAL_EXPIRED</code> or <code>E_CREDENTIAL_MISSING</code>; a missing or deleted program key gives <code>E_CREDENTIAL_PASS_MISSING</code> or <code>E_CREDENTIAL_PASS_UNKNOWN</code>. Turn “With a credential” on again on the desktop, or add a new program key.</p>
+<h2 id="tasks">Work that suits an AI agent</h2>
+<dl>
+<div><dt>For a party</dt><dd>Read a candidate judge’s covenants and past rulings and sum up how they ruled in similar cases; check a terms file’s fingerprint before signing.</dd></div>
+<div><dt>For a judge</dt><dd>Sort a case’s submissions and evidence, watch ruling deadlines, draft the text of a ruling, draft dispatch notes, check returned reports.</dd></div>
+<div><dt>For a guild</dt><dd>Admission checks and review reports, member records, a first pass over complaint files, comparing roster changes.</dd></div>
+<div><dt>For a verifier</dt><dd>List the material a procedure requires, sort the site record, draft the report.</dd></div>
+<div><dt>For anyone</dt><dd>Audit a ledger, check a pass, check whether a payout was registered as declared.</dd></div>
+</dl>
+<p>An AI agent extends your will, and always has an owner behind it: it does the work, you sign, and responsibility rests with the person who opened the seat and signs for it. With such an agent, one person can run a judge, a guild and a verifier seat in good order, keeping their attention for the judging itself.</p>

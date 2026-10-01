@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>发布 · 开发者指南</title>
+<meta name="description" content="一个版本就是一次提交：从这次提交构建三个平台的包，算出发布清单，公开源码。工作区只有一个版本号，各个包都继承它。">
+<meta property="og:title" content="发布 · 开发者指南">
+<meta property="og:description" content="一个版本就是一次提交：从这次提交构建三个平台的包，算出发布清单，公开源码。工作区只有一个版本号，各个包都继承它。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/dev/galeed-release.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/dev/galeed-release.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/dev/galeed-release.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>发布</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="verify.html">校验</a><a href="build.html">从源码构建</a><a href="layout.html">仓库结构与分层</a><a href="cli.html">命令行</a><a href="law.html">法文与一致性套件</a><a href="contract.html">登记合约与上链</a><a href="formats.html">文件与格式</a><a href="integrate.html">接入</a><div class="g2">维护</div><a href="contributing.html">参与贡献</a><a href="compat.html">兼容与演进</a><a href="security.html">安全</a><a href="release.html">发布</a><a href="fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="galeed-verify.html">校验</a><a href="galeed-build.html">从源码构建</a><a href="galeed-layout.html">仓库结构与分层</a><a href="galeed-cli.html">命令行</a><a href="galeed-law.html">法文与一致性套件</a><a href="galeed-contract.html">登记合约与上链</a><a href="galeed-venue.html">写一个场所</a><a href="galeed-formats.html">文件与格式</a><a href="galeed-integrate.html">接入</a><div class="g2">维护</div><a href="galeed-contributing.html">参与贡献</a><a href="galeed-compat.html">兼容与演进</a><a href="galeed-security.html">安全</a><a href="galeed-release.html" class=on aria-current=page>发布</a><a href="galeed-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="eravon-verify.html">校验</a><a href="eravon-build.html">从源码构建</a><a href="eravon-layout.html">仓库结构与分层</a><a href="eravon-cli.html">命令行</a><a href="eravon-law.html">法文与一致性套件</a><a href="eravon-contract.html">标准合约</a><a href="eravon-formats.html">文件与格式</a><a href="eravon-integrate.html">接入</a><div class="g2">维护</div><a href="eravon-contributing.html">参与贡献</a><a href="eravon-compat.html">兼容与演进</a><a href="eravon-security.html">安全</a><a href="eravon-release.html">发布</a><a href="eravon-fork.html">分叉与另起实现</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-release" data-prev="galeed-security.html" data-next="galeed-fork.html"><div class="kick">开发者指南 · <b class="zk">Galeed</b></div><h1>发布</h1><p class="lede">一个版本就是一次提交：从这次提交构建三个平台的包，算出发布清单，公开源码。工作区只有一个版本号，各个包都继承它。</p>
+<h2 id="version">版本号</h2>
+<p>版本号写在工作区的 <code>Cargo.toml</code> 里，当前为 0.1.0；程序的「关于」、macOS 的包信息与 MCP 的服务信息都取自它。包内的日期取被构建那次提交的时刻。</p>
+<h2 id="steps">步骤</h2>
+<ol>
+<li>在干净的提交上跑全部测试：<code>cargo test --workspace --locked --no-fail-fast --release</code>。</li>
+<li>macOS 上运行 <code>packaging/macos/build.sh --identity &lt;签名身份&gt;</code>，得到 dmg、pkg 与 <code>SHA256SUMS-macos-arm64.txt</code>。</li>
+<li>Linux 上运行 <code>packaging/linux/build.sh</code>，得到 deb、AppImage 与 <code>SHA256SUMS-linux-x86_64.txt</code>。</li>
+<li>Windows 上运行 <code>cargo run --release --locked -p galeed-pack -- windows --out dist</code>，把排出的文件夹压成发布用的压缩包。</li>
+<li>导出公开的源码树，扫描其中的绝对路径、邮箱与用户名，残留即停。</li>
+<li>发布：把各平台的清单连同 Windows 压缩包与源码包合成一份 <code>SHA256SUMS.txt</code>，与包、第三方许可一起放上发布页。</li>
+</ol>
+<p>持续集成里有一份手动触发的 Windows 打包工作流，排出的文件夹作为构建产物上传。</p>
+<h2 id="neutral">包里留什么</h2>
+<p>包里的路径、日期、属主与工具链字样都已中性化，见<a href="galeed-build.html#neutral">从源码构建</a>。每个包带一份按目标平台生成的 <code>THIRD-PARTY-LICENSES.txt</code>，含内嵌字体的许可；程序的「关于」里也嵌着一份。</p>
+<h2 id="sign">签名</h2>
+<p>macOS 的应用与 dmg 用发布者的证书签名，脚本里没有公证这一步；Linux 包与 Windows 程序没有签名，以 SHA-256 核对。</p>
+<h2 id="law">法与发布</h2>
+<p>法与程序的版本各走各的路：法冻结在摘要上，改动另立新版；程序可以随时发新版，只要与法的核逐字节一致。一个程序版本嵌着哪些法的核，写在「设置 › 关于」的详细信息里。</p>
+<div class="pn"><a href="galeed-security.html"><span>上一页</span>安全</a><a class="nx" href="galeed-fork.html"><span>下一页</span>分叉与另起实现</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#version">版本号</a><a href="#steps">步骤</a><a href="#neutral">包里留什么</a><a href="#sign">签名</a><a href="#law">法与发布</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

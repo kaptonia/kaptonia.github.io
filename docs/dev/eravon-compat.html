@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>兼容与演进 · 开发者指南</title>
+<meta name="description" content="法只增新版，旧版永远有效；标准合约部署后固定；程序可以随时更新。三样东西各有各的演进方式。">
+<meta property="og:title" content="兼容与演进 · 开发者指南">
+<meta property="og:description" content="法只增新版，旧版永远有效；标准合约部署后固定；程序可以随时更新。三样东西各有各的演进方式。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/dev/eravon-compat.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/dev/eravon-compat.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/dev/eravon-compat.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>兼容与演进</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="verify.html">校验</a><a href="build.html">从源码构建</a><a href="layout.html">仓库结构与分层</a><a href="cli.html">命令行</a><a href="law.html">法文与一致性套件</a><a href="contract.html">登记合约与上链</a><a href="formats.html">文件与格式</a><a href="integrate.html">接入</a><div class="g2">维护</div><a href="contributing.html">参与贡献</a><a href="compat.html">兼容与演进</a><a href="security.html">安全</a><a href="release.html">发布</a><a href="fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="galeed-verify.html">校验</a><a href="galeed-build.html">从源码构建</a><a href="galeed-layout.html">仓库结构与分层</a><a href="galeed-cli.html">命令行</a><a href="galeed-law.html">法文与一致性套件</a><a href="galeed-contract.html">登记合约与上链</a><a href="galeed-venue.html">写一个场所</a><a href="galeed-formats.html">文件与格式</a><a href="galeed-integrate.html">接入</a><div class="g2">维护</div><a href="galeed-contributing.html">参与贡献</a><a href="galeed-compat.html">兼容与演进</a><a href="galeed-security.html">安全</a><a href="galeed-release.html">发布</a><a href="galeed-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="eravon-verify.html">校验</a><a href="eravon-build.html">从源码构建</a><a href="eravon-layout.html">仓库结构与分层</a><a href="eravon-cli.html">命令行</a><a href="eravon-law.html">法文与一致性套件</a><a href="eravon-contract.html">标准合约</a><a href="eravon-formats.html">文件与格式</a><a href="eravon-integrate.html">接入</a><div class="g2">维护</div><a href="eravon-contributing.html">参与贡献</a><a href="eravon-compat.html" class=on aria-current=page>兼容与演进</a><a href="eravon-security.html">安全</a><a href="eravon-release.html">发布</a><a href="eravon-fork.html">分叉与另起实现</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="eravon-compat" data-prev="eravon-contributing.html" data-next="eravon-security.html"><div class="kick">开发者指南 · <b class="zk">Eravon</b></div><h1>兼容与演进</h1><p class="lede">法只增新版，旧版永远有效；标准合约部署后固定；程序可以随时更新。三样东西各有各的演进方式。</p>
+<h2 id="law">法</h2>
+<ul>
+<li>三部法都冻结在摘要上。改规则须另立下一版：<code>eravon.terms/2</code>、<code>eravon.link/2</code>、<code>eravon.dossier/2</code>，各有新的规格名与新的核。</li>
+<li>在 <code>/1</code> 下收下的文书永远收下：已经签下的订单、发上公告板的清单与导出的卷宗，在 <code>/1</code> 下永远照 <code>/1</code> 判读。</li>
+<li>签名域名 <code>ERAVON</code>、版本 <code>1</code>，链接与回执的前缀 <code>eravon://open?e=</code>、<code>eravon-receipt:</code>，以及各个文书的格式名，都是固定的字面量。</li>
+</ul>
+<h2 id="standard">标准合约</h2>
+<p>标准合约部署后固定。源码或任何一项编译设置改动一处，就是新的一代：新的逻辑地址、新的实例运行码哈希。判官要重新声明，行会要重新登记面板，卖家的出资地址要重新授权、重新绑定。旧一代上进行中的案件在旧一代上结束；分段交付的一个系列在哪一代开始，就在哪一代走完。</p>
+<p>应用在网络表里为每条链列出现行一代与往代。往代的清单不能再付款开新案；往代上的案件默认不列，在「设置 › 网络」打开「往代显示」后照它那一代的合约读写，那一代没有的动作灰着。开关关着时，对往代案件的一切写动作都具名拒绝，一笔不发。</p>
+<h2 id="docs">文书</h2>
+<p>文书都带着自己的格式名，遇到别的格式名即拒。投诉档 <code>eravon.complaint/1</code>、商品页面与图片的写法 <code>eravon.goods-refs/1</code>、对账单与合规页是应用自己的格式，同样改规则即换字面。</p>
+<h2 id="app">程序</h2>
+<ul>
+<li>本机加密文件只读写当前格式；更新的版本写的文件，本版不覆盖。</li>
+<li>钥匣只读写现行形式。旧版留下的命令行凭据（一把钥给所有程序）不再认，开锁时删去并说一次，重新打开「经凭据操作」、再添程序钥即可。</li>
+<li>命令行的契约由代码里的闭表生成，<code>eravon contract</code> 输出它；升级之后运行一次，看动词与参数有没有变化。</li>
+<li>一个家建在哪条链上，就读那条链；在「设置 › 网络」里可以切换，切到哪条链就只显示那条链的商品与订单。</li>
+</ul>
+<h2 id="chains">链</h2>
+<p>一次构建认得已知网络表里的两个网络，以太坊主网与 Sepolia 测试网，两者一视同仁，不上 L2。标准合约两个网络上地址相同。判官文档与行会名录都要经所在网的判官登记簿读取，以太坊主网与 Sepolia 上的登记簿是同一个地址（<code>0x5dA2894FC5260832330305f50F948401b3C904d8</code>）。合约要求完成坎昆升级及以后的链。</p>
+<h2 id="platforms">平台</h2>
+<p>0.1.0 提供 Apple 芯片的 macOS（11 或更新）、x86_64 的 Windows 10 与 11、x86_64 的 Linux（glibc 2.31 起）。同一份源码也在 Linux 的 aarch64 上构建，只出 <code>.deb</code>。</p>
+<div class="pn"><a href="eravon-contributing.html"><span>上一页</span>参与贡献</a><a class="nx" href="eravon-security.html"><span>下一页</span>安全</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#law">法</a><a href="#standard">标准合约</a><a href="#docs">文书</a><a href="#app">程序</a><a href="#chains">链</a><a href="#platforms">平台</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

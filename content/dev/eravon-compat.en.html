@@ -1,0 +1,26 @@
+<!--
+title: Compatibility and evolution
+-->
+<p class="lede">The law only gains new versions and the old ones stay valid for good; the standard contracts are fixed once deployed; the program can update at any time. Each of the three evolves in its own way.</p>
+<h2 id="law">The law</h2>
+<ul>
+<li>All three laws are frozen at their digests. Changing a rule takes a next version: <code>eravon.terms/2</code>, <code>eravon.link/2</code>, <code>eravon.dossier/2</code>, each with a new spec name and a new core.</li>
+<li>A document accepted under <code>/1</code> stays accepted for good: orders already signed, listings posted on the board and exported dossiers are read under <code>/1</code> forever.</li>
+<li>The domain name <code>ERAVON</code>, version <code>1</code>, the link and receipt prefixes <code>eravon://open?e=</code> and <code>eravon-receipt:</code>, and each document’s format name are fixed literals.</li>
+</ul>
+<h2 id="standard">The standard contracts</h2>
+<p>The standard contracts are fixed once deployed. Changing one byte of the source or any compiler setting makes a new generation: a new logic address and a new instance runtime hash. Judges declare again, guilds register panels again, and sellers’ funding addresses approve and bind again. Cases running on an old generation finish on it; a staged series finishes on the generation it began under.</p>
+<p>The app lists, for each chain in its network table, the current generation and the past ones. Listings of a past generation cannot be paid to open new cases; cases on a past generation are hidden by default and, once “Show past contracts” is on under Settings › Network, are read and written under that generation’s contract, with steps it lacks grayed. While the switch is off, every write to a past-generation case is refused by name and nothing is sent.</p>
+<h2 id="docs">Documents</h2>
+<p>Each document carries its own format name and is refused under any other. The complaint file <code>eravon.complaint/1</code>, the product page and image convention <code>eravon.goods-refs/1</code>, the statement and the compliance page are the app’s own formats, and they too change their literal when their rules change.</p>
+<h2 id="app">The program</h2>
+<ul>
+<li>Locally encrypted files are read and written only in the current format; files written by a newer version are left untouched by this one.</li>
+<li>The keybox is read and written only in its current form. A command line credential left by an earlier version (one key for all programs) is no longer accepted: it is deleted on unlocking with a note, and you turn “With a credential” on again and add program keys.</li>
+<li>The command line contract is generated from closed tables in the code and printed by <code>eravon contract</code>; run it once after upgrading to see whether verbs or flags changed.</li>
+<li>Each home reads the chain it lives on; you can switch under Settings › Network, and only the products and orders of the chain switched to are shown.</li>
+</ul>
+<h2 id="chains">Chains</h2>
+<p>One build knows the two networks of the known network table, Ethereum mainnet and the Sepolia testnet, and treats them alike; there is no L2. The standard contracts have the same addresses on both. Judge documents and guild rosters are read through the network’s judge registry, which stands at one address on Ethereum mainnet and on Sepolia (<code>{{G_REGISTRY}}</code>). The contracts need chains at or after the Cancun upgrade.</p>
+<h2 id="platforms">Platforms</h2>
+<p>0.1.0 comes for macOS on Apple silicon (11 or later), x86_64 Windows 10 and 11, and x86_64 Linux (glibc 2.31 or later). The same source also builds on aarch64 Linux, as a <code>.deb</code> only.</p>

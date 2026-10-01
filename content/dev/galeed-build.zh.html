@@ -1,0 +1,40 @@
+<!--
+title: 从源码构建
+-->
+<p class="lede">工具链钉在 Rust 1.97.1，所有构建都带 <code>--locked</code>，目标是发布所带的字节能从源码再建出来。</p>
+<h2 id="need">准备</h2>
+<ul>
+<li>Rust 1.97.1：仓库根的 <code>rust-toolchain.toml</code> 钉住它，装了 rustup 即自动取用。</li>
+<li>macOS：Xcode 命令行工具。</li>
+<li>Linux：<code>build-essential pkg-config libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev xdg-desktop-portal xdg-desktop-portal-gtk</code>；打 AppImage 另需 <code>squashfs-tools</code>。</li>
+<li>Windows：MSVC 工具链。</li>
+</ul>
+<h2 id="build">构建</h2>
+{{code:
+cargo build --release --locked -p app
+}}
+<div class="tw"><table><thead><tr><th>产物</th><th>是什么</th></tr></thead><tbody>
+<tr><td><code>target/release/app</code></td><td>桌面窗口；打包时改名为 <code>galeed-desk</code>，在 macOS 上装进 <code>GALEED.app</code>，在 Windows 上为 <code>galeed-desk.exe</code></td></tr>
+<tr><td><code>target/release/galeed</code></td><td>命令行；Windows 上为 <code>galeed.exe</code></td></tr>
+</tbody></table></div>
+<p>两个二进制都在 <code>app</code> 这个包里。构建整个工作区用 <code>cargo build --workspace --locked --release</code>。从源码构建的程序把通知写进数据目录的 <code>notify.log</code>；打包构建开启 <code>system-notifier</code> 特性，改用系统通知。</p>
+<h2 id="test">测试</h2>
+{{code:
+cargo test --workspace --locked --no-fail-fast --release
+}}
+<p>测试用 release 剖面，与出货的程序一样开着整数溢出检查。持续集成在 macOS 与 Ubuntu 上必过，Windows 上照跑。</p>
+<h2 id="pack">打包</h2>
+<dl>
+<div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity <签名身份>}}不给 <code>--identity</code> 即临时签名。脚本建 <code>GALEED.app</code>(最低 macOS 11)，签名，再做 <code>.dmg</code> 与 <code>.pkg</code>：pkg 把应用装进 <code>/Applications</code>、命令行装到 <code>/usr/local/bin/galeed</code>。输出 <code>dist/GALEED-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>、<code>.pkg</code> 与 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。</dd></div>
+<div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}在 Linux 上建 <code>.deb</code> 与 AppImage；AppImage 用钉住哈希的运行时，只钉了 x86_64。输出 <code>dist/galeed-desk_&lt;版本&gt;_&lt;架构&gt;.deb</code>、<code>dist/GALEED-&lt;版本&gt;-&lt;架构&gt;.AppImage</code> 与 <code>SHA256SUMS-linux-&lt;架构&gt;.txt</code>。在别的主机上可以用 <code>packaging/linux/cross-build.sh</code> 经 zig 交叉构建 x86_64 包，glibc 2.31 起。</dd></div>
+<div><dt>Windows</dt><dd>{{cmd:cargo run --release --locked -p galeed-pack -- windows --out dist}}在 Windows 上用 MSVC 构建，C 运行库静态链接，排出文件夹 <code>GALEED-&lt;版本&gt;-windows-x86_64/</code>：<code>galeed-desk.exe</code>、<code>galeed.exe</code>、<code>LICENSE.txt</code> 与 <code>THIRD-PARTY-LICENSES.txt</code>。</dd></div>
+</dl>
+<h2 id="neutral">中性化</h2>
+<p>包里不留构建机器的痕迹：</p>
+<ul>
+<li><b>路径</b>：<code>galeed-pack rustflags</code> 给出路径映射的编译参数，把用户目录、Cargo 与 rustup 目录、仓库根与构建目录映射成中性的名字；构建后 <code>galeed-pack no-paths</code> 在二进制里按 UTF-8 与 UTF-16 两种宽度搜这些路径，有残留即停在出包之前。</li>
+<li><b>日期</b>：包内所有日期取被构建那次提交的时刻(<code>SOURCE_DATE_EPOCH</code>)。</li>
+<li><b>属主</b>：dmg 的文件系统属主与分区名、pkg 的归档属性、deb 的文件属主、Linux 二进制注释段里的工具链字样，都改成中性的值。</li>
+</ul>
+<h2 id="notices">第三方许可</h2>
+<p><code>galeed-pack notices</code> 从 <code>cargo metadata</code> 按目标平台读出依赖闭包，列出每个包的许可表达式并附上它自带的许可文件，连同内嵌字体的许可写成 <code>THIRD-PARTY-LICENSES.txt</code>。每个包都带一份，程序的「关于」里也嵌着一份。</p>

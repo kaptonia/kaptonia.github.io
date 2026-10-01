@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Galeed · 去中心化法权基础设施</title>
+<meta name="description" content="去中心化法权体系的独立仲裁与执行协议。任何需要第三方判断、判断之后还要结果落地的约定，都可以接进 Galeed：执行交给区块链上的无主场所，判断交给当事人亲自挑选的判官，记录交给判官名下只增不改的账本；规则、判断与记录各有主人，主权始终在参与者手里。">
+<meta property="og:title" content="Galeed · 去中心化法权基础设施">
+<meta property="og:description" content="去中心化法权体系的独立仲裁与执行协议。任何需要第三方判断、判断之后还要结果落地的约定，都可以接进 Galeed：执行交给区块链上的无主场所，判断交给当事人亲自挑选的判官，记录交给判官名下只增不改的账本；规则、判断与记录各有主人，主权始终在参与者手里。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/galeed.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js');document.documentElement.classList.add('sand-wait');setTimeout(function(){document.documentElement.classList.remove('sand-wait')},3000)</script>
+<link rel="alternate" hreflang="en" href="en/galeed.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=a9a94979">
+</head>
+<body class="">
+<canvas id="sand" data-page="galeed" data-base="" aria-hidden="true"></canvas><header class="top"><div class="frame-w">
+  <a class="handle" href="index.html">@kaptonia</a>
+  <nav class="nav"><a href="index.html#tools" class=on>工具</a><a href="use.html#galeed">使用</a><a href="docs/wiki/index.html">Wiki</a><a href="docs/dev/index.html">开发者<span class="xw">指南</span></a><a href="docs/about/index.html">关于</a><a class="lang" href="en/galeed.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<main class="theater">
+<section class="beat" data-scene="ghero"><div class="cap at-L page-cap zcap" data-cap="ghero"><h1 class="pname"><span class="zk">Galeed</span></h1>
+    <p class="tag">契约与仲裁基础设施</p>
+    <p><span class="lead">去中心化法权体系的独立仲裁与执行协议。</span>任何需要第三方判断、判断之后还要结果落地的约定，都可以接进 <b class="zk">Galeed</b>：执行交给区块链上的无主场所，判断交给当事人亲自挑选的判官，记录交给判官名下只增不改的账本；规则、判断与记录各有主人，主权始终在参与者手里。</p>
+    <p class="net">默认部署于以太坊主网</p>
+    <a class="etym" href="#etym" data-etym>词源</a></div><div class="cap at-T etym-cap" data-cap="etym"><div class="heword"><span class="he" lang="he" dir="rtl">גַּלְעֵד</span><span class="gloss"><i>gal‘ēd</i><br>专有名词，由「石堆」与「见证」二词合成，意为「见证之堆」；亚兰语的同义说法是伊迦尔撒哈杜他。</span></div>
+    <p class="scripture">拉班对雅各说：“来吧，我们两人立约，作你我之间的见证。”雅各就拿一块石头，立作柱子，又对他的族人说：“你们去收集石头。”他们便把石头堆成一堆，大家在石堆旁一同吃饭。拉班称这石堆为伊迦尔撒哈杜他，雅各称它为迦累得。拉班说：“今日这石堆就是你我之间的见证。”所以这地方名叫迦累得，又叫米斯巴，因为他说：“我们彼此分开以后，愿耶和华在你我之间鉴察。”</p>
+    <p class="cite">创世记 31:44–49</p></div></section>
+<section class="beat" data-scene="g1"><div class="cap at-L page-cap" data-cap="g1"><span class=pno>01 / 05</span><h2>判官与账本</h2><p><span class="lead">判官事前公布自己的约法，也就是一份双方都能接受的判案标准。</span>纠纷发生时，判官依约法与实际情况选定一档结局，用自己的私钥亲自发出判决。公布过的约法、作出的判决、退出的案子，都写进判官的账本，哈希摘要登记在链上，任何人都可以核对。</p></div></section><section class="beat" data-scene="g2"><div class="cap at-L page-cap" data-cap="g2"><span class=pno>02 / 05</span><h2>行会与担保</h2><p><span class="lead">由于区块链上可以很容易刷出记录，人们选择判官，主要依靠判官自愿结成的行会。</span>行会审查并担保成员，公布名单与共同约法；受理当事人的投诉，处分与除名都公开上链。行会之间彼此竞争，由谁来担保判断自己案件的判官，由当事人自己决定。</p></div></section><section class="beat" data-scene="g3"><div class="cap at-L page-cap" data-cap="g3"><span class=pno>03 / 05</span><h2>场所与执行</h2><p><span class="lead">场所是一份区块链上的无主合约，事先写明结局分几档、每一档怎样兑现。</span>当事人把要托付的资金放进场所，判官选定一档，场所随即照这一档执行，签约时读到的规则就是结案时执行的规则。任何行业的人，都可以按照 <b class="zk">Galeed</b> 的接口标准，为自己熟悉的场景设计一套场所。</p></div></section><section class="beat" data-scene="g4"><div class="cap at-L page-cap" data-cap="g4"><span class=pno>04 / 05</span><h2>验证人与现场</h2><p><span class="lead">验证人把现实世界里的事实带进案子。</span>货在不在仓库，工程做到了哪一步，这些判断要到现场才能作出；验证人受判官派遣，调动人手前往，出示一张带码的通行单，当事人当场就能核验它出自哪位判官的有效派遣。查验之后写一份签名的报告，现场材料逐件加密交给判官；被拒之门外时，签发的拦阻记录同样是证据。</p></div></section><section class="beat" data-scene="g5"><div class="cap at-L page-cap" data-cap="g5"><span class=pno>05 / 05</span><h2>信任的复利</h2><p><span class="lead">信任由行为积累。</span>每一版约法、每一份按时作出并写清理由的判决、每一件如约了结的案子，都记在一个互联网身份名下的账本里，走到哪里带到哪里。记录越可靠，越容易被再次选中，被选中又带来新的履约机会，这就是信任的复利；失信的代价落在信任的本金上，一次违约永久留在账本里。想要重来，只能放弃整个身份。</p></div></section>
+<section class="beat" data-scene="gend"><div class="cap at-T end-cap" data-cap="gend"><div class="tools t3">
+    <a class="tool" href="use.html#galeed"><b>使用</b><em>打开 →</em></a>
+    <a class="tool" href="docs/wiki/galeed.html"><b>Wiki</b><em>打开 →</em></a>
+    <a class="tool" href="docs/dev/index.html#galeed"><b>开发者指南</b><em>打开 →</em></a>
+  </div></div></section>
+</main>
+<script src="paint.js?v=ae3ece9a" defer></script><script src="scenes.js?v=1735cc50" defer></script><script src="sand.js?v=57060a05" defer></script><script src="site.js?v=6895fc58" defer></script>
+</body>
+</html>

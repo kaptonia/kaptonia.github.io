@@ -1,0 +1,32 @@
+<!--
+title: Getting started
+-->
+<p class="lede">Install Galeed Desk and walk through the six-step first-run wizard, and you have an identity with three seats. The first three steps are required; the last three can wait.</p>
+<h2 id="install">Installing</h2>
+<p>0.1.0 comes as packages for macOS on Apple silicon (11 or later), x86_64 Linux (glibc 2.31 or later) and x86_64 Windows 10 and 11, on the <a href="{{GREPO}}/releases">releases page</a>. Check the SHA-256 after downloading; see <a href="../dev/galeed-verify.html">Checksums</a> in the Developer guide.</p>
+<dl>
+<div><dt>macOS</dt><dd>Open the dmg and drag <code>GALEED.app</code> into Applications; the pkg installs the app into <code>/Applications</code> and the command line at <code>/usr/local/bin/galeed</code>. The app is not notarized by Apple, so before opening it remove the quarantine flag the download carries, in Terminal: <code>xattr -d com.apple.quarantine ~/Downloads/GALEED-0.1.0-macos-arm64.dmg</code>; once it is in Applications, use <code>xattr -dr com.apple.quarantine /Applications/GALEED.app</code>.</dd></div>
+<div><dt>Linux</dt><dd><code>sudo apt install ./galeed-desk_0.1.0_amd64.deb</code>; or make the AppImage executable and run it, adding <code>--appimage-extract-and-run</code> on a system without FUSE. The system file dialog goes through the desktop portal, so install <code>xdg-desktop-portal</code> and a backend such as <code>xdg-desktop-portal-gtk</code>.</dd></div>
+<div><dt>Windows</dt><dd>Unzip to any folder and double-click <code>galeed-desk.exe</code>. The program is unsigned: at “Windows protected your PC”, press “More info” and then “Run anyway”; with Smart App Control on in Windows 11, turn it off first. Machine data lives in <code>%LOCALAPPDATA%\galeed-desk\</code>, apart from the unzipped folder.</dd></div>
+</dl>
+<h2 id="wizard">First run</h2>
+<ol>
+<li><b>Set a passcode</b>: 8 letters or digits, case-sensitive, typed twice. Passcodes that are too simple (all the same, a run, a date) are refused at once. All data on this machine opens with it.</li>
+<li><b>Choose a seat</b>: which seat to open first, judge, guild or verifier; choose the chain under “Network” on the same card: Ethereum mainnet or Sepolia, the one this machine chose last standing, on the public nodes that chain comes with. The home made next stays on it; to use other nodes, change them in Settings › Network.</li>
+<li><b>Create an identity</b>: generate 12 recovery words, reveal them once no one can see your screen, write them on paper and fill in three of them at random; or import an existing key, or restore from a whole-machine backup. You can give the identity a label.</li>
+<li><b>Open the seat</b>: for a judge, “Create the judge ledger” with a line of ledger description, free and written locally only; a guild or verifier seat only lays its home on this machine, with nothing signed and nothing on chain.</li>
+<li><b>Add gas</b>: send a little ETH to the seat’s address (testnet ETH on Sepolia) and press “I have sent it”; the wizard reads the balance once, and anything above zero completes the step.</li>
+<li><b>Whole-machine backup</b>: set a backup password and export a whole-machine backup. With recovery words alone, only what the chain can show comes back.</li>
+</ol>
+<p>Steps 4 and 5 can wait with “Later”, and step 6 with “Do it later”; whatever is left shows in the “Setup check” under Settings › About.</p>
+<h2 id="seats">The other two seats</h2>
+<p>One identity holds three seats, judge, guild and verifier; their three keys come from the same recovery words and have different addresses, so each seat that sends transactions needs a little gas. Click a seat not yet opened at the top of the left column for a two-page wizard: open the seat, add gas. One computer can hold several identities, switched, made or imported from the identity menu at the top of the left column.</p>
+<h2 id="next">Next</h2>
+<dl>
+<div><dt>Judge</dt><dd>Declare venues, set fees and the text under “Covenant”, and publish the first version; publish your receiving binding under “Ledger check”. See <a href="galeed-judge.html">Judges</a>.</dd></div>
+<div><dt>Guild</dt><dd>Build the roster, publish it with the guild covenant, and review applications. See <a href="galeed-guild.html">Guilds</a>.</dd></div>
+<div><dt>Verifier</dt><dd>Accept an invitation from a judge or a guild and write your procedures. See <a href="galeed-verifier.html">Verifiers</a>.</dd></div>
+<div><dt>Only checking a pass</dt><dd>The passcode screen has “Check a pass”, with no identity and no passcode. See <a href="galeed-verify.html">Checking</a>.</dd></div>
+</dl>
+<h2 id="agent">With an AI agent</h2>
+<p>If you use an AI agent, it can walk you through this: have it read the user manual and the command reference, then connect it under Settings › Command line and AI control. Your passcode and recovery words stay with you alone. See <a href="galeed-ai.html">AI agents</a>.</p>

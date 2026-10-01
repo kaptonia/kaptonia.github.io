@@ -1,0 +1,50 @@
+<!--
+title: Checksums
+-->
+<p class="lede">Release packages, law digests, contract code hashes and every single order: each value can be recomputed for yourself.</p>
+<h2 id="release">Release packages</h2>
+<p>Each release’s files sit on the <a href="{{EREPO}}/releases">releases page</a> with one checksum list, <code>SHA256SUMS.txt</code>: the macOS <code>.dmg</code> and <code>.pkg</code>, the Linux <code>.deb</code> and AppImage, the Windows archive, and the source, one line each. Put the checksum list and the downloads in one folder and check them all at once:</p>
+<dl>
+<div><dt>macOS</dt><dd>{{cmd:shasum -a 256 -c --ignore-missing SHA256SUMS.txt}}</dd></div>
+<div><dt>Linux</dt><dd>{{cmd:sha256sum -c --ignore-missing SHA256SUMS.txt}}</dd></div>
+<div><dt>Windows</dt><dd>{{cmd:Get-FileHash <archive> -Algorithm SHA256}}PowerShell prints the value in capitals; compare it without regard to case.</dd></div>
+</dl>
+<p>Every package carries a <code>THIRD-PARTY-LICENSES.txt</code> generated for its target, and paths, owners and dates inside the packages are neutralized; see <a href="eravon-release.html">Releasing</a>.</p>
+<h2 id="sign">Signatures</h2>
+<p>The macOS app is signed with Kaptonia’s self-signed certificate, the same one {{Z}} and {{G}} use, and is not notarized by Apple; Linux packages and Windows programs are unsigned and checked by SHA-256. Once installed, inspect the app’s signature; the <code>Authority</code> in the output should read Kaptonia:</p>
+{{cmd:codesign -dvv /Applications/ERAVON.app}}
+<p>Before opening, remove the quarantine flag the download carries, in Terminal:</p>
+{{cmd:xattr -d com.apple.quarantine ~/Downloads/<the downloaded dmg or pkg>}}
+<h2 id="anchored">{{Z}} record</h2>
+<p>The code of each release is one commit. At release, the project records that commit and each release file’s fingerprint in its {{Z}} ledger and anchors them on Ethereum mainnet: written once and final, with a block time; the “Zikaron record” column of the download table links to that transaction. The ten records of 0.1.0 are anchored together in the one transaction below:</p>
+<div class="kv"><div><span class="k">Transaction</span><span class="hash"><a href="https://etherscan.io/tx/0x02b9be9bb51bb187f25b8ac839dcbc25303b4442375728607b1f286d3c228e00">0x02b9be9bb51bb187f25b8ac839dcbc25303b4442375728607b1f286d3c228e00</a></span></div><div><span class="k">Block</span><span>26497715 · 2026-11-26 06:55:59 UTC</span></div><div><span class="k">Recorder address</span><span class="hash">0x3be672658efa08b9820bbebaf7c4f0e77433f878</span></div><div><span class="k">Registry contract</span><span class="hash">{{MAINNET}}</span></div></div>
+<p>The ten records in the project’s ledger (entry number, record name and content fingerprint):</p>
+<div class="tw"><table><thead><tr><th>Entry</th><th>Record</th><th>Content fingerprint</th></tr></thead><tbody><tr><td>#11</td><td><code>ERAVON-0.1.0-macos-arm64.dmg</code></td><td><span class="hash">0xd9ba7f6a1632490c0cb24522b26d9ae88b3aa8f8395627259b48c5ce99badbb0</span></td></tr><tr><td>#12</td><td><code>ERAVON-0.1.0-macos-arm64.pkg</code></td><td><span class="hash">0x2a6528f31561e825d80c5b06651bdbfbefe1ab79672364523e1a7d0e14789546</span></td></tr><tr><td>#13</td><td><code>eravon-app_0.1.0_amd64.deb</code></td><td><span class="hash">0x28d83c4944f6f1d040aef743d421b8e049d7709c34fcfb4a94547afaf0478b12</span></td></tr><tr><td>#14</td><td><code>ERAVON-0.1.0-x86_64.AppImage</code></td><td><span class="hash">0x5fa24e5927ba439975f40d35a79e57d972dfcec79a93d2f6b4f09499b4bf455d</span></td></tr><tr><td>#15</td><td><code>eravon-0.1.0-src.tar.gz</code></td><td><span class="hash">0xf32e2f25c93686f2e8b43ff5d50b21ac21cd72d69bf270327bd10f2fe194ae1d</span></td></tr><tr><td>#16</td><td><code>ERAVON-0.1.0-windows-x86_64.zip</code></td><td><span class="hash">0xff42d990d097b43cb1498646e502733d58f99df51824aff120be1a243f89dc81</span></td></tr><tr><td>#17</td><td><code>Eravon-CLI-0.1.0-Windows.exe</code>, the <code>eravon.exe</code> in the zip</td><td><span class="hash">0x991c9de4800459bdfa64bebb876ba202b7ec2a6a40c9647a3f4d1c932bef928a</span></td></tr><tr><td>#18</td><td><code>Eravon-App-0.1.0-Windows.exe</code>, the <code>eravon-app.exe</code> in the zip</td><td><span class="hash">0xeb5c5a3db274118f536c80c5ec398307101123095e61fe800d15cc2e27b28fd1</span></td></tr><tr><td>#19</td><td><code>Eravon 0.1.0 SHA256</code>, the <code>SHA256SUMS.txt</code></td><td><span class="hash">0x5007b7b6a88f36177bfe0aaf18dc8633da8b496befcde512f8b2941acfaf32d4</span></td></tr><tr><td>#20</td><td><code>Eravon 0.1.0 github repo</code>, commit <code>1cb943bb</code></td><td><span class="hash">0x6e6f883708e355844b76e73f8bf70c7b9376f62e5fee31835a8d00a626ba0bcc</span></td></tr></tbody></table></div>
+<p>A file’s content fingerprint is the SHA-256 of its bytes; the two Windows programs each get a record of their own, to check one by one after unpacking the zip. The repository’s fingerprint is the SHA-256 of that commit object; in a clone of the repository, run:</p>
+{{cmd:git cat-file commit v0.1.0 | shasum -a 256}}
+<p>What is anchored on chain is the entry IDs of these ten entries (the SHA-256 of each entry’s bytes), and the entries record the fingerprints above. Each entry’s ID:</p>
+<div class="kv"><div><span class="k">#11</span><span class="hash">0x95b1e769b29d67a8c9df460bf4fe5a9896ecb5597f322c63c702e92f91c016ec</span></div><div><span class="k">#12</span><span class="hash">0x6964c86b2901b496b1c737a63ef75d282fcdb27933182b2344d0a3064204f4b4</span></div><div><span class="k">#13</span><span class="hash">0x5bfc89f430526ccb3baa5a02c0037ad0ec64cdc3cf0413e09e91357dc193e179</span></div><div><span class="k">#14</span><span class="hash">0x01545eb812af2e954fa24173114c56375d704a3dea649a0a1908072153ee7bee</span></div><div><span class="k">#15</span><span class="hash">0x063864fc27f4608ec3b3297fd08da8807dbb31780b8d7de86873b7b67c9a4d1e</span></div><div><span class="k">#16</span><span class="hash">0xec5d012a75e6fa96abac0650ca88fc2e37758b15ce65bb56038b2396e52599e4</span></div><div><span class="k">#17</span><span class="hash">0x1369b5c89810945d89ffa4a762032a87690b18d7af0b18b1598e41d4b5e8afec</span></div><div><span class="k">#18</span><span class="hash">0x2093af8a30efcfd18532ee6ea2ccf1ed45b0eb56e82315aa6ae9680d36f5ff13</span></div><div><span class="k">#19</span><span class="hash">0x6691f9c507df7750b790b6976ff16e2fce3188d287e4d9489bd81260c59d6e41</span></div><div><span class="k">#20</span><span class="hash">0x63c031e3a449ce056492356ad3614e48cc9ca765d6fb6fb03299c5dbe3ed3a06</span></div></div>
+<h2 id="law">Law digests</h2>
+<p>The frozen cores of the three laws can be recomputed in a clone of the repository, and the results should match this table (the full conformance suite comes with the repository from commit <code>131f347</code>):</p>
+{{code:
+cd base/eravon-conformance
+sh criterion-digest-terms.sh
+sh criterion-digest-link.sh
+sh criterion-digest-dossier.sh
+}}
+<div class="kv"><div><span class="k">eravon.terms/1 · §10.5</span><span class="hash">{{E_TERMS}}</span></div><div><span class="k">eravon.link/1 · §11.5</span><span class="hash">{{E_LINK}}</span></div><div><span class="k">eravon.dossier/1 · §7.5</span><span class="hash">{{E_DOSSIER}}</span></div></div>
+<p>Each script reads a few Python source files, and the link and dossier scripts add a line with the core one level up, to compute one digest. Change any byte and the digest changes. See <a href="eravon-law.html">The law and the conformance suite</a>.</p>
+<h2 id="contract">Contracts</h2>
+<p>Read the code on chain and take its keccak256; the result should equal the code hash in the table:</p>
+{{cmd:cast keccak $(cast code <contract address> --rpc-url <node>)}}
+<div class="kv"><div><span class="k">Logic · Ethereum mainnet, Sepolia testnet</span><span class="hash">{{E_LOGIC}}</span></div><div><span class="k">Instance runtime hash</span><span class="hash">{{E_PROXY_HASH}}</span></div><div><span class="k">Panel book code hash</span><span class="hash">{{E_PANEL_HASH}}</span></div><div><span class="k">Verifier code hash</span><span class="hash">{{E_VERIFIER_HASH}}</span></div><div><span class="k">Board code hash</span><span class="hash">{{E_BOARD_HASH}}</span></div></div>
+<p>The logic’s address follows from the public deployer, the salt <code>keccak256("eravon/1")</code> and the initcode hash; see <a href="eravon-contract.html#verify">The standard contracts</a>. It has the same address on both networks. Run <code>identity.sh</code> in <code>base/eravon-standard/</code> to compile from source and recompute all twelve identity values.</p>
+<h2 id="order">A single order</h2>
+<p>Any order can be checked for yourself:</p>
+<ol>
+<li>Read the code at the instance address and take its keccak256; it should equal the instance runtime hash.</li>
+<li>From the instance’s <code>Opened</code> event, read the seller’s key and the terms digest; find the product listing among the board’s <code>Posted</code> events by that digest and compare its SHA-256.</li>
+<li>From the order’s struct, compute the case id and the instance address; it should be the address you are checking.</li>
+<li>Rulings and resignations are emitted on the instance as <code>Anchored</code> events carrying the whole entry; the entry’s SHA-256 is its entry id, and it can be audited against the judge’s ledger.</li>
+</ol>
+<p>An exported dossier gathers all of this in one folder; the dossier law sets out every offline check and the procedure against the chain, and any conforming implementation can recompute it.</p>

@@ -1,0 +1,32 @@
+<!--
+title: Alerts and settings
+-->
+<p class="lede">The app watches what needs your attention: entries waiting to be anchored, cases nearing their deadlines, a backup still to make, a ledger long unchecked. Settings come in a dozen or so sections, and each seat sees the ones it uses.</p>
+<h2 id="alerts">Alerts</h2>
+<p>“Alerts” in the left column lists what the current seat needs to deal with, each row with a way to deal with it; the number beside it counts the yellow and red rows, and a quiet day reads “Nothing needs your attention”. Common items: entries waiting to be anchored, a whole-machine backup still to make, a ledger never checked, a delegation installed on the signing key (press “Clear delegation”), and cases nearing their deadlines.</p>
+<p>The packaged app alerts you through the system’s notifications (each of macOS, Linux and Windows through its own), with toasts that start “Alert:”; while locked, alerts wait and are sent after unlocking. An app built from source writes them to <code>notify.log</code> in the data folder.</p>
+<p>The guild’s home page also has “Silence warnings”: how many days without a record counts as silent, and how many days before a ruling is due, set there.</p>
+<h2 id="settings">Settings</h2>
+<dl>
+<div><dt>Language and time</dt><dd>中文 or English; time zone following the system (the default) or UTC.</dd></div>
+<div><dt>Appearance</dt><dd>Light, dark or following the system.</dd></div>
+<div><dt>Identity key</dt><dd>Key address, gas balance and backup status; passcode and auto-lock; write the key file and this identity’s recovery phrase; switch, make or import identities, change the primary identity, rotate the signing key. Judges also have “Case intake” and “Payout wallet”. See <a href="galeed-keys.html">Keys and backup</a>.</dd></div>
+<div><dt>Network</dt><dd>See below.</dd></div>
+<div><dt>Notifications</dt><dd>On the judge seat, how often the ledger is checked (every N seconds, or by hand only).</dd></div>
+<div><dt>Local data</dt><dd>Backup and restore, archives, handing over and taking over ledgers, data folder and usage.</dd></div>
+<div><dt>Tokens</dt><dd>Judge and guild seats: the settlement tokens this machine lists, built-in and added. “Add a token” takes the contract address, name and decimals; removing one only takes it off this machine’s list, leaving assets on chain as they are.</dd></div>
+<div><dt>Guild</dt><dd>Guild seat: “Automatic audit” (off by default; when on, the periodic refresh audits members’ ledgers not yet audited in the background) and the “Proof kits folder”.</dd></div>
+<div><dt>ZIKARON</dt><dd>Judge and verifier seats: this machine’s Zikaron machine folder, which the app reads record kits from, read-only.</dd></div>
+<div><dt>Command line and AI control</dt><dd>Enable the galeed command, connect an AI app, the automation level, program keys and putting on chain from the command line. See <a href="galeed-ai.html">AI agents</a>.</dd></div>
+<div><dt>About</dt><dd>Version, “Setup check” (signing key, passcode, gas, ledger or nodes, receiving binding, whole-machine backup, each unfinished item one click away), “Run wizard again”, self-check and third-party licenses.</dd></div>
+</dl>
+<h2 id="network">Network</h2>
+<p>The header shows the network’s name and chain ID. Chain ID and registry contract are fixed by the chain chosen when the identity was made and are shown only; the nodes can be changed.</p>
+<ul>
+<li><b>RPC nodes</b>: one per row, added with “Add node”. Each reading asks every node, and two nodes giving the same answer settle it; with one node answering it reads “Only 1 node responded; no cross-check”. Each built-in network comes with public nodes from two different providers.</li>
+<li><b>Most questions per node</b>: the most questions asked of each node in one read, 1 to 1000, 256 by default.</li>
+<li><b>REST API mode</b>: off by default; when on, add Etherscan, Blockscout or a service written the Etherscan way, with its Base URL and your own API key, each counting as one node and one service counting once. The keys stay on this machine.</li>
+<li><b>Auto put on chain</b>: off by default.</li>
+<li><b>Proxy</b>: “System” (the default, reading the system’s auto-config script and manual proxy), “Off” or “Custom proxy” (HTTP, HTTPS, SOCKS5 or SOCKS4, with user name and password if needed). Local nodes always connect directly. A full-tunnel VPN works as it is; a VPN that only sets the system proxy works with “System”; if nodes still cannot be reached, put the VPN’s proxy into “Custom proxy”.</li>
+</ul>
+<p>Two chains are built in: Ethereum mainnet (chain 1) and Sepolia (chain 11155111). A home is made on one of them (chosen when it is made) and stays on it: its chain ID, registry contract and start block go with that chain, and neither the window nor the command line changes them; the nodes can be changed in Settings › Network. Each network comes with two public nodes from different providers, so their answers can be cross-checked.</p>

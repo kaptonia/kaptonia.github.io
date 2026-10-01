@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>接入 · 开发者指南</title>
+<meta name="description" content="接入 Eravon 有几条路：为卖家或买家写自己的客户端，读订单与卷宗，作为判官在 Galeed 里接 Eravon 的案件，或者从程序与 AI 应用里驱动命令行。每条路依据的都是公开的法文与无主的合约，用不着谁的许可。">
+<meta property="og:title" content="接入 · 开发者指南">
+<meta property="og:description" content="接入 Eravon 有几条路：为卖家或买家写自己的客户端，读订单与卷宗，作为判官在 Galeed 里接 Eravon 的案件，或者从程序与 AI 应用里驱动命令行。每条路依据的都是公开的法文与无主的合约，用不着谁的许可。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/dev/eravon-integrate.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/dev/eravon-integrate.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/dev/eravon-integrate.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>接入</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="verify.html">校验</a><a href="build.html">从源码构建</a><a href="layout.html">仓库结构与分层</a><a href="cli.html">命令行</a><a href="law.html">法文与一致性套件</a><a href="contract.html">登记合约与上链</a><a href="formats.html">文件与格式</a><a href="integrate.html">接入</a><div class="g2">维护</div><a href="contributing.html">参与贡献</a><a href="compat.html">兼容与演进</a><a href="security.html">安全</a><a href="release.html">发布</a><a href="fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="galeed-verify.html">校验</a><a href="galeed-build.html">从源码构建</a><a href="galeed-layout.html">仓库结构与分层</a><a href="galeed-cli.html">命令行</a><a href="galeed-law.html">法文与一致性套件</a><a href="galeed-contract.html">登记合约与上链</a><a href="galeed-venue.html">写一个场所</a><a href="galeed-formats.html">文件与格式</a><a href="galeed-integrate.html">接入</a><div class="g2">维护</div><a href="galeed-contributing.html">参与贡献</a><a href="galeed-compat.html">兼容与演进</a><a href="galeed-security.html">安全</a><a href="galeed-release.html">发布</a><a href="galeed-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="eravon-verify.html">校验</a><a href="eravon-build.html">从源码构建</a><a href="eravon-layout.html">仓库结构与分层</a><a href="eravon-cli.html">命令行</a><a href="eravon-law.html">法文与一致性套件</a><a href="eravon-contract.html">标准合约</a><a href="eravon-formats.html">文件与格式</a><a href="eravon-integrate.html" class=on aria-current=page>接入</a><div class="g2">维护</div><a href="eravon-contributing.html">参与贡献</a><a href="eravon-compat.html">兼容与演进</a><a href="eravon-security.html">安全</a><a href="eravon-release.html">发布</a><a href="eravon-fork.html">分叉与另起实现</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="eravon-integrate" data-prev="eravon-formats.html" data-next="eravon-contributing.html"><div class="kick">开发者指南 · <b class="zk">Eravon</b></div><h1>接入</h1><p class="lede">接入 Eravon 有几条路：为卖家或买家写自己的客户端，读订单与卷宗，作为判官在 <b class="zk">Galeed</b> 里接 Eravon 的案件，或者从程序与 AI 应用里驱动命令行。每条路依据的都是公开的法文与无主的合约，用不着谁的许可。</p>
+<h2 id="seller">卖家的客户端</h2>
+<ol>
+<li><b>写条款。</b>照 <code>eravon.terms/1</code> 写一份条款文档：价格、结算币、期限、退款档位与候选。候选的报价从判官的约法条目或行会约法里读，键为 <code>&lt;链号&gt;:&lt;实例运行码哈希&gt;:&lt;币种&gt;</code>。</li>
+<li><b>签要约。</b>对每位候选签一份 <code>Offer</code>，签名域的合约地址为逻辑合约。要约不含买家字段，所以一份条款可以服务任意多位买家，每一单各是一个案件。</li>
+<li><b>登板。</b>把 <code>eravon.listing/1</code> 清单以条款摘要为键，从条款里的 <code>sellerKey</code> 本身经 <code>post</code> 发上公告板，登板时它须仍是现任钥；付款链接指向这一笔交易与清单的 SHA-256。</li>
+<li><b>开案。</b>收到回执后算出案号与实例地址，读到款足额，经公共部署器部署实例并调用 <code>init</code>。卖家的出资地址要事先给逻辑合约足够的授权额度。</li>
+</ol>
+<h2 id="buyer">买家的客户端</h2>
+<ol>
+<li><b>解析链接。</b>从链接取链号、交易与清单摘要，读那一笔交易的 <code>Posted</code> 日志，只认代码哈希为公告板代码哈希的账户，比对 SHA-256，再按链接法核验清单与签名、卖家的现任钥与是否已撤下。</li>
+<li><b>签订单。</b>选一位候选，加上买家钥、退款地址、<code>openBy</code> 与 <code>prev</code>，签 <code>OrderTerms</code>；签名域的合约地址为这一单的实例地址。</li>
+<li><b>付款。</b>把货款转到实例地址，留好案件包 <code>eravon.pack/1</code>；条款不许买家开案时，把回执交给卖家。</li>
+<li><b>售后。</b>确认、申请退款、撤单、和解、取回，都由买家自己的现任钥调用实例；带签名的形式可以交给卖家提交，由卖家或买家任一方的现任钥发出，其余调用者一律拒绝。</li>
+</ol>
+<h2 id="reader">读订单与卷宗</h2>
+<p>实例的事件从实例自己的地址读，地址由订单算出、代码哈希为实例运行码哈希；任何合约都能发出同形的事件，所以只凭案号读是不够的。实例在 <b class="zk">Galeed</b> 场所接口的二十个成员之外，另有判官约法声明的无参数只读视图，例如 <code>feeQuoted()</code>。导出的卷宗按 <code>eravon.dossier/1</code> 写成，离线检查与对着链的复核程序都写在法里。</p>
+<h2 id="judge">作为判官接 Eravon 的案件</h2>
+<p>判官台在 <b class="zk">Galeed</b> 的应用里。判官在约法条目里声明 Eravon 标准，即实例运行码哈希，并为每种结算币写一份报价；行会在面板簿上登记面板，并在行会约法里写报价。接案、判决与辞任都由判官的现任钥直接调用实例，判决条目随交易上链。审计判官时，把实例运行码哈希作为一类登记写进扫描范围。见 <b class="zk">Galeed</b> 开发者指南的<a href="galeed-venue.html">写一个场所</a>与<a href="galeed-integrate.html">接入</a>。</p>
+<h2 id="evidence">证据与交付</h2>
+<p>交付清单与证据清单都是 courtevidence/1 的证据清单：交付清单经 <code>claimDelivery</code> 记下摘要，证据清单经 <code>commit</code> 记下，两者都留下 <code>Committed</code> 事件。原件用 age 加密给判官账本里的现行收件钥，选取规则见证据法；账本有缺口或分叉时选出的是候选，这时请先读到链头。文件项可以带一个 <b class="zk">Zikaron</b> 记录的引用，证明这份字节最迟在某个时刻已经由某人记下。</p>
+<h2 id="cli">从程序驱动命令行</h2>
+<p>命令行的每个回答都是一个规范 JSON 值，结论看退出码，拒因来自一张闭表；<code>eravon contract</code> 把动词、参数与退出码输出成一个值。三种用法：直跑、经桌面（<code>--desktop</code>）、经凭据（环境里带程序钥）。见<a href="eravon-cli.html">命令行</a>。</p>
+<h2 id="mcp">AI 应用</h2>
+<p><code>eravon mcp</code> 以 MCP 服务 AI 应用：128 个工具，35 个只读，32 个会发交易并带标记；金库、口令、备份与换钥留给人。替人跑腿的程序认出付款链接，就交给本机的应用，由用户在桌面上决定；代理永远不持钱包与钥。桌面「设置 › 命令行与 AI 控制」的「接入 AI 应用」复制现成的配置。</p>
+<h2 id="contract">作卖家的合约</h2>
+<p>卖家可以是一份合约，例如多签：条款里的 <code>sellerKey</code> 写合约地址，签名留空，由合约亲自调用，或事先在逻辑合约上用 <code>consent</code> 登记这份同意。押金也可以放在别的地址，只要它用 <code>acceptFunding</code> 把自己绑给这位卖家。合约当事方的同意都以从它地址发出的交易表达，不读 ERC-1271。</p>
+<div class="pn"><a href="eravon-formats.html"><span>上一页</span>文件与格式</a><a class="nx" href="eravon-contributing.html"><span>下一页</span>参与贡献</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#seller">卖家的客户端</a><a href="#buyer">买家的客户端</a><a href="#reader">读订单与卷宗</a><a href="#judge">作为判官接 Eravon 的案件</a><a href="#evidence">证据与交付</a><a href="#cli">从程序驱动命令行</a><a href="#mcp">AI 应用</a><a href="#contract">作卖家的合约</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

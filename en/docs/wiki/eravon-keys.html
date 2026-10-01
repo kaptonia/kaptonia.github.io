@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Identity, keys and backup · Wiki</title>
+<meta name="description" content="An identity has two keys, seller and buyer, both from the same 12 recovery words. Everything on this machine opens with your passcode; the recovery words, the key file and the whole-machine backup are three ways back, each covering something different.">
+<meta property="og:title" content="Identity, keys and backup · Wiki">
+<meta property="og:description" content="An identity has two keys, seller and buyer, both from the same 12 recovery words. Everything on this machine opens with your passcode; the recovery words, the key file and the whole-machine backup are three ways back, each covering something different.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/en/docs/wiki/eravon-keys.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Decentralized Infrastructure of Right">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="zh" href="../../../docs/wiki/eravon-keys.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html" class=on>Wiki</a><a href="../dev/index.html">Developer<span class="xw"> guide</span></a><a href="../about/index.html">About</a></div></div>
+  <nav class="nav"><a href="../../index.html">Back to home</a><a class="lang" href="../../../docs/wiki/eravon-keys.html" lang="zh" hreflang="zh">中文</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>Contents</span><b>Identity, keys and backup</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">Start</div><a href="index.html">Overview</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">Principles<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">Introduction</a><a href="principles-cost.html">The high price of order</a><a href="principles-failure.html">When the state no longer does its job</a><a href="principles-apart.html">Decentralizing right</a><a href="principles-now.html">Why now?</a><a href="principles-truth.html">Each person bears the burden of truth</a><a href="principles-river.html">A market of order that flows like water</a><a href="principles-rules.html">Non-negotiable principles</a><a href="principles-limits.html">The real-world limits of order</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">Introduction</a><a href="start.html">Getting started</a><a href="persona.html">Persona</a><a href="ledger.html">Recording and anchoring</a><a href="grants.html">Grants</a><a href="kits.html">Presenting records</a><a href="verify.html">Verifying</a><a href="evidence.html">What a record proves</a><a href="keys.html">Keys and backups</a><a href="cli.html">Command line</a><a href="ai.html">AI Agents and remote operation</a><a href="alerts.html">Settings and alerts</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><a href="galeed.html">Introduction</a><a href="galeed-start.html">Getting started</a><a href="galeed-cases.html">Venues and cases</a><a href="galeed-judge.html">Judges</a><a href="galeed-guild.html">Guilds</a><a href="galeed-verifier.html">Verifiers</a><a href="galeed-verify.html">Checking</a><a href="galeed-ledger.html">Ledger and anchoring</a><a href="galeed-trust.html">What a ledger proves</a><a href="galeed-referral.html">Broker shares and dues</a><a href="galeed-keys.html">Keys and backup</a><a href="galeed-cli.html">Command line</a><a href="galeed-ai.html">AI agents</a><a href="galeed-alerts.html">Alerts and settings</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><a href="eravon.html">Introduction</a><a href="eravon-start.html">Getting started</a><a href="eravon-flow.html">An order, step by step</a><a href="eravon-goods.html">Goods and payment links</a><a href="eravon-sell.html">Orders and delivery</a><a href="eravon-pay.html">Paying</a><a href="eravon-buy.html">After the purchase</a><a href="eravon-judges.html">Judges and guilds</a><a href="eravon-dispute.html">Disputes and settlement</a><a href="eravon-deposit.html">Deposit and wallet</a><a href="eravon-export.html">Dossiers and statements</a><a href="eravon-keys.html" class=on aria-current=page>Identity, keys and backup</a><a href="eravon-cli.html">Command line</a><a href="eravon-ai.html">AI agents</a><a href="eravon-alerts.html">Notifications and settings</a></div></div></div></div><div class="sg"><div class="g">Reference</div><a href="faq.html">Common questions</a><a href="glossary.html">Glossary</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="eravon-keys" data-prev="eravon-export.html" data-next="eravon-cli.html"><div class="kick">Wiki · <b class="zk">Eravon</b></div><h1>Identity, keys and backup</h1><p class="lede">An identity has two keys, seller and buyer, both from the same 12 recovery words. Everything on this machine opens with your passcode; the recovery words, the key file and the whole-machine backup are three ways back, each covering something different.</p>
+<h2 id="identity">Identities</h2>
+<p>The identity chip at the top left shows the current key; click it to switch within the seat, or to reach “New identity”, “Import key” and “Identity key”. Settings › Identity key starts with the current identity’s card: name, seat, key address, gas balance and backup status, followed by:</p>
+<dl>
+<div><dt>Passcode</dt><dd>“Change passcode”, “Auto-lock” (on by default) and “Idle time” (1, 5, 15, 30 or 60 minutes, 15 by default).</dd></div>
+<div><dt>Export</dt><dd>“Export key file” and “Show recovery phrase”, both behind the passcode.</dd></div>
+<div><dt>Identity</dt><dd>Primary, Set as primary, Switch identity, New identity, Import key, Rename, Rotate key, and “Sign this address into a Zikaron identity”.</dd></div>
+</dl>
+<p>At the foot is “Delete identity”, which deletes the current key; the primary identity cannot be deleted. An identity you create or import comes back only from its own 12 words, so keep it in a whole-machine backup. Import takes only recovery words this app made; raw private keys and key files are refused.</p>
+<h2 id="lock">Passcode and locking</h2>
+<ul>
+<li>The passcode is exactly 8 letters or digits, case-sensitive.</li>
+<li>“Lock” at the bottom of the sidebar, or Cmd+L (Ctrl+L outside macOS), locks at once. Locking stops a payment in progress before its next transaction is sent.</li>
+<li>At start and after locking you enter the passcode; checking begins at the eighth character. Five wrong entries in a row lock the app, leaving recovery as the only way in.</li>
+</ul>
+<h2 id="recover">Forgotten passcode</h2>
+<p>“Forgot passcode” on the passcode screen leads to recovery; which ways are open depends on the kind of primary identity:</p>
+<dl>
+<div><dt>Primary from recovery words</dt><dd>Enter the primary’s 12 words, then a new passcode twice; folded below, “Recover with a key file” also works with a key file exported from the primary and its file password.</dd></div>
+<div><dt>Primary from an imported key</dt><dd>Only “Recover with a key file”.</dd></div>
+<div><dt>Both</dt><dd>“Restore from backup”: drop in a whole-machine backup and enter its password; it replaces this machine’s identities and data.</dd></div>
+</dl>
+<p>When the key store cannot be read, the passcode screen offers one way out: “Move this machine's data aside and start over”. The confirmation names the folder moved (renamed beside the original, not a byte deleted), the data folder left in place, and the way back; the first-run wizard then runs again and can restore from a whole-machine backup or the recovery words.</p>
+<h2 id="backup">Three ways back</h2>
+<dl>
+<div><dt>Recovery words</dt><dd>Bring back the keys and everything readable from the chain: orders, products’ board records, judges’ rulings. Drafts, labels, settings and texts given only as digests stay behind on this machine.</dd></div>
+<div><dt>Key file</dt><dd>An encrypted key file, protected by a file password of at least 8 characters. It recovers only the primary identity: a forgotten passcode accepts only the primary’s file.</dd></div>
+<div><dt>Whole-machine backup</dt><dd>“Export backup” under Settings › Local data writes every identity and all local data to one file, protected by a backup password of at least 8 characters. While exporting, the sheet reports each stage (collecting, encryption, writing, reading back) and closes when done. “View backup” lists only when it was made and what it holds; “Restore from backup” replaces this machine’s identities and data with it, and whatever the backup lacks is lost. “Last backup” gives the time and the number of changes since.</dd></div>
+</dl>
+<h2 id="rotate">Rotating keys</h2>
+<p>If you fear a key has leaked, rotate it under Settings › Identity key. Turn on “Keep identity” and the app first lists what this rotation will do: the transactions to send, cases in flight moving to the new key, paid orders and products on sale to register again, deposits to come from the new key. Each paid order not yet opened can be set to refund at its deadline instead, and each product on sale can be taken down instead. Once confirmed, on the chain where this seat’s home lives, the old key declares and the new key takes over, for both seats together; the new key’s 12 words are shown only this once and from then on are this identity’s recovery words.</p>
+<ul>
+<li>Receipts, confirmations and settlements the old key signed but nobody submitted become void after the takeover.</li>
+<li>The old key’s history links publicly to the new key, for good.</li>
+<li>If the seller key still holds tokens, the app says so first: send them out from the wallet beforehand, or press “Change anyway” and bring them back from “On former keys” afterward.</li>
+<li>A rotation stopped halfway shows “Resume rotation” and finishes as normal.</li>
+</ul>
+<p>Without “Keep identity”, a new key is added as a new identity, with no link to the old one.</p>
+<div class="pn"><a href="eravon-export.html"><span>Previous</span>Dossiers and statements</a><a class="nx" href="eravon-cli.html"><span>Next</span>Command line</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#identity">Identities</a><a href="#lock">Passcode and locking</a><a href="#recover">Forgotten passcode</a><a href="#backup">Three ways back</a><a href="#rotate">Rotating keys</a></nav></div>
+<script src="../../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

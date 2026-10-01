@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>文件与格式 · 开发者指南</title>
+<meta name="description" content="Eravon 读写的每一种字节都有固定的形状：条款与随身文书照法写成规范 JSON，商品清单与和解要约整份发上公告板，应用自己的文件各有格式名。">
+<meta property="og:title" content="文件与格式 · 开发者指南">
+<meta property="og:description" content="Eravon 读写的每一种字节都有固定的形状：条款与随身文书照法写成规范 JSON，商品清单与和解要约整份发上公告板，应用自己的文件各有格式名。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/dev/eravon-formats.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/dev/eravon-formats.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/dev/eravon-formats.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>文件与格式</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="verify.html">校验</a><a href="build.html">从源码构建</a><a href="layout.html">仓库结构与分层</a><a href="cli.html">命令行</a><a href="law.html">法文与一致性套件</a><a href="contract.html">登记合约与上链</a><a href="formats.html">文件与格式</a><a href="integrate.html">接入</a><div class="g2">维护</div><a href="contributing.html">参与贡献</a><a href="compat.html">兼容与演进</a><a href="security.html">安全</a><a href="release.html">发布</a><a href="fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="galeed-verify.html">校验</a><a href="galeed-build.html">从源码构建</a><a href="galeed-layout.html">仓库结构与分层</a><a href="galeed-cli.html">命令行</a><a href="galeed-law.html">法文与一致性套件</a><a href="galeed-contract.html">登记合约与上链</a><a href="galeed-venue.html">写一个场所</a><a href="galeed-formats.html">文件与格式</a><a href="galeed-integrate.html">接入</a><div class="g2">维护</div><a href="galeed-contributing.html">参与贡献</a><a href="galeed-compat.html">兼容与演进</a><a href="galeed-security.html">安全</a><a href="galeed-release.html">发布</a><a href="galeed-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="eravon-verify.html">校验</a><a href="eravon-build.html">从源码构建</a><a href="eravon-layout.html">仓库结构与分层</a><a href="eravon-cli.html">命令行</a><a href="eravon-law.html">法文与一致性套件</a><a href="eravon-contract.html">标准合约</a><a href="eravon-formats.html" class=on aria-current=page>文件与格式</a><a href="eravon-integrate.html">接入</a><div class="g2">维护</div><a href="eravon-contributing.html">参与贡献</a><a href="eravon-compat.html">兼容与演进</a><a href="eravon-security.html">安全</a><a href="eravon-release.html">发布</a><a href="eravon-fork.html">分叉与另起实现</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="eravon-formats" data-prev="eravon-contract.html" data-next="eravon-integrate.html"><div class="kick">开发者指南 · <b class="zk">Eravon</b></div><h1>文件与格式</h1><p class="lede">Eravon 读写的每一种字节都有固定的形状：条款与随身文书照法写成规范 JSON，商品清单与和解要约整份发上公告板，应用自己的文件各有格式名。</p>
+<h2 id="canon">规范 JSON</h2>
+<p>条款的机读块、商品清单、回执、案件包、和解要约与卷宗索引都用 galeed/1 的规范形式：RFC 8785 再加几条限制，没有浮点，整数至多 2<sup>53</sup>−1，成员按字节序排列。超出这个范围的金额写成十进制字符串。以 <code>_md</code> 结尾的成员是给人读的正文，其余成员只收可打印的 ASCII。</p>
+<h2 id="terms">条款文档</h2>
+<p>一份条款文档是一段 Markdown：恰好一个以 <code>```eravon.terms/1</code> 开头的围栏块，块外只许空行，块里是一个规范对象。条款摘要 <code>termsHash</code> 是整段文字的 SHA-256。成员是闭的：</p>
+<dl>
+<div><dt>链与合约</dt><dd><code>v</code>、<code>chainId</code>、<code>logic</code>（标准的逻辑合约）。</dd></div>
+<div><dt>卖家</dt><dd><code>sellerKey</code>（签名钥，或一份作卖家的合约的地址）、<code>sellerPayout</code>（货款打到哪里）、<code>sellerFund</code>（押金从哪里拉、退回哪里）。</dd></div>
+<div><dt>价格</dt><dd><code>token</code>（结算币）、<code>amount</code>（以最小单位计的价格）。</dd></div>
+<div><dt>期限</dt><dd><code>deliveryWindow</code>（判官接案后的交付期）、<code>confirmWindow</code>（提交交付后的确认期）、<code>openWindow</code>（卖家承诺的开案期），都以秒计；<code>buyerMayOpen</code>（买家能否自己开案）；<code>expiry</code>（此后不再开新案）。</dd></div>
+<div><dt>卖什么</dt><dd><code>goods_md</code> 或 <code>goodsHash</code>，<code>delivery_md</code> 或 <code>deliveryHash</code>，各取其一：正文上链，或只上正文的 SHA-256、正文另交。</dd></div>
+<div><dt>结局</dt><dd><code>ladder</code>：2 到 16 档，每档 <code>buyerBps</code>、<code>sellerBps</code> 与 <code>feeBearer</code>（诉讼费由买家、卖家或双方各半承担），首档买家 0，末档买家 10000，逐档不减。</dd></div>
+<div><dt>候选</dt><dd><code>judges</code>（点名判官：地址、约法条目 ID、报价摘要，可选的来源行会）与 <code>guilds</code>（行会：指针 <code>galeed:guild:&lt;链号&gt;:&lt;地址&gt;</code>、行会约法正文的 SHA-256、报价摘要）。</dd></div>
+<div><dt>其余</dt><dd><code>nonce</code>（卖家自己的文档编号），可选的 <code>compliance_md</code>（法定身份、税号、管辖法律与开票规则，成员由双方自定）与 <code>series</code>（分段交付：系列号、第几段、共几段）。</dd></div>
+</dl>
+<h2 id="quote">报价</h2>
+<p>判官在约法条目的 <code>quotes</code> 成员里、行会在行会约法里，为每种结算币各写一份报价，键为 <code>&lt;链号&gt;:&lt;实例运行码哈希&gt;:&lt;币种地址&gt;</code>；Eravon 的客户端只读这一种键。报价是 480 字节，15 个字：币种、判官费的万分比、参考币与两个价源、价源最长陈旧秒数、诉讼费的固定额、万分比、下限与上限、单笔上限、判决期、接单期、辞任条款（0 货款归卖家，1 各得一半，2 全额退款），以及是否自动接单。判官费 = 价格 × 万分比；诉讼费 = 固定额 + 价格 × 万分比，再夹在下限与上限之间。</p>
+<h2 id="sig">签名</h2>
+<p>两种 EIP-712 结构，签名域名为 <code>ERAVON</code>、版本 <code>1</code>：</p>
+<ul>
+<li><b>要约 <code>Offer</code></b>：卖家对每位候选签一份，签名域的合约地址为逻辑合约，不含任何买家字段，所以可以事先签好。</li>
+<li><b>订单 <code>OrderTerms</code></b>：要约加上 <code>buyerKey</code>、<code>buyerPayout</code>（退款地址）、<code>openBy</code> 与 <code>prev</code>（分段交付时前一段的实例地址，第一段为零），签名域的合约地址为这一单的实例地址。它的结构哈希就是案号。</li>
+</ul>
+<p>签名是 65 字节的 secp256k1 签名，或者留空，表示这一方以亲自调用合约、或在逻辑合约上登记的方式同意。不读 ERC-1271。</p>
+<h2 id="link">随身文书</h2>
+<div class="tw"><table><thead><tr><th>文书</th><th>谁写</th><th>去向</th></tr></thead><tbody>
+<tr><td>商品清单 <code>eravon.listing/1</code></td><td>卖家</td><td>以条款摘要为键发上公告板，带着整份条款文档与每位候选的签名</td></tr>
+<tr><td>付款链接 <code>eravon.link/1</code></td><td>卖家</td><td><code>eravon://open?e=</code> 加规范字节的 base64url，只写链号、登板交易与清单的 SHA-256</td></tr>
+<tr><td>回执 <code>eravon.receipt/1</code></td><td>买家</td><td><code>eravon-receipt:</code> 加 base64url，交给卖家，卖家凭它算出实例并开案</td></tr>
+<tr><td>案件包 <code>eravon.pack/1</code></td><td>买家</td><td>买家自己留存：链接、清单副本、回执，以及只上了哈希的正文；应用里叫订单文件</td></tr>
+<tr><td>和解要约 <code>eravon.settle/1</code></td><td>卖家</td><td>以案号为键发上公告板，也可以用同样的 <code>eravon://open?e=</code> 链接递交</td></tr>
+</tbody></table></div>
+<h2 id="export">导出的文件</h2>
+<dl>
+<div><dt>卷宗</dt><dd>目录 <code>dossier-&lt;案号前 16 位&gt;-&lt;秒数&gt;</code>，索引 <code>dossier.json</code>，旁边是清单、回执、判决条目与附件，按 <code>eravon.dossier/1</code> 写成，任何人都能对着链复算。</dd></div>
+<div><dt>对账单与合规页</dt><dd><code>statement-&lt;16 位&gt;-&lt;秒数&gt;.json</code>（<code>eravon.statement/1</code>）；条款带合规块时另有 <code>compliance-&lt;16 位&gt;-&lt;秒数&gt;.json</code>，照抄合规块里买家与卖家两方的说明，并列出开案时链上 <code>Priced</code> 事件记下的换算价。</dd></div>
+<div><dt>证据与交付的密文包</dt><dd>清单所列每个文件与 <code>manifest.json</code> 各封成一份 <code>.age</code>，加密给判官的收件钥；清单是 courtevidence/1 的证据清单。</dd></div>
+<div><dt>投诉档</dt><dd><code>complaint-&lt;实例前 8 位&gt;-&lt;时刻&gt;.json</code>，格式 <code>eravon.complaint/1</code>：链号、实例、案号、逻辑合约、判官、行会指针、投诉人与身份、正文、时刻与附件，以 EIP-191 签名。格式写在 <code>docs/complaint.md</code>，属应用自己的文档。</dd></div>
+<div><dt>二维码</dt><dd><code>&lt;商品编号&gt;-v&lt;版本&gt;.png</code>，写进你选的文件夹，不覆盖同名文件。</dd></div>
+</dl>
+<h2 id="refs">商品页面与图片</h2>
+<p>商品说明的末尾可以有一个 <code>```eravon.goods-refs/1</code> 围栏块：至多一行 <code>page &lt;网址&gt;</code>，任意行 <code>image &lt;64 位小写十六进制的 SHA-256&gt; &lt;名&gt;</code>。它随说明正文一起算哈希、一起冻结；块不合规矩时当普通文字显示，不拒。这是应用自己的写法。</p>
+<h2 id="local">本机文件</h2>
+<ul>
+<li>钥匣 <code>keys-anchor.json</code>，格式 <code>eravon-desk/keybox/3</code>。</li>
+<li>本机加密文件以 <code>eravon-local/2</code> 开头，见<a href="eravon-security.html#local">安全</a>。</li>
+<li>导出的密钥文件：Web3 Secret Storage 第 3 版，文件名 <code>UTC--…--&lt;地址&gt;</code>。</li>
+<li>整机备份：<code>eravon-backup-YYYY-MM-DD.eravon</code>，格式 <code>eravon-backup/1</code>。</li>
+<li>本地门的帧：4 字节大端长度加一个规范 JSON（<code>eravon-door/1</code>），至多 1 MiB。</li>
+</ul>
+<div class="pn"><a href="eravon-contract.html"><span>上一页</span>标准合约</a><a class="nx" href="eravon-integrate.html"><span>下一页</span>接入</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#canon">规范 JSON</a><a href="#terms">条款文档</a><a href="#quote">报价</a><a href="#sig">签名</a><a href="#link">随身文书</a><a href="#export">导出的文件</a><a href="#refs">商品页面与图片</a><a href="#local">本机文件</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

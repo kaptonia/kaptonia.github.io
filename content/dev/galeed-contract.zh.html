@@ -1,0 +1,40 @@
+<!--
+title: 登记合约与上链
+-->
+<p class="lede">Galeed 用到三份公共合约：登记合约负责广播与锚定，继任簿记着每条记录此刻的现任钥，标准路由器替行会抽选判官。三份都零存储或只存最少的状态，没有所有者，也不可升级。</p>
+<h2 id="registry">登记合约</h2>
+<p><code>GaleedRegistry</code> 只做广播：它把收到的字节原样放进一条事件日志，内部空无一物。四个函数：</p>
+<dl>
+<div><dt><code>publish(bytes)</code></dt><dd>发布一份文档，发出 <code>Published(publisher, word, document)</code>，<code>word</code> 是合约算的 <code>keccak256(document)</code>。行会名单、行会名片、判官文件、行会约法、验证人服务记录、分成与会费声明都整份经它发布。</dd></div>
+<div><dt><code>setStatus(bool)</code></dt><dd>发布者宣布自己停用或恢复，发出 <code>StatusChanged(who, active)</code>。</dd></div>
+<div><dt><code>anchorCarried(bytes32, bytes)</code></dt><dd>锚定一条账本条目并在日志里带上它的全部字节，发出 <code>Anchored(sender, hash, entry)</code>；条目的 SHA-256 对不上 <code>hash</code> 即拒。</dd></div>
+<div><dt><code>anchorCarriedMany(bytes32[], bytes[])</code></dt><dd>一笔交易锚定多条，每条一个日志。</dd></div>
+</dl>
+<p>账本法对任何一个合约都没有部署依赖：它只认日志的形状，登记合约只是发出这种日志的便利。读者在自己的扫描范围里写明认可哪些地址，或按代码哈希认可一类合约。</p>
+<div class="kv"><div><span class="k">代码哈希</span><span class="hash">{{G_REGISTRY_HASH}}</span></div><div><span class="k">以太坊主网、Sepolia 测试网</span><span class="hash">{{G_REGISTRY}}</span></div><div><span class="k">起始区块 · 以太坊主网</span><span>{{G_MAINNET_START}}</span></div><div><span class="k">起始区块 · Sepolia 测试网</span><span>{{G_SEPOLIA_START}}</span></div></div>
+<p>登记合约是一次部署，在它部署到的每条链上地址相同(工厂与盐固定)；起始区块是它在那条链上部署的区块。</p>
+<h2 id="anchor">锚的形式</h2>
+<p>一条锚是一笔成功交易的收据里的一条日志，恰好三个 topic：<code>keccak256("Anchored(address,bytes32,bytes)")</code>、交易的发送者、被锚的哈希。另有几条要求：</p>
+<ul>
+<li>发送者从交易自身的签名恢复，内部调用的 <code>msg.sender</code> 不算；建合约的交易、没有 secp256k1 发送者签名的交易、没有按 EIP-155 指名链的旧式交易、回滚的交易，都不产生锚。</li>
+<li>被锚的哈希要作为连续 32 字节出现在顶层交易的调用数据里，偏移为 32 的倍数或 4 加 32 的倍数，使发送者为它签过字的字节负责。</li>
+<li>日志数据是一个 <code>bytes</code> 值的 ABI 编码、且这些字节的 SHA-256 等于被锚的哈希时，锚就携带这条条目。链本身因此承载每一条条目，账本可以从链上读出。</li>
+<li>锚计入的前提：发送地址在锚所在区块的前后两个状态里都没有代码；带 EIP-7702 委托标记算有代码。节点答不了历史状态时，这条锚标为未证实。</li>
+</ul>
+<p>场所在判决交易里锚定判决：交易由判官的现任钥直接发给场所，调用数据带着条目的哈希，场所接受判决时发出同样形状的日志。执行与锚定发生在同一笔交易里。</p>
+<h2 id="book">继任簿</h2>
+<p><code>GaleedSuccessionBook</code> 记着每条记录的现任钥。现任钥用 <code>declare(to)</code> 声明把记录交给一把新钥，新钥用 <code>accede(holder)</code> 接任，两步合起来记录才移动；进过继任簿的钥永远不会再被指名，所以没有记录回到旧钥，也没有两条记录合并。视图 <code>root</code>、<code>current</code>、<code>pending</code>、<code>entered</code>。场所与读者从这里找判官和行会此刻用哪把钥；判官签账本的权限归账本，两条轨各管各。</p>
+<div class="kv"><div><span class="k">代码哈希</span><span class="hash">{{BOOK_HASH}}</span></div><div><span class="k">以太坊主网、Sepolia</span><span class="hash">{{BOOK}}</span></div></div>
+<p>继任簿经公共 CREATE2 部署器部署，盐为 <code>keccak256("galeed/succession-book")</code>，主网部署于区块 26387027，Sepolia 部署于区块 11998635。Zikaron 读的是同一份继任簿。</p>
+<h2 id="router">标准路由器</h2>
+<p><code>GaleedRouter</code> 替行会在合议名单里抽选判官，规则表在构造时写定：均匀、加权或轮转。它没有固定地址：每个行会用自己的钥经公共 CREATE2 部署器部署一台，盐为 <code>keccak256("galeed/router" ‖ 发送者地址)</code>，规则表附在创建码后面。任何规则表的部署都带同一个运行码哈希，场所每次抽选都核对它未变。</p>
+<div class="kv"><div><span class="k">运行码哈希</span><span class="hash">{{G_ROUTER_HASH}}</span></div><div><span class="k">创建码哈希</span><span class="hash">{{G_ROUTER_INIT}}</span></div></div>
+<p>行会席「承接一览」里的「部署路由器」与命令行的 <code>router-deploy</code> 做的就是这件事：先比对创建码哈希，同址已有合约时核对代码哈希后直接用它。</p>
+<h2 id="build">编译设置</h2>
+<p>三份合约用同一套设置编译：solc 0.8.28，EVM 版本 cancun，开优化器(200 轮)与 via-IR，不带元数据哈希与 CBOR 元数据。这些设置钉住代码哈希，源码或设置改动任何一处，代码哈希都随之改变。cancun 构建产出 <code>PUSH0</code>，只能部署在完成上海升级及以后的链上；路由器的构造函数用到 <code>MCOPY</code>，部署路由器要坎昆升级及以后的链。合约源码与设置在 <code>base/galeed-core/contracts/</code>，各自带 forge 测试。</p>
+<h2 id="verify">核对链上的代码</h2>
+<p>读取链上代码并算 keccak256，结果应等于上面的代码哈希：</p>
+{{cmd:cast keccak $(cast code <合约地址> --rpc-url <节点>)}}
+<p>应用自己也这样做：在链头读代码，多台节点一致后算哈希与钉定的值比较，结果分为相符、不同、无代码与读不到四种。</p>
+<h2 id="cost">费用</h2>
+<p>上链花的是所在链的 gas。几条账本条目可以用 <code>anchorCarriedMany</code> 一笔发出；文档整份写在调用数据里，大小决定费用。发交易的动词都先估算，余额不够这一笔即拒，一笔不发。</p>

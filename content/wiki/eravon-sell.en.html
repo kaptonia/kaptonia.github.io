@@ -1,0 +1,31 @@
+<!--
+title: Orders and delivery
+-->
+<p class="lede">After the buyer pays, the seller has three things to do: open the case, deliver on time, and follow it to the end. The Orders page puts the orders recorded on this machine together with those found on chain, and each order offers only the key most needed at that moment.</p>
+<h2 id="list">The Orders page</h2>
+<p>The Orders page has “In progress” and “Done”, search by order number, buyer or item, and date filters. Its columns are order number, buyer, item, due, status and amount. A receipt the buyer copied to you goes in with “Paste receipt” on the toolbar; the app checks it against your product records and opens the order. A case the buyer opened personally turns up when you press “Sync” at the bottom left.</p>
+<p>Order statuses: “To pay”, “To deploy”, “To accept”, “To deliver”, “To confirm”, “Confirmed, to submit”, “In dispute”, “To draw”, “Done”, “Ruled”, “Settled”, “Refunded”, “Closed out”, “Expired”, “Cancelled”, “Unlisted”. An order your deposit cannot cover yet shows “To deploy” in amber, with the reason at the top of its details.</p>
+<h2 id="open">Opening the case</h2>
+<p>Once the buyer’s money has fully arrived at the order address, the case can open: the contract instance is deployed at the order address and the deposit, the judge fee plus the litigation fee, is pulled from your vault. How cases open is set under Settings › Opening settings:</p>
+<dl>
+<div><dt>Open on payment</dt><dd>When on, the app opens the case for you on unlocking and when you press “Sync”; when off, the order reads “Paid, waiting to open” and you press “Open the case now” on the order page. A change applies at once to every paid order.</dd></div>
+<div><dt>Opening window</dt><dd>If the case is not opened within this time after payment, the buyer can take back everything. A change applies to versions published afterward.</dd></div>
+<div><dt>Let the buyer open, paying the gas</dt><dd>The buyer can open the case after paying, and opening pulls the deposit from your vault. This too applies to versions published afterward.</dd></div>
+</dl>
+<p>Opening takes two transactions, deploying the instance and then opening, both paid by your trade key. The timed sync only reads the chain, except that when a guild order is due for a draw, it sends the draw transaction for you.</p>
+<h2 id="detail">Order details</h2>
+<p>The details have the tabs “Overview”, “Delivery”, “Dispute” (once there is a dispute), “Records” and “Fees”. At the top of the overview are the status and due time, with the key most needed now on the right: “Deliver” when delivery is due, “Submit evidence” in a dispute, “Export” once finished, “Open the case now” when paid and waiting to open.</p>
+<ul>
+<li>The goods details open “Papers frozen with the case”: the terms, goods description, delivery notes and digests, the version frozen at signing.</li>
+<li>“Judge” opens “This case’s judge”: the seated judge’s details read fresh by address, the full covenant bound to this case and the quote frozen at opening.</li>
+<li>When the buyer signs a confirmation and sends you the signature, paste it into “Buyer signature” under Progress and press “Verify and confirm”.</li>
+<li>Once a deadline has passed, “Settle at deadline” moves the order on by its terms; for example, after the judge resigned and the confirmation window passed, you release the money here.</li>
+</ul>
+<h2 id="deliver">Delivering</h2>
+<p>You can deliver once the judge has accepted. In the “Deliver” sheet, drop in files or folders; the app computes the file list and says how many files it holds. For physical goods, drop in a shipping receipt or just write a note. Only the digest of the list goes on chain, and the note is committed with it; hand the files themselves to the buyer. “Delivery method” is recorded on this machine only.</p>
+<p>Delivery starts the confirmation window. When the buyer confirms receipt, the money goes to you; once the window has passed, either side can release it with “Settle at deadline”. If you miss the delivery window, the order is refunded to the buyer and the deposit returns to your vault.</p>
+<p>The Delivery tab shows the delivery time, the note and the files; “Save local originals” copies the delivered files into a folder under Downloads. When the order ends by release or ruling with a share for you, the tab also lists the three values needed to register a grant in {{Z}}: grantee, work digest and terms digest.</p>
+<h2 id="records">Records and fees</h2>
+<p>“Records” lists each on-chain event of the order with its time; click a row for the transaction hash. “Fees” lists the order amount, the judge fee (an estimate until the end), the deposit and the litigation fee; at the end it adds the split, how much the buyer, the seller and the judge each received, and the part of the deposit that went to the buyer.</p>
+<h2 id="refund">Refunding</h2>
+<p>When the chain reading says the order can be refunded, the overview ends with “Issue a refund”. The confirmation lists the order amount, the judge fee, the amount refunded to the buyer and the deposit returned, and in a dispute also the litigation fee refunded. A refund issued after delivery while the judge is seated still pays the judge fee to the judge. A refund ends the order and cannot be undone.</p>

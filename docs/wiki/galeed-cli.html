@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>命令行 · Wiki</title>
+<meta name="description" content="应用附带命令行 galeed，窗口里能做的事，它几乎都能做：读案件、写账本、上链、发布名单、签文书、核验。每条命令向标准输出写一个 JSON 值，结论看退出码，适合交给脚本与 AI 代理。">
+<meta property="og:title" content="命令行 · Wiki">
+<meta property="og:description" content="应用附带命令行 galeed，窗口里能做的事，它几乎都能做：读案件、写账本、上链、发布名单、签文书、核验。每条命令向标准输出写一个 JSON 值，结论看退出码，适合交给脚本与 AI 代理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/wiki/galeed-cli.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/wiki/galeed-cli.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html" class=on>Wiki</a><a href="../dev/index.html">开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/wiki/galeed-cli.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>命令行</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">原理<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">导言</a><a href="principles-cost.html">代价高昂的秩序</a><a href="principles-failure.html">当国家不再履行职能</a><a href="principles-apart.html">法权的去中心化</a><a href="principles-now.html">为什么是现在？</a><a href="principles-truth.html">由每个人承担真相的责任</a><a href="principles-river.html">如水一般流动的秩序市场</a><a href="principles-rules.html">不可退让的原则</a><a href="principles-limits.html">秩序的现实边界</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">简介</a><a href="start.html">上手</a><a href="persona.html">身份</a><a href="ledger.html">存证与上链</a><a href="grants.html">授权</a><a href="kits.html">出示</a><a href="verify.html">核验</a><a href="evidence.html">一条记录证明什么</a><a href="keys.html">密钥与备份</a><a href="cli.html">命令行</a><a href="ai.html">AI 代理与远程操作</a><a href="alerts.html">设置与提醒</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><a href="galeed.html">简介</a><a href="galeed-start.html">上手</a><a href="galeed-cases.html">场所与案件</a><a href="galeed-judge.html">判官</a><a href="galeed-guild.html">行会</a><a href="galeed-verifier.html">验证人</a><a href="galeed-verify.html">核验</a><a href="galeed-ledger.html">账本与上链</a><a href="galeed-trust.html">一本账证明什么</a><a href="galeed-referral.html">分成与会费</a><a href="galeed-keys.html">密钥与备份</a><a href="galeed-cli.html" class=on aria-current=page>命令行</a><a href="galeed-ai.html">AI 代理</a><a href="galeed-alerts.html">提醒与设置</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><a href="eravon.html">简介</a><a href="eravon-start.html">上手</a><a href="eravon-flow.html">一笔订单</a><a href="eravon-goods.html">商品与付款链接</a><a href="eravon-sell.html">接单与交付</a><a href="eravon-pay.html">付款</a><a href="eravon-buy.html">收货与售后</a><a href="eravon-judges.html">判官与行会</a><a href="eravon-dispute.html">争议与和解</a><a href="eravon-deposit.html">押金与钱包</a><a href="eravon-export.html">卷宗与对账单</a><a href="eravon-keys.html">身份、钥与备份</a><a href="eravon-cli.html">命令行</a><a href="eravon-ai.html">AI 代理</a><a href="eravon-alerts.html">通知与设置</a></div></div></div></div><div class="sg"><div class="g">参考</div><a href="faq.html">常见问题</a><a href="glossary.html">词汇表</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-cli" data-prev="galeed-keys.html" data-next="galeed-ai.html"><div class="kick">Wiki · <b class="zk">Galeed</b></div><h1>命令行</h1><p class="lede">应用附带命令行 <code>galeed</code>，窗口里能做的事，它几乎都能做：读案件、写账本、上链、发布名单、签文书、核验。每条命令向标准输出写一个 JSON 值，结论看退出码，适合交给脚本与 AI 代理。</p>
+<h2 id="where">在哪里</h2>
+<dl>
+<div><dt>macOS</dt><dd>dmg 版的命令行在应用包里：<code>GALEED.app/Contents/MacOS/galeed</code>；pkg 安装包把它装到 <code>/usr/local/bin/galeed</code>。</dd></div>
+<div><dt>Linux</dt><dd><code>.deb</code> 把窗口程序 <code>galeed-desk</code> 与命令行 <code>galeed</code> 装进 <code>/usr/bin</code>。AppImage 里的命令行不能直接调用，要用命令行请装 <code>.deb</code>。</dd></div>
+<div><dt>Windows</dt><dd>解压出的文件夹里有 <code>galeed.exe</code>。在文件夹里按住 Shift 右键选「在终端中打开」，输入 <code>.\galeed.exe</code> 加动词与参数；在资源管理器里双击它只会一闪而过。</dd></div>
+</dl>
+<p>想在任何终端里直接敲 <code>galeed</code>，打开「设置 › 命令行与 AI 控制」的「启用 galeed 命令」：macOS 在 <code>/usr/local/bin</code> 放一个链接；Windows 把命令行所在的文件夹加进本用户的 PATH；Linux 上 <code>.deb</code> 已经把命令行装进 <code>/usr/bin</code>，从源码构建的则在 <code>~/.local/bin</code> 放一个链接。关掉只移除这个开关放的东西。</p>
+<h2 id="ways">三种用法</h2>
+<dl>
+<div><dt>经桌面 App 操作</dt><dd>默认开着。桌面开着并已解锁时，命令带 <code>--home</code>，交给桌面去写、去上链；钥与口令都留在桌面里，它做的每件事窗口里马上看得到。桌面锁上，通道即断。</dd></div>
+<div><dt>经凭据操作</dt><dd>在「设置 › 命令行与 AI 控制」打开：输口令，定有效期（一分钟到一年，或不过期），再在「程序钥」里给每个程序添一把钥。程序在环境变量 <code>GALEED_DESK_CLI_PASS</code> 里带着钥，桌面关着、锁着都能写桌面管的账本，用的是桌面密钥库里的钥。删一把程序钥，只停那一个程序；关掉开关，凭据即删。</dd></div>
+<div><dt>命令行自己持钥</dt><dd>用 <code>--key-file</code> 指向一个只有你自己能读的私钥文件，在一个工作目录里独立记账。适合专门跑自动化的小额身份；这本账窗口里看不到。</dd></div>
+</dl>
+<p>两个开关同一时间只有一条路生效：「经凭据操作」开着时，「经桌面 App 操作」变灰。另有「命令行上链」：「自动发送」（默认）时命令行可以花这个身份的 gas；「仅加入队列」时要上链的条目排进队列，等你在桌面上发出，场所调用一类的交易直接拒绝。这项设置只在窗口里改。</p>
+<h2 id="answer">怎样读回答</h2>
+<p>每条命令在标准输出写一个规范 JSON 值，带 <code>ok</code>；被拒时另有 <code>reason</code>，是一张闭表里的一个代码。结论看退出码：</p>
+<dl>
+<div><dt>0</dt><dd>完成，答案肯定。</dd></div>
+<div><dt>1</dt><dd>被拒或未通过。</dd></div>
+<div><dt>2</dt><dd>命令写错，标准输出为空，说明写在标准错误里。</dd></div>
+<div><dt>3</dt><dd>部分结果：审计有缺项或未证实，门口核验部分通过，或者已排进队列等你在桌面上发。</dd></div>
+<div><dt>4</dt><dd>没有答案：连不上节点、节点说法不一、桌面没有作答。</dd></div>
+</dl>
+<p>连不上节点答 4，与「未通过」分开：读不到链，说明的是这一次没有答案。</p>
+<h2 id="common">常用的动词</h2>
+<p>全部动词与参数，运行 <code>galeed contract</code> 列出；细节见开发者指南的<a href="../dev/galeed-cli.html">命令行</a>。</p>
+<dl>
+<div><dt>判官</dt><dd><code>amanah</code> 写一版约法，<code>amanah-publish</code> 发布约法，<code>cases</code> 读案件，<code>venue-accept</code> 接下座位，<code>venue-rule</code> 在场所发出判决，<code>papers-note-sign</code> 签发派遣书，<code>wallet</code> 读钱包，<code>venue-withdraw</code> 提款。</dd></div>
+<div><dt>行会</dt><dd><code>roster-build</code> 构建名单，<code>roster-diff</code> 对照链上现行名单，<code>roster-publish</code> 发布名单，<code>covenant-publish</code> 发布行会约法，<code>admission</code> 生成入会审查报告，<code>quality</code> 读成员表现，<code>complaint-receive</code> 受理投诉。</dd></div>
+<div><dt>验证人</dt><dd><code>papers-import</code> 导入派遣书，<code>papers-pass-sign</code> 签通行单，<code>papers-report-pack</code> 签出报告包，<code>papers-refusal-sign</code> 签拦阻记录，<code>papers-service-publish</code> 发布服务对象名单。</dd></div>
+<div><dt>任何人</dt><dd><code>papers-door</code> 在门口核验派遣书与通行单，<code>papers-pass-check</code>、<code>papers-report-check</code> 核验文书，<code>verify</code> 核验一条记录，<code>terms-verify</code> 核验条款档的哈希摘要。</dd></div>
+<div><dt>账本</dt><dd><code>show</code> 读账本，<code>annotation</code> 写批注，<code>anchor</code> 发出待上链队列，<code>audit</code> 审计账本。</dd></div>
+</dl>
+<p>经桌面时最简单：桌面开着并已解锁，在 macOS 与 Linux 上，<code>galeed show --home ~</code> 读当前席位的账本，<code>galeed anchor --home ~</code> 发出它的待上链队列。</p>
+<h2 id="handoff">交接账本</h2>
+<p>一本账可以在两处之间来回交，例如另一台机器上命令行管的账本与本机桌面管的家：<code>hand-over</code> 把整本账写成一个交接档（<code>.glhand</code>），这一处随即停写；<code>take-over</code> 在另一处收下，只收接续的，收下即持笔。任何时候一本账只有一处在写。窗口里的「移交账本」与「收下账本」用同一种交接档，对应命令行的 <code>account-hand-over</code> 与 <code>account-take-over</code>，交接桌面管的家；<code>hand-over</code> 与 <code>take-over</code> 交接命令行自己的账本目录。上没上链不随交接档走，桌面下一趟检查从链上读，只把链上没有的排进队列。</p>
+<h2 id="desk">只在窗口里做的事</h2>
+<p>建密钥库、改口令、找回口令、从整机备份恢复、显示助记词、设主身份，以及自动锁定、刷新周期、语言与外观，都在窗口里做。打开「经凭据操作」与添程序钥要在窗口里过口令，「命令行上链」也只在窗口里改。口令只在窗口里输；私钥只从只有本人可读的文件里读，命令行的输出与报错都不回显它。</p>
+<div class="pn"><a href="galeed-keys.html"><span>上一页</span>密钥与备份</a><a class="nx" href="galeed-ai.html"><span>下一页</span>AI 代理</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#where">在哪里</a><a href="#ways">三种用法</a><a href="#answer">怎样读回答</a><a href="#common">常用的动词</a><a href="#handoff">交接账本</a><a href="#desk">只在窗口里做的事</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

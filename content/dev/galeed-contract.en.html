@@ -1,0 +1,40 @@
+<!--
+title: The registry contract and anchoring
+-->
+<p class="lede">Galeed uses three public contracts: the registry contract broadcasts and anchors, the succession book records each record’s current key, and the standard router draws judges for guilds. Each keeps no storage or the least state it needs, has no owner, and cannot be upgraded.</p>
+<h2 id="registry">The registry contract</h2>
+<p><code>GaleedRegistry</code> only broadcasts: it puts the bytes it receives into an event log as they are, and holds nothing inside. Four functions:</p>
+<dl>
+<div><dt><code>publish(bytes)</code></dt><dd>Publishes a document, emitting <code>Published(publisher, word, document)</code>, where <code>word</code> is the contract’s own <code>keccak256(document)</code>. Guild rosters, guild cards, judge documents, guild covenants, verifier service records and broker and dues declarations are all published in full through it.</dd></div>
+<div><dt><code>setStatus(bool)</code></dt><dd>A publisher announces it is retiring or resuming, emitting <code>StatusChanged(who, active)</code>.</dd></div>
+<div><dt><code>anchorCarried(bytes32, bytes)</code></dt><dd>Anchors a ledger entry and carries its full bytes in the log, emitting <code>Anchored(sender, hash, entry)</code>; a call whose entry’s SHA-256 differs from <code>hash</code> is refused.</dd></div>
+<div><dt><code>anchorCarriedMany(bytes32[], bytes[])</code></dt><dd>Anchors several in one transaction, one log each.</dd></div>
+</dl>
+<p>The ledger law depends on no deployed contract: it recognizes the shape of the log alone, and the registry contract is simply a convenient way to emit such logs. A reader states in their scan which addresses they accept, or accepts a class of contract by code hash.</p>
+<div class="kv"><div><span class="k">Code hash</span><span class="hash">{{G_REGISTRY_HASH}}</span></div><div><span class="k">Ethereum mainnet, Sepolia testnet</span><span class="hash">{{G_REGISTRY}}</span></div><div><span class="k">Start block · Ethereum mainnet</span><span>{{G_MAINNET_START}}</span></div><div><span class="k">Start block · Sepolia testnet</span><span>{{G_SEPOLIA_START}}</span></div></div>
+<p>The registry is one deployment at the same address on every chain it is deployed to (a fixed factory and salt); the start block is the block it was deployed in on that chain.</p>
+<h2 id="anchor">The form of an anchor</h2>
+<p>An anchor is a log in the receipt of a successful transaction with exactly three topics: <code>keccak256("Anchored(address,bytes32,bytes)")</code>, the transaction’s sender, and the anchored hash. Further requirements:</p>
+<ul>
+<li>The sender is recovered from the transaction’s own signature; an internal call’s <code>msg.sender</code> does not count. Contract-creation transactions, transactions without a secp256k1 sender signature, legacy transactions that name no chain under EIP-155, and reverted transactions produce no anchor.</li>
+<li>The anchored hash must appear as 32 contiguous bytes in the top-level calldata, at an offset that is a multiple of 32 or 4 plus a multiple of 32, so that the sender answers for bytes they signed.</li>
+<li>When the log data is the ABI encoding of a <code>bytes</code> value whose SHA-256 equals the anchored hash, the anchor carries that entry. So the chain itself carries every entry, and the ledger can be read back from it.</li>
+<li>An anchor counts when the sending address has no code in the states before and after the anchor’s block; an EIP-7702 delegation marker counts as code. When nodes cannot answer for that past state, the anchor is marked unproven.</li>
+</ul>
+<p>A venue anchors a ruling in the ruling transaction: the judge’s current key sends the transaction straight to the venue, the calldata carries the entry’s hash, and on accepting the ruling the venue emits a log of the same shape. Execution and anchoring happen in one transaction.</p>
+<h2 id="book">The succession book</h2>
+<p><code>GaleedSuccessionBook</code> records each record’s current key. The current key declares a hand-over to a new key with <code>declare(to)</code>, and the new key takes it with <code>accede(holder)</code>; the record moves only when both are done. A key that has entered the book is never named again, so no record returns to an old key and no two records merge. Views: <code>root</code>, <code>current</code>, <code>pending</code>, <code>entered</code>. Venues and readers look here for the key a judge or guild uses now; the judge’s authority to sign the ledger belongs to the ledger, and the two tracks are kept apart.</p>
+<div class="kv"><div><span class="k">Code hash</span><span class="hash">{{BOOK_HASH}}</span></div><div><span class="k">Ethereum mainnet, Sepolia</span><span class="hash">{{BOOK}}</span></div></div>
+<p>The succession book was deployed through the public CREATE2 deployer with salt <code>keccak256("galeed/succession-book")</code>, at block 26387027 on mainnet and block 11998635 on Sepolia. Zikaron reads the same succession book.</p>
+<h2 id="router">The standard router</h2>
+<p><code>GaleedRouter</code> draws judges from a guild’s panel by a rule table fixed at construction: uniform, weighted or rotation. It has no fixed address: each guild deploys one with its own key through the public CREATE2 deployer, with salt <code>keccak256("galeed/router" ‖ sender address)</code> and the rule table appended to the creation code. Every deployment carries the same runtime code hash, whatever its table, and a venue checks it is unchanged at every draw.</p>
+<div class="kv"><div><span class="k">Runtime code hash</span><span class="hash">{{G_ROUTER_HASH}}</span></div><div><span class="k">Creation code hash</span><span class="hash">{{G_ROUTER_INIT}}</span></div></div>
+<p>“Deploy router” under the guild seat’s “Panels” and the command line’s <code>router-deploy</code> do exactly this: they compare the creation code hash first, and where a contract already sits at the address they check its code hash and use it.</p>
+<h2 id="build">Compiler settings</h2>
+<p>The three contracts are compiled with one set of settings: solc 0.8.28, EVM version cancun, optimizer on (200 runs) and via-IR, with no metadata hash and no CBOR metadata. These settings pin the code hashes; change the source or any setting and the code hash changes with it. A cancun build emits <code>PUSH0</code>, so it deploys only on chains past the Shanghai upgrade; the router’s constructor uses <code>MCOPY</code>, so deploying a router needs a chain past Cancun. The sources and settings are in <code>base/galeed-core/contracts/</code>, each with its forge tests.</p>
+<h2 id="verify">Checking the code on chain</h2>
+<p>Read the code on chain and take its keccak256; it should equal the code hash above:</p>
+{{cmd:cast keccak $(cast code <contract address> --rpc-url <node>)}}
+<p>The app does the same: it reads the code at the chain head, takes the hash once several nodes agree, and compares it with the pinned value, with four results: match, differs, no code, unavailable.</p>
+<h2 id="cost">Cost</h2>
+<p>Anchoring costs gas on the chain. Several ledger entries can go in one transaction with <code>anchorCarriedMany</code>; documents are written whole into the calldata, so their size sets the cost. Verbs that send transactions estimate first and refuse when the balance falls short of the transaction, sending nothing.</p>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>The law and the conformance suite · Developer guide</title>
+<meta name="description" content="Galeed’s rules are written as five law texts: four come with a frozen core, and the venue interface takes its identity from the hash of its interface file. Whether an implementation conforms takes one run to find out.">
+<meta property="og:title" content="The law and the conformance suite · Developer guide">
+<meta property="og:description" content="Galeed’s rules are written as five law texts: four come with a frozen core, and the venue interface takes its identity from the hash of its interface file. Whether an implementation conforms takes one run to find out.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/en/docs/dev/galeed-law.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Decentralized Infrastructure of Right">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="zh" href="../../../docs/dev/galeed-law.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>Developer<span class="xw"> guide</span></a><a href="../about/index.html">About</a></div></div>
+  <nav class="nav"><a href="../../index.html">Back to home</a><a class="lang" href="../../../docs/dev/galeed-law.html" lang="zh" hreflang="zh">中文</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>Contents</span><b>The law and the conformance suite</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">Start</div><a href="index.html">Overview</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="verify.html">Checksums</a><a href="build.html">Building from source</a><a href="layout.html">Repository layout and layers</a><a href="cli.html">Command line</a><a href="law.html">The law and the conformance suite</a><a href="contract.html">The registry contract and anchoring</a><a href="formats.html">Files and formats</a><a href="integrate.html">Integration</a><div class="g2">Maintain</div><a href="contributing.html">Contributing</a><a href="compat.html">Compatibility and evolution</a><a href="security.html">Security</a><a href="release.html">Releasing</a><a href="fork.html">Forks and independent implementations</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="galeed-verify.html">Checksums</a><a href="galeed-build.html">Building from source</a><a href="galeed-layout.html">Repository layout and layers</a><a href="galeed-cli.html">Command line</a><a href="galeed-law.html" class=on aria-current=page>The law and the conformance suite</a><a href="galeed-contract.html">The registry contract and anchoring</a><a href="galeed-venue.html">Writing a venue</a><a href="galeed-formats.html">Files and formats</a><a href="galeed-integrate.html">Integration</a><div class="g2">Maintain</div><a href="galeed-contributing.html">Contributing</a><a href="galeed-compat.html">Compatibility and evolution</a><a href="galeed-security.html">Security</a><a href="galeed-release.html">Releasing</a><a href="galeed-fork.html">Forks and independent implementations</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="eravon-verify.html">Checksums</a><a href="eravon-build.html">Building from source</a><a href="eravon-layout.html">Repository layout and layers</a><a href="eravon-cli.html">Command line</a><a href="eravon-law.html">The law and the conformance suite</a><a href="eravon-contract.html">The standard contracts</a><a href="eravon-formats.html">Files and formats</a><a href="eravon-integrate.html">Integration</a><div class="g2">Maintain</div><a href="eravon-contributing.html">Contributing</a><a href="eravon-compat.html">Compatibility and evolution</a><a href="eravon-security.html">Security</a><a href="eravon-release.html">Releasing</a><a href="eravon-fork.html">Forks and independent implementations</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-law" data-prev="galeed-cli.html" data-next="galeed-contract.html"><div class="kick">Developer guide · <b class="zk">Galeed</b></div><h1>The law and the conformance suite</h1><p class="lede">Galeed’s rules are written as five law texts: four come with a frozen core, and the venue interface takes its identity from the hash of its interface file. Whether an implementation conforms takes one run to find out.</p>
+<h2 id="five">Five laws</h2>
+<dl>
+<div><dt>galeed/1</dt><dd>The ledger law: the byte form of entries, signatures, links between entries, the eight known entry types, key changes and migration, the form of an anchor, and the audit report. Text: <code>base/docs/galeed-v1.md</code>.</dd></div>
+<div><dt>galeed.venue/1</dt><dd>The venue interface: a fixed ABI (three events, seventeen functions) and the meaning of every member, the build standard for any contract that wants Galeed judges. Text: <code>base/docs/galeed-venue-v1.md</code>.</dd></div>
+<div><dt>galeed.roster/1</dt><dd>The registry law: the guild roster, judge document, guild covenant and guild card, how a publication on the registry contract decodes, what the succession book records, what readers resolve from it, and how quote keys match. Text: <code>base/docs/galeed-roster-v1.md</code>.</dd></div>
+<div><dt>galeed.papers/1</dt><dd>The paper law: dispatch notes, passes, reports, refusal records and verifiers’ service records, the pass payload, and the six checks at the door. Text: <code>base/docs/galeed-papers-v1.md</code>.</dd></div>
+<div><dt>courtevidence/1</dt><dd>The evidence law: what an evidence manifest is, how its digest is taken, whom evidence is encrypted to, and how the recipient is picked from the judge’s ledger. Text: <code>base/docs/courtevidence-v1.md</code>.</dd></div>
+</dl>
+<p>Every rule in the law is a machine decision defined over all inputs, and the rules are classed by whether they can be decided offline: the ledger law has entry, chain and chain-facing classes, and the registry and evidence laws add a class of producer obligations, which bind the tools that write and stay out of the decisions. The classes decidable offline are exactly what the freeze covers.</p>
+<p>The rules for broker share and dues declarations are in <code>docs/referral-v1.md</code>; they are Galeed Desk’s own product rules, apart from the five laws. They too change only under a new literal, and a <code>/1</code> declaration is judged under <code>/1</code> for good.</p>
+<h2 id="core">The frozen cores</h2>
+<p>Four of the laws each have a reference implementation in pure Python using the standard library alone: the galeed/1 core is five files under <code>impl-py/</code>, the registry law’s two files under <code>roster-py/</code>, the paper law’s three files under <code>papers-py/</code>, and the evidence law’s two files under <code>evidence-py/</code>. List each file’s SHA-256 with its name, one per line, and take the SHA-256 once: that is the release digest named in the law; the other three laws add one line with the digest of the galeed/1 core they rest on. The venue interface’s identity is the SHA-256 of the interface file <code>venue-replay/src/IGaleedVenue.sol</code>.</p>
+<div class="kv"><div><span class="k">galeed/1 · §12.5</span><span class="hash">0x5f24cd212705b0cbfd00e5fe0c720ca059b662276c7eaac9a7907e621c50e65d</span></div><div><span class="k">galeed.roster/1 · §10.5</span><span class="hash">0x9d0ce54d8b74ca3e97f3e2e5c22200f4eea2b2c3143c6770bee9d453320963d0</span></div><div><span class="k">galeed.papers/1 · §13.5</span><span class="hash">0xfcc4ee4905921f5dc815f47c6b0cf38505c29ca7dc6b27e4b298e097faf60759</span></div><div><span class="k">courtevidence/1 · §8.5</span><span class="hash">0xe66eb68d47d5dd03767eb7728e5610f1a9a9a3a9cc0a6dfeb5ab559e1f1b5d15</span></div><div><span class="k">galeed.venue/1 · §10</span><span class="hash">0xf97ad599d9d4f5149fb93962c15f18b2f601251f2085358c3117ad8fe5af391e</span></div></div>
+<p>Once a digest is named in the law, the core is the criterion and the law text its exposition; where readings differ, the core’s output on that input decides. Until the first real deployment binds it, the venue interface’s identity can still be renamed by the same act, the superseded identity staying in the review record; after the first deployment it is fixed.</p>
+<p>To compute them yourself, run in a clone of the repository (the conformance suite comes with the repository from commit <code>03e23f9</code>; the 0.1.0 source archive carries the law texts and contract sources):</p>
+<div class="cmd block"><code>cd base/galeed-conformance
+sh criterion-digest.sh
+sh criterion-digest-roster.sh
+sh criterion-digest-papers.sh
+sh criterion-digest-evidence.sh
+sh venue-digest.sh</code><button class="cp" type="button" data-copy="cd base/galeed-conformance
+sh criterion-digest.sh
+sh criterion-digest-roster.sh
+sh criterion-digest-papers.sh
+sh criterion-digest-evidence.sh
+sh venue-digest.sh" aria-label="Copy" title="Copy"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
+<p>The other three scripts first compute the galeed/1 core digest and check that it is written as a line of its own in the matching law text, stopping with an error on a mismatch, so run them in the whole source tree.</p>
+<h2 id="freeze">Conditions for freezing</h2>
+<p>To freeze the galeed/1 core, an implementation written independently from the law text alone must agree with it item by item on the generated corpus, comparing canonical bytes, entry IDs, every rejection token, every audit finding and label; it must then pass at least a hundred thousand fuzz samples with no crash, no hang, no wrong accept, and the same answer for the same input every time; and every closed boundary in the offline classes must be witnessed on both sides in the corpus of every seed.</p>
+<p>The other three laws are frozen with the same demand for independent implementations and boundary witnesses: each has three implementations written independently (Rust, Node.js, Python) from the law and the harness contract alone, agreeing across six seeds, plus a hundred thousand to over two hundred thousand black-box probes with no disagreement. Fuzzing for the paper law is deferred, as its naming states; the evidence law’s decisions all fall within what galeed/1 has already frozen, so it needs no fuzzing.</p>
+<h2 id="run">Testing an implementation</h2>
+<p>Your implementation provides the agreed command-line interface: <code>gl1</code> for galeed/1 (<code>check</code>, <code>canon</code>, <code>sign</code>, <code>audit</code>), <code>gro</code> for the registry law, <code>gpp</code> for the paper law, <code>gev</code> for the evidence law. Each command writes one canonical JSON value to standard output; producing an answer (a rejection is an answer) exits 0, misuse exits 2 with standard output empty. The full contracts are <code>HARNESS.md</code>, <code>HARNESS-ROSTER.md</code>, <code>HARNESS-PAPERS.md</code> and <code>HARNESS-EVIDENCE.md</code>.</p>
+<p>The corpus generators rewrite files in their folders, so copy all of <code>base</code> outside the repository first and work in the copy. Generating the galeed/1 corpus needs pycryptodome; the seed 1 corpus is committed.</p>
+<div class="cmd block"><code>cp -R base /tmp/base
+cd /tmp/base/galeed-conformance
+python3 -m pip install pycryptodome
+
+# Generate the corpus and compare your gl1 with the core, case by case
+python3 corpus/gen.py --seed 1
+GL1_CANDIDATE=/path/to/gl1 python3 compare.py
+
+# Registry, papers and evidence likewise
+GRO_CANDIDATE=/path/to/gro python3 compare-roster.py
+GPP_CANDIDATE=/path/to/gpp python3 compare-papers.py
+GEV_CANDIDATE=/path/to/gev python3 compare-evidence.py</code><button class="cp" type="button" data-copy="cp -R base /tmp/base
+cd /tmp/base/galeed-conformance
+python3 -m pip install pycryptodome
+
+# Generate the corpus and compare your gl1 with the core, case by case
+python3 corpus/gen.py --seed 1
+GL1_CANDIDATE=/path/to/gl1 python3 compare.py
+
+# Registry, papers and evidence likewise
+GRO_CANDIDATE=/path/to/gro python3 compare-roster.py
+GPP_CANDIDATE=/path/to/gpp python3 compare-papers.py
+GEV_CANDIDATE=/path/to/gev python3 compare-evidence.py" aria-label="Copy" title="Copy"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
+<p>The comparer sets your answer, the core’s and the corpus author’s prediction side by side for each case, lists every divergence, and exits 1 on any. Zero divergences is evidence of conformance; conformance means agreeing on every input, so a divergence found outside the corpus belongs in an issue, as a place the corpus should grow.</p>
+<h2 id="chain">Chain-facing reference and venue replay</h2>
+<p>For the rules decided against chain data, the reference is the seventy-six recordings in <code>base/galeed-core/fixtures/</code>, replayed by the independent scanner in <code>scan-py/</code>. For the venue interface, the reference is <code>venue-replay/</code>: an abstract Foundry test which, once a venue fills in its own case-opening and dispute paths, replays all fifteen steps on a local chain; see <a href="galeed-venue.html">Writing a venue</a>.</p>
+<h2 id="change">Changing the law</h2>
+<p>A published core stays as it is. A change of rules takes a next version: <code>galeed/2</code>, <code>galeed.roster/2</code>, <code>galeed.papers/2</code>, <code>courtevidence/2</code> or <code>galeed.venue/2</code>, each with a new spec name, new signing-domain literal and new core. Ledgers written under galeed/1 stay valid for good and are never re-signed; a judge closes the old ledger with a migration entry signed by the same key, and the new law’s genesis names the old ledger’s root and that migration, continuing it, so the old ledger becomes the same seat’s history. Deployed venues cannot follow a new interface, so <code>galeed.venue/2</code> stands beside the first version.</p>
+<p>The law’s prose is the core’s textbook and can be revised for clarity; as long as the core’s digest is unchanged, it is the same law.</p>
+<h2 id="outside">Outside the law</h2>
+<p>What the law leaves to readers, venues and parties: money and effect (no entry moves value, no entry executes), what a covenant says, how a venue settles, the weight of evidence, what a ruling is worth. The law keeps no directory and no ranking; indexers, statistics and viewers compete freely, and none is normative. See galeed/1 §11.</p>
+<div class="pn"><a href="galeed-cli.html"><span>Previous</span>Command line</a><a class="nx" href="galeed-contract.html"><span>Next</span>The registry contract and anchoring</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#five">Five laws</a><a href="#core">The frozen cores</a><a href="#freeze">Conditions for freezing</a><a href="#run">Testing an implementation</a><a href="#chain">Chain-facing reference and venue replay</a><a href="#change">Changing the law</a><a href="#outside">Outside the law</a></nav></div>
+<script src="../../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

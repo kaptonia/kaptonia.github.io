@@ -1,0 +1,53 @@
+<!--
+title: 文件与格式
+-->
+<p class="lede">Eravon 读写的每一种字节都有固定的形状：条款与随身文书照法写成规范 JSON，商品清单与和解要约整份发上公告板，应用自己的文件各有格式名。</p>
+<h2 id="canon">规范 JSON</h2>
+<p>条款的机读块、商品清单、回执、案件包、和解要约与卷宗索引都用 galeed/1 的规范形式：RFC 8785 再加几条限制，没有浮点，整数至多 2<sup>53</sup>−1，成员按字节序排列。超出这个范围的金额写成十进制字符串。以 <code>_md</code> 结尾的成员是给人读的正文，其余成员只收可打印的 ASCII。</p>
+<h2 id="terms">条款文档</h2>
+<p>一份条款文档是一段 Markdown：恰好一个以 <code>```eravon.terms/1</code> 开头的围栏块，块外只许空行，块里是一个规范对象。条款摘要 <code>termsHash</code> 是整段文字的 SHA-256。成员是闭的：</p>
+<dl>
+<div><dt>链与合约</dt><dd><code>v</code>、<code>chainId</code>、<code>logic</code>(标准的逻辑合约)。</dd></div>
+<div><dt>卖家</dt><dd><code>sellerKey</code>(签名钥，或一份作卖家的合约的地址)、<code>sellerPayout</code>(货款打到哪里)、<code>sellerFund</code>(押金从哪里拉、退回哪里)。</dd></div>
+<div><dt>价格</dt><dd><code>token</code>(结算币)、<code>amount</code>(以最小单位计的价格)。</dd></div>
+<div><dt>期限</dt><dd><code>deliveryWindow</code>(判官接案后的交付期)、<code>confirmWindow</code>(提交交付后的确认期)、<code>openWindow</code>(卖家承诺的开案期)，都以秒计；<code>buyerMayOpen</code>(买家能否自己开案)；<code>expiry</code>(此后不再开新案)。</dd></div>
+<div><dt>卖什么</dt><dd><code>goods_md</code> 或 <code>goodsHash</code>，<code>delivery_md</code> 或 <code>deliveryHash</code>，各取其一：正文上链，或只上正文的 SHA-256、正文另交。</dd></div>
+<div><dt>结局</dt><dd><code>ladder</code>：2 到 16 档，每档 <code>buyerBps</code>、<code>sellerBps</code> 与 <code>feeBearer</code>(诉讼费由买家、卖家或双方各半承担)，首档买家 0，末档买家 10000，逐档不减。</dd></div>
+<div><dt>候选</dt><dd><code>judges</code>(点名判官：地址、约法条目 ID、报价摘要，可选的来源行会)与 <code>guilds</code>(行会：指针 <code>galeed:guild:&lt;链号&gt;:&lt;地址&gt;</code>、行会约法正文的 SHA-256、报价摘要)。</dd></div>
+<div><dt>其余</dt><dd><code>nonce</code>(卖家自己的文档编号)，可选的 <code>compliance_md</code>(法定身份、税号、管辖法律与开票规则，成员由双方自定)与 <code>series</code>(分段交付：系列号、第几段、共几段)。</dd></div>
+</dl>
+<h2 id="quote">报价</h2>
+<p>判官在约法条目的 <code>quotes</code> 成员里、行会在行会约法里，为每种结算币各写一份报价，键为 <code>&lt;链号&gt;:&lt;实例运行码哈希&gt;:&lt;币种地址&gt;</code>；Eravon 的客户端只读这一种键。报价是 480 字节，15 个字：币种、判官费的万分比、参考币与两个价源、价源最长陈旧秒数、诉讼费的固定额、万分比、下限与上限、单笔上限、判决期、接单期、辞任条款(0 货款归卖家，1 各得一半，2 全额退款)，以及是否自动接单。判官费 = 价格 × 万分比；诉讼费 = 固定额 + 价格 × 万分比，再夹在下限与上限之间。</p>
+<h2 id="sig">签名</h2>
+<p>两种 EIP-712 结构，签名域名为 <code>ERAVON</code>、版本 <code>1</code>：</p>
+<ul>
+<li><b>要约 <code>Offer</code></b>：卖家对每位候选签一份，签名域的合约地址为逻辑合约，不含任何买家字段，所以可以事先签好。</li>
+<li><b>订单 <code>OrderTerms</code></b>：要约加上 <code>buyerKey</code>、<code>buyerPayout</code>(退款地址)、<code>openBy</code> 与 <code>prev</code>(分段交付时前一段的实例地址，第一段为零)，签名域的合约地址为这一单的实例地址。它的结构哈希就是案号。</li>
+</ul>
+<p>签名是 65 字节的 secp256k1 签名，或者留空，表示这一方以亲自调用合约、或在逻辑合约上登记的方式同意。不读 ERC-1271。</p>
+<h2 id="link">随身文书</h2>
+<div class="tw"><table><thead><tr><th>文书</th><th>谁写</th><th>去向</th></tr></thead><tbody>
+<tr><td>商品清单 <code>eravon.listing/1</code></td><td>卖家</td><td>以条款摘要为键发上公告板，带着整份条款文档与每位候选的签名</td></tr>
+<tr><td>付款链接 <code>eravon.link/1</code></td><td>卖家</td><td><code>eravon://open?e=</code> 加规范字节的 base64url，只写链号、登板交易与清单的 SHA-256</td></tr>
+<tr><td>回执 <code>eravon.receipt/1</code></td><td>买家</td><td><code>eravon-receipt:</code> 加 base64url，交给卖家，卖家凭它算出实例并开案</td></tr>
+<tr><td>案件包 <code>eravon.pack/1</code></td><td>买家</td><td>买家自己留存：链接、清单副本、回执，以及只上了哈希的正文；应用里叫订单文件</td></tr>
+<tr><td>和解要约 <code>eravon.settle/1</code></td><td>卖家</td><td>以案号为键发上公告板，也可以用同样的 <code>eravon://open?e=</code> 链接递交</td></tr>
+</tbody></table></div>
+<h2 id="export">导出的文件</h2>
+<dl>
+<div><dt>卷宗</dt><dd>目录 <code>dossier-&lt;案号前 16 位&gt;-&lt;秒数&gt;</code>，索引 <code>dossier.json</code>，旁边是清单、回执、判决条目与附件，按 <code>eravon.dossier/1</code> 写成，任何人都能对着链复算。</dd></div>
+<div><dt>对账单与合规页</dt><dd><code>statement-&lt;16 位&gt;-&lt;秒数&gt;.json</code>(<code>eravon.statement/1</code>)；条款带合规块时另有 <code>compliance-&lt;16 位&gt;-&lt;秒数&gt;.json</code>，照抄合规块里买家与卖家两方的说明，并列出开案时链上 <code>Priced</code> 事件记下的换算价。</dd></div>
+<div><dt>证据与交付的密文包</dt><dd>清单所列每个文件与 <code>manifest.json</code> 各封成一份 <code>.age</code>，加密给判官的收件钥；清单是 courtevidence/1 的证据清单。</dd></div>
+<div><dt>投诉档</dt><dd><code>complaint-&lt;实例前 8 位&gt;-&lt;时刻&gt;.json</code>，格式 <code>eravon.complaint/1</code>：链号、实例、案号、逻辑合约、判官、行会指针、投诉人与身份、正文、时刻与附件，以 EIP-191 签名。格式写在 <code>docs/complaint.md</code>，属应用自己的文档。</dd></div>
+<div><dt>二维码</dt><dd><code>&lt;商品编号&gt;-v&lt;版本&gt;.png</code>，写进你选的文件夹，不覆盖同名文件。</dd></div>
+</dl>
+<h2 id="refs">商品页面与图片</h2>
+<p>商品说明的末尾可以有一个 <code>```eravon.goods-refs/1</code> 围栏块：至多一行 <code>page &lt;网址&gt;</code>，任意行 <code>image &lt;64 位小写十六进制的 SHA-256&gt; &lt;名&gt;</code>。它随说明正文一起算哈希、一起冻结；块不合规矩时当普通文字显示，不拒。这是应用自己的写法。</p>
+<h2 id="local">本机文件</h2>
+<ul>
+<li>钥匣 <code>keys-anchor.json</code>，格式 <code>eravon-desk/keybox/3</code>。</li>
+<li>本机加密文件以 <code>eravon-local/2</code> 开头，见<a href="eravon-security.html#local">安全</a>。</li>
+<li>导出的密钥文件：Web3 Secret Storage 第 3 版，文件名 <code>UTC--…--&lt;地址&gt;</code>。</li>
+<li>整机备份：<code>eravon-backup-YYYY-MM-DD.eravon</code>，格式 <code>eravon-backup/1</code>。</li>
+<li>本地门的帧：4 字节大端长度加一个规范 JSON(<code>eravon-door/1</code>)，至多 1 MiB。</li>
+</ul>

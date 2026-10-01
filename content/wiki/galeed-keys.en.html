@@ -1,0 +1,36 @@
+<!--
+title: Keys and backup
+-->
+<p class="lede">Each identity is a set of signing keys, one for each of its three seats. All data on this machine is encrypted with a master key that your passcode opens. Recovery words, a whole-machine backup and key files are the three ways back to all of it.</p>
+<h2 id="identity">Identities</h2>
+<dl>
+<div><dt>Recovery-word identity</dt><dd>12 recovery words give three keys, one each for judge, guild and verifier, with different addresses.</dd></div>
+<div><dt>Local identity</dt><dd>An imported private key or key file, holding only the one seat chosen at import.</dd></div>
+</dl>
+<p>One computer can hold several identities. The first one made is the primary identity by default; with a forgotten passcode, only the primary identity’s recovery words or key file can reset it. “Change the primary identity” under Settings › Identity key moves that role. Keys live only in the app’s own key store.</p>
+<h2 id="passcode">Passcode and locking</h2>
+<ul>
+<li>The passcode is 8 letters or digits, case-sensitive. Five wrong tries in a row lock the key store, leaving only recovery; the count is kept on disk and survives a restart.</li>
+<li>“Auto-lock” under Settings › Identity key is on from the factory, with an idle time of 1, 5, 15, 30 or 60 minutes, 15 by default. “Lock” at the bottom of the left column, or ⌘L (Ctrl+L on Linux and others), locks at once.</li>
+<li>Locking clears the master key from memory, closes the data folders and clears data and recovery words from the screen; transactions already sent go on.</li>
+<li>“Change the launch passcode” changes it; credentials and backups stay valid.</li>
+</ul>
+<h2 id="forgot">Forgotten passcode</h2>
+<p>Press “Forgot passcode” on the passcode screen and enter the primary identity’s recovery words (or use the key file the primary identity exported) to reset it; a secondary identity’s words are refused. Restoring from a whole-machine backup also works.</p>
+<h2 id="backup">Whole-machine backup</h2>
+<p>“Export a whole-machine backup” under Settings › Local data writes every identity and key, and all local data and settings, into one file, <code>galeed-backup-YYYY-MM-DD.galeed</code>, encrypted with a backup password you set (at least 8 characters). Lose the backup password and the backup stays shut.</p>
+<ul>
+<li>“View backup” opens a backup with its password to look inside, changing nothing.</li>
+<li>“Restore from a whole-machine backup” replaces identities, keys and data with the backup’s, all or nothing; it is also on the passcode screen and on step 3 of the first-run wizard.</li>
+<li>With recovery words and no backup, identities and keys come back, along with what the chain can show; ledgers and settings kept encrypted on this machine come back from a whole-machine backup.</li>
+</ul>
+<p>Judge and verifier seats also have “Export archive” (this seat’s ledger records, without keys), “Restore from archive” and “Import an old ledger”.</p>
+<h2 id="export">Exporting keys</h2>
+<p>“Write the key file” writes the current seat’s key as a standard keystore file, with a file password of at least 8 characters; a key file the primary identity exported can reset the passcode at the passcode screen. “This identity's recovery phrase” shows the 12 words after you enter the passcode. A local identity is backed up with its key file.</p>
+<h2 id="rotate">Rotating the signing key</h2>
+<p>“Rotate signing key” under Settings › Identity key hands a seat to a new key: a succession entry goes into the ledger, the succession book on chain records the new key, and the whole history stays under the same root. A seat only goes to a brand-new key, and the old key steps out for good. Venues and readers learn the current key from the succession book. When the old key still holds a balance, the judge seat’s Wallet page lists “Old keys' balances”, to move or leave.</p>
+<h2 id="handover">Handing over a ledger</h2>
+<p>“Hand over the ledger” on a judge or verifier seat writes the seat’s whole ledger as a handoff file, after which this seat is read-only here; elsewhere, “Take over a ledger” takes it and writes on. At any time one place writes a ledger. The command line uses <code>account-hand-over</code> and <code>account-take-over</code> for homes the desktop keeps, and <code>hand-over</code> and <code>take-over</code> for its own ledger folders; see <a href="galeed-cli.html#handoff">Command line</a>.</p>
+<h2 id="local">Local data</h2>
+<p>The machine folder is given by the pointer file <code>~/.galeed-desk-pointer</code>, <code>~/.galeed-desk.d/</code> by default; on Windows it is in <code>%LOCALAPPDATA%\galeed-desk\</code>. Ledger entries, settings, the anchoring queue, the identity list and facts checked on chain are all encrypted with a local data key derived from the master key (XChaCha20-Poly1305), and file names are computed with the local key too. Old data that was replaced or could not be opened is moved as it is into the machine folder’s <code>set-aside</code> folder, and kept.</p>
+<p>Settings › Local data can also change the data folder, measure usage, set a usage limit, move to an empty folder, and “Check everything again”.</p>

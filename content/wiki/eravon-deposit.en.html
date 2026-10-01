@@ -1,0 +1,35 @@
+<!--
+title: Deposit and wallet
+-->
+<p class="lede">Every order a seller opens locks a deposit: the judge fee plus the litigation fee. The deposit stays in the seller’s vault until a case opens, is pulled into that order under an allowance given to the contract in advance, and what is left unpaid at the end goes back to the vault. The seller seat’s “Wallet” page handles the vault, the deposit, the payout and the trade key.</p>
+<h2 id="vault">The vault</h2>
+<dl>
+<div><dt>Built-in vault</dt><dd>“Use the built-in vault” is on by default: the trade key is the vault, the deposit sits on that key, and no registration is needed. Below the switch, “Built-in vault” lists one row per token with a balance; “Transfer in” gives the address and a QR code, and “Send” takes the destination address twice, the second field refusing paste.</dd></div>
+<div><dt>External vault</dt><dd>Turning the switch off moves to an external vault: press “Set the vault” and enter its address. The vault can be any address, a multisig for example, as long as it has bound itself to you on the contract. A new vault means products on sale are signed again.</dd></div>
+</dl>
+<h2 id="deposit">Deposit cards</h2>
+<p>There is one deposit card for each settlement token your published products use, each marked “Ready”, “Not registered” or “No allowance”, with:</p>
+<ul>
+<li>the available deposit: the smaller of the vault’s balance and its allowance to the contract;</li>
+<li>the vault, its balance, its allowance to the contract and its registration;</li>
+<li>when orders are waiting to open, how many the deposit covers; when short, how many it covers out of how many waiting, with each order’s own deposit listed.</li>
+</ul>
+<p>The allowance is shared by every seller the vault has bound itself to; deposits returned at the end refill the balance, and the allowance stays where it was. When an order’s deposit is at least its order amount and buyers may open cases themselves, the card warns that any buyer opening a case pulls that deposit from the vault.</p>
+<h2 id="allow">Adjusting the allowance</h2>
+<p>Enter the allowance to the contract (in the token’s units, decimals allowed) and press “Adjust allowance”. With the built-in vault, the trade key sends that approval directly and says how much gas is missing if it cannot pay. With an external vault, the app works out the transactions the vault must send (approve, then register), each with a QR code and “Open in wallet”, for the vault’s own wallet to sign; after sending, press “Read the vault again after sending”, and the chain reading is what counts. To withdraw, set the allowance to zero.</p>
+<p>When the standard contract moves to a new generation, the vault must approve and register again for the new contracts, and the card says so.</p>
+<h2 id="payout">Payout and trade key</h2>
+<dl>
+<div><dt>Receive</dt><dd>The payout address the order amounts are paid to, with “Set address” or “Change”. It cannot be the trade key itself. After a change, products on sale are signed again, with new payment links.</dd></div>
+<div><dt>Trade key</dt><dd>The key that signs offers and sends transactions, with its ETH; with the built-in vault on, the deposit sits on this key too. With the built-in vault off and tokens still on the key, each token is listed and can be sent away.</dd></div>
+<div><dt>On former keys</dt><dd>After a key rotation, tokens left on old keys are listed here; “Move to current key” brings them back.</dd></div>
+</dl>
+<h2 id="where">Where each sum sits</h2>
+<ul>
+<li>Deposit: in the vault before opening, in the order’s contract after, back in the vault at the end.</li>
+<li>Order amount: paid by the buyer to the order address; at the end your share goes to the payout address.</li>
+<li>Judge fee: paid out of the deposit; when the judge never accepts, resigns or lets the ruling window run out, it returns to the vault with the deposit.</li>
+<li>Litigation fee: a share sits in the deposit; when the ruling lands on a tier where you bear the litigation fee, that share goes to the buyer, and otherwise it returns to the vault.</li>
+</ul>
+<p>The payout address and the vault are written into the terms, so a change applies only to newly signed versions: links already sent for earlier versions keep taking orders until they expire (90 days by default), and those orders still pay the old payout address and pull the deposit from the old vault; “Take off sale on chain” in the app takes down only the current version.</p>
+<p>The buyer seat’s wallet is in <a href="eravon-buy.html#wallet">After the purchase</a>.</p>

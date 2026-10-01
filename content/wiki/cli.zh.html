@@ -2,7 +2,12 @@
 title: 命令行
 -->
 <p class="lede">应用随附命令行 <code>zikaron</code>：一个操作一个子命令，每条命令在标准输出给一个 JSON 值，结论看退出码。它有三种用法：经桌面 App 操作、经凭据操作，或者纯命令行。</p>
-<h2 id="setup">接进终端</h2>
+<h2 id="setup">在哪里</h2>
+<dl>
+<div><dt>macOS</dt><dd>dmg 版的命令行在应用包里：<code>ZIKARON.app/Contents/MacOS/zikaron</code>；pkg 安装包把它装到 <code>/usr/local/bin/zikaron</code>。</dd></div>
+<div><dt>Linux</dt><dd><code>.deb</code> 把窗口程序 <code>zikaron-desk</code> 与命令行 <code>zikaron</code> 装进 <code>/usr/bin</code>。AppImage 只启动窗口程序，要用命令行请装 <code>.deb</code>。</dd></div>
+<div><dt>Windows</dt><dd>解压出的文件夹里有 <code>zikaron.exe</code>，在终端里运行。</dd></div>
+</dl>
 <p>在「设置 › 命令行与 AI 控制」的「终端」里打开「启用 zikaron 命令」，之后在终端里直接敲 <code>zikaron</code> 就能用。用 <code>.pkg</code> 或 <code>.deb</code> 安装的，装完就已经可以；用 AppImage 的，要用命令行请装 <code>.deb</code>。Windows 上的 <code>zikaron.exe</code> 要在终端里运行。</p>
 <p>同一页的「自动控制等级」决定命令行怎样写桌面封存的数据：「经桌面 App 操作」(默认开)是用法一，「经凭据操作」(默认关)是用法二。「经凭据操作」开着时，「经桌面 App 操作」变灰，任何时候只有一条路开着；两个都关着时，封存的数据只由桌面自己写。纯命令行写它自己的账本目录，与这两个开关无关。</p>
 <p>同一页「终端」一组里还有「接入 AI 应用」：按「复制配置」，把配置贴进 AI 代理的 MCP 设置，AI 代理不经终端也能调用命令行(<code>zikaron mcp</code>)。每次写入照这一页的开关走用法一或用法二；「经凭据操作」开着时，按「复制配置」会过口令添一把程序钥，写进配置一并复制。见<a href="ai.html#mcp">经 MCP 接入</a>。</p>
@@ -80,7 +85,7 @@ title: 命令行
 <tr><td>检查与提醒</td><td>桌面定期自动做，有「提醒」页</td><td>桌面开着时照做；命令行也可以跑 <code>audit</code></td><td>自己运行 <code>scan</code> 与 <code>audit</code></td></tr>
 <tr><td>适合</td><td>在你自己的电脑上日常使用</td><td>桌面托管的身份，交给 AI 代理或脚本在桌面关着、锁着时写</td><td>一把专用的钥、无界面的主机、成批的自动化</td></tr>
 </tbody></table></div>
-<h2 id="answers">命令行的答复</h2>
+<h2 id="answers">怎样读回答</h2>
 <div class="tw"><table>
 <thead><tr><th>退出码</th><th>意思</th></tr></thead>
 <tbody>
@@ -90,3 +95,15 @@ title: 命令行
 <tr><td>3</td><td>部分结果(例如有的项还在等结果、账本还没证实 <code>UNPROVEN</code>、记录包里有记录没上链)，或已加入队列(<code>E_QUEUED</code>)，等你在桌面上发</td></tr>
 <tr><td>4</td><td>没有答案：桌面没有作答(已退出、已锁定、开着别的数据目录，或「经凭据操作」开着)、连不上节点、几处节点读数不一致、链头还没过上一锚的时刻(<code>E_TOO_EARLY</code>)，或交易还没入块</td></tr>
 </tbody></table></div>
+<h2 id="common">常用的动词</h2>
+<p>全部 32 个动词与参数，运行 <code>zikaron contract</code> 列出；细节见开发者指南的<a href="../dev/cli.html">命令行</a>。</p>
+<dl>
+<div><dt>账本</dt><dd><code>init</code> 建账本，<code>history</code> 存证一份内容或文件，<code>annotate</code> 写注记，<code>retract</code> 删除一条存证，<code>show</code> 读一条条目。</dd></div>
+<div><dt>授权</dt><dd><code>grant</code> 签发授权，<code>revoke</code> 撤销授权，<code>grant-package</code> 导出或核验授权包，<code>check-grant</code> 六项核验一份授权，<code>chain-check</code> 逐跳核验转授权链。</dd></div>
+<div><dt>上链与审计</dt><dd><code>anchor</code> 上链，<code>scan</code> 读链上的锚，<code>audit</code> 对着链审计一本账。</dd></div>
+<div><dt>记录包</dt><dd><code>kit-export</code> 导出记录包，<code>kit-verify</code> 逐条核验记录包并可取出原件，<code>clean</code> 清理留在明处的导出件。</dd></div>
+<div><dt>身份的面</dt><dd><code>face-table</code> 读面表，<code>face-account</code> 关联平台账号，<code>face-key</code> 关联地址，<code>face-name</code> 设显示名，<code>face-release</code> 解除关联。</dd></div>
+<div><dt>其他</dt><dd><code>keygen</code> 生成密钥，<code>hand-over</code> 与 <code>take-over</code> 交接账本，<code>migrate</code> 把旧法明文账本接到新法。</dd></div>
+</dl>
+<h2 id="desk-only">只在窗口里做的事</h2>
+<p>设口令、改口令与自动锁定，新建、导入、切换与删除身份，显示助记词与恢复，整机备份与恢复，换钥，签面关联的同意，加价重发，把桌面的账本升级到新法，收编明文账本目录，导出账本镜像，以及语言、外观、节点、代理等设置，都在窗口里做。「命令行与 AI 控制」这一组本身，两个开关、程序钥与「命令行上链」，也只在窗口里改。</p>

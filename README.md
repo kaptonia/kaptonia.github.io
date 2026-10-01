@@ -12,11 +12,10 @@ python3 gen.py
 
 | 内容 | 位置 |
 |---|---|
-| 首页、Zikaron 页 | `gen.py` 里的 `HERO`、`PAGES`、`ZPAGES`、`SCRIPTURE`、`GLOSS`、`FEATS`,每条一对(中文,英文) |
+| 首页、三个产品页 | `gen.py` 里的 `HERO`、`PAGES`;产品页是 `ZPAGES`、`GPAGES`、`EPAGES` 与各自的经文、释义,汇在 `PRODUCTS`,每条一对(中文,英文) |
 | 下载页 | `gen.py` 的 `download()`;每个产品一个选项卡,文件表取 `FILES` |
 | Wiki | `content/wiki/<名>.zh.html` 与 `<名>.en.html` |
 | 开发者指南 | `content/dev/<名>.zh.html` 与 `<名>.en.html` |
-| 功能四块界面里的字 | `desk.js` 里的 `T('中文', 'English')` |
 | 下载页校验的提示 | `gen.py` 里的 `JS` |
 
 文档页一页一档。档头一段注释写标题,其下是正文的 HTML:

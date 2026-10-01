@@ -1,0 +1,47 @@
+<!--
+title: Goods and payment links
+-->
+<p class="lede">The seller writes a product on the Products page and publishing it yields a payment link and a QR code. Publishing posts the terms, with an offer to every candidate, on the on-chain board; the payment link is a pointer to that record.</p>
+<h2 id="before">Before publishing</h2>
+<ul>
+<li>Set the payout address on the Payment methods page: the money for your goods goes there, and it cannot be the trade key itself.</li>
+<li>Have at least one “Selectable” candidate on the Judges and guilds page.</li>
+<li>Get the deposit ready on the Wallet page: each order’s judge fee and litigation fee are pulled from the vault at opening; see <a href="eravon-deposit.html">Deposit and wallet</a>.</li>
+<li>Keep a little ETH on the trade key; it pays the gas of the publishing transaction.</li>
+</ul>
+<h2 id="edit">The editor</h2>
+<p>“New product” opens the editor with five tabs:</p>
+<dl>
+<div><dt>Basics</dt><dd>Name, text, product page and images (both optional), price, settlement token. The text is written in Markdown, or replaced whole with “Import text”. Images are recorded by file name and SHA-256 only; the product page and images go at the end of the goods text and freeze with it. The settlement token is chosen from the tokens of this chain listed under Settings › Tokens.</dd></div>
+<div><dt>Delivery</dt><dd>Delivery window and confirmation window, each in days, hours and minutes; delivery notes. The delivery window counts from the judge’s acceptance, the confirmation window from the seller’s delivery.</dd></div>
+<div><dt>Refund</dt><dd>Refund tiers: each tier has a name and the share refunded to the buyer. The first tier (0%) and the last (100%) are fixed; tiers in between can be added, up to 16 in all, with shares rising. The litigation fee falls on the buyer in the first tier and on the seller in every other.</dd></div>
+<div><dt>Judges</dt><dd>Switch on the candidates offered to buyers; each row shows its resignation terms, and guilds show “Drawn by lot” or “Buyer picks”.</dd></div>
+<div><dt>Confirm</dt><dd>A summary section by section, each with “Revise”; below it, the fees each candidate charges at this price, with its resignation terms.</dd></div>
+</dl>
+<p>The header has four keys: “Publish”, “Publish only”, “Save” and “Cancel”. Both publish keys light only on the Confirm tab, once the terms are complete and the fees are shown; hovering a grayed key says what is still missing. “Save” stores a draft and signs nothing.</p>
+<h2 id="publish">Publishing</h2>
+<p>“Publish” writes the terms document, signs an offer to each chosen candidate with the seller’s signing key, and posts this version on the board in one transaction. The payment link exists only after posting; once published, the app moves to the product page.</p>
+<ul>
+<li>If the app is locked, the product shows “To sign” and is signed after unlocking.</li>
+<li>“Publish only” signs this version and builds its listing, leaving the posting transaction to “Post on the board” on the product page, for you to send when you choose.</li>
+<li>An edit publishes a new version with a new link; links of earlier versions keep taking orders until they expire (90 days by default), with the order amount and deposit following the earlier version’s terms.</li>
+<li>When a candidate changes, the payout address changes or a link nears its expiry, the app signs again by itself; when a judge’s quote changes, the product page shows the old and new fees and waits for “Confirm the new fees and re-sign”, and the product has no current link until then.</li>
+</ul>
+<h2 id="page">The product page</h2>
+<p>At the top are the name, price and status (“Draft”, “To sign”, “On sale”, “Unlisted”); below are the basics, the description, the resignation terms and the payment link.</p>
+<dl>
+<div><dt>Description</dt><dd>One row each for the goods description and the delivery notes. Once published they read “Full text on chain” or “Digest on chain only”: a text can go on chain as its SHA-256 alone, with you handing the text to the buyer and the judge. Click a row to open the text; on the goods description you can drop in images to check their digests on the spot.</dd></div>
+<div><dt>Payment link</dt><dd>“Link open”, “Unlisted”, or “No link” with the reason; a posted version shows its transaction. “Copy link” copies <code>eravon://open?e=…</code>, and “QR code” shows the QR, which you can save as a PNG or copy. The details list earlier links and their expiry dates; a link already sent keeps taking orders until it expires.</dd></div>
+</dl>
+<p>At the foot is this version’s closing key: “Delete draft” for a draft, “Take off sale on chain” while on sale, “List for sale” for a version unlisted on this machine, and “Publish a new version” once taken off sale on chain. “Take off sale on chain” sends a transaction from the seller key: later payments cannot open a case and buyers can take their money back, while orders already opened carry on. It takes down only the current version; links of earlier versions can still be paid and opened until they expire.</p>
+<h2 id="series">Staged delivery</h2>
+<p>When one sale is delivered in several stages, each stage is its own product: the first stage picks a new series under “Series id”, the later stages pick the same series and fill in which stage of how many. A series takes one candidate, the same for every stage; a later stage can be written only after the one before it is published, and buyers cannot open its case themselves. If you plan to rotate your key, publish the whole series on the board first.</p>
+<h2 id="refs">Writing the product page and images</h2>
+<p>The two editor fields write them into a fenced block at the end of the goods text; writing the block straight into the text works the same way:</p>
+{{code:
+```eravon.goods-refs/1
+page https://shop.example/item
+image <SHA-256 as 64 lowercase hex digits> front.png
+```
+}}
+<p>The block must be the very end of the text and the only one; <code>page</code> appears at most once and opens in the browser only for <code>http</code> and <code>https</code>; <code>image</code> lines appear any number of times. A block that breaks these rules shows as plain text and is never refused.</p>

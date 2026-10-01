@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>兼容与演进 · 开发者指南</title>
+<meta name="description" content="法只增新版，旧版永远有效；场所部署后固定；程序可以随时更新。三样东西各有各的演进方式。">
+<meta property="og:title" content="兼容与演进 · 开发者指南">
+<meta property="og:description" content="法只增新版，旧版永远有效；场所部署后固定；程序可以随时更新。三样东西各有各的演进方式。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/dev/galeed-compat.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/dev/galeed-compat.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/dev/galeed-compat.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>兼容与演进</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="verify.html">校验</a><a href="build.html">从源码构建</a><a href="layout.html">仓库结构与分层</a><a href="cli.html">命令行</a><a href="law.html">法文与一致性套件</a><a href="contract.html">登记合约与上链</a><a href="formats.html">文件与格式</a><a href="integrate.html">接入</a><div class="g2">维护</div><a href="contributing.html">参与贡献</a><a href="compat.html">兼容与演进</a><a href="security.html">安全</a><a href="release.html">发布</a><a href="fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="galeed-verify.html">校验</a><a href="galeed-build.html">从源码构建</a><a href="galeed-layout.html">仓库结构与分层</a><a href="galeed-cli.html">命令行</a><a href="galeed-law.html">法文与一致性套件</a><a href="galeed-contract.html">登记合约与上链</a><a href="galeed-venue.html">写一个场所</a><a href="galeed-formats.html">文件与格式</a><a href="galeed-integrate.html">接入</a><div class="g2">维护</div><a href="galeed-contributing.html">参与贡献</a><a href="galeed-compat.html" class=on aria-current=page>兼容与演进</a><a href="galeed-security.html">安全</a><a href="galeed-release.html">发布</a><a href="galeed-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="eravon-verify.html">校验</a><a href="eravon-build.html">从源码构建</a><a href="eravon-layout.html">仓库结构与分层</a><a href="eravon-cli.html">命令行</a><a href="eravon-law.html">法文与一致性套件</a><a href="eravon-contract.html">标准合约</a><a href="eravon-formats.html">文件与格式</a><a href="eravon-integrate.html">接入</a><div class="g2">维护</div><a href="eravon-contributing.html">参与贡献</a><a href="eravon-compat.html">兼容与演进</a><a href="eravon-security.html">安全</a><a href="eravon-release.html">发布</a><a href="eravon-fork.html">分叉与另起实现</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-compat" data-prev="galeed-contributing.html" data-next="galeed-security.html"><div class="kick">开发者指南 · <b class="zk">Galeed</b></div><h1>兼容与演进</h1><p class="lede">法只增新版，旧版永远有效；场所部署后固定；程序可以随时更新。三样东西各有各的演进方式。</p>
+<h2 id="law">法</h2>
+<ul>
+<li>五部法都冻结在摘要上。改规则须另立下一版：<code>galeed/2</code>、<code>galeed.roster/2</code>、<code>galeed.papers/2</code>、<code>courtevidence/2</code>、<code>galeed.venue/2</code>，各有新的规格名与签名域，签名不会跨版本泄漏。</li>
+<li>在 galeed/1 下写成的账本永远在 galeed/1 下有效，永不重签。判官用同一把钥写一条迁移关闭旧账，新法的创建条目指名旧账的根与那条迁移，即接续旧账；旧账成为同一席的历史，在旧约法下入座的案件在新账里仍按旧约法判决。</li>
+<li>一把钥同一时间只在一部账本法下写账。</li>
+<li>继承 galeed/1 的新法，须照旧把同形的日志算作锚，使无法改动的场所照样接受已迁移席位的判决。</li>
+</ul>
+<h2 id="venue">场所</h2>
+<p>场所的代码部署后固定。新版本是新地址、新代码哈希的新部署，判官要重新声明；在旧部署上进行中的案件在旧部署上结束。场所接口改动任何一个成员即为 <code>galeed.venue/2</code>，与第一版并存，因为已部署的场所无法跟随。</p>
+<h2 id="docs">文书与文档</h2>
+<p>文书、名单、名片、判官文件与行会约法都带着自己的格式名。读者遇到不认识的成员照样保留，不赋含义，名单法里未知成员是数据；格式名各有判法：文书遇到别的格式名即拒，行会最新一份是读不懂的版本时，整个行会都不读，免得旧名单顶替。中间人分成与会费声明同样改规则即换字面，<code>/1</code> 的声明永远照 <code>/1</code> 判，同一组链上事实不因产品升级而换结论。</p>
+<h2 id="app">程序</h2>
+<ul>
+<li>本机加密文件只读写当前格式；本版写的文件，早先的版本读不了；更新的版本写的文件，本版不覆盖。</li>
+<li>密钥库只读写现行形式。</li>
+<li>命令行的契约由代码里的闭表生成，<code>galeed contract</code> 输出它；升级之后运行一次，看动词与参数有没有变化。</li>
+<li>一个身份的家建在哪条链上，就一直在那条链上。</li>
+</ul>
+<h2 id="chains">链</h2>
+<p>一个包认已知网络表里的两条链：以太坊主网与 Sepolia 测试网，不上 L2。两条链用同样的两份合约，地址相同。合约要求完成上海升级及以后的链，部署路由器要坎昆升级及以后的链。</p>
+<div class="pn"><a href="galeed-contributing.html"><span>上一页</span>参与贡献</a><a class="nx" href="galeed-security.html"><span>下一页</span>安全</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#law">法</a><a href="#venue">场所</a><a href="#docs">文书与文档</a><a href="#app">程序</a><a href="#chains">链</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

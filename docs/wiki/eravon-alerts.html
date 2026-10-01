@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>通知与设置 · Wiki</title>
+<meta name="description" content="「通知」只列要你处理的事，截止临近时另发系统通知。设置分几节：网络与节点、自动刷新、币种、本机数据、语言、外观，以及与 Zikaron 的连接。">
+<meta property="og:title" content="通知与设置 · Wiki">
+<meta property="og:description" content="「通知」只列要你处理的事，截止临近时另发系统通知。设置分几节：网络与节点、自动刷新、币种、本机数据、语言、外观，以及与 Zikaron 的连接。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/wiki/eravon-alerts.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/wiki/eravon-alerts.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html" class=on>Wiki</a><a href="../dev/index.html">开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/wiki/eravon-alerts.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>通知与设置</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">原理<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">导言</a><a href="principles-cost.html">代价高昂的秩序</a><a href="principles-failure.html">当国家不再履行职能</a><a href="principles-apart.html">法权的去中心化</a><a href="principles-now.html">为什么是现在？</a><a href="principles-truth.html">由每个人承担真相的责任</a><a href="principles-river.html">如水一般流动的秩序市场</a><a href="principles-rules.html">不可退让的原则</a><a href="principles-limits.html">秩序的现实边界</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">简介</a><a href="start.html">上手</a><a href="persona.html">身份</a><a href="ledger.html">存证与上链</a><a href="grants.html">授权</a><a href="kits.html">出示</a><a href="verify.html">核验</a><a href="evidence.html">一条记录证明什么</a><a href="keys.html">密钥与备份</a><a href="cli.html">命令行</a><a href="ai.html">AI 代理与远程操作</a><a href="alerts.html">设置与提醒</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><a href="galeed.html">简介</a><a href="galeed-start.html">上手</a><a href="galeed-cases.html">场所与案件</a><a href="galeed-judge.html">判官</a><a href="galeed-guild.html">行会</a><a href="galeed-verifier.html">验证人</a><a href="galeed-verify.html">核验</a><a href="galeed-ledger.html">账本与上链</a><a href="galeed-trust.html">一本账证明什么</a><a href="galeed-referral.html">分成与会费</a><a href="galeed-keys.html">密钥与备份</a><a href="galeed-cli.html">命令行</a><a href="galeed-ai.html">AI 代理</a><a href="galeed-alerts.html">提醒与设置</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><a href="eravon.html">简介</a><a href="eravon-start.html">上手</a><a href="eravon-flow.html">一笔订单</a><a href="eravon-goods.html">商品与付款链接</a><a href="eravon-sell.html">接单与交付</a><a href="eravon-pay.html">付款</a><a href="eravon-buy.html">收货与售后</a><a href="eravon-judges.html">判官与行会</a><a href="eravon-dispute.html">争议与和解</a><a href="eravon-deposit.html">押金与钱包</a><a href="eravon-export.html">卷宗与对账单</a><a href="eravon-keys.html">身份、钥与备份</a><a href="eravon-cli.html">命令行</a><a href="eravon-ai.html">AI 代理</a><a href="eravon-alerts.html" class=on aria-current=page>通知与设置</a></div></div></div></div><div class="sg"><div class="g">参考</div><a href="faq.html">常见问题</a><a href="glossary.html">词汇表</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="eravon-alerts" data-prev="eravon-ai.html" data-next="faq.html"><div class="kick">Wiki · <b class="zk">Eravon</b></div><h1>通知与设置</h1><p class="lede">「通知」只列要你处理的事，截止临近时另发系统通知。设置分几节：网络与节点、自动刷新、币种、本机数据、语言、外观，以及与 <b class="zk">Zikaron</b> 的连接。</p>
+<h2 id="notes">通知</h2>
+<dl>
+<div><dt>卖家</dt><dd>交付到期、买家申请退款、需重新抽签、货款到账待开案、卖家押金不足、价源陈旧、在 <b class="zk">Zikaron</b> 里登记授权的提醒、付款链接临近到期或需重新签名、备份落后（从没做过整机备份也算）。</dd></div>
+<div><dt>买家</dt><dd>待付款、待开案、卖家已交付待确认收货、争议中待判决、等待判官接单、收到和解要约、可过期退款、有款可取回，以及读不到待办的订单。</dd></div>
+</dl>
+<p>点一行即去处理它的地方，「已处理」把它从表上收起；一条也没有时写「没有需要关注的事」。左栏「通知」上的数字是待处理的条数。截止时间临近时，应用按每个截止时间发一次系统通知。</p>
+<h2 id="status">状态行</h2>
+<p>左栏最底部一次只说一件事：你起的长动作正在进行、正在同步、未配置节点、节点有误、节点在别链、同步失败、上次同步的时刻，或尚未同步。旁边的键即刷新。按钮变灰时，页面顶上的横幅说明原因，例如已锁定、还没有钥、还没有节点或尚未同步；原因在节点上时，横幅右端有「网络」键直达设置。</p>
+<h2 id="network">网络</h2>
+<ul>
+<li><b>网络</b>：以太坊主网或 Sepolia。每条链各有一张节点表，切到哪条链就读哪条链，只显示那条链的商品与订单。卡片上写着节点个数、合约版本，以及链上读取是「多端一致」「单节点」还是「尚未同步」。</li>
+<li><b>RPC 节点</b>：首次启动时已经填好每条链两家以上、不同运营方的出厂节点。可以逐行移除，或添加自己的节点（<code>https://…</code>，或 <code>链号=地址</code> 加到另一条链）。读链与发交易都只经这张表。</li>
+<li><b>节点最大问数上限</b>：1 至 1000 的整数，命令行与 AI 应用读同一个数。</li>
+<li><b>REST API 模式</b>：打开后可以添加 Etherscan 一类的服务（Base URL 与 API Key）；钥匙只存在本机加密的设置里，行上只显示末四位。REST 服务答不了的问，读数取自其余节点。</li>
+<li><b>代理</b>：跟随系统代理（含自动配置脚本）、关闭代理，或自定义代理（HTTP、HTTPS、SOCKS5、SOCKS4）。盘上不留明文密码。</li>
+<li><b>往代显示</b>：标准合约换代之后，往代合约上的案件默认不列；打开后它们标「往代合约」列在订单表里，照它那一代的合约操作，那一代没有的动作灰着。</li>
+</ul>
+<h2 id="refresh">自动刷新</h2>
+<p>「设置 › 通知」的「自动刷新」以秒填周期，新装时每 60 秒一次；留空或填 0 即仅手动。周期只管定时的那一种刷新：解锁、换钥、换节点、你自己的动作落地与刷新键照旧会读链。定时的刷新只读链，只有行会订单到了该抽签的时候，会替你发出抽签那一笔。</p>
+<h2 id="tokens">币种</h2>
+<p>「设置 › 币种」列出本机登载的结算币，标「内置」或「自定义」，可以添加一种币、改小数位或移除。卖家写商品时，结算币从这里选；移除只从本机列表里去掉，链上资产不受影响。</p>
+<h2 id="local">本机数据</h2>
+<p>「设置 › 本机数据」写出数据目录在哪、占用多少，可以更换数据目录；整机备份的导出、查看与恢复也在这里，见<a href="eravon-keys.html#backup">身份、钥与备份</a>。把整个用户目录拷到别的盘或别的用户名下，应用读写的是拷过去的那一份，头一回打开时说一次数据从哪里搬来。</p>
+<h2 id="zikaron"><b class="zk">Zikaron</b></h2>
+<p><b class="zk">Zikaron</b> 是另一个应用，用链上的时间记录保存证据。连接后，它的披露包列在两个席位的证据弹层里，可以直接作为证据上交。「设置 › ZIKARON」里可以打开或关闭连接（默认开着），查看或更换它的机器目录；详情说明是怎样找到它的、有多少个披露包。</p>
+<h2 id="other">语言、时区与外观</h2>
+<ul>
+<li><b>语言</b>：中文或 English，立即生效。</li>
+<li><b>时区</b>：UTC 或跟随系统（新装即是）。界面上的每个时刻都按所选的时区写；签名的文档、命令行的回答与导出件照旧用 UTC。</li>
+<li><b>主题</b>：浅色、深色或跟随系统。</li>
+</ul>
+<p>「设置 › 关于」写着版本与构建所依的基底，「设置检查」列出签名密钥、口令与整机备份是否做完，「重新运行向导」从第一个没做完的步打开本席向导。</p>
+<div class="pn"><a href="eravon-ai.html"><span>上一页</span>AI 代理</a><a class="nx" href="faq.html"><span>下一页</span>常见问题</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#notes">通知</a><a href="#status">状态行</a><a href="#network">网络</a><a href="#refresh">自动刷新</a><a href="#tokens">币种</a><a href="#local">本机数据</a><a href="#zikaron">Zikaron</a><a href="#other">语言、时区与外观</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

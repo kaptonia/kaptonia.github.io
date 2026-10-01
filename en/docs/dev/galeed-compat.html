@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Compatibility and evolution · Developer guide</title>
+<meta name="description" content="The law only gains new versions, and old ones stay valid; venues are fixed once deployed; the program can update at any time. Each of the three evolves in its own way.">
+<meta property="og:title" content="Compatibility and evolution · Developer guide">
+<meta property="og:description" content="The law only gains new versions, and old ones stay valid; venues are fixed once deployed; the program can update at any time. Each of the three evolves in its own way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/en/docs/dev/galeed-compat.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Decentralized Infrastructure of Right">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="zh" href="../../../docs/dev/galeed-compat.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>Developer<span class="xw"> guide</span></a><a href="../about/index.html">About</a></div></div>
+  <nav class="nav"><a href="../../index.html">Back to home</a><a class="lang" href="../../../docs/dev/galeed-compat.html" lang="zh" hreflang="zh">中文</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>Contents</span><b>Compatibility and evolution</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">Start</div><a href="index.html">Overview</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="verify.html">Checksums</a><a href="build.html">Building from source</a><a href="layout.html">Repository layout and layers</a><a href="cli.html">Command line</a><a href="law.html">The law and the conformance suite</a><a href="contract.html">The registry contract and anchoring</a><a href="formats.html">Files and formats</a><a href="integrate.html">Integration</a><div class="g2">Maintain</div><a href="contributing.html">Contributing</a><a href="compat.html">Compatibility and evolution</a><a href="security.html">Security</a><a href="release.html">Releasing</a><a href="fork.html">Forks and independent implementations</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="galeed-verify.html">Checksums</a><a href="galeed-build.html">Building from source</a><a href="galeed-layout.html">Repository layout and layers</a><a href="galeed-cli.html">Command line</a><a href="galeed-law.html">The law and the conformance suite</a><a href="galeed-contract.html">The registry contract and anchoring</a><a href="galeed-venue.html">Writing a venue</a><a href="galeed-formats.html">Files and formats</a><a href="galeed-integrate.html">Integration</a><div class="g2">Maintain</div><a href="galeed-contributing.html">Contributing</a><a href="galeed-compat.html" class=on aria-current=page>Compatibility and evolution</a><a href="galeed-security.html">Security</a><a href="galeed-release.html">Releasing</a><a href="galeed-fork.html">Forks and independent implementations</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="eravon-verify.html">Checksums</a><a href="eravon-build.html">Building from source</a><a href="eravon-layout.html">Repository layout and layers</a><a href="eravon-cli.html">Command line</a><a href="eravon-law.html">The law and the conformance suite</a><a href="eravon-contract.html">The standard contracts</a><a href="eravon-formats.html">Files and formats</a><a href="eravon-integrate.html">Integration</a><div class="g2">Maintain</div><a href="eravon-contributing.html">Contributing</a><a href="eravon-compat.html">Compatibility and evolution</a><a href="eravon-security.html">Security</a><a href="eravon-release.html">Releasing</a><a href="eravon-fork.html">Forks and independent implementations</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-compat" data-prev="galeed-contributing.html" data-next="galeed-security.html"><div class="kick">Developer guide · <b class="zk">Galeed</b></div><h1>Compatibility and evolution</h1><p class="lede">The law only gains new versions, and old ones stay valid; venues are fixed once deployed; the program can update at any time. Each of the three evolves in its own way.</p>
+<h2 id="law">The law</h2>
+<ul>
+<li>All five laws are frozen on digests. A change of rules takes a next version: <code>galeed/2</code>, <code>galeed.roster/2</code>, <code>galeed.papers/2</code>, <code>courtevidence/2</code>, <code>galeed.venue/2</code>, each with a new spec name and signing domain, so signatures stay within their version.</li>
+<li>Ledgers written under galeed/1 stay valid under galeed/1 for good and are never re-signed. A judge closes the old ledger with a migration entry signed by the same key, and the new law’s genesis names the old ledger’s root and that migration, continuing it; the old ledger becomes the same seat’s history, and cases seated under the old covenant are still ruled under it in the new ledger.</li>
+<li>A key writes a ledger under one ledger law at a time.</li>
+<li>A law that succeeds galeed/1 keeps counting logs of the same shape as anchors, so venues that cannot change still accept rulings from migrated seats.</li>
+</ul>
+<h2 id="venue">Venues</h2>
+<p>A venue’s code is fixed once deployed. A new version is a new deployment at a new address with a new code hash, which judges declare afresh; cases running on the old deployment finish there. Changing any member of the venue interface makes <code>galeed.venue/2</code>, which stands beside the first version, because deployed venues cannot follow.</p>
+<h2 id="docs">Papers and documents</h2>
+<p>Papers, rosters, cards, judge documents and guild covenants each carry their format name. A reader keeps members it does not know, giving them no meaning, and under the registry law unknown members are data; format names each have their rule: a paper with another format name is refused, and when a guild’s latest roster is in a version the reader cannot read, the whole guild is left unread, so an older roster cannot stand in for it. Broker share and dues declarations likewise change only under a new literal; a <code>/1</code> declaration is judged under <code>/1</code> for good, and the same chain facts keep the same verdict across product upgrades.</p>
+<h2 id="app">The program</h2>
+<ul>
+<li>Locally encrypted files are read and written in the current format only; files this version writes are unreadable to earlier versions, and files a newer version wrote are left untouched by this one.</li>
+<li>The key store reads and writes the current form only.</li>
+<li>The command line’s contract is generated from closed tables in the code and printed by <code>galeed contract</code>; run it after upgrading to see whether verbs or flags changed.</li>
+<li>An identity’s homes stay on the chain they were made on.</li>
+</ul>
+<h2 id="chains">Chains</h2>
+<p>One package knows the two chains of the known network table: Ethereum mainnet and the Sepolia testnet, and no L2. Both chains use the same two contracts, at the same addresses. The contracts need chains past the Shanghai upgrade, and deploying a router needs a chain past Cancun.</p>
+<div class="pn"><a href="galeed-contributing.html"><span>Previous</span>Contributing</a><a class="nx" href="galeed-security.html"><span>Next</span>Security</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#law">The law</a><a href="#venue">Venues</a><a href="#docs">Papers and documents</a><a href="#app">The program</a><a href="#chains">Chains</a></nav></div>
+<script src="../../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

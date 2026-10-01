@@ -1,0 +1,48 @@
+<!--
+title: Files and formats
+-->
+<p class="lede">Every kind of bytes Galeed reads and writes has a fixed shape: ledger entries and papers are canonical JSON under the law, documents published through the registry contract go on chain whole, and the desk’s own files each carry a format name.</p>
+<h2 id="canon">Canonical JSON</h2>
+<p>Ledger entries, papers and manifests share one canonical form: RFC 8785 (JCS) with a few further limits. Values are only null, true, false, integers (0 to 2<sup>53</sup>−1, unsigned decimal), strings, arrays and objects, with no floats; nesting goes at most 128 deep; no BOM, no trailing newline, no whitespace outside strings. Keys and ordinary strings use U+0020 to U+007E only, and a member named <code>_md</code> or ending in <code>_md</code> opens a prose subtree where any Unicode may appear. Acceptance means a round trip: re-canonicalized, the bytes must be identical.</p>
+<h2 id="entry">Ledger entries</h2>
+<p>An entry is a canonical object of exactly seven members: <code>spec</code> (<code>galeed/1</code>), <code>entryType</code>, <code>judge</code> (the signer), <code>seq</code>, <code>prev</code> (null at seq 0, otherwise the previous entry’s ID), <code>body</code> and <code>sig</code>. The entry ID is the SHA-256 of the entry’s bytes.</p>
+<p>Signing: take the canonical bytes of the six-member object without <code>sig</code>, hash them with SHA-256 to get <code>presig</code>; the message is <code>"galeed/1" ‖ newline ‖ hex(presig)</code>, 75 bytes, prefixed under EIP-191 and hashed with keccak256, then signed with secp256k1, low-s enforced, <code>v</code> 27 or 28, the recovered address equal to <code>judge</code>. Producers use RFC 6979 deterministic nonces, so two conforming tools sign the same entry with the same key to the same signature. The judge key is a bare secp256k1 externally owned account; contract signatures (ERC-1271) are refused by construction.</p>
+<p>Eight known entry types: <code>genesis</code>, <code>amanah</code> (covenant), <code>judgment</code>, <code>resignation</code>, <code>annotation</code>, <code>succession</code>, <code>migration</code> and <code>keybinding</code>. The set of types is open: a dispatch is written as a <code>galeed.dispatch/1</code> entry, and a type a reader does not know keeps its position and signature. In a working folder each entry is one file, named <code>&lt;entry ID&gt;.entry</code>.</p>
+<h2 id="papers">Papers</h2>
+<p>The paper law’s four signed papers use the same signing construction as ledger entries, each with its own signing domain:</p>
+<div class="tw"><table><thead><tr><th>Paper</th><th>Signed by</th><th>Members</th></tr></thead><tbody>
+<tr><td>Dispatch note <code>galeed.note/1</code></td><td>The judge</td><td><code>kind</code> <code>judge</code> <code>case</code> <code>verifier</code> <code>protocol</code> <code>scope_md</code> <code>issued</code> <code>deadline</code> <code>sig</code></td></tr>
+<tr><td>Pass <code>galeed.pass/1</code></td><td>The verifier</td><td><code>kind</code> <code>verifier</code> <code>noteHash</code> <code>window</code> <code>orderRef</code> <code>sig</code></td></tr>
+<tr><td>Report <code>galeed.report/1</code></td><td>The verifier</td><td><code>kind</code> <code>verifier</code> <code>noteHash</code> <code>protocol</code> <code>manifest</code> <code>at</code> <code>note_md</code> <code>sig</code></td></tr>
+<tr><td>Refusal record <code>galeed.refusal/1</code></td><td>The verifier</td><td><code>kind</code> <code>verifier</code> <code>noteHash</code> <code>passHash</code> <code>at</code> <code>place_md</code> <code>orderRef</code> <code>photos</code> <code>sig</code></td></tr>
+<tr><td>Service record <code>galeed.verifier/1</code></td><td>Unsigned, published from the verifier’s address</td><td><code>kind</code> <code>verifier</code> <code>serves</code> <code>at</code></td></tr>
+</tbody></table></div>
+<p>A verifier signs papers with their own paper key, which never doubles as a seat key in any ledger. The pass payload is the text <code>galeed-pass:</code> followed by the base64url of the pass’s and the note’s canonical bytes joined by one dot, at most 2953 bytes in all, exactly what fits in a version 40 QR code at error correction level L.</p>
+<h2 id="registry">Documents published through the registry contract</h2>
+<p>These documents are written whole into the publishing transaction’s calldata and identified by the keccak256 of the published bytes; readers never re-encode them:</p>
+<ul>
+<li>Guild roster <code>galeed.roster/1</code>: guild address, chain ID, time issued, the judges array, and an optional verifier bench.</li>
+<li>Judge document <code>galeed.judge/1</code>: judge address, time issued, the covenant entry offered, the ledger’s root and scan, and optional name, home page and remark.</li>
+<li>Guild covenant <code>galeed.guildamanah/1</code>: version, text, venues and quotes. A drawn seat freezes the SHA-256 of the text.</li>
+<li>Guild card <code>galeed.guildcard/1</code>: name, home page and remark.</li>
+<li>Broker declaration <code>galeed-desk.referral/1</code>, client record <code>galeed-desk.referral-client/1</code> and dues declaration <code>galeed-desk.dues/1</code>: the product’s own documents, with rules in <code>docs/referral-v1.md</code>.</li>
+</ul>
+<p>A guild pointer reads <code>galeed:guild:&lt;chain ID&gt;:&lt;guild address&gt;</code>; the roster’s content and place are read from the chain at use, so a pointer never goes stale. Quote keys are <code>&lt;chain ID&gt;</code>, <code>&lt;chain ID&gt;:&lt;venue address&gt;</code> or <code>&lt;chain ID&gt;:&lt;code hash&gt;</code>, the last two optionally followed by <code>:&lt;token address&gt;</code>, five forms in all; values are bytes ABI-encoded by the venue’s quote type.</p>
+<h2 id="evidence">Evidence manifests</h2>
+<p>A <code>courtevidence/1</code> manifest lists one batch of files for one subject and one party: <code>spec</code>, <code>subjectRef</code>, <code>party</code>, <code>files</code>, and optional <code>note_md</code>. Each file item gives the name, the SHA-256 of the plaintext bytes, the length, the media type, and optionally a reference to a Zikaron record. The manifest digest is the SHA-256 of the manifest’s bytes; files are encrypted with age version 1 to an X25519 recipient spelled <code>age1…</code>, picked from the latest keybinding in the judge’s ledger.</p>
+<h2 id="desk">Files the desk writes</h2>
+<div class="tw"><table><thead><tr><th>File</th><th>Format</th></tr></thead><tbody>
+<tr><td>Dispatch note</td><td><code>dispatch-&lt;hash&gt;.json</code></td></tr>
+<tr><td>Pass</td><td><code>pass-&lt;hash&gt;-a4.pdf</code> and <code>pass-&lt;hash&gt;-phone.pdf</code>, with a QR code</td></tr>
+<tr><td>Report pack</td><td>Folder <code>report-pack-&lt;hash&gt;/</code>: <code>report.json</code>, the evidence manifest, encrypted evidence (<code>.age</code>) and <code>manifest.json</code></td></tr>
+<tr><td>Refusal record</td><td><code>refusal-&lt;id&gt;.json</code>, bundled with the note and pass</td></tr>
+<tr><td>Procedure table</td><td><code>protocol-table-&lt;hash&gt;.json</code>, format name <code>galeed-desk.protocol/1</code></td></tr>
+<tr><td>Invitation</td><td><code>subscription-&lt;verifier&gt;.json</code>, format name <code>galeed-desk.subscription/1</code></td></tr>
+<tr><td>Archive</td><td>Folder <code>archive-&lt;address&gt;-&lt;time&gt;/</code>: <code>manifest.json</code>, <code>entries/</code>, <code>files/</code>, <code>proofs/</code></td></tr>
+<tr><td>Handoff file</td><td><code>handoff-&lt;address&gt;-&lt;time&gt;.glhand</code>, a single-file container with the handoff note at <code>files/galeed-handoff.txt</code></td></tr>
+<tr><td>Whole-machine backup</td><td><code>galeed-backup-YYYY-MM-DD.galeed</code>, first line <code>galeed-backup/1</code></td></tr>
+<tr><td>Exported key file</td><td>Standard keystore v3, <code>UTC--&lt;time&gt;--&lt;address&gt;</code></td></tr>
+</tbody></table></div>
+<p>The single-file container starts with <code>galeed-kit-file/1</code> and a newline, then name, length and bytes for each item, <code>manifest.json</code> first and the rest in byte order; at most 64 MiB and 4096 items.</p>
+<h2 id="proof">Proof kits</h2>
+<p>An anchor’s proof kit holds the chain ID, the hash claimed and the contract that emitted the log; the headers of the anchor’s block and the block before; the transaction with its proof in the transaction trie; the receipt with its proof in the receipt trie; and the sending address’s account proofs in both blocks’ state tries. It narrows chain-facing trust to two block hashes and outlives the history nodes keep.</p>

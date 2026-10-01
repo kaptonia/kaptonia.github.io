@@ -1,0 +1,47 @@
+<!--
+title: Checksums
+-->
+<p class="lede">Release packages, signatures, law digests and contract code hashes: every value can be recomputed yourself.</p>
+<h2 id="release">Release packages</h2>
+<p>Each version’s files are on the <a href="{{GREPO}}/releases">releases page</a> with one release list, <code>SHA256SUMS.txt</code>: the <code>.dmg</code> and <code>.pkg</code> for macOS, the <code>.deb</code> and AppImage for Linux, the Windows archive, and the source, one line each. With the release list and the downloads in one folder, check them all at once:</p>
+<dl>
+<div><dt>macOS</dt><dd>{{cmd:shasum -a 256 -c --ignore-missing SHA256SUMS.txt}}</dd></div>
+<div><dt>Linux</dt><dd>{{cmd:sha256sum -c --ignore-missing SHA256SUMS.txt}}</dd></div>
+<div><dt>Windows</dt><dd>{{cmd:Get-FileHash <archive> -Algorithm SHA256}}PowerShell prints capitals; compare without regard to case.</dd></div>
+</dl>
+<p>Each package carries a <code>THIRD-PARTY-LICENSES.txt</code> generated for its target, and user names, owners, hosts and dates inside the packages are neutralized; see <a href="galeed-release.html">Releasing</a>.</p>
+<h2 id="sign">Signatures</h2>
+<p>The macOS app is signed with Kaptonia’s self-signed certificate and is not notarized by Apple; the Linux packages and Windows programs are unsigned and checked by their SHA-256. Once installed, look at the app’s signature; <code>Authority</code> should read Kaptonia:</p>
+{{cmd:codesign -dvv /Applications/GALEED.app}}
+<p>Before opening, remove the quarantine flag the download carries, in Terminal:</p>
+{{cmd:xattr -d com.apple.quarantine ~/Downloads/<the dmg or pkg you downloaded>}}
+<h2 id="anchored">{{Z}} record</h2>
+<p>The code of each release is one commit. At release, the project records that commit and each release file’s fingerprint in its {{Z}} ledger and anchors them on Ethereum mainnet: written once and final, with a block time; the “Zikaron record” column of the download table links to that transaction. The ten records of 0.1.0 are anchored together in the one transaction below:</p>
+<div class="kv"><div><span class="k">Transaction</span><span class="hash"><a href="https://etherscan.io/tx/0x461a8ed2ac29b15b0eee63eef90fed336c67a12e4d049af5c194ae22669eec5f">0x461a8ed2ac29b15b0eee63eef90fed336c67a12e4d049af5c194ae22669eec5f</a></span></div><div><span class="k">Block</span><span>26498871 · 2026-11-26 10:47:35 UTC</span></div><div><span class="k">Recorder address</span><span class="hash">0x3be672658efa08b9820bbebaf7c4f0e77433f878</span></div><div><span class="k">Registry contract</span><span class="hash">{{MAINNET}}</span></div></div>
+<p>The ten records in the project’s ledger (entry number, record name and content fingerprint):</p>
+<div class="tw"><table><thead><tr><th>Entry</th><th>Record</th><th>Content fingerprint</th></tr></thead><tbody><tr><td>#21</td><td><code>GALEED-0.1.0-macos-arm64.dmg</code></td><td><span class="hash">0x270538a06443fec153dcafcd86adf805fe4dc539050fe0386e1d9a8df23792f4</span></td></tr><tr><td>#22</td><td><code>GALEED-0.1.0-macos-arm64.pkg</code></td><td><span class="hash">0xea75f2dfffe4724838d5c514b89d81045fc52f78d5137523c4224d3dba07b9c6</span></td></tr><tr><td>#23</td><td><code>galeed-desk_0.1.0_amd64.deb</code></td><td><span class="hash">0x49dae4d96aead887d4f4f05ed7f0910d4e997284043c39f1e21b074f3948283e</span></td></tr><tr><td>#24</td><td><code>GALEED-0.1.0-x86_64.AppImage</code></td><td><span class="hash">0x62fd9afc123ef746f082e532903f4bf354085edba0dd3d03dc2c4de44287cebf</span></td></tr><tr><td>#25</td><td><code>galeed-0.1.0-src.tar.gz</code></td><td><span class="hash">0xc85a1c17d958873d4236db9409ce8b5acf06bba73cda1e3c229ad911ad360547</span></td></tr><tr><td>#26</td><td><code>GALEED-0.1.0-windows-x86_64.zip</code></td><td><span class="hash">0x24ad2d139f111968d91210de1b27c061f98c304af1e80ef6ab2477409bd6be10</span></td></tr><tr><td>#27</td><td><code>Galeed-CLI-0.1.0-Windows.exe</code>, the <code>galeed.exe</code> in the zip</td><td><span class="hash">0x01a9969dbad852706358fdcac96f89dced3b4e0cef813fb40a90354b34eab561</span></td></tr><tr><td>#28</td><td><code>Galeed-Desk-0.1.0-Windows.exe</code>, the <code>galeed-desk.exe</code> in the zip</td><td><span class="hash">0x9b5c120168cc338b95acd7595a1e799e93c223c9eaa9b1fc8dc9dc2b3355988e</span></td></tr><tr><td>#29</td><td><code>Galeed 0.1.0 SHA256</code>, the <code>SHA256SUMS.txt</code></td><td><span class="hash">0xdd3458e2655d4b6ecb4b5c07c2f6a6b9a944f8c8f9a7e23a97464c438951fb5d</span></td></tr><tr><td>#30</td><td><code>Galeed 0.1.0 github repo</code>, commit <code>b3c52ec</code></td><td><span class="hash">0x14bf512e9001cd871a8ab79eaf641b83b74817f5d41bc7a4741e13a5ea750cda</span></td></tr></tbody></table></div>
+<p>A file’s content fingerprint is the SHA-256 of its bytes; the two Windows programs each get a record of their own, to check one by one after unpacking the zip. The repository’s fingerprint is the SHA-256 of that commit object; in a clone of the repository, run:</p>
+{{cmd:git cat-file commit v0.1.0 | shasum -a 256}}
+<p>What is anchored on chain is the entry IDs of these ten entries (the SHA-256 of each entry’s bytes), and the entries record the fingerprints above. Each entry’s ID:</p>
+<div class="kv"><div><span class="k">#21</span><span class="hash">0x584db855211cb6749a982017bc355e531feaaa08e14b9cf8a6e455f65d5c1a67</span></div><div><span class="k">#22</span><span class="hash">0xe6f8cc2c9e4e142749589bb581eaef2665189b4584c326760a1d031cdcc15a7e</span></div><div><span class="k">#23</span><span class="hash">0xf16cc53ee8aac116383ac25f17dc7a6d30cef9de195b90fc0e4328ac4f146d12</span></div><div><span class="k">#24</span><span class="hash">0x06d6f925bc1308d2e74b23b53371c86dca480a96196800d4b30b320311492d81</span></div><div><span class="k">#25</span><span class="hash">0x1171cebf515184f2d0d549ed3ffe62fb4998e553688c46aa7d0c24c2c9dad55f</span></div><div><span class="k">#26</span><span class="hash">0x9c3794a728b6281d3a17791027a01b9c325f18b6029c4e1ec2ba705df99cff69</span></div><div><span class="k">#27</span><span class="hash">0x70d3500afd050e1e7fae3a1435b88b2ac44ed72d834009ebc1233a653df32ff3</span></div><div><span class="k">#28</span><span class="hash">0xdd56e9078ec1a32ed55d2b441904ef2a8a2417a83d4bcb2f77db39d3dd5d281b</span></div><div><span class="k">#29</span><span class="hash">0xd3f733215b2615431791d75d3614fb8a19a96128883288f56d5e3f7e492358a8</span></div><div><span class="k">#30</span><span class="hash">0xab0f78cb82b5101078a5ff880f44a862d3f2cf9a650a3378294d5f54665344a1</span></div></div>
+<h2 id="law">Law digests</h2>
+<p>The four laws’ frozen cores and the venue interface’s identity can be recomputed in a clone of the repository, and should match the table (the conformance suite comes with the repository from commit <code>03e23f9</code>):</p>
+{{code:
+cd base/galeed-conformance
+sh criterion-digest.sh
+sh criterion-digest-roster.sh
+sh criterion-digest-papers.sh
+sh criterion-digest-evidence.sh
+sh venue-digest.sh
+}}
+<div class="kv"><div><span class="k">galeed/1 · §12.5</span><span class="hash">{{G_CORE}}</span></div><div><span class="k">galeed.roster/1 · §10.5</span><span class="hash">{{G_ROSTER}}</span></div><div><span class="k">galeed.papers/1 · §13.5</span><span class="hash">{{G_PAPERS}}</span></div><div><span class="k">courtevidence/1 · §8.5</span><span class="hash">{{G_EVIDENCE}}</span></div><div><span class="k">galeed.venue/1 · §10</span><span class="hash">{{G_VENUE}}</span></div></div>
+<p>The first four scripts each read a few Python source files, the other three laws adding one line with the digest of the galeed/1 core they rest on, and compute one digest; the fifth is the SHA-256 of the venue interface file. Change any byte and the digest changes. See <a href="galeed-law.html">The law and the conformance suite</a>.</p>
+<h2 id="contract">Contracts</h2>
+<p>Read the code on chain and take its keccak256; it should equal the code hash in the table:</p>
+{{cmd:cast keccak $(cast code <contract address> --rpc-url <node>)}}
+<div class="kv"><div><span class="k">Registry contract code hash</span><span class="hash">{{G_REGISTRY_HASH}}</span></div><div><span class="k">Registry contract · Ethereum mainnet, Sepolia testnet</span><span class="hash">{{G_REGISTRY}}</span></div><div><span class="k">Succession book code hash</span><span class="hash">{{BOOK_HASH}}</span></div><div><span class="k">Succession book · mainnet, Sepolia</span><span class="hash">{{BOOK}}</span></div><div><span class="k">Standard router runtime code hash</span><span class="hash">{{G_ROUTER_HASH}}</span></div></div>
+<p>Ethereum mainnet and the Sepolia testnet use the same two contracts, at the same addresses. Each guild deploys its own router, so addresses differ while the runtime code hash is the same. See <a href="galeed-contract.html">The registry contract and anchoring</a>.</p>
+<h2 id="ledger">A ledger</h2>
+<p>Any judge’s ledger can be audited by yourself: give their root address and a scan, read every anchor from the chain, and audit under the ledger law. The same two inputs give byte-identical reports in every conforming implementation.</p>
+{{cmd:galeed audit --data <working folder> --root <judge address> --doc <judge document> --rpc <node A> --rpc <node B>}}
+<p>The judge document states the root and scan their ledger rests on, so giving it is enough; <code>--basis</code> takes a scan you write yourself. An unreadable chain exits 4, kept apart from an audit that fails.</p>

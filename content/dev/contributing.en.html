@@ -27,7 +27,7 @@ title: Contributing
 <h2 id="check">Checks before submitting</h2>
 <ul class="chk">
 <li>The toolchain is pinned at Rust 1.97.1 by <code>rust-toolchain.toml</code>. <code>cargo test --workspace --locked --no-fail-fast --release</code> passes; continuous integration on the pull request builds and tests release builds on macOS, Linux and Windows, and the macOS and Linux cells must pass; those two cells also build both programs the way a release does and run <code>zikaron-pack no-paths</code> to confirm the binaries carry neutral path names alone.</li>
-<li><code>cargo build --release --locked</code> passes; when dependencies are added or removed, commit <code>Cargo.lock</code> with the change, and the third-party licence list regenerates with the build.</li>
+<li><code>cargo build --release --locked</code> passes; when dependencies are added or removed, commit <code>Cargo.lock</code> with the change, and the third-party license list regenerates with the build.</li>
 <li>If <code>zikaron</code>, <code>zikaron-kit</code> or <code>zikaron-face</code> changed: the comparer shows zero divergences on corpora from seeds 1 to 6, generated in a copy outside the repository.</li>
 <li>If <code>zikaron-anchor</code> changed: replaying the chain-facing recordings with <code>zikaron scan --fixture</code> gives the same results.</li>
 <li>The four digest scripts and the two contracts’ code hashes recompute to the values in <code>BASE-LOCK.json</code>.</li>

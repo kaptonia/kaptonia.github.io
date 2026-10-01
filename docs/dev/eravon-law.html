@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>法文与一致性套件 · 开发者指南</title>
+<meta name="description" content="Eravon 的文书写成三部法文，每部配一个冻结的核；标准合约另有一份场所文档。一份实现是否合规，在语料上运行一遍即可确认。">
+<meta property="og:title" content="法文与一致性套件 · 开发者指南">
+<meta property="og:description" content="Eravon 的文书写成三部法文，每部配一个冻结的核；标准合约另有一份场所文档。一份实现是否合规，在语料上运行一遍即可确认。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/dev/eravon-law.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/dev/eravon-law.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/dev/eravon-law.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>法文与一致性套件</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="verify.html">校验</a><a href="build.html">从源码构建</a><a href="layout.html">仓库结构与分层</a><a href="cli.html">命令行</a><a href="law.html">法文与一致性套件</a><a href="contract.html">登记合约与上链</a><a href="formats.html">文件与格式</a><a href="integrate.html">接入</a><div class="g2">维护</div><a href="contributing.html">参与贡献</a><a href="compat.html">兼容与演进</a><a href="security.html">安全</a><a href="release.html">发布</a><a href="fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="galeed-verify.html">校验</a><a href="galeed-build.html">从源码构建</a><a href="galeed-layout.html">仓库结构与分层</a><a href="galeed-cli.html">命令行</a><a href="galeed-law.html">法文与一致性套件</a><a href="galeed-contract.html">登记合约与上链</a><a href="galeed-venue.html">写一个场所</a><a href="galeed-formats.html">文件与格式</a><a href="galeed-integrate.html">接入</a><div class="g2">维护</div><a href="galeed-contributing.html">参与贡献</a><a href="galeed-compat.html">兼容与演进</a><a href="galeed-security.html">安全</a><a href="galeed-release.html">发布</a><a href="galeed-fork.html">分叉与另起实现</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">开发</div><a href="eravon-verify.html">校验</a><a href="eravon-build.html">从源码构建</a><a href="eravon-layout.html">仓库结构与分层</a><a href="eravon-cli.html">命令行</a><a href="eravon-law.html" class=on aria-current=page>法文与一致性套件</a><a href="eravon-contract.html">标准合约</a><a href="eravon-formats.html">文件与格式</a><a href="eravon-integrate.html">接入</a><div class="g2">维护</div><a href="eravon-contributing.html">参与贡献</a><a href="eravon-compat.html">兼容与演进</a><a href="eravon-security.html">安全</a><a href="eravon-release.html">发布</a><a href="eravon-fork.html">分叉与另起实现</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="eravon-law" data-prev="eravon-cli.html" data-next="eravon-contract.html"><div class="kick">开发者指南 · <b class="zk">Eravon</b></div><h1>法文与一致性套件</h1><p class="lede">Eravon 的文书写成三部法文，每部配一个冻结的核；标准合约另有一份场所文档。一份实现是否合规，在语料上运行一遍即可确认。</p>
+<h2 id="three">三部法</h2>
+<dl>
+<div><dt>eravon.terms/1</dt><dd>条款的法：条款文档（两道围栏之间一个机读块，给人读的文字写在块内以 <code>_md</code> 结尾的成员里）、判官与行会的 480 字节报价、卖家的要约与买家的订单两种签名结构、订单合约地址的推导、六种动作消息、两种签名形式（65 字节签名，或留空、由当事人亲自调用合约表示同意），以及离线算费。文本见 <code>base/docs/eravon-terms-v1.md</code>。</dd></div>
+<div><dt>eravon.link/1</dt><dd>随身文书的法：发上公告板的商品清单、付款链接、买家交给卖家的回执、买家自己留存的案件包、争议中发上公告板的和解要约，三种绑定，以及怎样从链上记录读出卖家的身份与历史。文本见 <code>base/docs/eravon-link-v1.md</code>。</dd></div>
+<div><dt>eravon.dossier/1</dt><dd>卷宗的法：一笔订单导出成一个目录，对方、顾问或税务机关不靠导出者也能对着链逐项复算。文本见 <code>base/docs/eravon-dossier-v1.md</code>。</dd></div>
+</dl>
+<p>条文分四类：离线可判的文书判断、对着链上记录的记录判断、对着链的链面程序，以及只约束写东西的工具、不进判定的生产者义务。三部法都只能另立 <code>/2</code> 来改；在 <code>/1</code> 下收下的文书永远收下。</p>
+<p>标准合约的场所文档写在 <code>base/docs/eravon-standard-v1.md</code>，它说明每个实例怎样回答 <b class="zk">Galeed</b> 场所接口的每一项事实，以及当事人的客户端在接口之外还能读到什么。文档与合约若有出入即为缺陷，须在任何判官声明这份合约之前消除。见<a href="eravon-contract.html">标准合约</a>。</p>
+<h2 id="core">冻结核</h2>
+<p>每部法各有一份纯 Python、仅依赖标准库的参照实现：条款法的核是 <code>terms-py/</code> 下的四个文件，链接法的核是 <code>link-py/</code> 下的两个文件，卷宗法的核是 <code>dossier-py/</code> 下的三个文件。把这些文件各自的 SHA-256 连同文件名排成若干行，取一次 SHA-256，即法文中写明的发布摘要；链接法另添一行条款法的核摘要，卷宗法另添一行链接法的核摘要，三个核一层套一层。</p>
+<div class="kv"><div><span class="k">eravon.terms/1 · §10.5</span><span class="hash">0x4984258d42de40eb19e51a8291cb9b572d9b9ab184e12e7eda19893a61dcd0a9</span></div><div><span class="k">eravon.link/1 · §11.5</span><span class="hash">0x25eb3810d9a870633608d36054a8399e1445435caa703c7ed5e8fd1bae8f11dc</span></div><div><span class="k">eravon.dossier/1 · §7.5</span><span class="hash">0x93ae4df7f2058a724d5da8ef38925e7d3b99a2f2861c40b4a42d3c61a350bf3d</span></div></div>
+<p>摘要写入法文之后，核即为判据，法文是对它的阐述；理解有分歧时，以核在该输入上的输出为准。三个核各自带着所需的 galeed/1 规范形式、哈希与签名，没有一个嵌入 <b class="zk">Galeed</b> 的核。</p>
+<p>自己复算一遍，在仓库的克隆里运行（一致性套件自提交 <code>131f347</code> 起随仓库完整提供，v0.1.0 的源码包带的是法文、合约源码与部分语料）：</p>
+<div class="cmd block"><code>cd base/eravon-conformance
+sh criterion-digest-terms.sh
+sh criterion-digest-link.sh
+sh criterion-digest-dossier.sh</code><button class="cp" type="button" data-copy="cd base/eravon-conformance
+sh criterion-digest-terms.sh
+sh criterion-digest-link.sh
+sh criterion-digest-dossier.sh" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
+<p>三个脚本都要求法文就在旁边，并核对法文里写明的摘要；后两个另外先算出上一层核的摘要，核对它与法文里钉住的那一行相同。对不上就报错退出，所以要在整份源码里运行。</p>
+<h2 id="freeze">冻结的条件</h2>
+<p>一部法要冻结，须有几份只凭法文与测试契约独立写成的实现，在每一个语料输入上与核一致，而且每一条封闭边界在每个种子下都两侧各覆盖一次。三部法各有三份独立实现（Rust、Node.js、Python），在六个种子的语料上零分歧；语料之外的差分探针共九十五万余次，同样零分歧。</p>
+<h2 id="run">测试一份实现</h2>
+<p>你的实现须提供约定的命令行接口：条款法为 <code>ert</code>，链接法为 <code>erl</code>，卷宗法为 <code>erd</code>。每条命令向标准输出写一个规范 JSON 值，约定全文见 <code>HARNESS-TERMS.md</code>、<code>HARNESS-LINK.md</code> 与 <code>HARNESS-DOSSIER.md</code>。种子 1 的语料已随仓库提交：条款法 4239 例，链接法 4505 例，卷宗法 1197 例，其中大部分是 galeed/1 语料里规范形式的输入，改写成对应的文书。卷宗法语料里有一个文件名是三个点的文件，Windows 的 git 检出不了，所以不随仓库提交；在 <code>base/eravon-conformance/dossier-corpus</code> 里运行 <code>python3 gen.py --seed 1</code>，即逐字节写出它。</p>
+<div class="cmd block"><code>cd base/eravon-conformance
+ERT_CANDIDATE=/path/to/ert python3 compare.py terms
+ERL_CANDIDATE=/path/to/erl python3 compare.py link
+ERD_CANDIDATE=/path/to/erd python3 compare.py dossier</code><button class="cp" type="button" data-copy="cd base/eravon-conformance
+ERT_CANDIDATE=/path/to/ert python3 compare.py terms
+ERL_CANDIDATE=/path/to/erl python3 compare.py link
+ERD_CANDIDATE=/path/to/erd python3 compare.py dossier" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
+<p>比对器逐例比较你的答案、核的答案与语料作者手写的预测，列出每一处分歧。不给候选时，它只拿核去对预测，并照实说明。零分歧是合规的证据；合规的定义是在全部输入上一致，因此在语料之外发现分歧，请提交议题，那是语料应当补充之处。</p>
+<h2 id="galeed">所依的 <b class="zk">Galeed</b> 法</h2>
+<p>Eravon 读 <b class="zk">Galeed</b> 的五部法：用 galeed/1 的规范形式、签名与判决条目的格式，用 galeed.roster/1 的行会指针、继任簿、判官的约法与报价的键，用 galeed.venue/1 的席位、酬金与面板，用 courtevidence/1 的证据清单，审计判官时用 galeed.papers/1 的扫描范围。这些法的摘要见 <b class="zk">Galeed</b> 开发者指南的<a href="galeed-law.html">法文与一致性套件</a>。</p>
+<h2 id="change">修改法</h2>
+<p>已发布的核保持原样。修改规则须另立下一版，<code>eravon.terms/2</code>、<code>eravon.link/2</code> 或 <code>eravon.dossier/2</code>，各有新的规格名与新的核。法文的散文是核的教科书，可以修订得更清楚；核的摘要不变，就仍是同一部法。</p>
+<p>每部法旁边的 <code>*-review.md</code> 是收敛记录：每一轮的对抗审读与三份实现的比对结果。</p>
+<div class="pn"><a href="eravon-cli.html"><span>上一页</span>命令行</a><a class="nx" href="eravon-contract.html"><span>下一页</span>标准合约</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#three">三部法</a><a href="#core">冻结核</a><a href="#freeze">冻结的条件</a><a href="#run">测试一份实现</a><a href="#galeed">所依的 Galeed 法</a><a href="#change">修改法</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

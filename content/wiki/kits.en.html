@@ -18,7 +18,7 @@ title: Presenting records
 <li>Once done with an unencrypted kit, “Clear plain exports” in Settings › Local data deletes it.</li>
 </ul>
 <h2 id="sealed">For one person’s eyes</h2>
-<p>On the export page, turn on “Encrypt the record package”; on the “Export record kit” card, fill in either “Recipient address” or “Recipient public key” and press “Export”. The .zkit it writes opens for the recipient alone, and anyone else who gets it cannot even verify it. An encrypted kit is always one file, so “Export as a folder” greys out while encryption is on. “Encrypted record package exported” means it is done.</p>
+<p>On the export page, turn on “Encrypt the record package”; on the “Export record kit” card, fill in either “Recipient address” or “Recipient public key” and press “Export”. The .zkit it writes opens for the recipient alone, and anyone else who gets it cannot even verify it. An encrypted kit is always one file, so “Export as a folder” grays out while encryption is on. “Encrypted record package exported” means it is done.</p>
 <ul>
 <li><b>By address:</b> fill in the recipient’s identity address. The app first finds their key in office, then looks on your network and your read-only networks for an anchoring transaction that key signed, and works out the public key from it. When the address has never anchored on chain, the app says “Encrypted record package not exported: this address has not anchored on chain”; ask the recipient for their public key and fill that in.</li>
 <li><b>By public key:</b> the recipient presses the copy key beside “Public key” under “Details” in Settings › Identity key and sends it to you.</li>

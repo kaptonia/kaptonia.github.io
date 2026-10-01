@@ -1,0 +1,26 @@
+<!--
+title: After the purchase
+-->
+<p class="lede">After paying, the buyer follows each order on the Orders page: waiting for the case to open and for delivery, confirming receipt or asking for a refund, and taking back any excess once the case is over. Every step can be done from your own app alone, with no help from the seller.</p>
+<h2 id="list">The Orders page</h2>
+<p>The Orders page has “In progress” and “Done”, columns for seller, item, due, status and amount, and search by order number, seller or item. An order has the tabs “Overview”, “Delivery”, “Dispute”, “Records” and “Fees”. The overview shows the status, due time, seller, amount, judge, order time and key used, and whether the terms are saved on this machine. When you hold the order file, the basics offer “Copy receipt” and a receipt QR code to hand to the seller, who uses it to recognize the order.</p>
+<h2 id="before">Before the case opens</h2>
+<p>Until the case opens, the overview starts with a card that follows the reading of the order address:</p>
+<dl>
+<div><dt>To pay</dt><dd>A QR code for the amount owed, payable by scanning with any wallet or with “Open in wallet”; or copy the address and send it yourself. The card shows the amount arrived against the amount due.</dd></div>
+<div><dt>Awaiting opening</dt><dd>The amount arrived and the deadline for opening. Where the terms let the buyer open, “Open the case myself” sends the deployment and the opening from your key, locking the seller deposit and fees into the case. When the seller deposit is short, the case cannot open yet: wait for the seller to top it up, or cancel and take the money back.</dd></div>
+<div><dt>Not opened in time, Unlisted</dt><dd>The opening window passed, or the seller took this version off sale: “Refund unopened order” sends what arrived back to your refund address.</dd></div>
+</dl>
+<p>Before opening you can “Cancel order” or “Cancel and refund” at any time, and what arrived comes back in full.</p>
+<h2 id="after">After the case opens</h2>
+<dl>
+<div><dt>Confirm receipt</dt><dd>Available while awaiting confirmation: the card shows what goes to the seller and the judge fee, and “Release payment” pays the seller. It cannot be undone.</dd></div>
+<div><dt>Hand out confirmation</dt><dd>Signs only, sends no transaction and spends no gas; hand the signed confirmation to the seller to submit. Signing it agrees to release the money, and a refund request is no longer offered after it.</dd></div>
+<div><dt>Request refund</dt><dd>Available only within the confirmation window, naming no tier. The card shows the judge, the litigation fee to advance, the ruling range (every tier in the terms), which tier applies if the judge does not rule, and the deadline to apply; you can attach a first batch of evidence. “Prepay and apply” moves the litigation fee from the current key into the order and files the request. See <a href="eravon-dispute.html">Disputes and settlement</a>.</dd></div>
+<div><dt>Settle at deadline</dt><dd>Appears once a deadline has passed and moves the order on or closes it by its terms; the confirmation shows what the buyer, the seller and the judge each receive. If the seller missed the delivery window, “Settle at deadline” pushes the refund back to your refund address in the same transaction; if that push did not go through, use “Withdraw” to take it. An order waiting for a draw moves on here by its draw block.</dd></div>
+<div><dt>Withdraw</dt><dd>Available after the order ends: enter a token address (empty for the settlement token), check what can be withdrawn, then press “Withdraw”. Settlement tokens paid in excess and other tokens sent to the order address by mistake come back this way; native ETH sent to the order address has no way out and cannot be recovered.</dd></div>
+</dl>
+<p>The “Fees” tab shows the order amount and the judge fee, what the buyer, the seller and the judge each received once the case is over, and the total gas of the transactions this order sent. A finished order can be exported as a dossier or a statement; see <a href="eravon-export.html">Dossiers and statements</a>.</p>
+<h2 id="wallet">The wallet</h2>
+<p>The buyer seat’s “Wallet” uses the current key: the balance card lists each settlement token and ETH, with “Receive” and “Send” on the right. “Send” takes a token, an amount and a destination address; “All” fills in what can be sent now, leaving room for the gas of that transfer when sending ETH. “Transactions” lists every transaction you sent; click one for its status, fee and hash.</p>
+<p>After a key rotation, money refunded to the old key (refunds, expiries or settlements of orders signed before the rotation) is listed under “On former keys”, one row per key, and “Move to current key” brings it over.</p>

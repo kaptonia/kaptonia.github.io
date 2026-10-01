@@ -1,0 +1,22 @@
+<!--
+title: 发布
+-->
+<p class="lede">一个版本就是一次提交：从这次提交构建各平台的包，算出发布清单，导出公开源码。工作区只有一个版本号，各个包都继承它。</p>
+<h2 id="version">版本号</h2>
+<p>版本号写在工作区的 <code>Cargo.toml</code> 里，当前为 0.1.0；程序的「关于」与 macOS 的包信息都取自它。包内的日期取被构建那次提交的时刻。「关于」里另显示 <code>BASE-LOCK.json</code> 的来源提交与摘要，说明这一版依据的是哪一份冻结的基底。</p>
+<h2 id="steps">步骤</h2>
+<ol>
+<li>在干净的提交上跑全部测试：<code>cargo test --workspace --locked --no-fail-fast</code>。</li>
+<li>macOS 上运行 <code>packaging/macos/build.sh --identity &lt;签名身份&gt;</code>，得到 dmg、pkg 与 <code>SHA256SUMS-macos-arm64.txt</code>。</li>
+<li>Linux 上运行 <code>packaging/linux/build.sh</code>，或在 Mac 上运行 <code>packaging/linux/cross-build.sh</code>，得到 deb、AppImage 与 <code>SHA256SUMS-linux-x86_64.txt</code>。</li>
+<li>Windows 上运行 <code>cargo run --release --locked -p eravon-pack -- windows --out dist</code>，把排出的文件夹压成发布用的压缩包。</li>
+<li>导出公开的源码树：按白名单从这次提交取文件，不带提交历史，重新生成 <code>Cargo.lock</code>；再扫描其中的绝对路径、邮箱与用户名，残留即停。</li>
+<li>发布：把各平台的清单连同 Windows 压缩包与源码包合成一份 <code>SHA256SUMS.txt</code>，与包、第三方许可一起放上发布页。</li>
+</ol>
+<p>持续集成在每次推送时做发布构建与路径检查；Windows 的打包工作流手动触发。</p>
+<h2 id="neutral">包里留什么</h2>
+<p>包里的路径、日期、属主与工具链字样都已中性化，见<a href="eravon-build.html#neutral">从源码构建</a>。每个包带一份按目标平台生成的 <code>THIRD-PARTY-LICENSES.txt</code>，含内嵌字体的许可；程序的「关于」里也嵌着一份。</p>
+<h2 id="sign">签名</h2>
+<p>macOS 的应用与 dmg 用打包时 <code>--identity</code> 给出的签名身份签名，不给即临时签名；脚本里没有公证这一步，pkg 不另签名；Linux 包与 Windows 程序没有签名，以 SHA-256 核对。</p>
+<h2 id="law">法与发布</h2>
+<p>法、标准合约与程序各走各的路：法冻结在摘要上，改动另立新版；标准合约部署后固定，改动即新的一代；程序可以随时发新版，只要与法的核逐字节一致，并认得每条链上的现行一代与往代。</p>

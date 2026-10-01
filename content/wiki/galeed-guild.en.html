@@ -1,0 +1,43 @@
+<!--
+title: Guilds
+-->
+<p class="lede">A guild is a body judges join of their own accord. It reviews applicants, publishes its roster, watches how its members perform, takes complaints, and can engage a group of members on a venue for the parties to draw from. A guild vouches for its roster with its own name.</p>
+<h2 id="why">Why guilds</h2>
+<p>Anyone can open a judge seat, and case counts and amounts handled can be inflated between one person’s own seats, so Galeed keeps no ranking and no global directory. Parties choose judges through the guilds they trust: a guild answers for its roster and its own name suffers when a member fails, and guilds compete with one another. A judge can belong to several guilds, and a party can accept several guilds’ rosters at once. The app ships with an empty guild list, and you add the first guild yourself.</p>
+<h2 id="roster">The roster</h2>
+<p>The guild seat’s left column runs “Home”, “Guild”, “Ledger”, “Covenant”, “Case”, “Figures”, “Review”, “Tools” and “Alerts”. The “Guild” page has five tabs:</p>
+<dl>
+<div><dt>Roster</dt><dd>The judges on the roster: nickname, address, since, the guild version they follow, and their succession and code state (such as “Succeeded to …” or “Has code”). “Add judge”, and “Read ledger from chain” to read each member’s ledger; the “Guild card” holds name, home page and remark and is published on its own; “Look up a guild card by address” reads any guild’s card.</dd></div>
+<div><dt>Roster history</dt><dd>Each version published: version, anchoring time, judge count. Comparing two versions lists who was removed and why.</dd></div>
+<div><dt>Panels</dt><dd>Engage a group of members on a venue for drawing; see below.</dd></div>
+<div><dt>Guild status</dt><dd>Guild address, guild pointer, use counts and standing (open or retired, with “Retire” and “Resume guild”); “Change guild address” is for a change of hands, after which the roster, card and covenant are published again from the new address.</dd></div>
+<div><dt>Publish</dt><dd>The roster is edited as a draft; after “Check before publishing”, press “Publish roster”. “View changes” lists whom this version removes, with the reference and reason. When it matches the roster on chain, it reads “Same as the current roster”, saving the fee.</dd></div>
+</dl>
+<p>Rosters are published on chain from the guild’s own address; anyone can read every version, and who was removed, when and why. A removal applies from the removal on.</p>
+<h2 id="review">Review</h2>
+<dl>
+<div><dt>Admission</dt><dd>An applicant gives an address. A “Quick check” comes first: current address, past addresses, successions declared and not taken, address code, lineage and registry, ledger audit, giving a quick conclusion; then a full audit of their ledger, and once it has a result, “Generate report”.</dd></div>
+<div><dt>Member record</dt><dd>One row per judge on the roster: ledger audit, overdue rulings, days without a record, resigned in dispute, lapsed, case count. Audits run in the background; with “Automatic audit” on in settings, the periodic refresh queues audits for members too.</dd></div>
+<div><dt>Complaints</dt><dd>Only complaint files signed by a party are taken. Choosing a file previews the complainant and role, judge, case, content and attachments; “Take in” checks the signature, seat and party against the chain. The outcome goes on chain in full, with a confirmation card first.</dd></div>
+<div><dt>Key changes</dt><dd>Roster addresses whose keys changed: listed address, what it resolves to and status, with “Update address” or a jump to admission review.</dd></div>
+</dl>
+<p>The home page also has “Silence warnings” and the “Guild overview”: seats, ledger checks, lapsed seats, rulings due soon, open successions, complaints and verifiers. The “Case” page lists members’ cases by track, guild, personal or another guild; “Figures” counts by month, quarter or year, by member or case by case, counting audited members only.</p>
+<h2 id="panel">Panels and drawing</h2>
+<p>The parties can name only a guild, and the venue draws a judge from the group the guild engaged there. The guild does this under “Panels”:</p>
+<ol>
+<li>“Judges available” shows whether each member can sit on the panel, with the reason for each one left out, such as sharing a final address with the row above, or a ledger that carries no anchored copy of the guild’s current covenant.</li>
+<li>“Engage a venue” puts the panel on a built-in venue; “Engage a custom venue” engages by address item (one venue contract) or standard item (a piece of venue code), with an optional “Valid until”; the guild must first publish its covenant under “Covenant”.</li>
+<li>Drawing can be left to a router: “Deploy router” deploys a standard router with the guild’s key; the rule table is optional, and without one any member is drawn uniformly.</li>
+</ol>
+<p>Admission and panels both read the guild covenant on chain.</p>
+<h2 id="amanah">The guild covenant</h2>
+<p>The guild covenant has the same tabs as a judge’s, and its “Acceptance” sets how a drawn judge takes the case: “Accept on draw”, “Offer first” and so on. It is published to the registry contract as a document of its own, in full; the “Publish” tab compares the draft with “The covenant the registry carries”.</p>
+<h2 id="tools">Tools</h2>
+<dl>
+<div><dt>Verifier</dt><dd>As for judges, plus a verifier ledger: tasks in progress, on time, open claims; import dispatch notes and reports, and record claims.</dd></div>
+<div><dt>Name card</dt><dd>The guild card: name, home page and remark, published on its own, leaving the roster as it is.</dd></div>
+<div><dt>Seat report</dt><dd>The guild’s statement and reports, with a reminder that the full text goes on chain.</dd></div>
+<div><dt>Broker and Dues</dt><dd>The guild’s broker share declarations and dues declarations; see <a href="galeed-referral.html">Broker shares and dues</a>.</dd></div>
+</dl>
+<h2 id="account">The guild’s account</h2>
+<p>A guild’s authority is expressed only as transactions sent from the guild address, so that address can take any form: one person’s key, a wallet several people sign together, a timelock, or an on-chain company that acts by vote. Readers cannot tell these forms apart, and have no need to.</p>

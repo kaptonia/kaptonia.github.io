@@ -1,0 +1,38 @@
+<!--
+title: Ledger and anchoring
+-->
+<p class="lede">Each seat keeps a ledger of its own: a run of signed entries that only grows at the end. New entries wait in the anchoring queue, and one transaction takes the whole queue on chain; once anchored, anyone can check against the chain that the ledger held the entry at that moment.</p>
+<h2 id="entries">Entries</h2>
+<p>A ledger’s first entry is the genesis entry, its single root. The kinds of entry in a judge’s ledger (named as in the Ledger page’s type column):</p>
+<dl>
+<div><dt>Genesis</dt><dd>The ledger’s root: who sits in this seat and what it does.</dd></div>
+<div><dt>Covenant</dt><dd>The rule a judge publishes: venues, fees, terms and text. One entry per version.</dd></div>
+<div><dt>Judgment</dt><dd>A ruling on a case: the covenant it was made under, the case, the decision and reasons, and the manifests of the evidence cited.</dd></div>
+<div><dt>Resignation</dt><dd>The judge steps down from the matter named. It can state which clause of the covenant the case breaks, which a party holding the co-signed terms can rebut.</dd></div>
+<div><dt>Note on entry</dt><dd>A note on one entry or on the whole ledger. A mistake is corrected with such a note, and the original stays where it is.</dd></div>
+<div><dt>Succession</dt><dd>The seat changes hands: to a new key, or to someone else.</dd></div>
+<div><dt>Key binding</dt><dd>Names the key evidence is encrypted to: the receiving binding. A new encryption key means a new binding; older ciphertext still opens with the older key.</dd></div>
+<div><dt>Migration</dt><dd>Closes this ledger with the same key and carries on under the next version of the ledger law.</dd></div>
+</dl>
+<p>Dispatching a note on chain writes a dispatch entry, and broker declarations and client records are written as notes on entries. A kind of entry a reader does not know keeps its position and signature all the same.</p>
+<h2 id="anchor">Anchoring</h2>
+<p>New entries go into the anchoring queue and count as anchored once a transaction to the registry contract, on the identity’s network, takes them. The whole queue can go at once for the cost of one transaction. “Put all on chain” on the “Ledger” page shows a confirmation card with the cost and sends them in one transaction.</p>
+<p>The anchoring transaction carries each entry’s full bytes in its log, so the chain itself carries every entry and the ledger can be read back from it. Rulings go through the venue: in the transaction where the judge sends a ruling, the venue carries it out and anchors it at once.</p>
+<p>An entry’s time is the time of the block that carries it: once an entry is anchored, it and every entry before it existed by that block’s time at the latest.</p>
+<h2 id="page">The “Ledger” page</h2>
+<p>The toolbar has “All”, “Pending”, “Ledger check”, “Precedent search” and “More”.</p>
+<ul>
+<li><b>Ledger status</b>: the last ledger check’s verdict, for example “Never checked: no network set yet” or “Root not confirmed on chain”; expand it for the full check.</li>
+<li><b>Search</b>: find by number, type or summary, with a date filter.</li>
+<li><b>Each row</b>: number, type, summary and anchoring state.</li>
+<li><b>Anchored entries</b>: details offer a fresh proof kit; rulings can also be exported.</li>
+<li><b>Transactions handed in from the command line</b>: wait under “Pending” for you to send or delete them.</li>
+</ul>
+<h2 id="check">Ledger check</h2>
+<p>A ledger check reads every record under this seat from the chain and audits it: whether the ledger links up end to end, whether every entry anchored on chain has its text, whether each anchor comes from this seat’s key. The verdict is one of four; see <a href="galeed-verify.html#ledger">Checking</a>. Checks run on the period set in settings, and can be run by hand.</p>
+<p>The judge seat has “Receiving binding” and proof kits here too; see <a href="galeed-judge.html#ledger">Judges</a>. “Export audit input” hands a verifier the input the check read, so they can confirm a dispatch note really comes from your ledger.</p>
+<h2 id="proof">Proof kits</h2>
+<p>A proof kit holds all the evidence an anchor needs: block headers, the transaction and receipt, and their proofs within the block. With it, offline or with nodes that keep only recent receipts, the ledger can still prove the entry was anchored. When a judge’s ruling goes on chain through a venue, the desk keeps one automatically.</p>
+<h2 id="succession">Changing keys and handing over</h2>
+<p>A seat can move to a new key or be handed to someone else entirely. The new key carries on in the same ledger, and the whole history stays under the same root; a seat only goes to a brand-new key, and the old key steps out for good. The change is also recorded in the succession book on chain, where venues and readers learn the current key. See <a href="galeed-keys.html">Keys and backup</a>.</p>
+<p>A judge can stop writing at any time; a ledger that stops needs no closing entry, and silence is the ordinary end.</p>

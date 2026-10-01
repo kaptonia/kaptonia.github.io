@@ -1,0 +1,34 @@
+<!--
+title: Venues and cases
+-->
+<p class="lede">A venue is a contract on chain where the parties open a case and place what they entrust; the judge picks one of the outcomes it offers, and the venue carries that outcome out. Anyone can write a venue, so people in any trade can design one for the matters they know.</p>
+<h2 id="venue">What a venue does</h2>
+<p>What happens after a ruling is the venue’s to decide. How things are held, how fees split, how long each window runs, how many outcomes there are and how each pays out, whether the parties name a judge or draw one from a guild’s roster, whether there are appeals and how many judges sit on each, and whether a lapsed judge leads to a new judge, a default outcome or a refund: all of it is written in the venue’s code.</p>
+<p>What “carrying out” means is open: releasing escrowed money, forfeiting a deposit, transferring an asset, or simply writing a state on chain for other contracts to read. The judge’s ledger only records; where value goes is always decided by the venue’s code.</p>
+<h2 id="anyone">Anyone can write a venue</h2>
+<p>Anyone can deploy a venue that meets the public venue interface and its compatibility requirements. A trader can write one that releases payment after inspection; a contractor, one that accepts work milestone by milestone; a community, one for move-in deposits and forfeits for rule-breaking; a competition, one for judging and prize payouts; a mutual-aid group, one that pays claims after a ruling. How to write one is in <a href="../dev/galeed-venue.html">Writing a venue</a> in the Developer guide.</p>
+<p>Once deployed, a venue’s code is fixed: it cannot be upgraded, and a new version is deployed at a new address. The rules the parties read when signing are the rules that run when the case ends.</p>
+<h2 id="standard">Address items and standard items</h2>
+<p>A judge declares in the covenant where they take cases, in one of two ways:</p>
+<dl>
+<div><dt>Address item</dt><dd>Points to one venue contract on one chain.</dd></div>
+<div><dt>Standard item</dt><dd>Points to a piece of venue code: the judge takes cases in every venue deployed from that code. It suits standards with one deployment per case, each matter in its own deployment, kept apart.</dd></div>
+</dl>
+<p>Quotes can also be split by settlement token. Where a venue matches both an address item and a standard item, the address item comes first. A well-written piece of venue code can therefore become the common standard for a kind of matter, much like a widely used contract template.</p>
+<h2 id="flow">How a case runs</h2>
+<ol>
+<li>A judge publishes a covenant; a guild publishes its roster and may engage a group of members on a venue for drawing.</li>
+<li>The parties sign terms: which venue, which judge or which guild to draw from, which version of the judge’s covenant, how many outcomes, the fees and the settlement token. Once signed, these are frozen.</li>
+<li>The parties place what they entrust in the venue.</li>
+<li>If all goes well, it ends as agreed.</li>
+<li>In a dispute, the parties encrypt their evidence to the judge, and the chain records only the fingerprint of the evidence manifest; when a site needs inspecting, the judge dispatches a verifier.</li>
+<li>The judge rules within the window. The ruling is sent with the judge’s current key in person, and the same transaction has the venue carry out the chosen outcome and anchors the full ruling on chain.</li>
+<li>Once a judge passes the ruling window, anyone can move that seat to lapsed; whether a new judge, a default outcome or a refund follows is the venue’s rule.</li>
+<li>Where the venue has appeals, the case moves to the next seat, judged again by the judge or panel the venue specifies.</li>
+</ol>
+<h2 id="seat">Seats</h2>
+<p>A case can have several seats, each with one judge, for example one seat at first instance and another on appeal. A seat is in one of six states: seated, disputed, ruled, resigned, lapsed or closed. A seat lapses only through the judge’s own inaction. A judge can leave a seat, and the leaving is written in their ledger and anchored; they may state which clause of their covenant the case breaks.</p>
+<h2 id="money">Money and tokens</h2>
+<p>The parties’ money sits in the venue and moves only by its rules. The judge’s standby and ruling fees are credited by the venue at the frozen quote, and the judge withdraws them. Venues take tokens that follow Ethereum’s common token standard, the token chosen by both sides of each deal; a venue that takes ETH wraps it into a token at its own door.</p>
+<h2 id="parties">How the parties take part</h2>
+<p>The parties open cases, sign and hand in evidence through the venue’s own interface; Galeed Desk is the workbench for judges, guilds and verifiers. What the parties need to choose is public: every version of a judge’s covenant, every ruling, every case they left, and which guilds they belong to. A party with a grievance against a judge can sign a complaint and hand it to the judge’s guild.</p>

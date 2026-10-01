@@ -1,0 +1,50 @@
+<!--
+title: 校验
+-->
+<p class="lede">发布包、法的摘要、合约的代码哈希与每一笔订单，每个数值都可以自行复算。</p>
+<h2 id="release">发布包</h2>
+<p>每个版本的发布物与一份发布清单 <code>SHA256SUMS.txt</code> 一起放在<a href="{{EREPO}}/releases">发布页</a>上：macOS 的 <code>.dmg</code> 与 <code>.pkg</code>，Linux 的 <code>.deb</code> 与 AppImage，Windows 的压缩包，以及源码，清单逐行列出这六个文件。把清单和下载的文件放在同一个文件夹里，一次核对全部：</p>
+<dl>
+<div><dt>macOS</dt><dd>{{cmd:shasum -a 256 -c --ignore-missing SHA256SUMS.txt}}</dd></div>
+<div><dt>Linux</dt><dd>{{cmd:sha256sum -c --ignore-missing SHA256SUMS.txt}}</dd></div>
+<div><dt>Windows</dt><dd>{{cmd:Get-FileHash <压缩包> -Algorithm SHA256}}PowerShell 用大写字母显示，比对时不分大小写。</dd></div>
+</dl>
+<p>每个包里都带一份按目标平台生成的 <code>THIRD-PARTY-LICENSES.txt</code>，包内的路径、属主与日期都已中性化，见<a href="eravon-release.html">发布</a>。</p>
+<h2 id="sign">签名</h2>
+<p>macOS 的应用用 Kaptonia 的自签证书签名，与 {{Z}}、{{G}} 是同一张，未经 Apple 公证；Linux 包与 Windows 程序没有签名，以 SHA-256 核对。装好之后查看应用的签名，输出里的 <code>Authority</code> 应为 Kaptonia：</p>
+{{cmd:codesign -dvv /Applications/ERAVON.app}}
+<p>打开之前，先在「终端」里去掉下载时带上的隔离标记：</p>
+{{cmd:xattr -d com.apple.quarantine ~/Downloads/<下载的 dmg 或 pkg>}}
+<h2 id="anchored">{{Z}} 证明</h2>
+<p>每次发布的代码是一次提交。发布时，项目用 {{Z}} 账本记下这次提交和各发布物的指纹，锚定到以太坊主网，写下即定，带有区块时间；下载表的「Zikaron 证明」一栏链到那笔交易。0.1.0 的十条存证一并锚定在下面这一笔交易里：</p>
+<div class="kv"><div><span class="k">交易</span><span class="hash"><a href="https://etherscan.io/tx/0x02b9be9bb51bb187f25b8ac839dcbc25303b4442375728607b1f286d3c228e00">0x02b9be9bb51bb187f25b8ac839dcbc25303b4442375728607b1f286d3c228e00</a></span></div><div><span class="k">区块</span><span>26497715 · 2026-11-26 06:55:59 UTC</span></div><div><span class="k">记录者地址</span><span class="hash">0x3be672658efa08b9820bbebaf7c4f0e77433f878</span></div><div><span class="k">登记合约</span><span class="hash">{{MAINNET}}</span></div></div>
+<p>项目账本里的十条存证(条目编号、记录名称与内容指纹)：</p>
+<div class="tw"><table><thead><tr><th>条目</th><th>记录</th><th>内容指纹</th></tr></thead><tbody><tr><td>#11</td><td><code>ERAVON-0.1.0-macos-arm64.dmg</code></td><td><span class="hash">0xd9ba7f6a1632490c0cb24522b26d9ae88b3aa8f8395627259b48c5ce99badbb0</span></td></tr><tr><td>#12</td><td><code>ERAVON-0.1.0-macos-arm64.pkg</code></td><td><span class="hash">0x2a6528f31561e825d80c5b06651bdbfbefe1ab79672364523e1a7d0e14789546</span></td></tr><tr><td>#13</td><td><code>eravon-app_0.1.0_amd64.deb</code></td><td><span class="hash">0x28d83c4944f6f1d040aef743d421b8e049d7709c34fcfb4a94547afaf0478b12</span></td></tr><tr><td>#14</td><td><code>ERAVON-0.1.0-x86_64.AppImage</code></td><td><span class="hash">0x5fa24e5927ba439975f40d35a79e57d972dfcec79a93d2f6b4f09499b4bf455d</span></td></tr><tr><td>#15</td><td><code>eravon-0.1.0-src.tar.gz</code></td><td><span class="hash">0xf32e2f25c93686f2e8b43ff5d50b21ac21cd72d69bf270327bd10f2fe194ae1d</span></td></tr><tr><td>#16</td><td><code>ERAVON-0.1.0-windows-x86_64.zip</code></td><td><span class="hash">0xff42d990d097b43cb1498646e502733d58f99df51824aff120be1a243f89dc81</span></td></tr><tr><td>#17</td><td><code>Eravon-CLI-0.1.0-Windows.exe</code>，即 zip 里的 <code>eravon.exe</code></td><td><span class="hash">0x991c9de4800459bdfa64bebb876ba202b7ec2a6a40c9647a3f4d1c932bef928a</span></td></tr><tr><td>#18</td><td><code>Eravon-App-0.1.0-Windows.exe</code>，即 zip 里的 <code>eravon-app.exe</code></td><td><span class="hash">0xeb5c5a3db274118f536c80c5ec398307101123095e61fe800d15cc2e27b28fd1</span></td></tr><tr><td>#19</td><td><code>Eravon 0.1.0 SHA256</code>，即 <code>SHA256SUMS.txt</code></td><td><span class="hash">0x5007b7b6a88f36177bfe0aaf18dc8633da8b496befcde512f8b2941acfaf32d4</span></td></tr><tr><td>#20</td><td><code>Eravon 0.1.0 github repo</code>，即提交 <code>1cb943bb</code></td><td><span class="hash">0x6e6f883708e355844b76e73f8bf70c7b9376f62e5fee31835a8d00a626ba0bcc</span></td></tr></tbody></table></div>
+<p>文件的内容指纹是文件字节的 SHA-256；Windows 的两个程序另外各记一条，解开 zip 后可以逐个核对。仓库那一条的指纹是这次提交对象的 SHA-256，在仓库的克隆里运行：</p>
+{{cmd:git cat-file commit v0.1.0 | shasum -a 256}}
+<p>链上锚定的是这十条条目的条目 ID(条目全部字节的 SHA-256)，条目里记着上面这些指纹。各条的条目 ID：</p>
+<div class="kv"><div><span class="k">#11</span><span class="hash">0x95b1e769b29d67a8c9df460bf4fe5a9896ecb5597f322c63c702e92f91c016ec</span></div><div><span class="k">#12</span><span class="hash">0x6964c86b2901b496b1c737a63ef75d282fcdb27933182b2344d0a3064204f4b4</span></div><div><span class="k">#13</span><span class="hash">0x5bfc89f430526ccb3baa5a02c0037ad0ec64cdc3cf0413e09e91357dc193e179</span></div><div><span class="k">#14</span><span class="hash">0x01545eb812af2e954fa24173114c56375d704a3dea649a0a1908072153ee7bee</span></div><div><span class="k">#15</span><span class="hash">0x063864fc27f4608ec3b3297fd08da8807dbb31780b8d7de86873b7b67c9a4d1e</span></div><div><span class="k">#16</span><span class="hash">0xec5d012a75e6fa96abac0650ca88fc2e37758b15ce65bb56038b2396e52599e4</span></div><div><span class="k">#17</span><span class="hash">0x1369b5c89810945d89ffa4a762032a87690b18d7af0b18b1598e41d4b5e8afec</span></div><div><span class="k">#18</span><span class="hash">0x2093af8a30efcfd18532ee6ea2ccf1ed45b0eb56e82315aa6ae9680d36f5ff13</span></div><div><span class="k">#19</span><span class="hash">0x6691f9c507df7750b790b6976ff16e2fce3188d287e4d9489bd81260c59d6e41</span></div><div><span class="k">#20</span><span class="hash">0x63c031e3a449ce056492356ad3614e48cc9ca765d6fb6fb03299c5dbe3ed3a06</span></div></div>
+<h2 id="law">法的摘要</h2>
+<p>三部法的冻结核在仓库的克隆里运行即可复算，结果应与下表一致(一致性套件自提交 <code>131f347</code> 起随仓库完整提供)：</p>
+{{code:
+cd base/eravon-conformance
+sh criterion-digest-terms.sh
+sh criterion-digest-link.sh
+sh criterion-digest-dossier.sh
+}}
+<div class="kv"><div><span class="k">eravon.terms/1 · §10.5</span><span class="hash">{{E_TERMS}}</span></div><div><span class="k">eravon.link/1 · §11.5</span><span class="hash">{{E_LINK}}</span></div><div><span class="k">eravon.dossier/1 · §7.5</span><span class="hash">{{E_DOSSIER}}</span></div></div>
+<p>每个脚本读几个 Python 源文件，链接法与卷宗法再添一行上一层核的摘要，算出一个摘要。其中任一字节改动，摘要随之改变。详见<a href="eravon-law.html">法文与一致性套件</a>。</p>
+<h2 id="contract">合约</h2>
+<p>读取链上代码并算 keccak256，结果应等于下表的代码哈希：</p>
+{{cmd:cast keccak $(cast code <合约地址> --rpc-url <节点>)}}
+<div class="kv"><div><span class="k">逻辑合约 · 以太坊主网、Sepolia 测试网</span><span class="hash">{{E_LOGIC}}</span></div><div><span class="k">实例运行码哈希</span><span class="hash">{{E_PROXY_HASH}}</span></div><div><span class="k">面板簿代码哈希</span><span class="hash">{{E_PANEL_HASH}}</span></div><div><span class="k">验证器代码哈希</span><span class="hash">{{E_VERIFIER_HASH}}</span></div><div><span class="k">公告板代码哈希</span><span class="hash">{{E_BOARD_HASH}}</span></div></div>
+<p>逻辑合约的地址由公共部署器、盐 <code>keccak256("eravon/1")</code> 与创建码哈希算出，见<a href="eravon-contract.html#verify">标准合约</a>。两个网络上地址相同。在 <code>base/eravon-standard/</code> 里运行 <code>identity.sh</code>，从源码编译并复算全部十二个身份值。</p>
+<h2 id="order">一笔订单</h2>
+<p>任何一笔订单都可以自己核对：</p>
+<ol>
+<li>读实例地址上的代码并算 keccak256，应等于实例运行码哈希。</li>
+<li>从实例的 <code>Opened</code> 事件读出卖家的钥与条款摘要，在公告板的 <code>Posted</code> 事件里按条款摘要找到商品清单，算 SHA-256 比对。</li>
+<li>用订单里的结构算出案号与实例地址，应与你核对的那个地址相同。</li>
+<li>判决与辞任都以 <code>Anchored</code> 事件带着条目全文发在实例上，条目的 SHA-256 即条目 ID，可以对着判官的账本审计。</li>
+</ol>
+<p>导出的卷宗把这些都装在一个目录里；卷宗法写明了离线可查的每一项与对着链的复核程序，任何合规的实现都能复算。</p>

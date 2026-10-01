@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI 代理 · Wiki</title>
+<meta name="description" content="AI 代理能经 MCP 直接接入，也能在终端里调用命令行，替判官、行会与验证人做大部分日常事务：读卷、核验、盯期限、起草文书。私钥始终留在你电脑的密钥库里，账本上的每一条、链上的每一笔，都由席位的钥签名才成立。">
+<meta property="og:title" content="AI 代理 · Wiki">
+<meta property="og:description" content="AI 代理能经 MCP 直接接入，也能在终端里调用命令行，替判官、行会与验证人做大部分日常事务：读卷、核验、盯期限、起草文书。私钥始终留在你电脑的密钥库里，账本上的每一条、链上的每一笔，都由席位的钥签名才成立。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/wiki/galeed-ai.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/wiki/galeed-ai.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html" class=on>Wiki</a><a href="../dev/index.html">开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/wiki/galeed-ai.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>AI 代理</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">原理<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">导言</a><a href="principles-cost.html">代价高昂的秩序</a><a href="principles-failure.html">当国家不再履行职能</a><a href="principles-apart.html">法权的去中心化</a><a href="principles-now.html">为什么是现在？</a><a href="principles-truth.html">由每个人承担真相的责任</a><a href="principles-river.html">如水一般流动的秩序市场</a><a href="principles-rules.html">不可退让的原则</a><a href="principles-limits.html">秩序的现实边界</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">简介</a><a href="start.html">上手</a><a href="persona.html">身份</a><a href="ledger.html">存证与上链</a><a href="grants.html">授权</a><a href="kits.html">出示</a><a href="verify.html">核验</a><a href="evidence.html">一条记录证明什么</a><a href="keys.html">密钥与备份</a><a href="cli.html">命令行</a><a href="ai.html">AI 代理与远程操作</a><a href="alerts.html">设置与提醒</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><a href="galeed.html">简介</a><a href="galeed-start.html">上手</a><a href="galeed-cases.html">场所与案件</a><a href="galeed-judge.html">判官</a><a href="galeed-guild.html">行会</a><a href="galeed-verifier.html">验证人</a><a href="galeed-verify.html">核验</a><a href="galeed-ledger.html">账本与上链</a><a href="galeed-trust.html">一本账证明什么</a><a href="galeed-referral.html">分成与会费</a><a href="galeed-keys.html">密钥与备份</a><a href="galeed-cli.html">命令行</a><a href="galeed-ai.html" class=on aria-current=page>AI 代理</a><a href="galeed-alerts.html">提醒与设置</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><a href="eravon.html">简介</a><a href="eravon-start.html">上手</a><a href="eravon-flow.html">一笔订单</a><a href="eravon-goods.html">商品与付款链接</a><a href="eravon-sell.html">接单与交付</a><a href="eravon-pay.html">付款</a><a href="eravon-buy.html">收货与售后</a><a href="eravon-judges.html">判官与行会</a><a href="eravon-dispute.html">争议与和解</a><a href="eravon-deposit.html">押金与钱包</a><a href="eravon-export.html">卷宗与对账单</a><a href="eravon-keys.html">身份、钥与备份</a><a href="eravon-cli.html">命令行</a><a href="eravon-ai.html">AI 代理</a><a href="eravon-alerts.html">通知与设置</a></div></div></div></div><div class="sg"><div class="g">参考</div><a href="faq.html">常见问题</a><a href="glossary.html">词汇表</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-ai" data-prev="galeed-cli.html" data-next="galeed-alerts.html"><div class="kick">Wiki · <b class="zk">Galeed</b></div><h1>AI 代理</h1><p class="lede">AI 代理能经 MCP 直接接入，也能在终端里调用命令行，替判官、行会与验证人做大部分日常事务：读卷、核验、盯期限、起草文书。私钥始终留在你电脑的密钥库里，账本上的每一条、链上的每一笔，都由席位的钥签名才成立。</p>
+<h2 id="mcp">经 MCP 接入</h2>
+<ol>
+<li><b>复制配置。</b>到「设置 › 命令行与 AI 控制」，在「接入 AI 应用」一行按「复制配置」。配置里写着本机命令行的完整路径，用不着先打开「启用 galeed 命令」。「经凭据操作」开着时，按下会过口令添一把程序钥，写进配置的 <code>env</code> 一并复制。从磁盘映像或 AppImage 里直接开的应用，这一键灰着。</li>
+<li><b>贴进 AI 代理。</b>把配置贴进 AI 代理的 MCP 服务器设置。用哪一家的模型由你决定，Galeed 只提供接口。</li>
+<li><b>照常设开关。</b>每次写入，开着「经凭据操作」即凭配置里的程序钥写，否则交给桌面写（桌面要开着并解锁）。上链照「命令行上链」：选「自动发送」会花这个身份的 gas，选「仅加入队列」则每一笔由你在桌面上发出。</li>
+</ol>
+<p>接上之后，AI 代理得到一百四十多个工具。二十一个只读：核验派遣书、通行单、报告、拦阻记录与条款档，核验记录与证明包，读约法、读收款与分成声明，读命令行的契约。其余是写入工具：写约法、判决与批注，上链，发布名单与行会约法，签派遣书、通行单与报告，受理投诉，生成入会审查报告，读案件、钱包与提醒，等等；其中会发链上交易的工具都带着标记，AI 代理在调用前就知道它要花 gas。写入工具要给数据目录的完整路径，路径参数只收本机上的绝对路径。</p>
+<h2 id="kept">留给人做的事</h2>
+<p>下面这些经 MCP 拿不到，留在桌面或终端里由你亲手做：生成、导入、导出与删除密钥，整机备份与恢复，桌面自己的设置、身份与数据目录，换钥与移交席位，加价重发卡住的交易，销毁案卷。任何工具都不收私钥。</p>
+<h2 id="desk">经桌面 App 操作时</h2>
+<ol>
+<li>在「设置 › 命令行与 AI 控制」打开「启用 galeed 命令」；同一页「自动控制等级」里的「经桌面 App 操作」默认开着。</li>
+<li>打开并解锁桌面，在左栏顶上选好身份和席位。AI 代理工作期间，桌面要一直开着、保持解锁；闲置满时长桌面会自动锁上，通道随之关闭，要让 AI 代理长时间工作，可以把闲置时长调长。</li>
+<li>「设置 › 本机数据」里有数据目录的路径，告诉 AI 代理。</li>
+<li>选上链模式：「命令行上链」选「自动发送」，AI 代理可以从头做到尾；选「仅加入队列」，它只管写，每一笔上链由你确认。</li>
+</ol>
+<p>把下面这段交给 AI 代理，换上你的数据目录路径：</p>
+<div class="cmd block"><code>你可以用 GALEED 的命令行 galeed 协助我。
+先运行 galeed contract，它列出全部动词、各自的参数和退出码。
+要写进我账本的操作，每条命令都带 --home &quot;&lt;数据目录&gt;&quot;，交给正在运行的桌面去做。
+每条命令在标准输出给一个 JSON 值，结论看退出码：0 肯定；1 否定或被拒；2 命令写错；3 部分结果，或已排进队列等我在桌面上发出；4 没有答案，例如连不上节点或桌面没有作答。
+每次要发链上交易之前，先告诉我要做什么、大约花多少。</code><button class="cp" type="button" data-copy="你可以用 GALEED 的命令行 galeed 协助我。
+先运行 galeed contract，它列出全部动词、各自的参数和退出码。
+要写进我账本的操作，每条命令都带 --home &quot;&lt;数据目录&gt;&quot;，交给正在运行的桌面去做。
+每条命令在标准输出给一个 JSON 值，结论看退出码：0 肯定；1 否定或被拒；2 命令写错；3 部分结果，或已排进队列等我在桌面上发出；4 没有答案，例如连不上节点或桌面没有作答。
+每次要发链上交易之前，先告诉我要做什么、大约花多少。" aria-label="复制" title="复制"><svg class="ic-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,5 14,5 14,14 5,14 5,5"/><polyline points="2,11 2,2 11,2"/></svg><svg class="ic-ok" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg></button></div>
+<h2 id="cred">经凭据操作时</h2>
+<ol>
+<li>在「设置 › 命令行与 AI 控制」打开「经凭据操作」：输口令，有效期由你选，也可以选不过期。</li>
+<li>在同一页「程序钥」里按「添加程序钥」，写一句备注、输口令。程序钥（<code>glp_</code> 开头）只显示这一次，请存进一个只有你自己能读的文件，告诉 AI 代理文件的路径；它每次起命令行时读出来，放进环境变量 <code>GALEED_DESK_CLI_PASS</code>，聊天和日志里只写路径。</li>
+<li>用钥的命令以 <code>--vault "&lt;数据目录&gt;" --as &lt;席位地址&gt;</code> 代替钥文件；之后桌面可以关掉。</li>
+</ol>
+<p>凭据到期或被关掉时，命令答 <code>E_CREDENTIAL_EXPIRED</code> 或 <code>E_CREDENTIAL_MISSING</code>；程序钥没带上或已删，答 <code>E_CREDENTIAL_PASS_MISSING</code> 或 <code>E_CREDENTIAL_PASS_UNKNOWN</code>。这时请在桌面上重新打开「经凭据操作」，或添一把新的程序钥。</p>
+<h2 id="tasks">适合交给 AI 代理的事</h2>
+<dl>
+<div><dt>当事人一方</dt><dd>通读候选判官的约法与历史判决，摘出他在类似案子里的判法；签约前核对条款档的哈希摘要。</dd></div>
+<div><dt>判官</dt><dd>整理案件的提交与证据，盯住判决期限，为判决正文先起一稿，起草派遣书，核验交回的报告。</dd></div>
+<div><dt>行会</dt><dd>入会核查与审查报告，成员表现统计，投诉材料的初步整理，名单变更的对照。</dd></div>
+<div><dt>验证人</dt><dd>按流程列出要采集的材料，整理现场记录，为报告先起一稿。</dd></div>
+<div><dt>所有人</dt><dd>审计一本账，核验一张通行单，核验一笔收款是否照声明登记。</dd></div>
+</dl>
+<p>AI 代理是你意愿的延伸，背后始终有主：它出力，你签字，责任落在开设这个席位、为它签字的人身上。有了这样的代理，一个人也能把判官、行会、验证人几个席位同时经营得井井有条，把精力留给判断本身。</p>
+<div class="pn"><a href="galeed-cli.html"><span>上一页</span>命令行</a><a class="nx" href="galeed-alerts.html"><span>下一页</span>提醒与设置</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#mcp">经 MCP 接入</a><a href="#kept">留给人做的事</a><a href="#desk">经桌面 App 操作时</a><a href="#cred">经凭据操作时</a><a href="#tasks">适合交给 AI 代理的事</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

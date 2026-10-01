@@ -1,0 +1,41 @@
+<!--
+title: Identity, keys and backup
+-->
+<p class="lede">An identity has two keys, seller and buyer, both from the same 12 recovery words. Everything on this machine opens with your passcode; the recovery words, the key file and the whole-machine backup are three ways back, each covering something different.</p>
+<h2 id="identity">Identities</h2>
+<p>The identity chip at the top left shows the current key; click it to switch within the seat, or to reach “New identity”, “Import key” and “Identity key”. Settings › Identity key starts with the current identity’s card: name, seat, key address, gas balance and backup status, followed by:</p>
+<dl>
+<div><dt>Passcode</dt><dd>“Change passcode”, “Auto-lock” (on by default) and “Idle time” (1, 5, 15, 30 or 60 minutes, 15 by default).</dd></div>
+<div><dt>Export</dt><dd>“Export key file” and “Show recovery phrase”, both behind the passcode.</dd></div>
+<div><dt>Identity</dt><dd>Primary, Set as primary, Switch identity, New identity, Import key, Rename, Rotate key, and “Sign this address into a Zikaron identity”.</dd></div>
+</dl>
+<p>At the foot is “Delete identity”, which deletes the current key; the primary identity cannot be deleted. An identity you create or import comes back only from its own 12 words, so keep it in a whole-machine backup. Import takes only recovery words this app made; raw private keys and key files are refused.</p>
+<h2 id="lock">Passcode and locking</h2>
+<ul>
+<li>The passcode is exactly 8 letters or digits, case-sensitive.</li>
+<li>“Lock” at the bottom of the sidebar, or Cmd+L (Ctrl+L outside macOS), locks at once. Locking stops a payment in progress before its next transaction is sent.</li>
+<li>At start and after locking you enter the passcode; checking begins at the eighth character. Five wrong entries in a row lock the app, leaving recovery as the only way in.</li>
+</ul>
+<h2 id="recover">Forgotten passcode</h2>
+<p>“Forgot passcode” on the passcode screen leads to recovery; which ways are open depends on the kind of primary identity:</p>
+<dl>
+<div><dt>Primary from recovery words</dt><dd>Enter the primary’s 12 words, then a new passcode twice; folded below, “Recover with a key file” also works with a key file exported from the primary and its file password.</dd></div>
+<div><dt>Primary from an imported key</dt><dd>Only “Recover with a key file”.</dd></div>
+<div><dt>Both</dt><dd>“Restore from backup”: drop in a whole-machine backup and enter its password; it replaces this machine’s identities and data.</dd></div>
+</dl>
+<p>When the key store cannot be read, the passcode screen offers one way out: “Move this machine's data aside and start over”. The confirmation names the folder moved (renamed beside the original, not a byte deleted), the data folder left in place, and the way back; the first-run wizard then runs again and can restore from a whole-machine backup or the recovery words.</p>
+<h2 id="backup">Three ways back</h2>
+<dl>
+<div><dt>Recovery words</dt><dd>Bring back the keys and everything readable from the chain: orders, products’ board records, judges’ rulings. Drafts, labels, settings and texts given only as digests stay behind on this machine.</dd></div>
+<div><dt>Key file</dt><dd>An encrypted key file, protected by a file password of at least 8 characters. It recovers only the primary identity: a forgotten passcode accepts only the primary’s file.</dd></div>
+<div><dt>Whole-machine backup</dt><dd>“Export backup” under Settings › Local data writes every identity and all local data to one file, protected by a backup password of at least 8 characters. While exporting, the sheet reports each stage (collecting, encryption, writing, reading back) and closes when done. “View backup” lists only when it was made and what it holds; “Restore from backup” replaces this machine’s identities and data with it, and whatever the backup lacks is lost. “Last backup” gives the time and the number of changes since.</dd></div>
+</dl>
+<h2 id="rotate">Rotating keys</h2>
+<p>If you fear a key has leaked, rotate it under Settings › Identity key. Turn on “Keep identity” and the app first lists what this rotation will do: the transactions to send, cases in flight moving to the new key, paid orders and products on sale to register again, deposits to come from the new key. Each paid order not yet opened can be set to refund at its deadline instead, and each product on sale can be taken down instead. Once confirmed, on the chain where this seat’s home lives, the old key declares and the new key takes over, for both seats together; the new key’s 12 words are shown only this once and from then on are this identity’s recovery words.</p>
+<ul>
+<li>Receipts, confirmations and settlements the old key signed but nobody submitted become void after the takeover.</li>
+<li>The old key’s history links publicly to the new key, for good.</li>
+<li>If the seller key still holds tokens, the app says so first: send them out from the wallet beforehand, or press “Change anyway” and bring them back from “On former keys” afterward.</li>
+<li>A rotation stopped halfway shows “Resume rotation” and finishes as normal.</li>
+</ul>
+<p>Without “Keep identity”, a new key is added as a new identity, with no link to the old one.</p>

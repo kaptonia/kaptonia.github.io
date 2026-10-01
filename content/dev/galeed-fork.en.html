@@ -1,0 +1,37 @@
+<!--
+title: Forks and independent implementations
+-->
+<p class="lede">The code is released under the MIT license and the law texts are open to all. Forks are welcome, implementations in any language are welcome, other clients are welcome. One request only: keep divergence visible.</p>
+<h2 id="license">License</h2>
+<p>Code and documents are under the MIT license: use, change, redistribute and sell them, keeping the license text. The contract sources are MIT as well. Embedded fonts are each under the SIL OFL 1.1, and third-party packages under their own licenses, listed in <code>THIRD-PARTY-LICENSES.txt</code> in every package.</p>
+<h2 id="impl">Another implementation</h2>
+<p>The law texts are self-contained: every decision a reader needs is written in them. Write an implementation from the texts in the language you choose and accept it with the conformance suite; zero divergences from the frozen cores make it a conforming implementation, on a par with this repository’s. The more independent implementations, the firmer the law: each one written from the text alone is one more chance to find an ambiguity in it.</p>
+<h2 id="client">Another client</h2>
+<p>Galeed Desk is one reference client written to the law. Anyone can write their own: another interface, a tool for guilds only, a door checker only, one built into their own business system, or one made for AI. A conforming client reads the same conclusions as Galeed Desk; open the same ledger in any of them and the audit is the same.</p>
+<h2 id="fork">Forking this app</h2>
+<p>Changing the interface, adding features and changing defaults all belong to the tooling layer and are yours to do. Three things to watch:</p>
+<dl>
+<div><dt>Another name</dt><dd>So users can tell the two programs apart.</dd></div>
+<div><dt>Another machine folder and local literals</dt><dd>Replace <code>~/.galeed-desk-pointer</code>, <code>~/.galeed-desk.d/</code> and the <code>galeed-desk</code> folder name on Windows, the local door’s name prefix (<code>galeed-desk-door-</code>), the program key prefix and environment variable (<code>glp_</code>, <code>GALEED_DESK_CLI_PASS</code>), and the command line’s link name; otherwise the two programs’ key stores, local doors and command lines collide.</dd></div>
+<div><dt>Stay conformant</dt><dd>The original reads the ledgers and papers your fork writes, and your fork reads the original’s.</dd></div>
+</dl>
+<h2 id="rules">Changing the rules</h2>
+<p>A change of rules must be visible to every reader: start a new spec name and signing-domain literal, so signatures under the two rule sets stay independent.</p>
+<ul>
+<li>Spec names and domain literals must differ entirely from the existing ones; <code>galeed/1</code>, <code>galeed.venue/1</code>, <code>galeed.roster/1</code>, <code>galeed.papers/1</code> and <code>courtevidence/1</code> always mean these laws.</li>
+<li>Publish your law text and core, and state the digest.</li>
+<li>A judge moving to your new law writes a migration entry at the end of the old ledger with the same key and continues it in the new one; a key writes under one ledger law at a time.</li>
+</ul>
+<p>Anyone may propose a new law, and everyone decides whether to adopt it: judges decide which law their ledger follows, guilds which judges’ ledgers they admit, venue authors which law their venues follow, parties which one they accept when signing, and client authors which ones they support. Laws compete by being chosen as well.</p>
+<h2 id="contracts">Contracts</h2>
+<p>The registry contract and the succession book are shared by all. Anyone can deploy the same bytes on an EVM chain past the Shanghai upgrade (past Cancun for the router) and get the same code hash; readers state in their scans which addresses or classes of code they accept. Routers are deployed by each guild for itself to begin with.</p>
+<h2 id="govern">Who decides what</h2>
+<dl>
+<div><dt>The law</dt><dd>The frozen cores. The maintainers, like anyone, can only start a new version.</dd></div>
+<div><dt>Contracts</dt><dd>The deployed bytes.</dd></div>
+<div><dt>This repository</dt><dd>The maintainers decide which requests to merge. Disagreeing with their choices, forking is the proper way out.</dd></div>
+<div><dt>Which judge, which guild</dt><dd>The parties.</dd></div>
+<div><dt>Users’ data and keys</dt><dd>The users themselves; the project holds only the source.</dd></div>
+</dl>
+<h2 id="words">Describe it truthfully</h2>
+<p>When presenting your fork or implementation, state truthfully which version of the law it conforms to, which registry contract and succession book it uses, and which nodes it connects to by default. Users judge from that whether records written by the two programs can verify each other.</p>

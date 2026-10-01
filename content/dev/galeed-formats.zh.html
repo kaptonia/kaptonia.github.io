@@ -1,0 +1,48 @@
+<!--
+title: 文件与格式
+-->
+<p class="lede">Galeed 读写的每一种字节都有固定的形状：账本条目与文书照法写成规范 JSON，经登记合约发布的文档整份上链，桌面自己的文件各有格式名。</p>
+<h2 id="canon">规范 JSON</h2>
+<p>账本条目、文书与清单都用同一种规范形式：RFC 8785(JCS)再加几条限制。值只有 null、true、false、整数(0 至 2<sup>53</sup>−1，无符号十进制)、字符串、数组与对象，没有浮点；嵌套至多 128 层；没有 BOM、没有尾换行、字符串外没有空白。键与一般字符串只用 U+0020 到 U+007E，键名为 <code>_md</code> 或以 <code>_md</code> 结尾的成员开启散文子树，里面可以写任意 Unicode。接受即往返一致：重新规范化后要与原字节逐字节相同。</p>
+<h2 id="entry">账本条目</h2>
+<p>一条条目是恰好七个成员的规范对象：<code>spec</code>(<code>galeed/1</code>)、<code>entryType</code>、<code>judge</code>(签名者)、<code>seq</code>、<code>prev</code>(seq 为 0 时为 null，否则是前一条的条目 ID)、<code>body</code> 与 <code>sig</code>。条目 ID 是条目字节的 SHA-256。</p>
+<p>签名：去掉 <code>sig</code> 的六成员对象取规范字节，算 SHA-256 得 <code>presig</code>；消息为 <code>"galeed/1" ‖ 换行 ‖ hex(presig)</code>，共 75 字节，按 EIP-191 加前缀后取 keccak256，用 secp256k1 签名，强制 low-s，<code>v</code> 为 27 或 28，恢复出的地址须等于 <code>judge</code>。生产者用 RFC 6979 确定性随机数，所以两个合规工具对同一条目用同一把钥签出同一个签名。判官钥是裸 secp256k1 外部账户，合约签名(ERC-1271)按构造被拒。</p>
+<p>八种已知条目：<code>genesis</code>、<code>amanah</code>(约法)、<code>judgment</code>(判决)、<code>resignation</code>(退出)、<code>annotation</code>(批注)、<code>succession</code>(继任)、<code>migration</code>(迁移)、<code>keybinding</code>(收件绑定)。条目种类是开放的：派遣写成 <code>galeed.dispatch/1</code> 条目，读者不认识的种类照样保留位置与签名。工作目录里一条条目一个文件，名为 <code>&lt;条目 ID&gt;.entry</code>。</p>
+<h2 id="papers">文书</h2>
+<p>文书法的四种签名文书与账本条目同一种签名构造，只换签名域：</p>
+<div class="tw"><table><thead><tr><th>文书</th><th>谁签</th><th>成员</th></tr></thead><tbody>
+<tr><td>派遣书 <code>galeed.note/1</code></td><td>判官</td><td><code>kind</code> <code>judge</code> <code>case</code> <code>verifier</code> <code>protocol</code> <code>scope_md</code> <code>issued</code> <code>deadline</code> <code>sig</code></td></tr>
+<tr><td>通行单 <code>galeed.pass/1</code></td><td>验证人</td><td><code>kind</code> <code>verifier</code> <code>noteHash</code> <code>window</code> <code>orderRef</code> <code>sig</code></td></tr>
+<tr><td>报告 <code>galeed.report/1</code></td><td>验证人</td><td><code>kind</code> <code>verifier</code> <code>noteHash</code> <code>protocol</code> <code>manifest</code> <code>at</code> <code>note_md</code> <code>sig</code></td></tr>
+<tr><td>拦阻记录 <code>galeed.refusal/1</code></td><td>验证人</td><td><code>kind</code> <code>verifier</code> <code>noteHash</code> <code>passHash</code> <code>at</code> <code>place_md</code> <code>orderRef</code> <code>photos</code> <code>sig</code></td></tr>
+<tr><td>服务记录 <code>galeed.verifier/1</code></td><td>不签名，从验证人地址发布</td><td><code>kind</code> <code>verifier</code> <code>serves</code> <code>at</code></td></tr>
+</tbody></table></div>
+<p>验证人签文书用的是自己的纸钥，它从不兼任任何账本的席位钥。通行单载荷是文本 <code>galeed-pass:</code> 后接通行单与派遣书各自规范字节的 base64url，以一个点连接，总长至多 2953 字节，恰好放得进一个版本 40、纠错 L 级的二维码。</p>
+<h2 id="registry">经登记合约发布的文档</h2>
+<p>这些文档整份写在发布交易的调用数据里，用发布字节的 keccak256 识别，读者从不重新编码：</p>
+<ul>
+<li>行会名单 <code>galeed.roster/1</code>：行会地址、链号、发布时刻、判官数组，可选的验证人名单。</li>
+<li>判官文件 <code>galeed.judge/1</code>：判官地址、发布时刻、所提供的约法条目、账本的根与扫描范围，可选的名称、主页与附注。</li>
+<li>行会约法 <code>galeed.guildamanah/1</code>：版本、正文、场所与报价。抽来的座位冻结的是正文的 SHA-256。</li>
+<li>行会名片 <code>galeed.guildcard/1</code>：名称、主页与附注。</li>
+<li>分成声明 <code>galeed-desk.referral/1</code>、客户注记 <code>galeed-desk.referral-client/1</code>、会费声明 <code>galeed-desk.dues/1</code>：产品自己的文档，规则见 <code>docs/referral-v1.md</code>。</li>
+</ul>
+<p>行会指针写作 <code>galeed:guild:&lt;链号&gt;:&lt;行会地址&gt;</code>，名单的内容与位置在使用时从链上读，所以指针永远不会过时。报价的键为 <code>&lt;链号&gt;</code>、<code>&lt;链号&gt;:&lt;场所地址&gt;</code> 或 <code>&lt;链号&gt;:&lt;代码哈希&gt;</code>，后两种可再接 <code>:&lt;结算币地址&gt;</code>，共五种形式；值是按场所报价类型 ABI 编码的字节。</p>
+<h2 id="evidence">证据清单</h2>
+<p>清单 <code>courtevidence/1</code> 为一个标的、一方当事人列出一批文件：<code>spec</code>、<code>subjectRef</code>、<code>party</code>、<code>files</code>，可选 <code>note_md</code>。每个文件项写文件名、明文字节的 SHA-256、长度、媒体类型，可选一个指向 Zikaron 记录的引用。清单摘要是清单字节的 SHA-256；文件用 age 第 1 版加密，收件人是 X25519，拼写为 <code>age1…</code>，从判官账本里最新的收件绑定选出。</p>
+<h2 id="desk">桌面写出的文件</h2>
+<div class="tw"><table><thead><tr><th>文件</th><th>格式</th></tr></thead><tbody>
+<tr><td>派遣书</td><td><code>dispatch-&lt;哈希&gt;.json</code></td></tr>
+<tr><td>通行单</td><td><code>pass-&lt;哈希&gt;-a4.pdf</code> 与 <code>pass-&lt;哈希&gt;-phone.pdf</code>，带二维码</td></tr>
+<tr><td>报告包</td><td>文件夹 <code>report-pack-&lt;哈希&gt;/</code>：<code>report.json</code>、证据清单、加密的证据(<code>.age</code>)与 <code>manifest.json</code></td></tr>
+<tr><td>拦阻记录</td><td><code>refusal-&lt;id&gt;.json</code>，与派遣书、通行单同束</td></tr>
+<tr><td>流程表</td><td><code>protocol-table-&lt;哈希&gt;.json</code>，格式名 <code>galeed-desk.protocol/1</code></td></tr>
+<tr><td>邀请</td><td><code>subscription-&lt;验证人&gt;.json</code>，格式名 <code>galeed-desk.subscription/1</code></td></tr>
+<tr><td>归档</td><td>文件夹 <code>archive-&lt;地址&gt;-&lt;时间&gt;/</code>：<code>manifest.json</code>、<code>entries/</code>、<code>files/</code>、<code>proofs/</code></td></tr>
+<tr><td>交接档</td><td><code>handoff-&lt;地址&gt;-&lt;时间&gt;.glhand</code>，单文件容器，交接说明在 <code>files/galeed-handoff.txt</code></td></tr>
+<tr><td>整机备份</td><td><code>galeed-backup-YYYY-MM-DD.galeed</code>，首行 <code>galeed-backup/1</code></td></tr>
+<tr><td>导出的密钥文件</td><td>标准 keystore v3，<code>UTC--&lt;时间&gt;--&lt;地址&gt;</code></td></tr>
+</tbody></table></div>
+<p>单文件容器以 <code>galeed-kit-file/1</code> 加换行开头，随后逐项写名字、长度与字节，<code>manifest.json</code> 居首，其余按字节序；至多 64 MiB、4096 项。</p>
+<h2 id="proof">证明包</h2>
+<p>一条锚的证明包装着链号、所称的哈希、发出日志的合约；锚所在区块与前一块的区块头；交易及其在交易树里的证明；收据及其在收据树里的证明；发送地址在两块状态树里的账户证明。它把面向链的信任缩到两个区块哈希，比节点保留的历史活得更久。</p>

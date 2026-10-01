@@ -7,6 +7,38 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/kaptonia/zikaron"
+GREPO = "https://github.com/kaptonia/galeed"   # GALEED 的公开仓(发布前为私有)
+EREPO = "https://github.com/kaptonia/eravon"   # ERAVON 的公开仓(发布前为私有)
+# GALEED 的五部法:账本法 galeed/1(§12.5)、名单法 galeed.roster/1(§10.5)、文书法 galeed.papers/1(§13.5)、证据法 courtevidence/1(§8.5)的冻结核摘要,场所接口 galeed.venue/1 的身份(§10)
+G_CORE = "0x5f24cd212705b0cbfd00e5fe0c720ca059b662276c7eaac9a7907e621c50e65d"
+G_ROSTER = "0x9d0ce54d8b74ca3e97f3e2e5c22200f4eea2b2c3143c6770bee9d453320963d0"
+G_PAPERS = "0xfcc4ee4905921f5dc815f47c6b0cf38505c29ca7dc6b27e4b298e097faf60759"
+G_EVIDENCE = "0xe66eb68d47d5dd03767eb7728e5610f1a9a9a3a9cc0a6dfeb5ab559e1f1b5d15"
+G_VENUE = "0xf97ad599d9d4f5149fb93962c15f18b2f601251f2085358c3117ad8fe5af391e"
+# GALEED 的合约:登记合约(主网与 Sepolia 同址,都已部署)、继任簿(与 Zikaron 用的是同一份)、标准路由器(各行会自己部署)
+G_REGISTRY = "0x5dA2894FC5260832330305f50F948401b3C904d8"
+G_REGISTRY_HASH = "0x5e12bdb00bad03039a110c509428bbb7cd2247c80d27a867c391a92bd4140443"
+G_SEPOLIA_START = "11936067"
+G_MAINNET_START = "26496122"
+G_ROUTER_HASH = "0x492e67518544e136c69897b93df1555ccf722f438fbb5bbd3d00f9a1f6348986"
+G_ROUTER_INIT = "0x0b45d202b21812ccc2920d70ee9da993c3dbc3e2d2910a5396e607eb7e8b499d"
+# ERAVON 的三部文书法:条款法 eravon.terms/1(§10.5)、链接法 eravon.link/1(§11.5)、卷宗法 eravon.dossier/1(§7.5)的冻结核摘要
+E_TERMS = "0x4984258d42de40eb19e51a8291cb9b572d9b9ab184e12e7eda19893a61dcd0a9"
+E_LINK = "0x25eb3810d9a870633608d36054a8399e1445435caa703c7ed5e8fd1bae8f11dc"
+E_DOSSIER = "0x93ae4df7f2058a724d5da8ef38925e7d3b99a2f2861c40b4a42d3c61a350bf3d"
+# ERAVON 标准合约(现行一代):经公共 CREATE2 部署器、各链同址;主网首块 26496124,Sepolia 首块 12010682
+E_LOGIC = "0x63c2C2a4b21Ad15d68F2A42e746feDB1D8470875"
+E_LOGIC_INIT = "0xc20db87ece6f54bbb9bdea43994aeeb7e8ff48dfaf24852626b16d2529f4aa14"
+E_PROXY_HASH = "0x9fcd87aa6d3f7b07234d4eba0cd8277506802498b41c377764ef05b3afb5583f"
+E_PANEL = "0x4eD1d231cD27a84517F183f1455188713dbD06d1"
+E_PANEL_HASH = "0x91dc1b8a8092f9a24232897224f2cef9234c75b42e625d3b162092b49f5073d8"
+E_VERIFIER = "0x86e73507BB79c888C968Fe7eF733688957af18aF"
+E_VERIFIER_HASH = "0x2bbc633e66fd4b81e7660302716aec28dc978145093b7cb3cd2f399ad1c4991d"
+E_BOARD = "0x62D4040839c4d4b9480f0Fb60028b257acEf6420"
+E_BOARD_HASH = "0xac601fba7fc2b8f38d9116c746dd485944f06d5306c4ed6930321b82b6035353"
+E_SEPOLIA_START = "12010682"
+E_MAINNET_START = "26496124"
+E_TRIAL = "0x092d6f5B8078441958cD165919041e3AeEA01Bca"
 CORE = "0xbecfb6f0d0f8b71c314f1b2efef414abfb6df74b711ca8f81efdef685d0132fc"
 KIT = "0x3f8368ebc8b5b7c97e4b5c4240f57f6fc06421b4effbd5a7446d128434a20535"
 # 0.2.0 的三部现行法:账本法 zikaron/2(§12.5)、客户端文书法 zikaron.kit/2(§10.5)、身份的面 zikaron.face/1(§10.5);上面两个是内嵌的旧核与已退场的 kit/1
@@ -61,14 +93,14 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 
 TITLE = ("去中心化法权基础设施", "Decentralized Infrastructure of Right")
 def plain(s): return re.sub(r"<[^>]+>", "", s)
-def Z(s): return s.replace("Zikaron", '<b class="zk">Zikaron</b>')
+def Z(s): return s.replace("Zikaron", '<b class="zk">Zikaron</b>').replace("Galeed", '<b class="zk">Galeed</b>').replace("Eravon", '<b class="zk">Eravon</b>')
 
 # 标签页上的小图标:三块垒起的河石
 # 站不留标志:标签页给一个透明的空图标,只剩标题文字
 SITE = "https://kaptonia.github.io/"   # 站的公开地址,转发预览图与页面地址要写全
 ZPAGES_REL = ("zikaron", "start", "persona", "ledger", "grants", "kits", "verify", "evidence", "keys", "cli", "ai", "alerts")
 def card(rel):   # 转发预览图:Zikaron 的页面用河石堆那张,其余用首屏的锚
-    z = rel == "zikaron.html" or (rel.startswith("docs/dev/") and rel != "docs/dev/index.html") or \
+    z = rel == "zikaron.html" or (rel.startswith("docs/dev/") and rel != "docs/dev/index.html" and not rel.startswith("docs/dev/galeed") and not rel.startswith("docs/dev/eravon")) or \
         (rel.startswith("docs/wiki/") and rel[len("docs/wiki/"):-5] in ZPAGES_REL)
     return f"{SITE}ill/og/{'zikaron' if z else 'site'}.{L}.jpg"
 DESC = ("一组开源的协议与工具:押下的钱由合约看管,争议由双方事先挑定的人裁断,证据由每个人自己留存、任何人都能核验。",
@@ -108,15 +140,17 @@ def head(title, rel, depth, body_cls="", canvas="", desc=None):
 {canvas}"""
 
 def DEV():  # 窄屏上英文只留前一个词,顶栏才放得下
-    return t("开发者指南", 'Developer<span class="xw"> guide</span>')
+    return t('开发者<span class="xw">指南</span>', 'Developer<span class="xw"> guide</span>')
+def ABOUT():  # 窄屏上只留「关于」/About
+    return t("关于", "About")
 
 def lang_link(rel, depth):
     o = "en" if L == "zh" else "zh"
     return f'<a class="lang" href="{other(rel, depth)}" lang="{o}" hreflang="{o}">{t("EN", "中文")}</a>'
 
-def top(rel, depth, on=""):
+def top(rel, depth, on="", proj=None):   # proj:在某个产品的介绍页上,「使用」直接打开这个产品的那一栏
     h = home(depth)
-    items = (("tools", t("工具", "Tools"), f"{h}index.html#tools"), ("download", t("使用", "Use"), f"{h}use.html"), ("wiki", "Wiki", f"{h}docs/wiki/index.html"), ("dev", DEV(), f"{h}docs/dev/index.html"))
+    items = (("tools", t("工具", "Tools"), f"{h}index.html#tools"), ("download", t("使用", "Use"), f"{h}use.html" + (f"#{proj}" if proj else "")), ("wiki", "Wiki", f"{h}docs/wiki/index.html"), ("dev", DEV(), f"{h}docs/dev/index.html"), ("about", ABOUT(), f"{h}docs/about/index.html"))
     nav = "".join(f'<a href="{u}"{" class=on" if k == on else ""}>{n}</a>' for k, n, u in items)
     return f"""<header class="top"><div class="frame-w">
   <a class="handle" href="{h}index.html">@kaptonia</a>
@@ -186,8 +220,10 @@ def index():
         for i, p in enumerate(PAGES, 1))
     go = t("打开 →", "Open →")
     tools = cap("tools", "L", f"""<h2>{t("工具", "Tools")}</h2>
-  <div class="tools">
+  <div class="tools t4">
     <a class="tool" href="zikaron.html"><b class="zk">Zikaron</b><span>{t("留证基础设施", "Evidence infrastructure")}</span><em>{go}</em></a>
+    <a class="tool" href="galeed.html"><b class="zk">Galeed</b><span>{t("契约与仲裁基础设施", "Contract and arbitration infrastructure")}</span><em>{go}</em></a>
+    <a class="tool" href="eravon.html"><b class="zk">Eravon</b><span>{t("托管交易基础设施", "Escrow trade infrastructure")}</span><em>{go}</em></a>
     <div class="tool soon"><b>{t("还有更多", "More to come")}</b></div>
   </div>""")
     rest = cap("rest", "L", f"""<h2>{t("深入了解", "Learn more")}</h2>
@@ -205,79 +241,117 @@ def index():
     return head(t(*TITLE), rel, 0, canvas=canvas("home", 0)) + top(rel, 0) + body + close(0, ("paint.js", "scenes.js", "sand.js", "site.js"))
 
 # ───────── ZIKARON ─────────
-# 三页滚动:每页一件东西(ill/z1–z3)
+# 首屏加三页滚动:每页一件东西;第一项是首屏,其后每项带它那一幕的名字(scenes.js 的 ZIK)
 ZPAGES = [
     (("留证基础设施", "Evidence infrastructure"),
-     ("去中心化法权体系的通用留证协议，证据的妥善留存是链上仲裁者公正判断的基础。任何人都能通过 Zikaron 把要留住的证据做成可查验的记录，锚在区块链上，争议与判决都以它为证据地基；任何留证条目都可以登记为他人可查验的授权。",
-      "The general evidence protocol of the Decentralized Infrastructure of Right: evidence properly kept is the ground on which on-chain arbiters rule fairly. With Zikaron, anyone can turn what they want kept into a record that others can check, anchored on a blockchain, so that disputes and rulings rest on it; and any record can be registered as a grant that others can check.")),
-    (("创作与授权", "Creation and grants"),
-     ("创作者把作品的内容摘要记进 Zikaron 账本，版本迭代就是一条接一条的创作过程记录；向他人授权时，登记授权的对象、摘要和条款。买方、平台或与创作权相关的仲裁者，也可以通过 Zikaron 核对创作权与授权的有效性。适用于一切数字内容的留证与授权。",
-      "A creator records the content digest of a work in a Zikaron ledger, and each new version adds one more entry to the record of how it was made; to grant rights to someone, the creator registers the grantee, the digest and the terms. Buyers, platforms, and arbiters hearing questions of authorship can check through Zikaron who made a work and whether a grant is valid. It serves digital content of every kind, for keeping evidence and for granting rights.")),
-    (("交易与履约", "Trade and performance"),
+     ("去中心化法权体系的通用留证协议。任何人都能通过 Zikaron，创建一个唯一的身份标识并自由地关联互联网身份，以进行自动化的可信性验证；可以把要留住的证据做成可查验的记录，锚在区块链上，争议与判决都以它为证据地基；任何留证条目，都可以登记为他人可查验的授权。",
+      "The general evidence protocol of the Decentralized Infrastructure of Right. With Zikaron, anyone can create a unique identity and freely link their internet identities to it, for automatic verification of trustworthiness; can turn the evidence they want kept into a record that others can check, anchored on a blockchain, on which disputes and rulings rest as their ground of evidence; and any record can be registered as a grant that others can check.")),
+    ("zid", ("身份可信关联", "Trusted identity links"),
+     ("建立一个唯一的互联网身份标识，关联任何平台账号，或签入与这个身份相关联的私钥地址。任何人只凭链上信息，就可以读出核对，自动进行身份的可信性验证，从而使得身份成为存储互联网信任资本的金库。",
+      "Set up one unique identity for the internet, link any platform account to it, or sign in the private-key addresses tied to this identity. From on-chain information alone, anyone can read it out and check it, verifying the identity automatically, so that the identity becomes a vault that stores trust capital on the internet.")),
+    ("z3", ("存证与验证", "Evidence and verification"),
      ("链下的交付物、往来沟通、履约承诺，在交付那一刻就可以通过 Zikaron 做成记录包留证，不等争议发生。当争议进入托管时，当事人能够提交早已锚上链的记录包与时间锚点，供仲裁者核验和权衡证据。事后补造的伪证，因此无法混入决策。",
       "Deliverables, correspondence and commitments made off chain can be recorded with Zikaron and packed into a record kit at the moment of delivery, before any dispute arises. When a dispute reaches escrow, the parties can submit record kits anchored long before, together with their time anchors, for the arbiter to verify and weigh. Evidence fabricated after the fact therefore cannot find its way into the decision.")),
+    ("z2", ("创作与授权", "Creation and grants"),
+     ("创作者把作品的内容摘要记进 Zikaron 账本，版本迭代就是一条接一条的创作过程记录；向他人授权时，登记授权的对象、摘要和条款。买方、平台或与创作权相关的仲裁者，也可以通过 Zikaron 核对创作权与授权的有效性。适用于一切数字内容的留证与授权。",
+      "A creator records the content digest of a work in a Zikaron ledger, and each new version adds one more entry to the record of how it was made; to grant rights to someone, the creator registers the grantee, the digest and the terms. Buyers, platforms, and arbiters hearing questions of authorship can check through Zikaron who made a work and whether a grant is valid. It serves digital content of every kind, for keeping evidence and for granting rights.")),
 ]
 # 词源:点开才出现;只贴经文(约书亚记 4:4–7)
 SCRIPTURE = ("约书亚召集了他从以色列人中选出的十二个人，每支派一人，对他们说：“你们走到你们神耶和华的约柜前，进入约旦河中间。每个人要按以色列支派的数目，扛一块石头在肩上，作为你们中间的记号。日后，当你们的子孙问你们‘这些石头是什么意思’时，你们就告诉他们：‘因为约旦河的水在耶和华的约柜前断流了；约柜过约旦河的时候，约旦河的水就断流了。’这些石头要给以色列人作永远的纪念。”",
              "Joshua summoned the twelve men he had picked from the people of Israel, one man from each tribe, and said to them: “Pass on before the ark of the LORD your God into the midst of the Jordan, and let each of you take up a stone upon his shoulder, as many as the tribes of Israel, that it may be a sign among you. In time to come, when your children ask you, ‘What do these stones mean to you?’, you shall tell them: ‘The waters of the Jordan were cut off before the ark of the covenant of the LORD; when it passed through the Jordan, the waters of the Jordan were cut off.’ And these stones shall be a memorial for the people of Israel for ever.”")
 GLOSS = ("名词,阳性:纪念,纪念物,使人记起的记号;现代希伯来语里也指「记忆」。",
          "Noun, masculine: a memorial, a remembrance, a sign that calls something to mind; in modern Hebrew also “memory”.")
-# 功能四块:名称、界面片段的名字(desk.js 照应用界面画)、说明(第一句是主句)
-FEATS = [
-    (("存证", "Record"), "record",
-     ("把文件、文件夹或代码仓库用 Zikaron 记下它此刻的指纹。多条记录可以一笔锚上链，证明这份内容最迟在那一刻已经存在，gas 费用由你自己的地址支付。",
-      "Record with Zikaron the fingerprint of a file, a folder or a code repository as it stands at this moment. Several records can be anchored on chain in a single transaction, proving that the content existed by that moment at the latest; the gas is paid from your own address.")),
-    (("授权", "Grant"), "grant",
-     ("按一份条款，把一件作品授权给他人。写明期限与范围，可以随时撤销，对方也可以转授权。授权包可以带上作品原件、只给对方打开；对方的授权凭证可以通过文字和二维码提供给任何人核验。",
-      "Grant rights in a work to someone else under a set of terms. State the period and the scope; the grant can be revoked at any time, and the grantee can sublicense it. A grant package can carry the original work and open for the grantee alone; the grantee’s credential can be given to anyone for checking, as text or as a QR code.")),
-    (("出示", "Present"), "kit",
-     ("需要拿出证据时，将提前留证的几条记录导出一个记录包。包里是这几条、它们的原文件和各自的上链位置。",
-      "When evidence is called for, export the records kept in advance as a record kit. The kit holds those records, their original files and where each is anchored.")),
-    (("核验", "Verify"), "check",
-     ("任何收到授权凭证或记录包的人都可以亲自核验。签名、账本、上链、期限与撤销均可核验，也可以凭链读出任何身份公开的名字、账号与地址。",
-      "Anyone who receives a credential or a record kit can check it for themselves. Signature, ledger, anchoring, validity and revocation can all be checked, and the chain alone gives any identity’s public name, accounts and addresses.")),
-]
 
-def zikaron():
-    rel = "zikaron.html"
-    n = len(ZPAGES) - 1   # 主页不标页码,后面几页从 01 数起
+# ───────── GALEED ─────────
+GPAGES = [
+    (("契约与仲裁基础设施", "Contract and arbitration infrastructure"),
+     ("去中心化法权体系的独立仲裁与执行协议。任何需要第三方判断、判断之后还要结果落地的约定，都可以接进 Galeed：执行交给区块链上的无主场所，判断交给当事人亲自挑选的判官，记录交给判官名下只增不改的账本；规则、判断与记录各有主人，主权始终在参与者手里。",
+      "The independent arbitration and enforcement protocol of the Decentralized Infrastructure of Right. Any agreement that needs a third party to judge it, and needs that judgment carried out afterwards, can be brought into Galeed: enforcement goes to an ownerless venue on the blockchain, judgment to a judge the parties choose themselves, and the record to a ledger in the judge’s name that only ever grows; rules, judgments and records each have their own keeper, and sovereignty stays with the participants.")),
+    ("g1", ("判官与账本", "Judges and ledgers"),
+     ("判官事前公布自己的约法，也就是一份双方都能接受的判案标准。纠纷发生时，判官依约法与实际情况选定一档结局，用自己的私钥亲自发出判决。公布过的约法、作出的判决、退出的案子，都写进判官的账本，哈希摘要登记在链上，任何人都可以核对。",
+      "A judge publishes a covenant in advance: a standard for deciding cases that both sides can accept. When a dispute arises, the judge chooses one of the outcomes according to the covenant and the facts, and issues the ruling personally with their own private key. Every covenant published, every ruling made and every case withdrawn from goes into the judge’s ledger, whose hash digests are registered on chain for anyone to check.")),
+    ("g2", ("行会与担保", "Guilds and surety"),
+     ("由于区块链上可以很容易刷出记录，人们选择判官，主要依靠判官自愿结成的行会。行会审查并担保成员，公布名单与共同约法；受理当事人的投诉，处分与除名都公开上链。行会之间彼此竞争，由谁来担保判断自己案件的判官，由当事人自己决定。",
+      "Track records are easy to inflate on a blockchain, so people choose judges mainly through the guilds that judges form of their own accord. A guild vets and vouches for its members and publishes its roster and a shared covenant; it hears complaints from the parties, and every sanction and expulsion is published on chain. Guilds compete with one another, and the parties decide for themselves who vouches for the judge of their case.")),
+    ("g3", ("场所与执行", "Venues and enforcement"),
+     ("场所是一份区块链上的无主合约，事先写明结局分几档、每一档怎样兑现。当事人把要托付的资金放进场所，判官选定一档，场所随即照这一档执行，签约时读到的规则就是结案时执行的规则。任何行业的人，都可以按照 Galeed 的接口标准，为自己熟悉的场景设计一套场所。",
+      "A venue is an ownerless contract on the blockchain that states in advance how many outcomes there are and how each one is carried out. The parties place the funds they entrust in the venue, the judge chooses an outcome, and the venue carries it out at once; the rules read at signing are the rules carried out at the close. People in any trade can design a venue for the situations they know, following the Galeed interface standard.")),
+    ("g4", ("验证人与现场", "Verifiers in the field"),
+     ("验证人把现实世界里的事实带进案子。货在不在仓库，工程做到了哪一步，这些判断要到现场才能作出；验证人受判官派遣，调动人手前往，出示一张带码的通行单，当事人当场就能核验它出自哪位判官的有效派遣。查验之后写一份签名的报告，现场材料逐件加密交给判官；被拒之门外时，签发的拦阻记录同样是证据。",
+      "Verifiers bring facts from the physical world into a case. Whether the goods are in the warehouse, how far a building job has come: such judgments are made on site. A verifier is dispatched by a judge, sends people out and shows a pass bearing a code, which the parties can check on the spot to see which judge’s valid dispatch it comes from. After the inspection the verifier writes a signed report and sends the site materials to the judge, each one encrypted; when turned away at the door, the verifier signs a record of the refusal, and that too is evidence.")),
+    ("g5", ("信任的复利", "Compounding trust"),
+     ("信任由行为积累。每一版约法、每一份按时作出并写清理由的判决、每一件如约了结的案子，都记在一个互联网身份名下的账本里，走到哪里带到哪里。记录越可靠，越容易被再次选中，被选中又带来新的履约机会，这就是信任的复利；失信的代价落在信任的本金上，一次违约永久留在账本里。想要重来，只能放弃整个身份。",
+      "Trust is built by conduct. Every version of a covenant, every ruling made on time with its reasons written out, every case closed as agreed is recorded in a ledger under one internet identity, and goes wherever that identity goes. The more reliable the record, the more readily it is chosen again, and each choice brings a new chance to perform: this is trust compounding. The cost of breaking faith falls on the principal of trust itself, for a single breach stays in the ledger for good. To start over, one has to give up the whole identity.")),
+]
+GSCRIPTURE = [("拉班对雅各说：“来吧，我们两人立约，作你我之间的见证。”雅各就拿一块石头，立作柱子，又对他的族人说：“你们去收集石头。”他们便把石头堆成一堆，大家在石堆旁一同吃饭。拉班称这石堆为伊迦尔撒哈杜他，雅各称它为迦累得。拉班说：“今日这石堆就是你我之间的见证。”所以这地方名叫迦累得，又叫米斯巴，因为他说：“我们彼此分开以后，愿耶和华在你我之间鉴察。”",
+               "Laban said to Jacob: “Come now, let us make a covenant, you and I, and let it be a witness between you and me.” So Jacob took a stone and set it up as a pillar, and he said to his kinsmen, “Gather stones.” They took stones and made a heap, and they ate there beside the heap. Laban called it Jegar-sahadutha, but Jacob called it Galeed. Laban said, “This heap is a witness between you and me today.” Therefore it was named Galeed, and also Mizpah, for he said, “The LORD watch between you and me, when we are apart from one another.”")]
+GGLOSS = ("专有名词，由「石堆」与「见证」二词合成，意为「见证之堆」；亚兰语的同义说法是伊迦尔撒哈杜他。",
+          "Proper noun, from the words for “heap” and “witness”: the heap of witness; its Aramaic counterpart is Jegar-sahadutha.")
+
+# ───────── ERAVON ─────────
+EPAGES = [
+    (("托管交易基础设施", "Escrow trade infrastructure"),
+     ("去中心化法权体系的托管交易协议。作为一个符合 Galeed 接口的场所，任何人都能通过 Eravon 开出付款链接，买家的货款存进这笔订单自己的无主合约，交付、确认与退款都照条款在链上推进；双方有分歧时，由条款里写明的判官作出判决，合约照判决把资金分给各方。",
+      "The escrow trade protocol of the Decentralized Infrastructure of Right. A venue that follows the Galeed interface, Eravon lets anyone issue a payment link: the buyer’s payment goes into an ownerless contract belonging to that order alone, and delivery, confirmation and refunds proceed on chain by the terms; when the two sides disagree, the judge named in the terms issues a ruling, and the contract divides the funds among the parties accordingly.")),
+    ("e1", ("商品与交易", "Goods and trade"),
+     ("卖家写好商品的条款，挑出几位候选判官或行会，把这一版发上链上的公告板，就得到一条付款链接与其二维码。链接只是指向这条链上记录的指针，买家读到的条款与卖家发布的条款字节相同。改条款即发布新版本，已发出的链接在到期前照常可以下单。",
+      "A seller writes the terms of an item, picks a few candidate judges or guilds and posts this version to a board on chain, which yields a payment link and its QR code. The link is only a pointer to that record on chain, so the terms the buyer reads match the terms the seller published byte for byte. Changing the terms publishes a new version, and links already sent keep taking orders until they expire.")),
+    ("e2", ("一单一合约", "One order, one contract"),
+     ("每一笔订单都是 Eravon 标准合约的一个实例，买家的货款直接付到这一单自己的地址，各单资金互不相混。逻辑合约无主，没有管理员，也没有任何特权地址；条款、商品说明与判官的报价在签约时冻结。开案时卖家的押金锁进这一单，买家收货后确认放款，或在确认期内申请退款。",
+      "Every order is an instance of the Eravon standard contract, and the buyer pays straight to that order’s own address, so the funds of each order stay apart. The logic contract has no owner, no administrator and no privileged address of any kind; the terms, the item description and the judge’s quote are frozen at signing. When the case opens, the seller’s deposit is locked into the order; after receiving the goods, the buyer confirms and releases the payment, or asks for a refund within the confirmation period.")),
+    ("e3", ("争议与判决", "Disputes and rulings"),
+     ("买家在确认期内申请退款，判官在条款写定的全部退款档位里作出判决，合约照这一档把货款、押金与费用分给各方。争议中，卖家可以发出一份和解要约，买家签名即可了结；证据加密交给判官，链上只记清单的哈希摘要。结案之后，案件卷宗与对账单都可以导出，每一笔交易都与链上逐笔核对。",
+      "When the buyer asks for a refund within the confirmation period, the judge rules among all the refund tiers written in the terms, and the contract divides the payment, the deposit and the fees by that tier. During a dispute the seller can make a settlement offer, which the buyer accepts by signing; evidence goes to the judge encrypted, and the chain records only the hash digest of its manifest. After the case closes, the case dossier and the statement can be exported, with every transaction checked against the chain one by one.")),
+]
+ESCRIPTURE = [("犹大说：“我从羊群里取一只山羊羔给你。”她说：“在你送来以前，你愿意先给我一个当头吗？”他说：“我给你什么当头呢？”她说：“你的印、你的带子和你手里的杖。”犹大就给了她。",
+               "Judah said, “I will send you a young goat from the flock.” She said, “Will you give me a pledge until you send it?” He said, “What pledge shall I give you?” She said, “Your seal, your cord and the staff in your hand.” And he gave them to her."),
+              ("……大约过了三个月，有人告诉犹大说：“你的儿媳妇她玛不守妇道，并且怀孕了。”犹大说：“把她拉出来烧死！”他们正要把她拉出来，她请人带口信给他公公，说：“这些东西的主人使我怀了孕，请你看这印、印带和杖是谁的？”犹大认出是自己的东西，就说：“她比我更有理，因为我没有让示拉娶她。”",
+               "… About three months later Judah was told, “Tamar your daughter-in-law has been unfaithful, and she is with child.” Judah said, “Bring her out and let her be burned!” As she was being brought out, she sent word to her father-in-law: “I am with child by the man to whom these belong. Look closely: whose are these, the seal, the cord and the staff?” Judah recognized them and said, “She is more in the right than I, because I did not give her to my son Shelah.”")]
+EGLOSS = ("名词，阳性：当头，交到对方手里、日后凭以兑现的信物；现代希伯来语里也指订金。",
+          "Noun, masculine: a pledge, a token handed over to be redeemed later; in modern Hebrew also a deposit.")
+
+# 三个产品的介绍页同一个样子:首屏(字标、副题、正文、小字、词源)、几页一件东西、末页三张卡片;词源点开才出现
+PRODUCTS = {
+    "zikaron": {"name": "Zikaron", "pages": ZPAGES, "hero": "zhero", "end": "zend",
+                "he": "זִכָּרוֹן", "tr": "zikkārôn", "gloss": GLOSS, "scripture": [SCRIPTURE], "cite": ("约书亚记 4:4–7", "Joshua 4:4–7"),
+                "cards": ((("使用", "Use"), "use.html#zikaron"), (("Wiki", "Wiki"), "docs/wiki/zikaron.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#map"))},
+    "galeed": {"name": "Galeed", "pages": GPAGES, "hero": "ghero", "end": "gend",
+               "he": "גַּלְעֵד", "tr": "gal‘ēd", "gloss": GGLOSS, "scripture": GSCRIPTURE, "cite": ("创世记 31:44–49", "Genesis 31:44–49"),
+               "cards": ((("使用", "Use"), "use.html#galeed"), (("Wiki", "Wiki"), "docs/wiki/galeed.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#galeed"))},
+    "eravon": {"name": "Eravon", "pages": EPAGES, "hero": "ehero", "end": "eend",
+               "he": "עֵרָבוֹן", "tr": "‘ērābôn", "gloss": EGLOSS, "scripture": ESCRIPTURE, "cite": ("创世记 38:17–18，24–26", "Genesis 38:17–18, 24–26"),
+               "cards": ((("使用", "Use"), "use.html#eravon"), (("Wiki", "Wiki"), "docs/wiki/eravon.html"), (("开发者指南", "Developer guide"), "docs/dev/index.html#eravon"))},
+}
+
+def product(key):
+    P = PRODUCTS[key]; rel = f"{key}.html"; pages = P["pages"]
+    n = len(pages) - 1   # 首屏不标页码,后面几页从 01 数起
     beats = "".join(
-        f'<section class="beat" data-scene="z{i + 1}">{cap(f"z{i + 1}", "L", f"<span class=pno>{i:02d} / {n:02d}</span><h2>{t(*h)}</h2><p>{lead(Z(t(*s)))}</p>", " page-cap")}</section>'
-        for i, (h, s) in enumerate(ZPAGES[1:], 1))
-    feats = "".join(
-        f'<article class="feat fi" style="--k:{min(i + 1, 4)}"><header><span class="pno">{i:02d}</span><h3>{t(*h)}</h3></header><p>{lead(Z(t(*s)))}</p><div class="zd" data-zd="{k}"></div></article>'
-        for i, (h, k, s) in enumerate(FEATS, 1))
-    h, s = ZPAGES[0]
-    hero = cap("zhero", "L", f"""<h1 class="pname"><span class="zk">Zikaron</span></h1>
+        f'<section class="beat" data-scene="{sc}">{cap(sc, "L", f"<span class=pno>{i:02d} / {n:02d}</span><h2>{t(*h)}</h2><p>{lead(Z(t(*s)))}</p>", " page-cap")}</section>'
+        for i, (sc, h, s) in enumerate(pages[1:], 1))
+    h, s = pages[0]
+    hero = cap(P["hero"], "L", f"""<h1 class="pname"><span class="zk">{P["name"]}</span></h1>
     <p class="tag">{t(*h)}</p>
     <p>{lead(Z(t(*s)))}</p>
     <p class="net">{t("默认部署于以太坊主网", "Deployed on Ethereum mainnet by default")}</p>
     <a class="etym" href="#etym" data-etym>{t("词源", "Etymology")}</a>""", " page-cap zcap")
-    etym = cap("etym", "T", f"""<div class="heword"><span class="he" lang="he" dir="rtl">זִכָּרוֹן</span><span class="gloss"><i>zikkārôn</i><br>{t(*GLOSS)}</span></div>
-    <p class="scripture">{t(*SCRIPTURE)}</p>
-    <p class="cite">{t("约书亚记 4:4–7", "Joshua 4:4–7")}</p>""", " etym-cap")
+    verses = "".join(f'\n    <p class="scripture">{t(*v)}</p>' for v in P["scripture"])
+    etym = cap("etym", "T", f"""<div class="heword"><span class="he" lang="he" dir="rtl">{P["he"]}</span><span class="gloss"><i>{P["tr"]}</i><br>{t(*P["gloss"])}</span></div>{verses}
+    <p class="cite">{t(*P["cite"])}</p>""", " etym-cap")
     go = t("打开 →", "Open →")
-    end = cap("zend", "T", f"""<div class="tools t3">
-    <a class="tool" href="use.html"><b>{t("使用", "Use")}</b><em>{go}</em></a>
-    <a class="tool" href="docs/wiki/zikaron.html"><b>Wiki</b><em>{go}</em></a>
-    <a class="tool" href="docs/dev/index.html#map"><b>{t("开发者指南", "Developer guide")}</b><em>{go}</em></a>
-  </div>""")
-    # 功能一段照常滚动:从交易与履约翻下来时淡入,翻到最后一页时淡出(site.js 的翻页与 style.css 的 .flow)
+    cards = "".join(f'\n    <a class="tool" href="{u}"><b>{t(*lb)}</b><em>{go}</em></a>' for lb, u in P["cards"])
+    end = cap(P["end"], "T", f"""<div class="tools t3">{cards}
+  </div>""", " end-cap")
+    # 介绍几页之后直接是末页
     body = f"""<main class="theater">
-<section class="beat" data-scene="zhero">{hero}{etym}</section>
+<section class="beat" data-scene="{P["hero"]}">{hero}{etym}</section>
 {beats}
-<section class="flow" data-scene="zfeat" id="features">
-<div class="frame-w blk">
-  <h2 class="fi" style="--k:0">{t("功能", "Features")}</h2><p class="sub fi" style="--k:1">{t("下面四块界面是示例,共用一本示例账本,只在本页里运行。", "The four panels below are samples. They share one sample ledger and run entirely inside this page.")}<button class="relink" type="button" data-zd-reset>{t("重置", "Reset")}</button></p>
-  <div class="feats">{feats}</div>
-</div>
-</section>
-<section class="beat" data-scene="zend">{end}</section>
+<section class="beat" data-scene="{P["end"]}">{end}</section>
 </main>
 """
-    return head(f"Zikaron · {t(*TITLE)}", rel, 0, canvas=canvas("zikaron", 0), desc=t(*ZPAGES[0][1])) + top(rel, 0, "tools") + body + close(0, ("paint.js", "scenes.js", "sand.js", "site.js", "desk.js"))
+    return head(f"{P['name']} · {t(*TITLE)}", rel, 0, canvas=canvas(key, 0), desc=t(*pages[0][1])) + top(rel, 0, "tools", key) + body + close(0, ("paint.js", "scenes.js", "sand.js", "site.js"))
 
-# ───────── 下载:每个产品一个选项卡(现在只有 Zikaron) ─────────
+# ───────── 使用:每个产品一个选项卡(Zikaron、Eravon) ─────────
 # 发布包里的名字,照当前版本的实物核对
 APP = "ZIKARON"                 # macOS 上是 ZIKARON.app
 SIGNER = "Kaptonia"             # macOS 发布包签名证书的 CN(自签,未经 Apple 公证);Windows 与 Linux 的包不签名
@@ -304,47 +378,205 @@ PICON = {"macos": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 
 PNAME = {"macos": "macOS", "windows": "Windows", "linux": "Linux"}
 def plat(k):   # 每种包属于哪个系统;源码包各系统都列
     return {"dmg": "macos", "pkg": "macos", "zip": "windows", "deb": "linux", "appimage": "linux"}.get(k)
+# ERAVON 的发布物,照 v0.1.0 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 用的是同一张 Kaptonia 自签证书
+# 六个文件连同发布清单的指纹记进项目的 Zikaron 账本,一笔交易上链(主网第 26497715 块)
+EVER = "0.1.0"
+EAPP = "ERAVON"                 # macOS 上是 ERAVON.app;Linux 的窗口程序是 eravon-app,命令行是 eravon
+E_ANCHOR_TX = "https://etherscan.io/tx/0x02b9be9bb51bb187f25b8ac839dcbc25303b4442375728607b1f286d3c228e00"
+EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "28.5 MB", "d9ba7f6a1632490c0cb24522b26d9ae88b3aa8f8395627259b48c5ce99badbb0", "dmg", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-macos-arm64.pkg", "33.6 MB", "2a6528f31561e825d80c5b06651bdbfbefe1ab79672364523e1a7d0e14789546", "pkg", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-windows-x86_64.zip", "41.9 MB", "ff42d990d097b43cb1498646e502733d58f99df51824aff120be1a243f89dc81", "zip", E_ANCHOR_TX),
+          (f"eravon-app_{EVER}_amd64.deb", "35.2 MB", "28d83c4944f6f1d040aef743d421b8e049d7709c34fcfb4a94547afaf0478b12", "deb", E_ANCHOR_TX),
+          (f"ERAVON-{EVER}-x86_64.AppImage", "33.5 MB", "5fa24e5927ba439975f40d35a79e57d972dfcec79a93d2f6b4f09499b4bf455d", "appimage", E_ANCHOR_TX),
+          (f"eravon-{EVER}-src.tar.gz", "14.7 MB", "f32e2f25c93686f2e8b43ff5d50b21ac21cd72d69bf270327bd10f2fe194ae1d", "src", E_ANCHOR_TX)]
+# GALEED 的发布物,照 v0.1.0 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
+# 六个包、zip 里的两个程序、发布清单与公开仓的提交,十条记录同在一笔交易里上链(主网第 26498871 块)
+GVER = "0.1.0"
+GAPP = "GALEED"                 # macOS 上是 GALEED.app;Linux 的窗口程序是 galeed-desk,命令行是 galeed
+G_ANCHOR_TX = "https://etherscan.io/tx/0x461a8ed2ac29b15b0eee63eef90fed336c67a12e4d049af5c194ae22669eec5f"
+GFILES = [(f"GALEED-{GVER}-macos-arm64.dmg", "26.8 MB", "270538a06443fec153dcafcd86adf805fe4dc539050fe0386e1d9a8df23792f4", "dmg", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-macos-arm64.pkg", "33.2 MB", "ea75f2dfffe4724838d5c514b89d81045fc52f78d5137523c4224d3dba07b9c6", "pkg", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-windows-x86_64.zip", "40.9 MB", "24ad2d139f111968d91210de1b27c061f98c304af1e80ef6ab2477409bd6be10", "zip", G_ANCHOR_TX),
+          (f"galeed-desk_{GVER}_amd64.deb", "33.4 MB", "49dae4d96aead887d4f4f05ed7f0910d4e997284043c39f1e21b074f3948283e", "deb", G_ANCHOR_TX),
+          (f"GALEED-{GVER}-x86_64.AppImage", "32.1 MB", "62fd9afc123ef746f082e532903f4bf354085edba0dd3d03dc2c4de44287cebf", "appimage", G_ANCHOR_TX),
+          (f"galeed-{GVER}-src.tar.gz", "12.7 MB", "c85a1c17d958873d4236db9409ce8b5acf06bba73cda1e3c229ad911ad360547", "src", G_ANCHOR_TX)]
 def download():
     rel = "use.html"
-    url = lambda f: f"{REPO}/releases/download/v{VER}/{f}"
-    plats = [p for p in ("macos", "windows", "linux") if any(plat(x[3]) == p for x in FILES)]
-    first = plats[0]
-    pkgs = lambda p: [x for x in FILES if plat(x[3]) == p]
-    def panel(p, inner): return f'<div class="pl" data-plat="{p}"{"" if p == first else " hidden"}>{inner}</div>'
-    def variants(p):
-        pk = pkgs(p)
-        out = ""
-        for n, (f, size, _, k, _) in enumerate(pk):
-            alt = "".join(f'<button type="button" data-to="{g}">{kind(gk)[2]}</button>' for g, _, _, gk, _ in pk if g != f)
-            out += (f'<div class="get-v" data-f="{f}" data-pk="{k}"{"" if n == 0 else " hidden"}>'
-                    f'<div class="os">{PNAME[p]} · {kind(k)[1]} · {kind(k)[2]}</div>'
-                    f'<a class="btn" href="{url(f)}"><span>{ARROW}{t("下载", "Download")} {APP} Desk</span><span class="sz">{size}</span></a>'
-                    f'<div class="fn">{f}</div>'
-                    f'<div class="alt">{"<span>" + t("另有", "Also") + "</span>" + alt if alt else ""}<a href="#files">{t("全部文件", "All files")}</a></div></div>')
-        return out
+    def rd(n): return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", f"{n}.{L}.txt"), encoding="utf-8").read().strip("\n")
+    path = t("命令里的路径按你实际下载的位置改。", "Change the paths to wherever you downloaded the files.")
     need = {"macos": t("需要 Apple 芯片的 Mac，macOS 11 或更新的版本。", "Needs a Mac with Apple silicon and macOS 11 or later."),
             "windows": t("需要 x86_64 的 Windows 10 或 11。", "Needs Windows 10 or 11 on x86_64."),
             "linux": t("需要 x86_64 的 Linux，glibc 2.31 或更新（Ubuntu 20.04、Debian 11 起）。其他架构从源码构建。", "Needs x86_64 Linux with glibc 2.31 or later (Ubuntu 20.04, Debian 11 and up). On other architectures, build from source.")}
-    cards = '<div class="get rise" style="--k:3">' + "".join(panel(p, variants(p) + f'<p class="need">{need[p]}</p>') for p in plats) + '</div>'
-    bar = (f'<div class="plats" style="--i:0;--n:{len(plats)}" role="tablist" aria-label="' + t("系统", "System") + '">'
-           + '<span class="lens" aria-hidden="true"></span>'
-           + "".join(f'<button type="button" role="tab" data-plat="{p}" aria-label="{PNAME[p]}" title="{PNAME[p]}" aria-selected="{"true" if p == first else "false"}">{PICON[p]}</button>' for p in plats) + '</div>')
-    def rows(p):
-        return "".join(f'<div class="tr" data-file="{f}" data-sha="{h}"><span class="os">{kind(k)[0]}<i>{kind(k)[1]}</i></span><span class="fl"><a href="{url(f)}">{f}</a></span>{anchor(u)}<span class="r">{size}</span></div>'
-                       for f, size, h, k, u in FILES if plat(k) == p or k == "src")
-    head_row = f'<div class="tr h"><span class="os">{t("类型", "Type")}</span><span class="fl">{t("文件", "File")}</span><span class="an">{t("Zikaron 证明", "Zikaron record")}</span><span class="r">{t("大小", "Size")}</span></div>'
-    def sums_line(p):
-        lic = f"THIRD-PARTY-LICENSES-{p}.txt"
-        return f'<p class="t sums">{t("发布清单:", "Release list: ")}<a href="{url("SHA256SUMS.txt")}">SHA256SUMS.txt</a>{t(" · 第三方许可:", " · Third-party licences: ")}<a href="{url(lic)}">{lic}</a></p>'
-    tables = "".join(panel(p, f'<div class="tbl">{head_row}{rows(p)}</div>{sums_line(p)}') for p in plats)
-    path = t("命令里的路径按你实际下载的位置改。", "Change the paths to wherever you downloaded the files.")
-    def seg(p, label):   # 一个系统有两种包时,安装分两页
-        pk = pkgs(p)
-        tabs = "".join(f'<button type="button" role="tab" data-pk="{k}" aria-selected="{"true" if n == 0 else "false"}">{".dmg" if k == "dmg" else ".pkg" if k == "pkg" else ".deb" if k == "deb" else "AppImage"}</button>' for n, (_, _, _, k, _) in enumerate(pk))
-        return f'<div class="seg" role="tablist" aria-label="{label}">{tabs}</div>'
-    def osp(k, inner, n): return f'<div class="osp" data-pk="{k}"{"" if n == 0 else " hidden"}>{inner}</div>'
-    def install(p):
-        f = {x[3]: x[0] for x in FILES}
+    # 示意的附件:文件、插画、授权码、记录包、入块回执、条目、核验清单;颜色都取页面的色调
+    DOC = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M4 1.5h5.5L12.5 4.5V14.5H4z"/><path d="M9.5 1.5v3h3"/><path d="M6 8h4.5M6 10.5h4.5"/></svg>'
+    BOX = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 5l6-3 6 3v6.5l-6 3-6-3z"/><path d="M2 5l6 3 6-3M8 8v6.5"/></svg>'
+    TREE = ["........................",
+            "...................sss..",
+            "..........gggg....sssss.",
+            "........gggGGggg..sssss.",
+            ".......ggGGGGGggg.sssss.",
+            "......gggGGGGgggg..sss..",
+            "......ggGGGggGGgg.......",
+            "......gggGgggggGg.......",
+            ".......gggggggggg.......",
+            "........gggtgggg........",
+            "..........tt............",
+            "..........tt............",
+            ".........tttt...........",
+            "dddddddddddddddddddddddd",
+            "DdDdDDdDdDDdDdDdDDdDdDdD",
+            "DDDDDDDDDDDDDDDDDDDDDDDD"]
+    def ill():   # 一棵像素小树:24×16 格,每格 7 像素,同色的横向连成一条
+        px, cls = 7, {"g": "i2", "G": "i5", "t": "i4", "d": "i3", "D": "i6", "s": "i1"}
+        rects = []
+        for y, row in enumerate(TREE):
+            for m in re.finditer(r"([^.])\1*", row):
+                rects.append(f'<rect class="{cls[m.group(1)]}" x="{m.start() * px}" y="{y * px}" width="{len(m.group(0)) * px}" height="{px}"/>')
+        return ('<span class="att img"><svg class="ill" viewBox="0 0 168 112" shape-rendering="crispEdges" role="img" aria-label="' + t("插画", "Illustration") + '">'
+                '<rect class="i0" width="168" height="112"/>' + "".join(rects) + '</svg><span class="cap">' + t("小树.png", "little-tree.png") + '</span></span>')
+    def filechip(icon, name, meta): return f'<span class="att file">{icon}<span><b>{name}</b><i>{meta}</i></span></span>'
+    def gcode(code): return f'<span class="att gcode"><i>{t("授权码", "Grant code")}</i><code>{code}</code></span>'
+    G1 = "zikaron-grant:eyJhdXRob3IiOiIweDNiZTYiLCJib2R5Ijp7Imdy…Q2Rk4xR2VrM3dVc19sQ0"
+    G2 = "zikaron-grant:eyJhdXRob3IiOiIweDkxYzQiLCJib2R5Ijp7Imdy…aHNqVjJ3bU5fZFpQa0E"
+    rec = [
+        (t("把这份合同存个证。", "Keep a record of this contract."), filechip(DOC, t("采购合同-v3.pdf", "purchase-contract-v3.pdf"), "PDF · 238 KB"),
+         t("存好了，这是你的第 12 条记录。等你说一声，我再把它和别的记录一起放到区块链上。", "Saved. It’s record 12 in your ledger. Say the word and I’ll put it on the blockchain along with the others."), ""),
+        (t("把今天存的几条一起放上去。", "Put today’s records up together."), "",
+         t("放好了，今天的三条合在一次里，手续费一共 0.00041 ETH。从现在起，谁都能查到它们是什么时候登记的。", "Done. Today’s three records went up together, for 0.00041 ETH in fees. From now on, anyone can see when they were registered."), ""),
+        (t("有人说我这张图是抄的。能证明我的图更早就有吗？", "Someone says I copied this picture. Can I show mine came first?"), ill(),
+         t("能。这张图 2026 年 9 月 14 日就记进了你的账本，当天也放到了区块链上，说明它那时已经存在。要不要给对方准备一份证明？", "Yes. It went into your ledger and onto the blockchain on 14 September 2026, which shows it already existed then. Shall I put together proof for them?"), ""),
+        (t("准备吧。", "Yes, please."), "",
+         t("好了，就是这个记录包。原图和登记记录都在里面，对方用 Zikaron 就能自己核对。", "Here it is, a record kit. The original picture and its records are inside, and they can check it themselves with Zikaron."),
+         filechip(BOX, "kit-3fa9c2e1.zkit", t("记录包 · 1 件 · 2.4 MB", "Record kit · 1 item · 2.4 MB"))),
+    ]
+    grt = [
+        (t("这张插画给 0x7d2e…19b4 商用，授权一年。", "Let 0x7d2e…19b4 use this illustration commercially for a year."), ill(),
+         t("授权写好了，下面是授权码，发给对方就行。要是连插画一起给，我可以打成一个授权包。", "The grant is written. Here’s the grant code; just send it to them. If you’re sending the illustration too, I can pack the two together."), gcode(G1)),
+        (t("这张插画现在都授权给了谁？", "Who can use this illustration right now?"), "",
+         t("两份：0x7d2e…19b4 可以商用，到 2027 年 10 月 21 日；0x51ac…e0f3 的展示授权 9 月 30 日已经到期了。", "Two grants: 0x7d2e…19b4 can use it commercially until 21 October 2027; the display grant to 0x51ac…e0f3 ran out on 30 September."), ""),
+        (t("有人发来一个授权码，帮我看看是不是真的。", "Someone sent me a grant code. Is it real?"), gcode(G2),
+         t("是真的，可以放心用：确实是签发人本人签的，还在有效期内，也没有被收回。", "It’s real and good to use: the person who issued it really signed it, it’s still in date, and it hasn’t been withdrawn."), ""),
+        (t("把给 0x7d2e…19b4 的授权收回来。", "Take back the grant to 0x7d2e…19b4."), "",
+         t("收回了，也已经公开登记。对方下次再查，会看到这份授权已经失效。", "Withdrawn, and recorded publicly. Next time they check, they’ll see the grant is no longer valid."), ""),
+    ]
+    import json as _json
+    def bub(u, ua, r, ra): return (f'<div class="msg me in"><p>{u}</p>{ua}</div>'
+                                   f'<div class="msg ai in"><span class="who">AI Agent</span><p>{r}</p>{ra}</div>')
+    def win(name, cv, on):
+        d = html.escape(_json.dumps([list(x) for x in cv], ensure_ascii=False), quote=True)
+        return (f'<div class="chatw{" on" if on else ""}" tabindex="0" role="button" aria-pressed="{"true" if on else "false"}"><div class="chat-top"><span class="dot"></span><b>{name}</b><span class="eg"><span class="e1">{t("示例", "Example")}</span><span class="e2">{t("点一下播放", "Tap to play")}</span></span></div>'
+                f'<div class="chat" data-convo="{d}" aria-live="off"><div class="stream">{"".join(bub(*x) for x in cv[:2])}</div></div></div>')
+    # 一个产品一页:D 是这个产品自己的发布物与文字;节的 id 前面加上 D["i"],两个产品的锚点各不相撞,data-s 写节的种类
+    def pane(D):
+        I, FS = D["i"], D["files"]
+        url = lambda f: f'{D["repo"]}/releases/download/v{D["ver"]}/{f}'
+        plats = [p for p in ("macos", "windows", "linux") if any(plat(x[3]) == p for x in FS)]
+        first = plats[0]
+        pkgs = lambda p: [x for x in FS if plat(x[3]) == p]
+        def panel(p, inner): return f'<div class="pl" data-plat="{p}"{"" if p == first else " hidden"}>{inner}</div>'
+        def variants(p):
+            pk = pkgs(p)
+            out = ""
+            for n, (f, size, _, k, _) in enumerate(pk):
+                alt = "".join(f'<button type="button" data-to="{g}">{kind(gk)[2]}</button>' for g, _, _, gk, _ in pk if g != f)
+                out += (f'<div class="get-v" data-f="{f}" data-pk="{k}"{"" if n == 0 else " hidden"}>'
+                        f'<div class="os">{PNAME[p]} · {kind(k)[1]} · {kind(k)[2]}</div>'
+                        f'<a class="btn" href="{url(f)}"><span>{ARROW}{t("下载", "Download")} {D["dl"]}</span><span class="sz">{size}</span></a>'
+                        f'<div class="fn">{f}</div>'
+                        f'<div class="alt">{"<span>" + t("另有", "Also") + "</span>" + alt if alt else ""}<a href="#{I}files">{t("全部文件", "All files")}</a></div></div>')
+            return out
+        cards = '<div class="get rise" style="--k:3">' + "".join(panel(p, variants(p) + f'<p class="need">{need[p]}</p>') for p in plats) + '</div>'
+        bar = (f'<div class="plats" style="--i:0;--n:{len(plats)}" role="tablist" aria-label="' + t("系统", "System") + '">'
+               + '<span class="lens" aria-hidden="true"></span>'
+               + "".join(f'<button type="button" role="tab" data-plat="{p}" aria-label="{PNAME[p]}" title="{PNAME[p]}" aria-selected="{"true" if p == first else "false"}">{PICON[p]}</button>' for p in plats) + '</div>')
+        def rows(p):
+            return "".join(f'<div class="tr" data-file="{f}" data-sha="{h}"><span class="os">{kind(k)[0]}<i>{kind(k)[1]}</i></span><span class="fl"><a href="{url(f)}">{f}</a></span>{anchor(u)}<span class="r">{size}</span></div>'
+                           for f, size, h, k, u in FS if plat(k) == p or k == "src")
+        head_row = f'<div class="tr h"><span class="os">{t("类型", "Type")}</span><span class="fl">{t("文件", "File")}</span><span class="an">{t("Zikaron 证明", "Zikaron record")}</span><span class="r">{t("大小", "Size")}</span></div>'
+        def sums_line(p):
+            lic = f"THIRD-PARTY-LICENSES-{p}.txt"
+            return f'<p class="t sums">{t("发布清单:", "Release list: ")}<a href="{url("SHA256SUMS.txt")}">SHA256SUMS.txt</a>{t(" · 第三方许可:", " · Third-party licences: ")}<a href="{url(lic)}">{lic}</a></p>'
+        tables = "".join(panel(p, f'<div class="tbl">{head_row}{rows(p)}</div>{sums_line(p)}') for p in plats)
+        def seg(p, label):   # 一个系统有两种包时,安装分两页
+            pk = pkgs(p)
+            tabs = "".join(f'<button type="button" role="tab" data-pk="{k}" aria-selected="{"true" if n == 0 else "false"}">{".dmg" if k == "dmg" else ".pkg" if k == "pkg" else ".deb" if k == "deb" else "AppImage"}</button>' for n, (_, _, _, k, _) in enumerate(pk))
+            return f'<div class="seg" role="tablist" aria-label="{label}">{tabs}</div>'
+        def osp(k, inner, n): return f'<div class="osp" data-pk="{k}"{"" if n == 0 else " hidden"}>{inner}</div>'
+        installs = "".join(panel(p, D["install"](p, {x[3]: x[0] for x in FS}, seg, osp)) for p in plats)
+        def sums(p):
+            return "".join(f'<div><span class="k">{kind(k)[0]}</span><span class="hash">{h}</span></div>' for f, size, h, k, u in FS if plat(k) == p or k == "src")
+        vmains = "".join(panel(p, f'<div class="kv sha">{sums(p)}</div>') for p in plats)
+        vsides = "".join(panel(p, D["side"](p)) for p in plats)
+        prompts = D["prompts"]   # 交给 AI Agent 的提示词:云端电脑一份,本机一份,各只此一份
+        pvn = {"cloud": t("云端电脑", "Cloud computer"), "local": t("本机", "This computer")}
+        pvsw = ('<div class="pvsw" role="tablist">' + "".join(f'<button type="button" role="tab" data-pv="{k}" aria-selected="{"true" if k == "cloud" else "false"}">{pvn[k]}</button>' for k in prompts) + '</div>')
+        modes = ('<div class="modes" role="tablist" aria-label="' + t("使用方式", "How to use") + '" style="--i:0"><span class="lens" aria-hidden="true"></span>'
+                 + f'<button type="button" role="tab" data-mode="agent" aria-selected="true">{t("通过 AI Agent", "Through an AI Agent")}</button>'
+                 + f'<button type="button" role="tab" data-mode="desktop" aria-selected="false">{t("桌面客户端", "Desktop app")}</button></div>')
+        def variant(k):
+            e = html.escape(prompts[k], quote=True)
+            return (f'<div class="pvv" data-pvv="{k}"><button type="button" class="btn" data-copy="{e}"><span>{COPY}{t("复制提示词", "Copy the prompt")}</span></button>'
+                    f'<p class="need">{D["needs"][k]}</p></div>')
+        agentcard = (f'<div class="get agent rise" style="--k:3">{pvsw}<div class="pvs">{variant("cloud")}{variant("local")}</div>'
+                     f'<div class="alt"><a href="#{I}prompt">{t("看全文", "Read it in full")}</a><a href="{D["ai"][0]}">{D["ai"][1]}</a></div></div>')
+        # 两段对话并排;三段时排成可以往左滑的一条,一屏两个,右边露出第三个窗口淡淡的一条边
+        wins = "".join(win(n, c, k == 0) for k, (n, c) in enumerate(D["chats"]))
+        chatbox = f'<div class="chat2">{wins}</div>' if len(D["chats"]) < 3 else f'<div class="rail-w"><div class="chat2 rail">{wins}</div></div>'
+        herotrio = f"""<div class="mlow hero-more" data-m="agent"><h2>{t("简单上手", "Getting started")}</h2>
+    <ol class="trio">
+      <li><b>{t("复制提示词", "Copy the prompt")}</b><span>{t("上面的按钮一次复制全文。", "The button above copies all of it.")}</span></li>
+      <li><b>{t("交给 AI Agent", "Give it to an AI Agent")}</b><span>{D["trio"]}</span></li>
+      <li><b>{t("和它对话", "Talk with it")}</b><span>{D["trio3"]}</span></li>
+    </ol>
+</div>"""
+        notes = "\n      ".join(f"<li>{x}</li>" for x in D["notes"])
+        full = "".join(f'<div class="pvv" data-pvv="{k}">' + cmd(prompts[k], block=True).replace('class="cmd block"', 'class="cmd block wrap"') + '</div>' for k in prompts)
+        agentsecs = f"""<div class="mlow" data-m="agent">
+  <div class="sec rise" id="{I}talk" data-s="talk" style="--k:4">{chatbox}</div>
+  <div class="sec rise" id="{I}prompt" data-s="prompt" style="--k:5"><h2>{t("提示词全文", "The prompt in full")}</h2><div class="pvs">{full}</div></div>
+  <div class="sec rise" id="{I}safety" data-s="safety" style="--k:6"><h2>{t("密钥与升级", "Keys and upgrades")}</h2>
+    <ul class="notes">
+      {notes}
+    </ul>
+  </div>
+</div>"""
+        go = t("打开 →", "Open →")
+        nexts = "\n      ".join(f'<a class="tool" href="{u}"><b>{b}</b><span>{s}</span><em>{go}</em></a>' for u, b, s in D["next"])
+        return f"""<section data-p="{D["p"]}">
+  <div class="herog">
+  <div class="hero-dl">
+    <div class="rise" style="--k:2">
+      <h2 class="pname">{D["name"]}</h2>
+      <p class="tag">{D["tag"]}</p>
+      <p class="meta"><span>{t("版本", "Version")} {D["ver"]}</span><a href="{D["repo"]}/releases/tag/v{D["ver"]}">{t("发布说明", "Release notes")}</a><a href="{D["repo"]}/releases">{t("历史版本", "All releases")}</a><a href="{D["repo"]}">{t("源码", "Source")}</a></p>
+      {modes}
+      <div class="mslot"><div data-m="agent"></div><div data-m="desktop">{bar}</div></div>
+    </div>
+    <div class="hero-r"><div data-m="agent">{agentcard}</div><div data-m="desktop">{cards}</div></div>
+  </div>
+  {herotrio}
+  </div>
+  {agentsecs}
+  <div class="mlow" data-m="desktop">
+  <div class="sec rise" id="{I}files" data-s="files" style="--k:4"><h2>{t("全部文件", "All files")}</h2>{tables}</div>
+  <div class="sec rise" id="{I}install" data-s="install" style="--k:5"><h2>{t("安装", "Install")}</h2>{installs}</div>
+  <div class="sec rise" id="{I}check" data-s="check" style="--k:6"><h2>{t("核对", "Check")}</h2>
+    <div class="vgrid">
+      <div class="vmain"><label class="drop" data-verify>{FILEICON}<b>{t("把下载的文件拖到这里", "Drop the downloaded file here")}</b><span>{t("在浏览器里算 SHA-256,与发布清单比对;文件留在这台机器上", "SHA-256 is computed in your browser and compared with the release list; the file stays on this machine")}</span><input type="file"></label>
+      <div class="out" id="{I}verify-out" hidden></div>
+      {vmains}</div>
+      <div class="vside">{vsides}</div>
+    </div>
+  </div>
+  </div>
+  <div class="sec rise" id="{I}next" data-s="next" style="--k:6"><h2>{t("接下来", "Next")}</h2>
+    <div class="tools t3">
+      {nexts}
+    </div>
+  </div>
+</section>"""
+    # ── ZIKARON 的安装步骤与核对 ──
+    def zk_install(p, f, seg, osp):
         if p == "macos":
             def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"shasum -a 256 ~/Downloads/{g}")}</li>'
             def qstep(g, then): return f'<li><b>{t("在「终端」里去掉下载时系统加上的隔离标记:", "In Terminal, remove the quarantine flag macOS adds to downloads:")}</b>{cmd(f"xattr -d com.apple.quarantine ~/Downloads/{g}")}<p class="t">{then}</p></li>'
@@ -397,156 +629,252 @@ def download():
         other = t('别的架构或发行版:按<a href="docs/dev/build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/build.html">Developer guide · Building from source</a>.')
         return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
-    installs = "".join(panel(p, install(p)) for p in plats)
-    more = t('终端里的更多核对方法,见<a href="docs/dev/verify.html">开发者指南 · 校验</a>。', 'For more checks in the terminal, see <a href="docs/dev/verify.html">Developer guide · Checksums</a>.')
-    def side(p):
+    zk_more = t('终端里的更多核对方法,见<a href="docs/dev/verify.html">开发者指南 · 校验</a>。', 'For more checks in the terminal, see <a href="docs/dev/verify.html">Developer guide · Checksums</a>.')
+    def zk_side(p):
         if p == "macos":
             return (f'<div class="kv"><div><span class="k">{t("签名者", "Signer")}</span><span>{SIGNER}</span></div><div><span class="k">{t("证书指纹", "Certificate")}</span><span class="hash">{CERT}</span></div><div><span class="k">{t("有效期至", "Valid until")}</span><span>{CERT_TO}</span></div></div>'
                     f'<p class="t">{t(f"应用和 dmg 都由这张证书签名。装好之后在终端里查看,输出里的 Authority 应为 {SIGNER}:", f"Both the app and the dmg are signed with this certificate. Once installed, check in Terminal; the Authority in the output should read {SIGNER}:")}</p>'
                     f'{cmd(f"codesign -dvv /Applications/{APP}.app")}'
-                    f'<p class="t">{t("pkg 以 SHA-256 核对。", "Check the pkg by its SHA-256.")}{more}</p>')
+                    f'<p class="t">{t("pkg 以 SHA-256 核对。", "Check the pkg by its SHA-256.")}{zk_more}</p>')
         if p == "windows":
-            return (f'<p class="t">{t("程序没有签名,以 SHA-256 核对。解压出的文件夹里有 zikaron-desk.exe、zikaron.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The program is unsigned; check it by its SHA-256. The unzipped folder holds zikaron-desk.exe, zikaron.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{more}</p>')
+            return (f'<p class="t">{t("程序没有签名,以 SHA-256 核对。解压出的文件夹里有 zikaron-desk.exe、zikaron.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The program is unsigned; check it by its SHA-256. The unzipped folder holds zikaron-desk.exe, zikaron.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{zk_more}</p>')
         return (f'<p class="t">{t("两个包都没有签名,以 SHA-256 核对。把发布清单和下载的文件放在同一个文件夹,可以一次核对:", "Neither package is signed; check them by their SHA-256. With the release list and the downloads in one folder, check them all at once:")}</p>'
-                f'{cmd("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p class="t">{more}</p>')
-    def sums(p):
-        return "".join(f'<div><span class="k">{kind(k)[0]}</span><span class="hash">{h}</span></div>' for f, size, h, k, u in FILES if plat(k) == p or k == "src")
-    vmains = "".join(panel(p, f'<div class="kv sha">{sums(p)}</div>') for p in plats)
-    vsides = "".join(panel(p, side(p)) for p in plats)
-    def rd(n): return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", f"{n}.{L}.txt"), encoding="utf-8").read().strip("\n")
-    prompts = {"cloud": rd("agent-prompt"), "local": rd("agent-prompt-local")}   # 交给 AI Agent 的提示词:云端电脑一份,本机一份,各只此一份
-    prompt = prompts["cloud"]
-    pe = html.escape(prompt, quote=True)
-    pvn = {"cloud": t("云端电脑", "Cloud computer"), "local": t("本机", "This computer")}
-    needs = {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
-             "local": t("交给你电脑上的 AI Agent，它会带你装好客户端，打开一次之后不必再开。", "Give it to the AI Agent on your computer; it walks you through the app, which you open once.")}
-    pvsw = ('<div class="pvsw" role="tablist">' + "".join(f'<button type="button" role="tab" data-pv="{k}" aria-selected="{"true" if k == "cloud" else "false"}">{pvn[k]}</button>' for k in prompts) + '</div>')
-    modes = ('<div class="modes" role="tablist" aria-label="' + t("使用方式", "How to use") + '" style="--i:0"><span class="lens" aria-hidden="true"></span>'
-             + f'<button type="button" role="tab" data-mode="agent" aria-selected="true">{t("通过 AI Agent", "Through an AI Agent")}</button>'
-             + f'<button type="button" role="tab" data-mode="desktop" aria-selected="false">{t("桌面客户端", "Desktop app")}</button></div>')
-    def variant(k):
-        e = html.escape(prompts[k], quote=True)
-        return (f'<div class="pvv" data-pvv="{k}"><button type="button" class="btn" data-copy="{e}"><span>{COPY}{t("复制提示词", "Copy the prompt")}</span></button>'
-                f'<p class="need">{needs[k]}</p></div>')
-    agentcard = (f'<div class="get agent rise" style="--k:3">{pvsw}<div class="pvs">{variant("cloud")}{variant("local")}</div>'
-                 f'<div class="alt"><a href="#prompt">{t("看全文", "Read it in full")}</a><a href="docs/wiki/ai.html">{t("AI 代理与远程操作", "AI Agents and remote operation")}</a></div></div>')
-    # 示意的附件:文件、插画、授权码、记录包、入块回执、条目、核验清单;颜色都取页面的色调
-    DOC = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M4 1.5h5.5L12.5 4.5V14.5H4z"/><path d="M9.5 1.5v3h3"/><path d="M6 8h4.5M6 10.5h4.5"/></svg>'
-    BOX = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 5l6-3 6 3v6.5l-6 3-6-3z"/><path d="M2 5l6 3 6-3M8 8v6.5"/></svg>'
-    TREE = ["........................",
-            "...................sss..",
-            "..........gggg....sssss.",
-            "........gggGGggg..sssss.",
-            ".......ggGGGGGggg.sssss.",
-            "......gggGGGGgggg..sss..",
-            "......ggGGGggGGgg.......",
-            "......gggGgggggGg.......",
-            ".......gggggggggg.......",
-            "........gggtgggg........",
-            "..........tt............",
-            "..........tt............",
-            ".........tttt...........",
-            "dddddddddddddddddddddddd",
-            "DdDdDDdDdDDdDdDdDDdDdDdD",
-            "DDDDDDDDDDDDDDDDDDDDDDDD"]
-    def ill():   # 一棵像素小树:24×16 格,每格 7 像素,同色的横向连成一条
-        px, cls = 7, {"g": "i2", "G": "i5", "t": "i4", "d": "i3", "D": "i6", "s": "i1"}
-        rects = []
-        for y, row in enumerate(TREE):
-            for m in re.finditer(r"([^.])\1*", row):
-                rects.append(f'<rect class="{cls[m.group(1)]}" x="{m.start() * px}" y="{y * px}" width="{len(m.group(0)) * px}" height="{px}"/>')
-        return ('<span class="att img"><svg class="ill" viewBox="0 0 168 112" shape-rendering="crispEdges" role="img" aria-label="' + t("插画", "Illustration") + '">'
-                '<rect class="i0" width="168" height="112"/>' + "".join(rects) + '</svg><span class="cap">' + t("小树.png", "little-tree.png") + '</span></span>')
-    def filechip(icon, name, meta): return f'<span class="att file">{icon}<span><b>{name}</b><i>{meta}</i></span></span>'
-    def gcode(code): return f'<span class="att gcode"><i>{t("授权码", "Grant code")}</i><code>{code}</code></span>'
-    G1 = "zikaron-grant:eyJhdXRob3IiOiIweDNiZTYiLCJib2R5Ijp7Imdy…Q2Rk4xR2VrM3dVc19sQ0"
-    G2 = "zikaron-grant:eyJhdXRob3IiOiIweDkxYzQiLCJib2R5Ijp7Imdy…aHNqVjJ3bU5fZFpQa0E"
-    rec = [
-        (t("把这份合同记一条存证。", "Record this contract."), filechip(DOC, t("采购合同-v3.pdf", "purchase-contract-v3.pdf"), "PDF · 238 KB"),
-         t("记好了：第 12 条，内容指纹 0x3fa9…c2e1。等你说上链时一起发。", "Done: entry 12, content fingerprint 0x3fa9…c2e1. It goes on chain with your next batch."), ""),
-        (t("把今天记的几条一起上链。", "Put today’s records on chain together."), "",
-         t("第 12 到 14 条装进一笔交易发出，已经进了第 26,214,903 块。交易 0x8c1e…77a0，费用 0.00041 ETH。", "Entries 12 to 14 went out in one transaction and are in block 26,214,903. Transaction 0x8c1e…77a0, fee 0.00041 ETH."), ""),
-        (t("有人说我抄了他的图。这张图最早什么时候已经存在？", "Someone says I copied their picture. When did mine already exist?"), ill(),
-         t("它是你账本的第 3 条，2026-09-14 08:21 UTC 上的链（第 26,101,377 块），那一刻它已经存在。要导出记录包给对方吗？", "It is entry 3 in your ledger, anchored at 2026-09-14 08:21 UTC (block 26,101,377), so it already existed then. Shall I export a record kit for them?"), ""),
-        (t("导出吧。", "Yes, export it."), "",
-         t("好了，对方用 kit-verify 就能逐条核对，原件和各条的上链位置都在里面。", "Here it is. They can check it item by item with kit-verify; the original and where each record is anchored are inside."),
-         filechip(BOX, "kit-3fa9c2e1.zkit", t("记录包 · 1 件 · 2.4 MB", "Record kit · 1 item · 2.4 MB"))),
+                f'{cmd("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p class="t">{zk_more}</p>')
+    # ── ERAVON 的安装步骤与核对 ──
+    def er_install(p, f, seg, osp):
+        if p == "macos":
+            def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"shasum -a 256 ~/Downloads/{g}")}</li>'
+            def qstep(g, then): return f'<li><b>{t("在「终端」里去掉下载时系统加上的隔离标记:", "In Terminal, remove the quarantine flag macOS adds to downloads:")}</b>{cmd(f"xattr -d com.apple.quarantine ~/Downloads/{g}")}<p class="t">{then}</p></li>'
+            dmg = f"""<ol class="steps">
+      {sumstep(f["dmg"])}
+      {qstep(f["dmg"], t("这一步在打开 dmg 之前做。", "Do this before you open the dmg."))}
+      <li><b>{t(f"打开 dmg,把 {EAPP}.app 拖进「应用程序」,再打开它。", f"Open the dmg, drag {EAPP}.app to Applications, then open it.")}</b>
+        <p class="t">{t("已经先拖进去了的,改为运行这一条:", "If you dragged the app in first, run this instead:")}</p>{cmd(f"xattr -dr com.apple.quarantine /Applications/{EAPP}.app")}
+        <p class="t">{t(f"命令行 eravon 在应用包内:{EAPP}.app/Contents/MacOS/eravon。要在终端里直接敲 eravon,打开应用「设置 › 命令行与 AI 控制」的「启用 eravon 命令」:它在 /usr/local/bin 放一个链接,需要时 macOS 弹出自己的管理员口令框。", f"The eravon command line is inside the app bundle: {EAPP}.app/Contents/MacOS/eravon. To type eravon in any terminal, turn on “Enable the eravon command” in the app’s Settings › Command line and AI control: it places a link in /usr/local/bin, and macOS asks for an administrator password when needed.")}</p></li>
+    </ol>"""
+            pkg = f"""<ol class="steps">
+      {sumstep(f["pkg"])}
+      {qstep(f["pkg"], t("这一步在双击安装之前做。", "Do this before you double-click it."))}
+      <li><b>{t("双击安装。", "Double-click the pkg to install.")}</b>
+        <p class="t">{t("安装程序把应用装进 /Applications,把命令行装到 /usr/local/bin/eravon,装完即可在终端里敲 eravon。", "The installer puts the app in /Applications and the command line at /usr/local/bin/eravon, so eravon works in a terminal right after installing.")}</p></li>
+    </ol>"""
+            why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
+                    f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
+            up = t(f"本机数据在 ~/Library/Application Support/{EAPP}/,与应用分开存放。eravon:// 付款链接由 {EAPP}.app 登记,点一下即交给它打开。",
+                   f"Local data lives in ~/Library/Application Support/{EAPP}/, apart from the app. {EAPP}.app registers eravon:// payment links, so clicking one opens it there.")
+            return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
+                    + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
+        if p == "windows":
+            z = f["zip"]
+            steps = f"""<ol class="steps">
+      <li><b>{t("在 PowerShell 里核对 SHA-256,结果应与下方「核对」里列出的一致:", "In PowerShell, check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"Get-FileHash ~\\Downloads\\{z} -Algorithm SHA256")}<p class="t">{t("PowerShell 用大写字母显示,比对时不分大小写。", "PowerShell prints the value in capitals; compare it without regard to case.")}</p></li>
+      <li><b>{t("解压到任意文件夹,双击 eravon-app.exe。", "Unzip it to any folder and double-click eravon-app.exe.")}</b>
+        <p class="t">{t("不用安装,程序自带运行库。命令行是同一文件夹里的 eravon.exe,要在终端里运行:在文件夹空白处按住 Shift 再右键,选「在终端中打开」(Windows 10 为「在此处打开 PowerShell 窗口」),输入 .\\eravon.exe 加动词和参数。在资源管理器里双击它,只会一闪而过。", "There is nothing to install, and the runtime comes with the program. The command line is eravon.exe in the same folder and runs in a terminal: hold Shift, right-click an empty spot in the folder, choose “Open in Terminal” (“Open PowerShell window here” on Windows 10), then type .\\eravon.exe with a verb and its flags. Double-clicked in Explorer, it only flashes a window.")}</p></li>
+      <li><b>{t("首次打开时如果提示「Windows 已保护你的电脑」,按「更多信息」,再按「仍要运行」。", "If the first launch shows “Windows protected your PC”, click More info, then Run anyway.")}</b></li>
+    </ol>"""
+            why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
+                    "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
+            up = t(f"本机数据在 %LOCALAPPDATA%\\{EAPP}\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。eravon:// 付款链接由客户端每次启动时为当前用户登记。要在任何终端里直接敲 eravon,打开应用「设置 › 命令行与 AI 控制」的「启用 eravon 命令」,它把命令行所在的文件夹加进本用户的 PATH。",
+                   f"Local data lives in %LOCALAPPDATA%\\{EAPP}\\, apart from the unzipped folder, so deleting that folder leaves it in place. The app registers eravon:// payment links for the current user each time it starts. To type eravon in any terminal, turn on “Enable the eravon command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH.")
+            return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
+        d, a = f["deb"], f["appimage"]
+        def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"sha256sum ~/Downloads/{g}")}</li>'
+        deb = f"""<ol class="steps">
+      {sumstep(d)}
+      <li><b>{t("安装:", "Install it:")}</b>{cmd(f"sudo apt install ~/Downloads/{d}")}
+        <p class="t">{t(f"用于 Debian、Ubuntu 及其衍生版。窗口程序是 eravon-app,应用菜单里叫 {EAPP};命令行是 eravon,两者都装在 /usr/bin,装完即可在终端里敲 eravon。", f"For Debian, Ubuntu and their derivatives. The window program is eravon-app, listed as {EAPP} in the applications menu; the command line is eravon; both go in /usr/bin, so eravon works in a terminal right after installing.")}</p></li>
+    </ol>"""
+        app = f"""<ol class="steps">
+      {sumstep(a)}
+      <li><b>{t("加上可执行权限,再打开窗口:", "Make it executable, then open the window:")}</b>{cmd(f"chmod +x ~/Downloads/{a}" + chr(10) + f"~/Downloads/{a} window", True)}
+        <p class="t">{t("不用安装,命令末尾的 window 打开窗口程序。系统没有 FUSE 时,在 window 前面加 --appimage-extract-and-run。包里的命令行不直接暴露,「启用 eravon 命令」与「接入 AI 应用」在 AppImage 里也用不了;要用命令行或接 AI 应用,请装 .deb。", "There is nothing to install; the window at the end of the command opens the window program. If the system lacks FUSE, put --appimage-extract-and-run before window. The command line inside is not exposed, and “Enable the eravon command” and “Connect an AI app” do not work in the AppImage; for the command line or an AI app, install the .deb.")}</p></li>
+    </ol>"""
+        why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk,两者都在 .deb 的推荐依赖里。",
+                "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; the .deb lists both as recommended.")
+        upl = t(f"本机数据在 ~/.local/share/{EAPP}/。eravon:// 付款链接由客户端每次启动时为当前用户登记。",
+                f"Local data lives in ~/.local/share/{EAPP}/. The app registers eravon:// payment links for the current user each time it starts.")
+        other = t('别的架构或发行版:按<a href="docs/dev/eravon-build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/eravon-build.html">Developer guide · Building from source</a>.')
+        return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
+                + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
+    er_more = t('终端里的更多核对方法,见<a href="docs/dev/eravon-verify.html">开发者指南 · 校验</a>。', 'For more checks in the terminal, see <a href="docs/dev/eravon-verify.html">Developer guide · Checksums</a>.')
+    def er_side(p):
+        if p == "macos":
+            return (f'<div class="kv"><div><span class="k">{t("签名者", "Signer")}</span><span>{SIGNER}</span></div><div><span class="k">{t("证书指纹", "Certificate")}</span><span class="hash">{CERT}</span></div><div><span class="k">{t("有效期至", "Valid until")}</span><span>{CERT_TO}</span></div></div>'
+                    f'<p class="t">{t(f"应用和 dmg 都由这张证书签名,与 Zikaron 用的是同一张。装好之后在终端里查看,输出里的 Authority 应为 {SIGNER}:", f"Both the app and the dmg are signed with this certificate, the same one Zikaron uses. Once installed, check in Terminal; the Authority in the output should read {SIGNER}:")}</p>'
+                    f'{cmd(f"codesign -dvv /Applications/{EAPP}.app")}'
+                    f'<p class="t">{t("pkg 以 SHA-256 核对。", "Check the pkg by its SHA-256.")}{er_more}</p>')
+        if p == "windows":
+            return (f'<p class="t">{t("程序没有签名,以 SHA-256 核对。解压出的文件夹里有 eravon-app.exe、eravon.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The program is unsigned; check it by its SHA-256. The unzipped folder holds eravon-app.exe, eravon.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{er_more}</p>')
+        return (f'<p class="t">{t("两个包都没有签名,以 SHA-256 核对。把发布清单和下载的文件放在同一个文件夹,可以一次核对:", "Neither package is signed; check them by their SHA-256. With the release list and the downloads in one folder, check them all at once:")}</p>'
+                f'{cmd("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p class="t">{er_more}</p>')
+    # ── GALEED 的安装步骤与核对 ──
+    def gl_install(p, f, seg, osp):
+        if p == "macos":
+            def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"shasum -a 256 ~/Downloads/{g}")}</li>'
+            def qstep(g, then): return f'<li><b>{t("在「终端」里去掉下载时系统加上的隔离标记:", "In Terminal, remove the quarantine flag macOS adds to downloads:")}</b>{cmd(f"xattr -d com.apple.quarantine ~/Downloads/{g}")}<p class="t">{then}</p></li>'
+            dmg = f"""<ol class="steps">
+      {sumstep(f["dmg"])}
+      {qstep(f["dmg"], t("这一步在打开 dmg 之前做。", "Do this before you open the dmg."))}
+      <li><b>{t(f"打开 dmg,把 {GAPP}.app 拖进「应用程序」,再打开它。", f"Open the dmg, drag {GAPP}.app to Applications, then open it.")}</b>
+        <p class="t">{t("已经先拖进去了的,改为运行这一条:", "If you dragged the app in first, run this instead:")}</p>{cmd(f"xattr -dr com.apple.quarantine /Applications/{GAPP}.app")}
+        <p class="t">{t(f"命令行 galeed 在应用包内:{GAPP}.app/Contents/MacOS/galeed。要在终端里直接敲 galeed,打开应用「设置 › 命令行与 AI 控制」的「启用 galeed 命令」:它在 /usr/local/bin 放一个链接,需要时 macOS 弹出自己的管理员口令框。", f"The galeed command line is inside the app bundle: {GAPP}.app/Contents/MacOS/galeed. To type galeed in any terminal, turn on “Enable the galeed command” in the app’s Settings › Command line and AI control: it places a link in /usr/local/bin, and macOS asks for an administrator password when needed.")}</p></li>
+    </ol>"""
+            pkg = f"""<ol class="steps">
+      {sumstep(f["pkg"])}
+      {qstep(f["pkg"], t("这一步在双击安装之前做。", "Do this before you double-click it."))}
+      <li><b>{t("双击安装。", "Double-click the pkg to install.")}</b>
+        <p class="t">{t("安装程序把应用装进 /Applications,把命令行装到 /usr/local/bin/galeed,装完即可在终端里敲 galeed。", "The installer puts the app in /Applications and the command line at /usr/local/bin/galeed, so galeed works in a terminal right after installing.")}</p></li>
+    </ol>"""
+            why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
+                    f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
+            up = t("本机数据在 ~/.galeed-desk.d/,与应用分开存放。", "Local data lives in ~/.galeed-desk.d/, apart from the app.")
+            return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
+                    + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
+        if p == "windows":
+            z = f["zip"]
+            steps = f"""<ol class="steps">
+      <li><b>{t("在 PowerShell 里核对 SHA-256,结果应与下方「核对」里列出的一致:", "In PowerShell, check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"Get-FileHash ~\\Downloads\\{z} -Algorithm SHA256")}<p class="t">{t("PowerShell 用大写字母显示,比对时不分大小写。", "PowerShell prints the value in capitals; compare it without regard to case.")}</p></li>
+      <li><b>{t("解压到任意文件夹,双击 galeed-desk.exe。", "Unzip it to any folder and double-click galeed-desk.exe.")}</b>
+        <p class="t">{t("不用安装,程序自带运行库。命令行是同一文件夹里的 galeed.exe,要在终端里运行:在文件夹空白处按住 Shift 再右键,选「在终端中打开」(Windows 10 为「在此处打开 PowerShell 窗口」),输入 .\\galeed.exe 加动词和参数。在资源管理器里双击它,只会一闪而过。", "There is nothing to install, and the runtime comes with the program. The command line is galeed.exe in the same folder and runs in a terminal: hold Shift, right-click an empty spot in the folder, choose “Open in Terminal” (“Open PowerShell window here” on Windows 10), then type .\\galeed.exe with a verb and its flags. Double-clicked in Explorer, it only flashes a window.")}</p></li>
+      <li><b>{t("首次打开时如果提示「Windows 已保护你的电脑」,按「更多信息」,再按「仍要运行」。", "If the first launch shows “Windows protected your PC”, click More info, then Run anyway.")}</b></li>
+    </ol>"""
+            why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
+                    "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
+            up = t("本机数据在 %LOCALAPPDATA%\\galeed-desk\\,与解压的文件夹分开存放,删掉解压的文件夹不会删掉它。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 galeed,打开应用「设置 › 命令行与 AI 控制」的「启用 galeed 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的。",
+                   "Local data lives in %LOCALAPPDATA%\\galeed-desk\\, apart from the unzipped folder, so deleting that folder leaves it in place. Start menu entries and desktop shortcuts are up to you; to type galeed in any terminal, turn on “Enable the galeed command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one.")
+            return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
+        d, a = f["deb"], f["appimage"]
+        def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"sha256sum ~/Downloads/{g}")}</li>'
+        deb = f"""<ol class="steps">
+      {sumstep(d)}
+      <li><b>{t("安装:", "Install it:")}</b>{cmd(f"sudo apt install ~/Downloads/{d}")}
+        <p class="t">{t("用于 Debian、Ubuntu 及其衍生版。窗口程序是 galeed-desk,应用菜单里也有;命令行是 galeed,两者都装在 /usr/bin,装完即可在终端里敲 galeed。", "For Debian, Ubuntu and their derivatives. The window program is galeed-desk, also in the applications menu; the command line is galeed; both go in /usr/bin, so galeed works in a terminal right after installing.")}</p></li>
+    </ol>"""
+        app = f"""<ol class="steps">
+      {sumstep(a)}
+      <li><b>{t("加上可执行权限,再运行:", "Make it executable, then run it:")}</b>{cmd(f"chmod +x ~/Downloads/{a}" + chr(10) + f"~/Downloads/{a}", True)}
+        <p class="t">{t("不用安装,打开的是窗口程序。系统没有 FUSE 时,在命令后面加 --appimage-extract-and-run。包里的命令行不直接暴露,「启用 galeed 命令」与「接入 AI 应用」在 AppImage 里也用不了;要用命令行或接 AI 应用,请装 .deb。", "There is nothing to install; it opens the window program. If the system lacks FUSE, add --appimage-extract-and-run to the command. The command line inside is not exposed, and “Enable the galeed command” and “Connect an AI app” do not work in the AppImage; for the command line or an AI app, install the .deb.")}</p></li>
+    </ol>"""
+        why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk,两者都在 .deb 的推荐依赖里;没有门户时,可以把文件直接拖进窗口。只有关掉 XWayland 的 GNOME 上拖放到不了窗口,请用选档框。",
+                "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; the .deb lists both as recommended. Without a portal, drag files straight into the window; only on GNOME with XWayland turned off do drops miss the window, so use the file dialog there.")
+        upl = t("本机数据在 ~/.galeed-desk.d/。", "Local data lives in ~/.galeed-desk.d/.")
+        other = t('别的架构或发行版:按<a href="docs/dev/galeed-build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/galeed-build.html">Developer guide · Building from source</a>.')
+        return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
+                + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
+    gl_more = t('终端里的更多核对方法,见<a href="docs/dev/galeed-verify.html">开发者指南 · 校验</a>。', 'For more checks in the terminal, see <a href="docs/dev/galeed-verify.html">Developer guide · Checksums</a>.')
+    def gl_side(p):
+        if p == "macos":
+            return (f'<div class="kv"><div><span class="k">{t("签名者", "Signer")}</span><span>{SIGNER}</span></div><div><span class="k">{t("证书指纹", "Certificate")}</span><span class="hash">{CERT}</span></div><div><span class="k">{t("有效期至", "Valid until")}</span><span>{CERT_TO}</span></div></div>'
+                    f'<p class="t">{t(f"应用和 dmg 都由这张证书签名,与 Zikaron 用的是同一张。装好之后在终端里查看,输出里的 Authority 应为 {SIGNER}:", f"Both the app and the dmg are signed with this certificate, the same one Zikaron uses. Once installed, check in Terminal; the Authority in the output should read {SIGNER}:")}</p>'
+                    f'{cmd(f"codesign -dvv /Applications/{GAPP}.app")}'
+                    f'<p class="t">{t("pkg 以 SHA-256 核对。", "Check the pkg by its SHA-256.")}{gl_more}</p>')
+        if p == "windows":
+            return (f'<p class="t">{t("程序没有签名,以 SHA-256 核对。解压出的文件夹里有 galeed-desk.exe、galeed.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The program is unsigned; check it by its SHA-256. The unzipped folder holds galeed-desk.exe, galeed.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{gl_more}</p>')
+        return (f'<p class="t">{t("两个包都没有签名,以 SHA-256 核对。把发布清单和下载的文件放在同一个文件夹,可以一次核对:", "Neither package is signed; check them by their SHA-256. With the release list and the downloads in one folder, check them all at once:")}</p>'
+                f'{cmd("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p class="t">{gl_more}</p>')
+    # ── GALEED 的两段示意对话:判官与行会;金额、期限与地址都是示例 ──
+    judge = [
+        (t("我想当判官，接 Eravon 上的买卖纠纷。约法我写好了，帮我按它加上报价：收货款 3% 待命费，有纠纷的话收仲裁费 10%，七天内判完。", "I want to be a judge for trade disputes on Eravon. I’ve written my covenant; add a quote to it: a 3% standby fee on the order amount, plus a 10% arbitration fee if there’s a dispute, with rulings within seven days."),
+         filechip(DOC, t("约法.md", "covenant.md"), "Markdown · 6 KB"),
+         t("报价加好了，写在约法的收费里，你先看一遍。没问题的话我就发布，手续费大约 0.0006 ETH。", "The quote is in, under the covenant’s fees. Have a read; if it looks right, I’ll publish it, for about 0.0006 ETH in fees."), ""),
+        (t("没问题，发布吧。", "Looks good. Publish it."), "",
+         t("发布好了，这是你的第 1 版约法。从现在起，Eravon 上的卖家可以把你写进条款，请你来判。", "Published. This is version 1 of your covenant. From now on, sellers on Eravon can name you in their terms as their judge."), ""),
+        (t("有新案子吗？", "Any new cases?"), "",
+         t("有一件。买家说收到的咖啡机不能加热，卖家说发货时是好的，双方的材料都在案卷里。要不要请一位验证人上门看看这台机器？", "One. The buyer says the coffee machine that arrived won’t heat; the seller says it worked when it shipped. Both sides’ papers are in the case file. Shall I send a verifier to look at the machine?"), ""),
+        (t("请吧。要是机器确实坏了，就判退款给买家。", "Go ahead. If it really is broken, refund the buyer."), "",
+         t("验证人上门看过了，机器确实不能加热，报告和照片都交回来了。裁决照你说的写好，已经放到区块链上：货款退给买家，这件案子的待命费和仲裁费随时可以提取。", "The verifier went and checked: the machine really won’t heat, and the report and photos are in. The ruling is written as you said and is on the blockchain now. The payment goes back to the buyer, and your standby and arbitration fees for the case are ready to withdraw."), ""),
     ]
-    grt = [
-        (t("这张插画授权给 0x7d2e…19b4 商用，期限一年。", "Grant this illustration to 0x7d2e…19b4 for commercial use, for a year."), ill(),
-         t("授权签好写进账本了，下面是授权码；要连作品一起交给对方，我再导出一个授权包。", "The grant is signed and in the ledger; here is the grant code. To hand over the work with it, I can export a grant package too."), gcode(G1)),
-        (t("这张插画现在授权给了哪些人？", "Who holds grants for this illustration now?"), "",
-         t("两份：给 0x7d2e…19b4 的商用授权，到 2027-10-21，有效；给 0x51ac…e0f3 的展示授权，9 月 30 日已到期。", "Two: a commercial grant to 0x7d2e…19b4, valid until 2027-10-21; a display grant to 0x51ac…e0f3, which expired on 30 September."), ""),
-        (t("对方发来一份授权码，帮我核验一下。", "Someone sent me a grant code. Check it for me."), gcode(G2),
-         t("六项核验全部通过：签名对得上，签发者账本完整，授权在他的账本里，已上链，在有效期内，没有撤销。可以放心用。", "All six checks pass: the signature holds, the issuer’s ledger is intact, the grant is in it, it is on chain, within its period and unrevoked. It is good to use."), ""),
-        (t("撤销给 0x7d2e…19b4 的那份授权。", "Revoke the grant to 0x7d2e…19b4."), "",
-         t("已撤销，撤销是第 15 条，撤销告示已经上链。对方再核验时会看到这份授权已撤销。", "Revoked. The revocation is entry 15, and its notice is on chain; the next check on their side shows the grant as revoked."), ""),
+    guild = [
+        (t("我想办一个行会，名单上先放这三位判官。", "I want to start a guild. Put these three judges on the roster to begin."), filechip(DOC, t("判官名单.txt", "judges.txt"), t("3 个地址", "3 addresses")),
+         t("名单写好了。三位的账本我都查过，记录完整，也没有拖着不判的案子。发布大约要 0.0003 ETH 手续费，可以发吗？", "The roster is ready. I checked all three ledgers: complete records, and no cases left waiting for a ruling. Publishing costs about 0.0003 ETH in fees. OK to publish?"), ""),
+        (t("发吧。", "Go ahead."), "",
+         t("发布好了。以后你的行会接下哪个场所的案子，就从这三位里抽一位来判。", "Published. Whenever your guild takes on cases from a venue, one of these three is drawn to judge each one."), ""),
+        (t("有当事人投诉 0x5c1e…a07d 拖着不判，帮我看看。", "A party says 0x5c1e…a07d is sitting on a case. Can you look into it?"), filechip(DOC, t("投诉.json", "complaint.json"), t("当事人签名 · 2 KB", "Signed by a party · 2 KB")),
+         t("查过了，投诉确实是那件案子的当事人签的，那件案子也确实超过约定的期限三天还没判。要不要把这位判官移出名单？", "I checked. The complaint really was signed by a party to that case, and the case is three days past the agreed deadline with no ruling. Shall I take this judge off the roster?"), ""),
+        (t("移出吧，理由就写拖着不判。", "Yes, take them off. Reason: no ruling in time."), "",
+         t("新名单发布了，上面写明了移除的是谁、依据哪份投诉、为什么。从现在起，这位判官不会再从你的行会接到新案子。", "The new roster is published, saying who was removed, on which complaint and why. From now on, this judge gets no new cases through your guild."), ""),
     ]
-    import json as _json
-    def bub(u, ua, r, ra): return (f'<div class="msg me in"><p>{u}</p>{ua}</div>'
-                                   f'<div class="msg ai in"><span class="who">AI Agent</span><p>{r}</p>{ra}</div>')
-    def win(name, cv, on):
-        d = html.escape(_json.dumps([list(x) for x in cv], ensure_ascii=False), quote=True)
-        return (f'<div class="chatw{" on" if on else ""}" tabindex="0" role="button" aria-pressed="{"true" if on else "false"}"><div class="chat-top"><span class="dot"></span><b>{name}</b><span class="eg"><span class="e1">{t("示例", "Example")}</span><span class="e2">{t("点一下播放", "Tap to play")}</span></span></div>'
-                f'<div class="chat" data-convo="{d}" aria-live="off"><div class="stream">{"".join(bub(*x) for x in cv[:2])}</div></div></div>')
-    chatbox = f'<div class="chat2">{win(t("存证", "Record"), rec, True)}{win(t("授权", "Grant"), grt, False)}</div>'
-    herotrio = f"""<div class="mlow hero-more" data-m="agent"><h2>{t("简单上手", "Getting started")}</h2>
-    <ol class="trio">
-      <li><b>{t("复制提示词", "Copy the prompt")}</b><span>{t("上面的按钮一次复制全文。", "The button above copies all of it.")}</span></li>
-      <li><b>{t("交给 AI Agent", "Give it to an AI Agent")}</b><span>{t("云端电脑上的、或你电脑上的 AI Agent 都行，提示词各有一份。它会照着装好，进入可用状态。", "One on a cloud computer or on your own; there is a prompt for each. It follows it and gets ready to work.")}</span></li>
-      <li><b>{t("和它对话", "Talk with it")}</b><span>{t("往它给你的地址充一点 ETH 付 gas，之后用平常的话让它做事。", "Send a little ETH for gas to the address it gives you, then ask in plain words.")}</span></li>
-    </ol>
-</div>"""
-    agentsecs = f"""<div class="mlow" data-m="agent">
-  <div class="sec rise" id="talk" style="--k:4">{chatbox}</div>
-  <div class="sec rise" id="prompt" style="--k:5"><h2>{t("提示词全文", "The prompt in full")}</h2><div class="pvs">{"".join(f'<div class="pvv" data-pvv="{k}">' + cmd(prompts[k], block=True).replace('class="cmd block"', 'class="cmd block wrap"') + '</div>' for k in prompts)}</div></div>
-  <div class="sec rise" id="safety" style="--k:6"><h2>{t("密钥与升级", "Keys and upgrades")}</h2>
-    <ul class="notes">
-      <li>{t("云端电脑上，AI Agent 用一把专用的密钥写账本，地址里只放够付 gas 的少量 ETH。", "On a cloud computer, the AI Agent writes the ledger with a dedicated key; keep only enough ETH for gas at its address.")}</li>
-      <li>{t("你电脑上，私钥留在客户端的密钥库里，AI Agent 凭「经凭据操作」的凭据和你给它的一把程序钥工作。有效期由你自己选；拿到程序钥的程序都能用上这份凭据，用不着时到「设置 › 命令行与 AI 控制」删掉那一把，或关掉开关。", "On your own computer, the private key stays in the app’s key store and the AI Agent works with the “With a credential” credential and a program key you give it. You choose how long it lasts; any program holding the program key can use the credential, so once you are done, delete that key or turn the switch off in Settings › Command line and AI control.")}</li>
-      <li>{t("想让私钥留在自己电脑上，装上", "To keep the private key on your own computer, install the ")}<button type="button" class="tomode" data-mode="desktop">{t("桌面客户端", "desktop app")}</button>{t("，再让 AI Agent 经「经凭据操作」或 --home 替你做。提示词第 6 条写了它怎样一步步带你换过去。", " and let the AI Agent work for you through “With a credential” or --home. Step 6 of the prompt has it walk you through the switch.")}</li>
-      <li>{t("新版本发布时，AI Agent 照提示词第 5 条自己校验并升级。", "When a new version comes out, the AI Agent checks and upgrades by step 5 of the prompt.")}</li>
-    </ul>
-  </div>
-</div>"""
-    zk = f"""<section data-p="zikaron">
-  <div class="herog">
-  <div class="hero-dl">
-    <div class="rise" style="--k:2">
-      <h2 class="pname"><span class="zk">Zikaron</span><span class="d" data-m="desktop">Desk</span></h2>
-      <p class="tag">{t("留证基础设施", "Evidence infrastructure")}</p>
-      <p class="meta"><span>{t("版本", "Version")} {VER}</span><a href="{REPO}/releases/tag/v{VER}">{t("发布说明", "Release notes")}</a><a href="{REPO}/releases">{t("历史版本", "All releases")}</a><a href="{REPO}">{t("源码", "Source")}</a></p>
-      {modes}
-      <div class="mslot"><div data-m="agent"></div><div data-m="desktop">{bar}</div></div>
-    </div>
-    <div class="hero-r"><div data-m="agent">{agentcard}</div><div data-m="desktop">{cards}</div></div>
-  </div>
-  {herotrio}
-  </div>
-  {agentsecs}
-  <div class="mlow" data-m="desktop">
-  <div class="sec rise" id="files" style="--k:4"><h2>{t("全部文件", "All files")}</h2>{tables}</div>
-  <div class="sec rise" id="install" style="--k:5"><h2>{t("安装", "Install")}</h2>{installs}</div>
-  <div class="sec rise" id="check" style="--k:6"><h2>{t("核对", "Check")}</h2>
-    <div class="vgrid">
-      <div class="vmain"><label class="drop" data-verify>{FILEICON}<b>{t("把下载的文件拖到这里", "Drop the downloaded file here")}</b><span>{t("在浏览器里算 SHA-256,与发布清单比对;文件留在这台机器上", "SHA-256 is computed in your browser and compared with the release list; the file stays on this machine")}</span><input type="file"></label>
-      <div class="out" id="verify-out" hidden></div>
-      {vmains}</div>
-      <div class="vside">{vsides}</div>
-    </div>
-  </div>
-  </div>
-  <div class="sec rise" id="next" style="--k:6"><h2>{t("接下来", "Next")}</h2>
-    <div class="tools t3">
-      <a class="tool" href="docs/wiki/start.html"><b>{t("上手", "Getting started")}</b><span>Wiki</span><em>{t("打开 →", "Open →")}</em></a>
-      <a class="tool" href="docs/dev/verify.html"><b>{t("校验", "Checksums")}</b><span>{t("开发者指南", "Developer guide")}</span><em>{t("打开 →", "Open →")}</em></a>
-      <a class="tool" href="{REPO}"><b>{t("源码", "Source")}</b><span>GitHub · kaptonia/zikaron</span><em>{t("打开 →", "Open →")}</em></a>
-    </div>
-  </div>
-</section>"""
+    verifier = [
+        (t("判官发来一份派遣书，帮我看看。", "A judge sent me a dispatch note. Can you look at it?"), filechip(DOC, t("派遣书 · 咖啡机案", "Dispatch note · coffee machine case"), t("判官签名 · 3 KB", "Signed by the judge · 3 KB")),
+         t("看过了，确实是判官本人签的。要你上门看一台咖啡机：买家说不能加热，卖家说发货时是好的。11 月 30 日前交报告。要接吗？", "Checked: the judge really signed it. You’re to visit and look at a coffee machine: the buyer says it won’t heat, the seller says it worked when it shipped. The report is due by 30 November. Take it on?"), ""),
+        (t("接。开一张出门凭证，上门时给对方看。", "Yes. Make me an exit pass to show at the door."), "",
+         t("开好了，是一份带码的 PDF。对方用 Galeed 扫一下码，就能核对你确实是受派遣来的。", "Done, a PDF with a code. They scan the code with Galeed and can check you really were dispatched."),
+         filechip(DOC, t("出门凭证.pdf", "exit-pass.pdf"), t("PDF · 带核验码", "PDF · with a check code"))),
+        (t("看完了，机器确实不能加热。照片在这儿，帮我写报告。", "Done. The machine really won’t heat. Here are the photos; write the report."), filechip(BOX, t("现场照片.zip", "site-photos.zip"), t("4 张 · 12 MB", "4 photos · 12 MB")),
+         t("报告写好了，照你的流程，必拍的几项都齐了。照片加密后只有判官能打开。你过目没问题，我就签名交给判官。", "The report is written, and every shot your procedure requires is there. The photos are encrypted so only the judge can open them. Have a look; if it’s right, I’ll sign it and hand it to the judge."), ""),
+        (t("签吧。", "Sign it."), "",
+         t("签好交给判官了，报告的提交也已经放到区块链上，这件任务完成。", "Signed and handed to the judge, and the report’s submission is on the blockchain. The task is done."), ""),
+    ]
+    # ── ERAVON 的两段示意对话:卖家与买家;金额、块号与地址都是示例 ──
+    def chip(label, code): return f'<span class="att gcode"><i>{label}</i><code>{code}</code></span>'
+    LINK = "eravon://open?e=AQHf3xQe8b…Vt2LkR9a"
+    link = chip(t("付款链接", "Payment link"), LINK)
+    sell = [
+        (t("我想卖这本电子书，30 USDC，三天内发货，买家有七天确认。判官就用我之前加的那两位。帮我挂出去吧。", "I want to sell this e-book for 30 USDC. I’ll send it within three days, and the buyer gets seven days to confirm. Use the two judges I added before. Put it up for sale."),
+         filechip(DOC, t("商品说明.md", "product-description.md"), "Markdown · 4 KB"),
+         t("挂好了。下面是付款链接，发给买家就能下单，二维码我也存了一份。", "It’s up. Here’s the payment link: send it to buyers and they can order. I saved a QR code too."), link),
+        (t("有人买了吗？", "Has anyone bought it?"), "",
+         t("有，一位买家付了 30 USDC，钱先托管在这一单里，判官也接了这单。你在 11 月 29 日前发货就行。", "Yes, a buyer paid 30 USDC. The money is held for this order, and the judge has taken it on. Send the book by 29 November."), ""),
+        (t("书稿在这儿，帮我交货。", "Here’s the manuscript. Please deliver it."), filechip(DOC, t("书稿-终版.epub", "manuscript-final.epub"), "EPUB · 1.8 MB"),
+         t("交货记下了。书稿请你自己发给买家，我这边只留一份能核对的记录。买家从现在起有七天确认。", "Delivery is recorded. Send the file to the buyer yourself; I keep only a record it can be checked against. The buyer now has seven days to confirm."), ""),
+        (t("买家确认收到了吗？", "Has the buyer confirmed?"), "",
+         t("确认了。30 USDC 已经到你的收款地址，先押着的保证金也退回来了，这一单完成。", "Yes. The 30 USDC is at your payout address, the deposit you put up came back, and the order is done."), ""),
+    ]
+    buy = [
+        (t("卖家发来一个付款链接，帮我看看能不能放心付。", "A seller sent me this payment link. Is it safe to pay?"), link,
+         t("查过了，没问题：链接确实是卖家本人发的，商品还在卖，判官的信息也都对得上。卖的是一本电子书，30 USDC，三天内发货，收到后有七天确认，可以从两位判官里选一位。", "Checked, and it’s fine: the link really comes from the seller, the item is still for sale, and the judges’ details check out. It’s an e-book for 30 USDC, sent within three days, with seven days to confirm once it arrives. You can pick one of two judges."), ""),
+        (t("选第一位判官，付款吧。", "Take the first judge and pay."), "",
+         t("好的。我会从你的钱包付 30 USDC，钱先托管在这一单里，等你确认收货才给卖家。另外要花大约 0.0004 ETH 的手续费。可以付吗？", "Sure. I’ll pay 30 USDC from your wallet. The money is held for this order and goes to the seller only after you confirm you got the book. There’s also a fee of about 0.0004 ETH. OK to pay?"), ""),
+        (t("可以。", "Yes."), "",
+         t("付好了，卖家那边也接了单。收据和订单我都存好了，有事随时问我。", "Paid, and the seller has the order. I’ve saved the receipt and the order, so ask me anytime."), ""),
+        (t("书收到了，内容没问题，确认收货吧。", "The book arrived and it’s fine. Confirm I got it."), "",
+         t("已确认收货，30 USDC 付给了卖家，这一单完成。", "Done. The 30 USDC went to the seller, and the order is complete."), ""),
+    ]
+    ZK = {"p": "zikaron", "i": "", "repo": REPO, "ver": VER, "files": FILES, "dl": f"{APP} Desk",
+          "name": '<span class="zk">Zikaron</span><span class="d" data-m="desktop">Desk</span>', "tag": t("留证基础设施", "Evidence infrastructure"),
+          "install": zk_install, "side": zk_side, "prompts": {"cloud": rd("agent-prompt"), "local": rd("agent-prompt-local")},
+          "needs": {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
+                    "local": t("交给你电脑上的 AI Agent，它会带你装好客户端，打开一次之后不必再开。", "Give it to the AI Agent on your computer; it walks you through the app, which you open once.")},
+          "ai": ("docs/wiki/ai.html", t("AI 代理与远程操作", "AI Agents and remote operation")),
+          "trio": t("云端电脑上的、或你电脑上的 AI Agent 都行，提示词各有一份。它会照着装好，进入可用状态。", "One on a cloud computer or on your own; there is a prompt for each. It follows it and gets ready to work."),
+          "trio3": t("往它给你的地址充一点 ETH 付 gas，之后用平常的话让它做事。", "Send a little ETH for gas to the address it gives you, then ask in plain words."),
+          "chats": ((t("存证", "Record"), rec), (t("授权", "Grant"), grt)),
+          "notes": (t("云端电脑上，AI Agent 用一把专用的密钥写账本，地址里只放够付 gas 的少量 ETH。", "On a cloud computer, the AI Agent writes the ledger with a dedicated key; keep only enough ETH for gas at its address."),
+                    t("你电脑上，私钥留在客户端的密钥库里，AI Agent 凭「经凭据操作」的凭据和你给它的一把程序钥工作。有效期由你自己选；拿到程序钥的程序都能用上这份凭据，用不着时到「设置 › 命令行与 AI 控制」删掉那一把，或关掉开关。", "On your own computer, the private key stays in the app’s key store and the AI Agent works with the “With a credential” credential and a program key you give it. You choose how long it lasts; any program holding the program key can use the credential, so once you are done, delete that key or turn the switch off in Settings › Command line and AI control."),
+                    t("想让私钥留在自己电脑上，装上", "To keep the private key on your own computer, install the ") + '<button type="button" class="tomode" data-mode="desktop">' + t("桌面客户端", "desktop app") + "</button>" + t("，再让 AI Agent 经「经凭据操作」或 --home 替你做。提示词第 6 条写了它怎样一步步带你换过去。", " and let the AI Agent work for you through “With a credential” or --home. Step 6 of the prompt has it walk you through the switch."),
+                    t("新版本发布时，AI Agent 照提示词第 5 条自己校验并升级。", "When a new version comes out, the AI Agent checks and upgrades by step 5 of the prompt.")),
+          "next": (("docs/wiki/start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (REPO, t("源码", "Source"), "GitHub · kaptonia/zikaron"))}
+    GL = {"p": "galeed", "i": "galeed-", "repo": GREPO, "ver": GVER, "files": GFILES, "dl": f"{GAPP} Desk",
+          "name": '<span class="zk">Galeed</span><span class="d" data-m="desktop">Desk</span>', "tag": t("契约与仲裁基础设施", "Contract and arbitration infrastructure"),
+          "install": gl_install, "side": gl_side, "prompts": {"cloud": rd("galeed-prompt"), "local": rd("galeed-prompt-local")},
+          "needs": {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
+                    "local": t("交给你电脑上的 AI Agent，它会带你装好客户端，再把自己接上。", "Give it to the AI Agent on your computer; it walks you through the app, then connects itself to it.")},
+          "ai": ("docs/wiki/galeed-ai.html", t("AI 代理", "AI agents")),
+          "trio": t("云端电脑上的、或你电脑上的 AI Agent 都行，提示词各有一份。它会照着装好，问清你要开哪一席。", "One on a cloud computer or on your own; there is a prompt for each. It follows it, sets itself up and asks which seat you want to open."),
+          "trio3": t("往它给你的席位地址充一点 ETH 付 gas，之后用平常的话让它写约法、接案或编名单。", "Send a little ETH for gas to the seat address it gives you, then ask in plain words to write a covenant, take a case or build a roster."),
+          "chats": ((t("判官", "Judge"), judge), (t("行会", "Guild"), guild), (t("验证人", "Verifier"), verifier)),
+          "notes": (t("云端电脑上，AI Agent 用一把专用的席位钥写账本，钥存在只有它能读的文件里；地址里只放够付 gas 的少量 ETH。", "On a cloud computer, the AI Agent writes the ledger with a dedicated seat key, kept in a file only it can read; keep only enough ETH for gas at its address."),
+                    t("你电脑上，私钥留在客户端的密钥库里。可以在「设置 › 命令行与 AI 控制」把「命令行上链」设为「仅加入队列」，AI Agent 要上链的记录都先进待上链队列，等你在桌面上发；经凭据时，AI Agent 凭你给它的一把程序钥工作，有效期由你自己选，用不着时到同一页删掉那一把，或关掉开关。", "On your own computer, the private keys stay in the app’s key store. Under Settings › Command line and AI control you can set “Putting on chain from the command line” to “Queue only”, so whatever the AI Agent puts on chain waits in the queue until you send it on the desktop; with a credential, the AI Agent works with a program key you give it, for as long as you choose, and once you are done, delete that key on the same page or turn the switch off."),
+                    t("想让私钥留在自己电脑上，装上", "To keep the private keys on your own computer, install the ") + '<button type="button" class="tomode" data-mode="desktop">' + t("桌面客户端", "desktop app") + "</button>" + t("，再让 AI Agent 经桌面或凭据替你做。提示词第 6 条写了它怎样带你换过去：把钥和账本带进桌面，再在桌面上换钥。", " and let the AI Agent work for you through the desktop or with a credential. Step 6 of the prompt has it walk you through the switch: bring the key and the ledger into the desktop, then change keys there."),
+                    t("新版本发布时，AI Agent 照提示词第 5 条告诉你，经你同意后升级。", "When a new version comes out, the AI Agent tells you by step 5 of the prompt and upgrades once you agree.")),
+          "next": (("docs/wiki/galeed-start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/galeed-verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (GREPO, t("源码", "Source"), "GitHub · kaptonia/galeed"))}
+    ER = {"p": "eravon", "i": "eravon-", "repo": EREPO, "ver": EVER, "files": EFILES, "dl": EAPP,
+          "name": '<span class="zk">Eravon</span>', "tag": t("托管交易基础设施", "Escrow trade infrastructure"),
+          "install": er_install, "side": er_side, "prompts": {"cloud": rd("eravon-prompt"), "local": rd("eravon-prompt-local")},
+          "needs": {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
+                    "local": t("交给你电脑上的 AI Agent，它会带你装好客户端，再把自己接上。", "Give it to the AI Agent on your computer; it walks you through the app, then connects itself to it.")},
+          "ai": ("docs/wiki/eravon-ai.html", t("AI 代理", "AI agents")),
+          "trio": t("云端电脑上的、或你电脑上的 AI Agent 都行，提示词各有一份。它会照着装好，问清你做卖家还是买家。", "One on a cloud computer or on your own; there is a prompt for each. It follows it, sets itself up and asks whether you sell or buy."),
+          "trio3": t("往它给你的地址充一点 ETH 付 gas，买家再备好结算币，之后用平常的话让它上架、付款或交付。", "Send a little ETH for gas to the address it gives you, and as a buyer the settlement token too, then ask in plain words to list, pay or deliver."),
+          "chats": ((t("卖家", "Seller"), sell), (t("买家", "Buyer"), buy)),
+          "notes": (t("云端电脑上，AI Agent 用命令行建的金库替你签名，口令与助记词存在只有它能读的文件里；地址里只放手头这几单够用的 ETH 与结算币。", "On a cloud computer, the AI Agent signs with a vault it set up with the command line, its passcode and recovery words in files only it can read; keep only enough ETH and settlement token at the address for the orders at hand."),
+                    t("你电脑上，钱包与私钥留在客户端的金库里。经桌面时，可以把桌面的「命令行上链」设为「仅加入队列」，每一笔要签或要发的请求先在桌面上等你同意；经凭据时，AI Agent 凭你给它的一把程序钥工作，有效期由你自己选，用不着时到「设置 › 命令行与 AI 控制」删掉那一把，或关掉开关。", "On your own computer, the wallet and private keys stay in the app’s vault. Through the desktop, you can set the desktop’s “Putting on chain from the command line” to “Queue only”, so every request that signs or sends waits on the desktop for your approval; with a credential, the AI Agent works with a program key you give it, for as long as you choose, and once you are done, delete that key or turn the switch off in Settings › Command line and AI control."),
+                    t("想让钱包留在自己电脑上，装上", "To keep the wallet on your own computer, install the ") + '<button type="button" class="tomode" data-mode="desktop">' + t("桌面客户端", "desktop app") + "</button>" + t("，再让 AI Agent 经桌面或凭据替你做。提示词第 6 条写了它怎样带你换过去：导出整机备份，在桌面上恢复，再换钥。", " and let the AI Agent work for you through the desktop or with a credential. Step 6 of the prompt has it walk you through the switch: export a whole-machine backup, restore it on the desktop, then change keys."),
+                    t("新版本发布时，AI Agent 照提示词第 5 条告诉你，经你同意后升级。", "When a new version comes out, the AI Agent tells you by step 5 of the prompt and upgrades once you agree.")),
+          "next": (("docs/wiki/eravon-start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/eravon-verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (EREPO, t("源码", "Source"), "GitHub · kaptonia/eravon"))}
     body = f"""<main class="dl" data-scene="dl" data-mode="agent" data-low="agent" data-pv="cloud"><div class="frame-w">
 <h1 class="rise" style="--k:0">{t("使用", "Use")}</h1>
-{projtabs(f'<div class="proj">{zk}</div><!--/proj-->')}
+{projtabs(f'<div class="proj">{pane(ZK)}{pane(GL)}{pane(ER)}</div><!--/proj-->')}
 </div></main>
 """
     return head(f'{t("使用", "Use")} · {t(*TITLE)}', rel, 0, canvas=canvas("download", 0), desc=t("通过 AI Agent 使用，或下载桌面客户端。", "Use it through an AI Agent, or download the desktop app.")) + top(rel, 0, "download") + body + close(0, ("paint.js", "scenes.js", "sand.js", "site.js"))
@@ -554,15 +882,25 @@ def download():
 # ───────── 文档:两个空间,一页一档 ─────────
 # 每组:(中文组名, 英文组名, [页名…]);页的标题写在各档档头
 # 文档分两层:项目一层的页直接列出(原理按节分成单页,收成可以折叠的一组);每个产品一组,可以折叠,组里可再分几段。以后多一个产品,在 PROJ 与各空间里各加一组
-PROJ = {"zikaron": "Zikaron"}
+PROJ = {"zikaron": "Zikaron", "galeed": "Galeed", "eravon": "Eravon"}
 NAV = {
     "wiki": [{"label": ("开始", "Start"), "pages": ["index"]},
              {"fold": "principles", "label": ("原理", "Principles"), "parts": [(None, ["principles"] + [f"principles-{x}" for x in ("cost", "failure", "apart", "now", "truth", "river", "rules", "limits")])]},
              {"proj": "zikaron", "parts": [(None, ["zikaron", "start", "persona", "ledger", "grants", "kits", "verify", "evidence", "keys", "cli", "ai", "alerts"])]},
+             {"proj": "galeed", "parts": [(None, ["galeed", "galeed-start", "galeed-cases", "galeed-judge", "galeed-guild", "galeed-verifier", "galeed-verify", "galeed-ledger", "galeed-trust", "galeed-referral", "galeed-keys", "galeed-cli", "galeed-ai", "galeed-alerts"])]},
+             {"proj": "eravon", "parts": [(None, ["eravon", "eravon-start", "eravon-flow", "eravon-goods", "eravon-sell", "eravon-pay", "eravon-buy", "eravon-judges", "eravon-dispute", "eravon-deposit", "eravon-export", "eravon-keys", "eravon-cli", "eravon-ai", "eravon-alerts"])]},
              {"label": ("参考", "Reference"), "pages": ["faq", "glossary"]}],
     "dev": [{"label": ("开始", "Start"), "pages": ["index"]},
             {"proj": "zikaron", "parts": [(("开发", "Build"), ["verify", "build", "layout", "cli", "law", "contract", "formats", "integrate"]),
-                                          (("维护", "Maintain"), ["contributing", "compat", "security", "release", "fork"])]}],
+                                          (("维护", "Maintain"), ["contributing", "compat", "security", "release", "fork"])]},
+            {"proj": "galeed", "parts": [(("开发", "Build"), ["galeed-verify", "galeed-build", "galeed-layout", "galeed-cli", "galeed-law", "galeed-contract", "galeed-venue", "galeed-formats", "galeed-integrate"]),
+                                         (("维护", "Maintain"), ["galeed-contributing", "galeed-compat", "galeed-security", "galeed-release", "galeed-fork"])]},
+            {"proj": "eravon", "parts": [(("开发", "Build"), ["eravon-verify", "eravon-build", "eravon-layout", "eravon-cli", "eravon-law", "eravon-contract", "eravon-formats", "eravon-integrate"]),
+                                         (("维护", "Maintain"), ["eravon-contributing", "eravon-compat", "eravon-security", "eravon-release", "eravon-fork"])]}],
+    # 关于 Kaptonia:开发者本人的信息、链接与文章
+    "about": [{"label": ("关于 Kaptonia", "About Kaptonia"), "pages": ["index", "links"]},
+              {"label": ("作品", "Works"), "pages": []},
+              {"fold": "essays", "label": ("文章", "Essays"), "closed": True, "parts": [(None, ["essay-will", "essay-trust", "essay-bolshevik", "essay-natives", "essay-twilight", "essay-debt", "essay-scissors", "essay-cycle", "essay-state", "essay-gold"])]}],
 }
 def pages(space):
     return [x for g in NAV[space] for x in (g["pages"] if "pages" in g else [y for _, ss in g["parts"] for y in ss])]
@@ -571,8 +909,10 @@ def group_of(space, slug):
         if slug in pages_of(g): return Z(PROJ[g["proj"]]) if "proj" in g else t(*g["label"])
 def pages_of(g): return g["pages"] if "pages" in g else [y for _, ss in g["parts"] for y in ss]
 CHEV = '<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>'
-def sidebar(space, slug, labels):
-    def link(s): return f'<a href="{s}.html"{" class=on aria-current=page" if s == slug else ""}>{Z(labels[s])}</a>'
+def sidebar(space, slug, labels, dates=None):
+    def link(s):
+        d = (dates or {}).get(s)
+        return f'<a href="{s}.html"{" class=on aria-current=page" if s == slug else ""}>{f"<span class=ed>{d}</span>" if d else ""}{Z(labels[s])}</a>'
     out = ""
     for g in NAV[space]:
         if "pages" in g:
@@ -582,7 +922,11 @@ def sidebar(space, slug, labels):
         pj = g.get("proj") or g["fold"]
         name = Z(PROJ[pj]) if "proj" in g else t(*g["label"])
         body = "".join((f'<div class="g2">{t(*lab)}</div>' if lab else "") + "".join(link(x) for x in ss) for lab, ss in g["parts"])
-        out += (f'<div class="sp{"" if "proj" in g else " fold"}" data-proj="{pj}"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-{pj}">{name}{CHEV}</button>'
+        # 文章一组:滚轮窗,高 15 行,当前一篇居中,两头渐隐(site.js 的 wheelOf)
+        if g.get("closed"): body = f'<div class="wheel"><div class="wheel-i">{body}</div></div>'
+
+        shut = g.get("closed") and slug not in pages_of(g)
+        out += (f'<div class="sp{"" if "proj" in g else " fold"}{" closed" if shut else ""}" data-proj="{pj}"><button class="sp-h" type="button" aria-expanded="{"false" if shut else "true"}" aria-controls="sp-{pj}">{name}{CHEV}</button>'
                 f'<div class="sp-b" id="sp-{pj}"><div class="sp-c"><div class="sp-i">{body}</div></div></div></div>')
     return out
 # 按产品分的选项卡:内容里写 <div class="proj"><section data-p="zikaron">…</section></div><!--/proj-->,生成时补上选项卡
@@ -593,9 +937,10 @@ def projtabs(body):
         inner = re.sub(r'<section data-p="(\w+)">', lambda y: f'<section class="pane" role="tabpanel" id="p-{y.group(1)}" aria-labelledby="t-{y.group(1)}" data-p="{y.group(1)}"{"" if y.group(1) == ids[0] else " hidden"}>', inner)
         return f'<div class="proj"><div class="ptabs pline" role="tablist" aria-label="{t("产品", "Product")}"><span class="pind" aria-hidden="true"></span>{tabs}</div>{inner}</div>'
     return re.sub(r'<div class="proj">(.*?)</div><!--/proj-->', rep, body, flags=re.S)
-SPACE = {"wiki": ("Wiki", "Wiki"), "dev": ("开发者指南", "Developer guide")}
+SPACE = {"wiki": ("Wiki", "Wiki"), "dev": ("开发者指南", "Developer guide"), "about": ("关于", "About")}
 VARS = {"REPO": REPO, "CORE": CORE, "KIT": KIT, "CORE2": CORE2, "KIT2": KIT2, "FACE1": FACE1, "REVOKE": REVOKE[0], "REVOKE_SEP": REVOKE[1], "REVOKE_HASH": REVOKE_HASH, "BOOK": BOOK, "BOOK_HASH": BOOK_HASH, "CODEHASH": CODEHASH, "VER": VER, "FILE0": FILES[0][0], "MAINNET": MAINNET[0], "SEPOLIA": SEPOLIA[0],
-        "Z": '<b class="zk">Zikaron</b>'}
+        "Z": '<b class="zk">Zikaron</b>', "G": '<b class="zk">Galeed</b>', "GREPO": GREPO, "E": '<b class="zk">Eravon</b>', "EREPO": EREPO, "E_TERMS": E_TERMS, "E_LINK": E_LINK, "E_DOSSIER": E_DOSSIER, "E_LOGIC": E_LOGIC, "E_LOGIC_INIT": E_LOGIC_INIT, "E_PROXY_HASH": E_PROXY_HASH, "E_PANEL": E_PANEL, "E_PANEL_HASH": E_PANEL_HASH, "E_VERIFIER": E_VERIFIER, "E_VERIFIER_HASH": E_VERIFIER_HASH, "E_BOARD": E_BOARD, "E_BOARD_HASH": E_BOARD_HASH, "E_SEPOLIA_START": E_SEPOLIA_START, "E_MAINNET_START": E_MAINNET_START, "E_TRIAL": E_TRIAL,
+        "G_CORE": G_CORE, "G_ROSTER": G_ROSTER, "G_PAPERS": G_PAPERS, "G_EVIDENCE": G_EVIDENCE, "G_VENUE": G_VENUE, "G_REGISTRY": G_REGISTRY, "G_REGISTRY_HASH": G_REGISTRY_HASH, "G_SEPOLIA_START": G_SEPOLIA_START, "G_MAINNET_START": G_MAINNET_START, "G_ROUTER_HASH": G_ROUTER_HASH, "G_ROUTER_INIT": G_ROUTER_INIT}
 
 def load(space, slug):
     raw = (HERE / "content" / space / f"{slug}.{L}.html").read_text(encoding="utf-8")
@@ -625,24 +970,27 @@ def docpage(space, slug):
     metas = {x: load(space, x)[0] for x in order}
     titles = {x: m["title"] for x, m in metas.items()}
     labels = {x: m.get("nav", m["title"]) for x, m in metas.items()}
+    dates = {x: m["date"] for x, m in metas.items() if "date" in m}
     # 本页目录:选项卡里的小标题带上所属产品,换产品时目录跟着换
     panes = [(m.start(), m.end(), m.group(1)) for m in re.finditer(r'<section class="pane"[^>]*data-p="(\w+)"[^>]*>.*?</section>', inner, re.S)]
     # 目录取各节小标题;原理各页右侧不放目录,那一栏留给画框(各小节的 data-t 只作展签)
     toc = [(m.group(1), m.group(2), next((p for a, b, p in panes if a < m.start() < b), None)) for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', inner)]
     here = t("本页", "On this page")
     # 目录总占着右边一栏(小节不足两个时是空的),连读时换页只换里面的内容
-    toc_html = (f'<nav class="toc" aria-label="{here}">' + ((f'<div class="g">{here}</div>'
-                + "".join(f'<a href="#{i}"{f" data-p={p}" if p else ""}{" hidden" if p and p != panes[0][2] else ""}>{plain(h)}</a>' for i, h, p in toc)) if len(toc) > 1 else "") + '</nav>')
+    links = "".join(f'<a href="#{i}"{f" data-p={p}" if p else ""}{" hidden" if p and p != panes[0][2] else ""}>{plain(h)}</a>' for i, h, p in toc)
+    # 文章页的目录是一个滚轮窗:只露 15 行,当前一章居中,两头渐隐;到了第一条或最后一条就停住(site.js 的 wheel)
+    if space == "about" and slug.startswith("essay-"): links = f'<div class="wheel"><div class="wheel-i">{links}</div></div>'
+    toc_html = (f'<nav class="toc" aria-label="{here}">' + ((f'<div class="g">{here}</div>' + links) if len(toc) > 1 else "") + '</nav>')
     i = order.index(slug)
     prev, nxt = (order[i - 1] if i else None), (order[i + 1] if i + 1 < len(order) else None)
     pn = ('<div class="pn">' + (f'<a href="{prev}.html"><span>{t("上一页", "Previous")}</span>{Z(titles[prev])}</a>' if prev else '<span></span>')
           + (f'<a class="nx" href="{nxt}.html"><span>{t("下一页", "Next")}</span>{Z(titles[nxt])}</a>' if nxt else '') + '</div>')
     h = home(depth)
-    tabs = f'<div class="dtabs"><a href="../wiki/index.html"{" class=on" if space == "wiki" else ""}>Wiki</a><a href="../dev/index.html"{" class=on" if space == "dev" else ""}>{DEV()}</a></div>'
+    tabs = f'<div class="dtabs"><a href="../wiki/index.html"{" class=on" if space == "wiki" else ""}>Wiki</a><a href="../dev/index.html"{" class=on" if space == "dev" else ""}>{DEV()}</a><a href="../about/index.html"{" class=on" if space == "about" else ""}>{ABOUT()}</a></div>'
     lede = re.search(r'<p class="lede">(.*?)</p>', inner, re.S)
     # 折叠过的产品组在画出来之前就收起,不闪;当前页所在的一组总是展开
     keep = ("<script>(function(){try{var s=JSON.parse(localStorage.getItem('side:" + space + "')||'{}');"
-            "document.querySelectorAll('.side .sp').forEach(function(g){if(s[g.getAttribute('data-proj')]===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}})}catch(e){}})()</script>")
+            "document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>")
     # 从文档以外的页进来(首页、下载页、直接打开):没有页面过渡,正文照文档页之间切换的样子从下方淡入浮上,侧栏与目录淡入。要在第一次绘制之前挂上,所以放在页头
     # 原理各页一屏一屏淡入:字先藏着,由 site.js 接手;脚本三秒还没来,照常显示
     enter = ("<script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);"
@@ -653,7 +1001,7 @@ def docpage(space, slug):
   <div class="dleft"><a class="handle" href="{h}index.html">@kaptonia</a>{tabs}</div>
   <nav class="nav"><a href="{h}index.html">{t("回到首页", "Back to home")}</a>{lang_link(rel, depth)}</nav>
 </div></header>
-<div class="dwrap"><aside class="side" data-space="{space}"><button class="side-t" type="button" aria-expanded="false" data-side><span>{t("目录", "Contents")}</span><b>{Z(labels[slug])}</b>{CHEV}</button><div class="side-in"><div class="side-ii">{sidebar(space, slug, labels)}</div></div></aside>{keep}
+<div class="dwrap"><aside class="side" data-space="{space}"><button class="side-t" type="button" aria-expanded="false" data-side><span>{t("目录", "Contents")}</span><b>{Z(labels[slug])}</b>{CHEV}</button><div class="side-in"><div class="side-ii">{sidebar(space, slug, labels, dates)}</div></div></aside>{keep}
 <div class="stream"><article class="art{' pa' if 'class="pr"' in inner else ''}" data-slug="{slug}"{f' data-prev="{prev}.html"' if prev else ""}{f' data-next="{nxt}.html"' if nxt else ""}><div class="kick">{t(*SPACE[space])} · {group_of(space, slug)}</div><h1>{Z(meta["title"])}</h1>{inner}{pn}</article></div>{toc_html}</div>
 """ + close(depth, ("site.js",)))
 
@@ -663,9 +1011,17 @@ var en=document.documentElement.lang==='en',T=function(a,b){return en?b:a};
 var tp=document.querySelector('.top');if(tp){var on=function(){tp.classList.toggle('scrolled',scrollY>8)};on();addEventListener('scroll',on,{passive:true});}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;var t=b.getAttribute('data-copy'),ok=function(){b.classList.add('did');setTimeout(function(){b.classList.remove('did')},1600)},sel=function(){var c=b.parentNode.querySelector('code'),r=document.createRange(),s=getSelection();if(c){r.selectNodeContents(c);s.removeAllRanges();s.addRange(r)}var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();var done=false;try{done=document.execCommand('copy')}catch(x){}document.body.removeChild(ta);if(done){s.removeAllRanges();ok()}else if(c){s.removeAllRanges();s.addRange(r)}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,sel);else sel();});
 document.addEventListener('click',function(e){if(document.documentElement.classList.contains('sand-on'))return;var o=e.target.closest&&e.target.closest('[data-etym]');if(!o)return;e.preventDefault();document.documentElement.classList.toggle('etym-open');});
-var sd=document.querySelector('[data-side]');if(sd)sd.addEventListener('click',function(){var o=sd.parentNode.classList.toggle('open');sd.setAttribute('aria-expanded',o)});
+// 滚轮窗(文章页的右侧目录与左栏的文章一组):高 15 行;当前一项停在正中,内容在窗里跟着滚;第一条或最后一条进了窗就停住,当前一项随之离开中线;
+// 窗外还有条目的那一头渐隐、边上几条微微模糊;鼠标在窗上可以自己滚着看,当前一项换了再回到它;放不下时按屏幕剩下的高度收窄
+function wheelOf(w,reset){var i=w.firstChild,as=i.querySelectorAll('a');if(!as.length||!w.offsetParent)return;
+if(!w.__b){w.__b=1;w.addEventListener('wheel',function(e){var mx=Math.max(0,i.scrollHeight-w.clientHeight);if(!mx)return;e.preventDefault();w.__man=Math.max(0,Math.min(mx,(w.__o||0)+e.deltaY));wheelOf(w,false)},{passive:false})}
+if(reset)w.__man=null;var cs=getComputedStyle(as[0]),row=parseFloat(cs.lineHeight)+10,pin=getComputedStyle(w.closest('.side,.toc')).position=='sticky',room=pin?innerHeight-w.getBoundingClientRect().top-28:1e9,H=Math.min(Math.round(15*row),i.scrollHeight,Math.max(Math.round(6*row),room)),mx=Math.max(0,i.scrollHeight-H),a=i.querySelector('a.on'),o=w.__man!=null?w.__man:(a?a.offsetTop+a.offsetHeight/2-H/2:0);
+o=Math.max(0,Math.min(mx,o));w.__o=o;w.style.height=H+'px';i.style.transform='translateY('+(-o)+'px)';var mt=o>1,mb=o<mx-1,F=Math.min(64,H/4);w.classList.toggle('mt',mt);w.classList.toggle('mb',mb);
+[].forEach.call(as,function(x){var y=x.offsetTop-o+x.offsetHeight/2,b=0;if(mt&&y<F)b=1-Math.max(0,y)/F;if(mb&&y>H-F)b=Math.max(b,1-Math.max(0,H-y)/F);x.style.filter=b>.05?'blur('+(b*1.4).toFixed(2)+'px)':''})}
+var sd=document.querySelector('[data-side]');if(sd)sd.addEventListener('click',function(){var o=sd.parentNode.classList.toggle('open');sd.setAttribute('aria-expanded',o);if(o)setTimeout(function(){sideWheel(true)},330)});
 // 文档侧栏:产品一组可折叠,折叠与否记在本机(每个空间各记各的);当前页所在的一组总是展开。当前一项在侧栏里露出来
-var side=document.querySelector('.side[data-space]');if(side){var sk='side:'+side.getAttribute('data-space');
+var side=document.querySelector('.side[data-space]');function sideWheel(r){var w=side&&side.querySelector('.wheel');if(w)wheelOf(w,r)}
+if(side){var sk='side:'+side.getAttribute('data-space');side.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sp-h'))setTimeout(function(){sideWheel(true)},330)});addEventListener('resize',function(){sideWheel(false)});requestAnimationFrame(function(){sideWheel(true)});
 side.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.sp-h');if(!h)return;var g=h.parentNode,o=!g.classList.toggle('closed');h.setAttribute('aria-expanded',o);try{var m=JSON.parse(localStorage.getItem(sk)||'{}');m[g.getAttribute('data-proj')]=o?1:0;localStorage.setItem(sk,JSON.stringify(m))}catch(x){}});
 var cur=side.querySelector('.side-ii a.on');if(cur&&side.scrollHeight>side.clientHeight+4){var r=cur.getBoundingClientRect(),q=side.getBoundingClientRect();if(r.bottom>q.bottom-24||r.top<q.top+24)side.scrollTop+=r.top-q.top-side.clientHeight*.4}}
 // 按产品分的选项卡:选中的产品记在本机,各页共用;地址里带着产品名的,选中那一项;底下一块滑到选中的那一项;本页目录跟着换
@@ -675,7 +1031,7 @@ function pset(box,p,anim){var ts=[].slice.call(box.querySelectorAll('.ptabs [rol
 ts.forEach(function(b){var s=b.getAttribute('data-p')===p;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});
 [].forEach.call(box.querySelectorAll('.pane'),function(pn){var s=pn.getAttribute('data-p')===p;if(s&&pn.hidden){pn.hidden=false;if(anim){pn.classList.remove('in');void pn.offsetWidth;pn.classList.add('in')}}else if(!s)pn.hidden=true});
 [].forEach.call(document.querySelectorAll('.toc a[data-p]'),function(a){a.hidden=a.getAttribute('data-p')!==p});pmove(box,anim)}
-function pinit(root){[].forEach.call(root.querySelectorAll('.proj'),function(box){var st=null;try{st=localStorage.getItem(PK)}catch(e){}var first=box.querySelector('.ptabs [role=tab]'),hp=location.hash.slice(1);if(!first)return;if(hp&&box.querySelector('.ptabs [role=tab][data-p="'+hp+'"]'))st=hp;pset(box,st||first.getAttribute('data-p'),false);
+function pinit(root){[].forEach.call(root.querySelectorAll('.proj'),function(box){var st=null;try{st=localStorage.getItem(PK)}catch(e){}var first=box.querySelector('.ptabs [role=tab]'),hp=location.hash.slice(1),he=hp&&document.getElementById(hp),hpn=he&&he.closest&&he.closest('.pane');if(!first)return;var hs=hp&&box.querySelector('.ptabs [role=tab][data-p="'+hp+'"]')?hp:hpn&&box.contains(hpn)?hpn.getAttribute('data-p'):null;if(hs){st=hs;try{localStorage.setItem(PK,hs)}catch(e){}}pset(box,st||first.getAttribute('data-p'),false);
 var bar=box.querySelector('.ptabs');bar.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(!b)return;var p=b.getAttribute('data-p');pset(box,p,true);try{localStorage.setItem(PK,p)}catch(x){}});
 bar.addEventListener('keydown',function(e){var ts=[].slice.call(bar.querySelectorAll('[role=tab]')),i=ts.indexOf(document.activeElement);if(i<0)return;var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?ts.length-1:null;if(j==null)return;e.preventDefault();j=(j+ts.length)%ts.length;ts[j].focus();ts[j].click()})})}
 pinit(document);
@@ -697,15 +1053,18 @@ first.__toc=tocEl?tocEl.innerHTML:'';first.__title=document.title;first.__lang=l
 var arts=[first],curA=first,busy=false,done=!first.getAttribute('data-next'),busyUp=false,doneUp=!first.getAttribute('data-prev'),tocOn=null;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 document.body.classList.add('streaming');
-function tocMark(id){if(!tocEl)return;var a=tocEl.querySelector('a[href="#'+id+'"]');if(a===tocOn)return;if(tocOn)tocOn.classList.remove('on');tocOn=a;if(a)a.classList.add('on')}
-function tocNow(){var hs=curA.querySelectorAll('h2[id]'),id=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<innerHeight*.3)id=hs[i].id}if(id)tocMark(id);else if(tocOn){tocOn.classList.remove('on');tocOn=null}}
+function tocMark(id){if(!tocEl)return;var a=tocEl.querySelector('a[href="#'+id+'"]');if(a===tocOn)return;if(tocOn)tocOn.classList.remove('on');tocOn=a;if(a)a.classList.add('on');wheel(true)}
+function tocNow(){var hs=curA.querySelectorAll('h2[id]'),id=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<innerHeight*.3)id=hs[i].id}if(id)tocMark(id);else{if(tocOn){tocOn.classList.remove('on');tocOn=null}wheel(true)}}
+// 文章页的目录滚轮窗:高 15 行;当前一章停在正中,目录在窗里跟着滚;第一条或最后一条进了窗就停住,当前一章随之离开中线;
+// 窗外还有条目的那一头渐隐、边上几条微微模糊;鼠标在窗上可以自己滚着看,换章时回到当前一章
+function wheel(reset){if(!tocEl)return;var w=tocEl.querySelector('.wheel');if(w)wheelOf(w,reset)}
 function tocProj(){var b=curA.querySelector('.proj .ptabs [role=tab][aria-selected=true]'),p=b&&b.getAttribute('data-p');if(p&&tocEl)[].forEach.call(tocEl.querySelectorAll('a[data-p]'),function(x){x.hidden=x.getAttribute('data-p')!==p})}
 function setCur(a){if(a===curA)return;curA=a;var slug=a.getAttribute('data-slug');
 try{history.replaceState(null,'',slug+'.html')}catch(e){}
 document.title=a.__title;if(langA&&a.__lang)langA.setAttribute('href',a.__lang);
 if(side){var on=side.querySelector('.side-ii a.on');if(on){on.classList.remove('on');on.removeAttribute('aria-current')}
-var n=side.querySelector('.side-ii a[href="'+slug+'.html"]');if(n){n.classList.add('on');n.setAttribute('aria-current','page');if(sideT)sideT.innerHTML=n.innerHTML;
-var g=n.closest('.sp');if(g&&g.classList.contains('closed')){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}
+var n=side.querySelector('.side-ii a[href="'+slug+'.html"]');if(n){n.classList.add('on');n.setAttribute('aria-current','page');if(sideT){var nc=n.cloneNode(true),ne=nc.querySelector('.ed');if(ne)ne.remove();sideT.innerHTML=nc.innerHTML}
+var g=n.closest('.sp');if(g&&g.classList.contains('closed')){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}sideWheel(true);
 if(side.scrollHeight>side.clientHeight+4){var r=n.getBoundingClientRect(),q=side.getBoundingClientRect();if(r.bottom>q.bottom-24||r.top<q.top+24)side.scrollTo({top:side.scrollTop+r.top-q.top-side.clientHeight*.4,behavior:'smooth'})}}}
 if(tocEl){tocEl.classList.add('fade');clearTimeout(tocEl.__t);tocEl.__t=setTimeout(function(){tocEl.innerHTML=curA.__toc;tocOn=null;tocProj();tocNow();tocEl.scrollTop=0;void tocEl.offsetWidth;tocEl.classList.remove('fade')},230)}}
 // 换页的淡出淡入,跟着滚动走:上一页正文的末尾从屏高四成处滑到顶端,整页由实到透明;下一页的页眉从屏底升到屏高五成半处,由透明到实,并从下方轻轻浮上来
@@ -719,7 +1078,7 @@ a.__ty=ty;o=Math.round(o*1000)/1000;if(o===a.__o&&!ty)continue;a.__o=o;a.style.o
 function pick(){fade();var y=innerHeight*.35,c=arts[0];for(var i=0;i<arts.length;i++)if(arts[i].getBoundingClientRect().top<=y)c=arts[i];setCur(c);if(!tocEl||!tocEl.classList.contains('fade'))tocNow();if(!busy&&!done&&sent.getBoundingClientRect().top<innerHeight+1600)more();if(!busyUp&&!doneUp&&arts[0].getBoundingClientRect().top>-2*innerHeight)less()}
 // 前后几页:先取来接上;页内的 id 与页内链接加上页名作前缀,免得和别的页重名
 var sent=document.createElement('div');sent.className='sent';stream.appendChild(sent);
-var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;pick()})},{passive:true});addEventListener('resize',function(){fade()});tocNow();
+var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;pick()})},{passive:true});addEventListener('resize',function(){fade();wheel(false)});tocNow();wheel(true);
 function grab(url){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html'),a=d.querySelector('.stream .art');if(!a)throw 0;
 var pre=a.getAttribute('data-slug')+'--',fix=function(root){[].forEach.call(root.querySelectorAll('a[href^="#"]'),function(x){x.setAttribute('href','#'+pre+x.getAttribute('href').slice(1))})};
 [].forEach.call(a.querySelectorAll('[id]'),function(x){x.id=pre+x.id});
@@ -747,7 +1106,7 @@ pick();
 // 最后一页就是页面的底;拖滚动条停在两页之间的,落到最近的一页
 // 页与页之间可以夹一段照常滚动的正文(.flow):翻进来停在它的上沿(从下面翻回来停在下沿),在里面照常滚,滚到上下两头即停;下一次手势先让它淡出,再翻到相邻的一页
 var th=document.querySelector('.theater');if(th)(function(){
-var R=document.documentElement,bs=[].slice.call(th.children).filter(function(b){return b.classList.contains('beat')}),fl=th.querySelector('.flow'),F=null,FI=-1,out=0,wasIn=false,tT=0,turnAt=-1e9,stops=null,cur=0,prevY=scrollY,gT=0,used=false,acc=0,peak=0,tail=1e9,last=0,t0=null,tDir=0,tMode=0,st=null,pT=-1e9,pDt=1e9;
+var R=document.documentElement,bs=[].slice.call(th.children).filter(function(b){return b.classList.contains('beat')}),fl=th.querySelector('.flow'),F=null,FI=-1,out=0,wasIn=false,tT=0,turnAt=-1e9,stops=null,cur=0,prevY=scrollY,gT=0,used=false,acc=0,peak=0,last=0,rs=false,sg=0,hq=[],t0=null,tDir=0,tMode=0,st=null,pT=-1e9,pDt=1e9;
 if(!bs.length)return;
 function on(){return R.classList.contains('sand-on')}
 function S(){if(!stops){var y=scrollY;stops=bs.map(function(b,k){return k?Math.round(b.getBoundingClientRect().top+y):0});
@@ -765,15 +1124,16 @@ function inside(d){var y=scrollY,l=L();if(inF(y))return d>0?y>=F[1]-2:y<=F[0]+2;
 function edge(y,dy){if(!inF(y))return null;if(dy>0&&y<F[1]-2&&y+dy>F[1])return F[1];if(dy<0&&y>F[0]+2&&y+dy<F[0])return F[0];return null}
 addEventListener('wheel',function(e){
 if(!on()||e.ctrlKey)return;var dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(!dy)return;
-// 新的一次手势:真停了一下;或惯性已衰减下去,滚动量又突然回升(惯性里再划一下)。
-// 时刻取事件自己的时间戳(手指与滚轮实际动的那一刻),强弱按速度算(位移除以与上一个事件相隔的时间)。
-// 翻页时沙画备下一幕,主线程忙,浏览器把这段时间的事件并成一个、位移相加:隔得久,速度却接着上一个;真停下来的,隔得久且速度掉下去。
-// 所以「停了」要隔 0.18 秒以上、且速度不到上一个的一半;隔一秒以上的、或事件本来就稀疏的(鼠标滚轮一格一格拨,上一个也是隔了好久才来)一律算停。并起来的事件因此仍算这次手势的惯性
-// 翻页后 0.7 秒内、以及 1.6 秒内比这次峰值弱一截的,也都算这次手势的惯性
-var now=e.timeStamp||performance.now(),dt=now-pT,a=Math.abs(dy)*16/Math.max(8,dt);pT=now;
+// 新的一次手势:真停了一下;或翻页之后先停住,又重新快起来(惯性里再划一下)。停住有三种:慢到几乎不动;换了方向;事件突然断开(比上一个间隔长三倍以上、速度掉到一半以下,是手指搭上去按停了惯性)。
+// 时刻取事件自己的时间戳(手指与滚轮实际动的那一刻)。翻页时沙画备下一幕,主线程忙,浏览器把这段时间的事件并成一个、位移相加:隔得久,速度却接着上一个;真停下来的,隔得久且速度掉下去。
+// 所以「停了」要隔 0.18 秒以上、且速度(位移除以相隔的时间)不到上一个的一半;隔一秒以上的、或事件本来就稀疏的(鼠标滚轮一格一格拨)一律算停。翻页后 0.7 秒内、以及 1.6 秒内比这次峰值弱一截的,都算这次手势的惯性
+// 快慢看最近 50 毫秒里滚过的总量:触控板每秒上百个事件,手指刚动时一个大一个小,逐个比会把同一下错认成两下;合在一段里看,只有真停住又快起来才算。最近 50 毫秒里滚得太慢的(手指刚搭上去的轻微挪动、惯性的尾巴)不翻页
+var now=e.timeStamp||performance.now(),dt=now-pT,a=Math.abs(dy)*16/Math.max(8,dt),v=0,k;pT=now;
+hq.push([now,Math.abs(dy)]);while(hq[0][0]<=now-50)hq.shift();for(k=0;k<hq.length;k++)v+=hq[k][1];v=v*16/50;
 var paused=dt>180&&(dt>1000||a<last*.5||pDt>100),tailing=used&&(now-turnAt<700||(now-turnAt<1600&&a<peak*.6));
-if((paused&&!tailing)||(used&&tail<peak*.35&&a>12&&a>tail*4&&a>last*1.5)){used=false;acc=0;peak=0;tail=1e9}
-gT=now;pDt=dt;peak=Math.max(peak,a);if(a<peak*.35)tail=Math.min(tail,a);last=a;
+if(used&&(v<2||(dy>0)!==(sg>0)||(dt>=30&&dt>=3*pDt&&a<last*.5)))rs=true;
+if((paused&&!tailing)||(used&&rs&&v>=8)){used=false;acc=0;peak=0;rs=false}
+gT=now;pDt=dt;peak=Math.max(peak,a);last=a;
 // 正文一段淡出、还没翻过去:这次手势照样记着,余下的惯性吞掉,翻过去以后也不会再翻一页
 if(out){e.preventDefault();used=true;return}
 var y=scrollY,l=L(),cross=dy<0&&y>l+2&&y+dy<l,ed=edge(y,dy);
@@ -781,7 +1141,7 @@ if(!inside(dy)&&!cross&&ed==null&&!used)return;
 e.preventDefault();if(used)return;
 if(cross){cur=S().length-1;jump(l);used=true;return}
 if(ed!=null){jump(ed);used=true;return}
-acc+=dy;if(Math.abs(acc)<12)return;page(acc>0?1:-1);used=true;turnAt=now;
+acc+=dy;if(Math.abs(acc)<12||v<4)return;page(acc>0?1:-1);used=true;turnAt=now;rs=false;sg=acc>0?1:-1;
 },{passive:false});
 addEventListener('touchstart',function(e){t0=on()&&e.touches.length===1?e.touches[0].clientY:null;tDir=0;tMode=0;tT=performance.now()},{passive:true});
 addEventListener('touchmove',function(e){
@@ -811,21 +1171,22 @@ setTimeout(function(){cur=inF(scrollY)?-1:near(scrollY);settle()},300);
 })();
 // 下载页:三个系统的标志切换整页;macOS 里再在 dmg 与 pkg 之间切换,安装步骤跟着换
 // 使用页:两种用法。地址带 #agent 或 #desktop 选中那一种;带系统名的进桌面客户端;默认通过 AI Agent
-var mm=document.querySelector('main[data-mode]');if(mm)(function(){var mb=mm.querySelectorAll('.modes [data-mode]'),bar=mm.querySelector('.modes'),plat=['macos','windows','linux'];
+var mm=document.querySelector('main[data-mode]');if(mm)(function(){var mb=mm.querySelectorAll('.modes [data-mode]'),bars=mm.querySelectorAll('.modes'),plat=['macos','windows','linux'];
 function xin(els){[].forEach.call(els,function(x){x.classList.remove('x-out','x-in');void x.offsetWidth;x.classList.add('x-in')})}
-var busy=0;function setm(m,mark,anim){[].forEach.call(mb,function(b){b.setAttribute('aria-selected',b.getAttribute('data-mode')===m)});if(bar)bar.style.setProperty('--i',m==='desktop'?1:0);if(mark&&location.hash!=='#'+m)history.replaceState(null,'','#'+m);
+var busy=0;function setm(m,mark,anim){[].forEach.call(mb,function(b){b.setAttribute('aria-selected',b.getAttribute('data-mode')===m)});[].forEach.call(bars,function(x){x.style.setProperty('--i',m==='desktop'?1:0)});if(mark&&location.hash!=='#'+m)history.replaceState(null,'','#'+m);
 var cur=mm.getAttribute('data-low');mm.setAttribute('data-mode',m);clearTimeout(busy);
 if(!anim||cur===m||!cur){mm.setAttribute('data-low',m);return}
 var lo=mm.querySelectorAll('.mlow[data-m="'+cur+'"]');[].forEach.call(lo,function(x){x.classList.add('x-out')});
 busy=setTimeout(function(){mm.setAttribute('data-low',m);[].forEach.call(lo,function(x){x.classList.remove('x-out')});xin(mm.querySelectorAll('.mlow[data-m="'+m+'"]'))},170)}
-function fromHash(){var h=location.hash.slice(1);if(h==='desktop'||plat.indexOf(h)>=0||h==='files'||h==='install'||h==='check')return'desktop';if(h==='agent')return'agent';return null}
+function fromHash(){var h=location.hash.slice(1);h=h.slice(h.lastIndexOf('-')+1);if(h==='desktop'||plat.indexOf(h)>=0||h==='files'||h==='install'||h==='check')return'desktop';if(h==='agent')return'agent';return null}
 setm(fromHash()||'agent',false);
 mm.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mode]');if(!b||b===mm)return;setm(b.getAttribute('data-mode'),true,true);if(b.classList.contains('tomode'))scrollTo({top:0,behavior:'smooth'})});
 addEventListener('hashchange',function(){var m=fromHash();if(m)setm(m,false)})})();
 // 使用页:模拟和 AI Agent 的一段对话,一句句浮现,旧的往上推走;看不见时停,播完一轮从头再来;偏好减少动效的只给静态的几句
-(function(){var ws=[].slice.call(document.querySelectorAll('.chatw'));if(!ws.length)return;var still=matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false,gate=[];
-new IntersectionObserver(function(es){vis=es.some(function(e){return e.isIntersecting})||vis&&!es.length;vis=ws.some(function(w){var r=w.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});flush()},{threshold:[0,.25]}).observe(ws[0].parentNode);
-function flush(){gate=gate.filter(function(g){if(vis&&g.w.classList.contains('on')){g.r();return false}return true})}
+(function(){var ws=[].slice.call(document.querySelectorAll('.chatw'));if(!ws.length)return;var still=matchMedia('(prefers-reduced-motion:reduce)').matches,gate=[];
+function seen(w){var r=w.getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<innerHeight}
+[].forEach.call(document.querySelectorAll('.chat2'),function(c){new IntersectionObserver(function(){flush()},{threshold:[0,.25]}).observe(c)});
+function flush(){gate=gate.filter(function(g){if(g.w.classList.contains('on')&&seen(g.w)){g.r();return false}return true})}
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function play(w){var box=w.querySelector('.chat'),st=box.querySelector('.stream'),cv=JSON.parse(box.getAttribute('data-convo'));
 function nap(ms){return new Promise(function(r){setTimeout(function(){gate.push({w:w,r:r});flush()},ms)})}
@@ -835,17 +1196,24 @@ for(var i=0;i<cv.length;i++){var u=cv[i];el('me','<p>'+esc(u[0])+'</p>'+u[1]);aw
 var ty=el('ai typing','<span class="who">AI Agent</span><p><i></i><i></i><i></i></p>');await nap(1100+Math.min(1400,(u[2].length+u[3].length/12)*18));
 ty.innerHTML='<span class="who">AI Agent</span><p>'+esc(u[2])+'</p>'+u[3];ty.classList.remove('typing');await nap(2000+Math.min(1800,(u[2].length+u[3].length/10)*22))}
 await nap(1800)}})()}
-function pick(w){ws.forEach(function(x){var on=x===w;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});flush()}
+function pick(w){[].forEach.call(w.parentNode.querySelectorAll('.chatw'),function(x){var on=x===w;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});flush()}
 var narrow=matchMedia('(max-width:860px)');window.__chatPick=pick;
 ws.forEach(function(w){w.addEventListener('click',function(){if(!narrow.matches&&!w.classList.contains('on'))pick(w)});w.addEventListener('keydown',function(e){if(!narrow.matches&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(w)}})});
-addEventListener('scroll',function(){var v=ws.some(function(w){var r=w.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});if(v!==vis){vis=v;flush()}},{passive:true});
+addEventListener('scroll',flush,{passive:true});addEventListener('resize',flush);document.addEventListener('click',function(){setTimeout(flush,60)});
+[].forEach.call(document.querySelectorAll('.chat2.rail'),function(r){var wr=r.parentNode,c=r.querySelectorAll('.chatw'),f=c[0],l=c[c.length-1],t=0;
+function upd(){var m=r.scrollWidth-r.clientWidth,p=m>1?r.scrollLeft/m:0;wr.style.setProperty('--a',m>1?p.toFixed(3):0);wr.style.setProperty('--b',m>1?(1-p).toFixed(3):0);f.classList.toggle('peek',m>1&&p>.5);l.classList.toggle('peek',m>1&&p<=.5)}
+function end(){var m=r.scrollWidth-r.clientWidth;if(m<=1||narrow.matches)return;if(r.scrollLeft>=m-2){if(!l.classList.contains('on'))pick(l)}else if(r.scrollLeft<=2&&l.classList.contains('on'))pick(f)}
+r.addEventListener('scroll',function(){upd();clearTimeout(t);t=setTimeout(end,160);flush()},{passive:true});
+r.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('.chatw');if(!w||narrow.matches||!w.classList.contains('peek'))return;r.scrollTo({left:w===l?r.scrollWidth:0,behavior:'smooth'})});
+addEventListener('resize',upd);upd()});
 if(!still)ws.forEach(play)})();
 // 使用页:视口里正在看的那一节实,其余几节淡成半透明;按视口 45% 那条线落在哪一节判断,滚到底时取最后一节
 (function(){var main=document.querySelector('main.dl');if(!main)return;main.classList.add('focus');var cur=null,tk=0;
 main.addEventListener('animationend',function(e){if(e.target.classList.contains('rise'))e.target.classList.add('done')});
-function pick(){tk=0;var nar=matchMedia('(max-width:860px)').matches,all=[].filter.call(main.querySelectorAll('.herog,.sec'),function(x){return x.offsetParent}),ss=[];all.forEach(function(x){if(x.id==='next'||x.id==='files')return;if(nar&&x.id==='talk')[].push.apply(ss,x.querySelectorAll('.chatw'));else ss.push(x)});if(!ss.length)return;var y=innerHeight*.45,best=ss[0],bd=1e9;
-if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=ss[ss.length-1];else var fl=all.filter(function(x){return x.id==='files'})[0],nx=all.filter(function(x){return x.id==='next'})[0];ss.forEach(function(x,i){var r=x.getBoundingClientRect(),top=r.top,bot=r.bottom;if(i===0&&fl)bot=fl.getBoundingClientRect().bottom;if(i===ss.length-1&&nx)bot=nx.getBoundingClientRect().bottom;var d=top>y?top-y:bot<y?y-bot:0;if(d<bd){bd=d;best=x}});
-if(best!==cur){var tail=ss[ss.length-1],chat=best.classList.contains('chatw');all.forEach(function(x){x.classList.toggle('cur',x===best||(x.id==='next'&&best===tail)||(x.id==='files'&&best===ss[0])||(x.id==='talk'&&chat))});if(chat&&window.__chatPick)window.__chatPick(best);cur=best}}
+function S(x){return x.getAttribute('data-s')}
+function pick(){tk=0;var nar=matchMedia('(max-width:860px)').matches,all=[].filter.call(main.querySelectorAll('.herog,.sec'),function(x){return x.offsetParent}),ss=[];all.forEach(function(x){if(S(x)==='next'||S(x)==='files')return;if(nar&&S(x)==='talk')[].push.apply(ss,x.querySelectorAll('.chatw'));else ss.push(x)});if(!ss.length)return;var y=innerHeight*.45,best=ss[0],bd=1e9;
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=ss[ss.length-1];else var fl=all.filter(function(x){return S(x)==='files'})[0],nx=all.filter(function(x){return S(x)==='next'})[0];ss.forEach(function(x,i){var r=x.getBoundingClientRect(),top=r.top,bot=r.bottom;if(i===0&&fl)bot=fl.getBoundingClientRect().bottom;if(i===ss.length-1&&nx)bot=nx.getBoundingClientRect().bottom;var d=top>y?top-y:bot<y?y-bot:0;if(d<bd){bd=d;best=x}});
+if(best!==cur){var tail=ss[ss.length-1],chat=best.classList.contains('chatw');all.forEach(function(x){x.classList.toggle('cur',x===best||(S(x)==='next'&&best===tail)||(S(x)==='files'&&best===ss[0])||(S(x)==='talk'&&chat))});if(chat&&window.__chatPick)window.__chatPick(best);cur=best}}
 function ask(){if(!tk)tk=requestAnimationFrame(pick)}
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);main.addEventListener('click',function(){setTimeout(function(){cur=null;pick()},260)});pick()})();
 // 使用页:提示词分云端电脑与本机两份,卡片上切换,全文跟着换;选中的记在本机
@@ -855,7 +1223,7 @@ m.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(
 var pb=document.querySelectorAll('.plats [data-plat]');if(pb.length)(function(){
 var have=[].map.call(pb,function(b){return b.getAttribute('data-plat')});
 function guess(){var u=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'')+' '+navigator.userAgent;if(/mac|iphone|ipad/i.test(u))return'macos';if(/win/i.test(u))return'windows';return'linux'}
-var pt=0;function set(p,mark,anim){if(have.indexOf(p)<0)p=have[0];[].forEach.call(pb,function(b){b.setAttribute('aria-selected',b.getAttribute('data-plat')===p)});var bar=pb[0].parentNode;bar.style.setProperty('--i',have.indexOf(p));var all=document.querySelectorAll('.pl[data-plat]');
+var pt=0;function set(p,mark,anim){if(have.indexOf(p)<0)p=have[0];[].forEach.call(pb,function(b){b.setAttribute('aria-selected',b.getAttribute('data-plat')===p)});[].forEach.call(document.querySelectorAll('.plats'),function(bar){var bs=[].map.call(bar.querySelectorAll('[data-plat]'),function(b){return b.getAttribute('data-plat')});bar.style.setProperty('--i',Math.max(0,bs.indexOf(p)))});var all=document.querySelectorAll('.pl[data-plat]');
 if(anim){var out=[].filter.call(all,function(x){return !x.hidden&&x.getAttribute('data-plat')!==p});out.forEach(function(x){x.classList.add('x-out')});clearTimeout(pt);pt=setTimeout(function(){[].forEach.call(all,function(x){x.classList.remove('x-out');var s=x.getAttribute('data-plat')===p;if(s&&x.hidden){x.hidden=false;x.classList.remove('x-in');void x.offsetWidth;x.classList.add('x-in')}else if(!s)x.hidden=true})},170)}
 else[].forEach.call(all,function(x){x.hidden=x.getAttribute('data-plat')!==p});if(mark&&location.hash!=='#'+p)history.replaceState(null,'','#'+p)}
 var h=location.hash.slice(1);set(have.indexOf(h)>=0?h:guess(),false);
@@ -863,14 +1231,14 @@ var h=location.hash.slice(1);set(have.indexOf(h)>=0?h:guess(),false);
 addEventListener('hashchange',function(){var h=location.hash.slice(1);if(have.indexOf(h)>=0)set(h,false)});
 })();
 var gv=document.querySelectorAll('.get [data-f]');if(gv.length)(function(){
-function pick(f){if(!f)return;var v=document.querySelector('.get [data-f="'+f+'"]');if(!v)return;[].forEach.call(v.parentNode.querySelectorAll('[data-f]'),function(x){x.hidden=x!==v})}
-function pk(o){[].forEach.call(document.querySelectorAll('.seg'),function(g){if(!g.querySelector('[data-pk="'+o+'"]'))return;[].forEach.call(g.querySelectorAll('[data-pk]'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-pk')===o)});[].forEach.call(g.parentNode.querySelectorAll('.osp[data-pk]'),function(p){p.hidden=p.getAttribute('data-pk')!==o})})}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-to]');if(b){e.preventDefault();var f=b.getAttribute('data-to');pick(f);var v=document.querySelector('.get [data-f="'+f+'"]');if(v)pk(v.getAttribute('data-pk'));return}
-var s=e.target.closest&&e.target.closest('.seg [data-pk]');if(s){pk(s.getAttribute('data-pk'));var w=[].filter.call(gv,function(x){return x.getAttribute('data-pk')===s.getAttribute('data-pk')})[0];if(w)pick(w.getAttribute('data-f'))}});
+function pk(o){[].forEach.call(document.querySelectorAll('.seg'),function(g){if(!g.querySelector('[data-pk="'+o+'"]'))return;[].forEach.call(g.querySelectorAll('[data-pk]'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-pk')===o)});[].forEach.call(g.parentNode.querySelectorAll('.osp[data-pk]'),function(p){p.hidden=p.getAttribute('data-pk')!==o})});
+[].forEach.call(document.querySelectorAll('.get .pl'),function(pl){var v=pl.querySelector('.get-v[data-pk="'+o+'"]');if(v)[].forEach.call(pl.querySelectorAll('.get-v'),function(x){x.hidden=x!==v})})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-to]');if(b){e.preventDefault();var v=document.querySelector('.get [data-f="'+b.getAttribute('data-to')+'"]');if(v)pk(v.getAttribute('data-pk'));return}
+var s=e.target.closest&&e.target.closest('.seg [data-pk]');if(s)pk(s.getAttribute('data-pk'))});
 })();
-var z=document.querySelector('.drop[data-verify]');if(!z)return;
-var inp=z.querySelector('input'),out=document.getElementById('verify-out'),list={};
-document.querySelectorAll('[data-sha]').forEach(function(e){list[e.getAttribute('data-file')]=e.getAttribute('data-sha')});
+[].forEach.call(document.querySelectorAll('.drop[data-verify]'),function(z){
+var inp=z.querySelector('input'),out=z.parentNode.querySelector('.out'),list={};
+[].forEach.call((z.closest('.pane')||document).querySelectorAll('[data-sha]'),function(e){list[e.getAttribute('data-file')]=e.getAttribute('data-sha')});
 z.addEventListener('dragover',function(e){e.preventDefault();z.classList.add('hot')});
 z.addEventListener('dragleave',function(){z.classList.remove('hot')});
 z.addEventListener('drop',function(e){e.preventDefault();z.classList.remove('hot');if(e.dataTransfer.files[0])run(e.dataTransfer.files[0])});
@@ -881,6 +1249,7 @@ function run(f){out.hidden=false;out.innerHTML=row(T('结果','Result'),'<span>'
 f.arrayBuffer().then(function(b){return crypto.subtle.digest('SHA-256',b)}).then(function(d){var h=Array.prototype.map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join(''),w=list[f.name],same=Object.keys(list).filter(function(k){return list[k]===h})[0];
 var v=w===h?'<span class="ok">'+T('与发布清单一致','Matches the release list')+'</span>':same?'<span class="ok">'+T('与发布清单里的 ','Matches ')+esc(same)+T(' 一致',' in the release list')+'</span>':w===undefined?'<span class="bad">'+T('这个文件在发布清单之外','This file is outside the release list')+'</span>':'<span class="bad">'+T('与发布清单不一致。请删掉它，重新下载。','Does not match the release list. Delete it and download again.')+'</span>';
 out.innerHTML=row(T('结果','Result'),v)+row(T('文件','File'),'<span>'+esc(f.name)+'</span>')+row('SHA-256','<span class="hash">'+h+'</span>');},function(){out.innerHTML=row(T('结果','Result'),'<span class="bad">'+T('这个文件读取失败','This file could not be read')+'</span>');});}
+});
 })();
 """
 
@@ -932,7 +1301,8 @@ if __name__ == "__main__":
     (HERE / "site.js").write_text(JS, encoding="utf-8")
     for L in LANGS:
         write("index.html", index())
-        write("zikaron.html", zikaron())
+        for key in PRODUCTS:
+            write(f"{key}.html", product(key))
         write("use.html", download())
         write("download.html", moved("use.html"))
         for space in NAV:

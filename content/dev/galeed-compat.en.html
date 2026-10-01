@@ -1,0 +1,24 @@
+<!--
+title: Compatibility and evolution
+-->
+<p class="lede">The law only gains new versions, and old ones stay valid; venues are fixed once deployed; the program can update at any time. Each of the three evolves in its own way.</p>
+<h2 id="law">The law</h2>
+<ul>
+<li>All five laws are frozen on digests. A change of rules takes a next version: <code>galeed/2</code>, <code>galeed.roster/2</code>, <code>galeed.papers/2</code>, <code>courtevidence/2</code>, <code>galeed.venue/2</code>, each with a new spec name and signing domain, so signatures stay within their version.</li>
+<li>Ledgers written under galeed/1 stay valid under galeed/1 for good and are never re-signed. A judge closes the old ledger with a migration entry signed by the same key, and the new law’s genesis names the old ledger’s root and that migration, continuing it; the old ledger becomes the same seat’s history, and cases seated under the old covenant are still ruled under it in the new ledger.</li>
+<li>A key writes a ledger under one ledger law at a time.</li>
+<li>A law that succeeds galeed/1 keeps counting logs of the same shape as anchors, so venues that cannot change still accept rulings from migrated seats.</li>
+</ul>
+<h2 id="venue">Venues</h2>
+<p>A venue’s code is fixed once deployed. A new version is a new deployment at a new address with a new code hash, which judges declare afresh; cases running on the old deployment finish there. Changing any member of the venue interface makes <code>galeed.venue/2</code>, which stands beside the first version, because deployed venues cannot follow.</p>
+<h2 id="docs">Papers and documents</h2>
+<p>Papers, rosters, cards, judge documents and guild covenants each carry their format name. A reader keeps members it does not know, giving them no meaning, and under the registry law unknown members are data; format names each have their rule: a paper with another format name is refused, and when a guild’s latest roster is in a version the reader cannot read, the whole guild is left unread, so an older roster cannot stand in for it. Broker share and dues declarations likewise change only under a new literal; a <code>/1</code> declaration is judged under <code>/1</code> for good, and the same chain facts keep the same verdict across product upgrades.</p>
+<h2 id="app">The program</h2>
+<ul>
+<li>Locally encrypted files are read and written in the current format only; files this version writes are unreadable to earlier versions, and files a newer version wrote are left untouched by this one.</li>
+<li>The key store reads and writes the current form only.</li>
+<li>The command line’s contract is generated from closed tables in the code and printed by <code>galeed contract</code>; run it after upgrading to see whether verbs or flags changed.</li>
+<li>An identity’s homes stay on the chain they were made on.</li>
+</ul>
+<h2 id="chains">Chains</h2>
+<p>One package knows the two chains of the known network table: Ethereum mainnet and the Sepolia testnet, and no L2. Both chains use the same two contracts, at the same addresses. The contracts need chains past the Shanghai upgrade, and deploying a router needs a chain past Cancun.</p>

@@ -1,0 +1,53 @@
+<!--
+title: Files and formats
+-->
+<p class="lede">Every kind of byte Eravon reads or writes has a fixed shape: terms and traveling documents are canonical JSON under the law, listings and settlement offers go on the board whole, and the app’s own files each carry a format name.</p>
+<h2 id="canon">Canonical JSON</h2>
+<p>The terms machine block, product listings, receipts, case packs, settlement offers and the dossier index all use the canonical form of galeed/1: RFC 8785 with a few extra limits, no floats, integers up to 2<sup>53</sup>−1, members in byte order. Amounts beyond that range are written as decimal strings. Members ending in <code>_md</code> are prose for people; every other member takes printable ASCII only.</p>
+<h2 id="terms">The terms document</h2>
+<p>A terms document is one Markdown text: exactly one fenced block opening with <code>```eravon.terms/1</code>, only empty lines outside it, and one canonical object inside. The terms digest, <code>termsHash</code>, is the SHA-256 of the whole text. The members are closed:</p>
+<dl>
+<div><dt>Chain and contract</dt><dd><code>v</code>, <code>chainId</code>, <code>logic</code> (the standard’s logic contract).</dd></div>
+<div><dt>Seller</dt><dd><code>sellerKey</code> (the signing key, or the address of a contract acting as seller), <code>sellerPayout</code> (where the order amount goes), <code>sellerFund</code> (where the deposit is pulled from and returned to).</dd></div>
+<div><dt>Price</dt><dd><code>token</code> (the settlement token), <code>amount</code> (the price in the token’s smallest unit).</dd></div>
+<div><dt>Windows</dt><dd><code>deliveryWindow</code> (from the judge’s acceptance), <code>confirmWindow</code> (from delivery), <code>openWindow</code> (the seller’s promise to open), all in seconds; <code>buyerMayOpen</code> (whether the buyer can open the case); <code>expiry</code> (no new case after it).</dd></div>
+<div><dt>What is sold</dt><dd><code>goods_md</code> or <code>goodsHash</code>, <code>delivery_md</code> or <code>deliveryHash</code>, one of each pair: the text on chain, or only its SHA-256 with the text handed over separately.</dd></div>
+<div><dt>Outcomes</dt><dd><code>ladder</code>: 2 to 16 rungs, each with <code>buyerBps</code>, <code>sellerBps</code> and <code>feeBearer</code> (litigation fee on the buyer, the seller, or half each), the first rung giving the buyer 0, the last 10000, never decreasing.</dd></div>
+<div><dt>Candidates</dt><dd><code>judges</code> (named judges: address, covenant entry id, quote digest, optional source guild) and <code>guilds</code> (pointer <code>galeed:guild:&lt;chain id&gt;:&lt;address&gt;</code>, SHA-256 of the guild covenant text, quote digest).</dd></div>
+<div><dt>The rest</dt><dd><code>nonce</code> (the seller’s own document number), optional <code>compliance_md</code> (legal identities, tax numbers, governing law and invoicing rule, members chosen by the parties) and <code>series</code> (staged delivery: series id, stage, number of stages).</dd></div>
+</dl>
+<h2 id="quote">The quote</h2>
+<p>A judge, in the <code>quotes</code> member of a covenant entry, and a guild, in its guild covenant, write one quote per settlement token under the key <code>&lt;chain id&gt;:&lt;instance runtime hash&gt;:&lt;token address&gt;</code>; Eravon clients read that key alone. A quote is 480 bytes, fifteen words: token, judge fee basis points, reference token and two price sources, maximum staleness of a price in seconds, the litigation fee’s fixed part, basis points, floor and ceiling, per-order cap, ruling window, acceptance window, resignation terms (0 money to the seller, 1 half each, 2 full refund), and whether to accept automatically. Judge fee = price × basis points; litigation fee = fixed part + price × basis points, kept between floor and ceiling.</p>
+<h2 id="sig">Signatures</h2>
+<p>Two EIP-712 structures, with domain name <code>ERAVON</code> and version <code>1</code>:</p>
+<ul>
+<li><b>Offer, <code>Offer</code></b>: the seller signs one per candidate under a domain whose contract is the logic; it holds no buyer field, so it can be signed in advance.</li>
+<li><b>Order, <code>OrderTerms</code></b>: the offer plus <code>buyerKey</code>, <code>buyerPayout</code> (the refund address), <code>openBy</code> and <code>prev</code> (the previous stage’s instance address in staged delivery, zero for the first stage), under a domain whose contract is the order’s instance address. Its struct hash is the case id.</li>
+</ul>
+<p>A signature is a 65-byte secp256k1 signature, or an empty slot meaning that side consents by calling the contract personally or by a consent registered on the logic. ERC-1271 is not read.</p>
+<h2 id="link">Traveling documents</h2>
+<div class="tw"><table><thead><tr><th>Document</th><th>Written by</th><th>Where it goes</th></tr></thead><tbody>
+<tr><td>Listing <code>eravon.listing/1</code></td><td>Seller</td><td>Posted on the board under the terms digest, with the whole terms document and every candidate’s signature</td></tr>
+<tr><td>Payment link <code>eravon.link/1</code></td><td>Seller</td><td><code>eravon://open?e=</code> plus base64url of the canonical bytes, holding only the chain id, the posting transaction and the listing’s SHA-256</td></tr>
+<tr><td>Receipt <code>eravon.receipt/1</code></td><td>Buyer</td><td><code>eravon-receipt:</code> plus base64url, given to the seller, who uses it to compute the instance and open the case</td></tr>
+<tr><td>Case pack <code>eravon.pack/1</code></td><td>Buyer</td><td>Kept by the buyer: link, listing copy, receipt, and texts given only as digests; called the order file in the app</td></tr>
+<tr><td>Settlement offer <code>eravon.settle/1</code></td><td>Seller</td><td>Posted on the board under the case id, and can be passed on with the same <code>eravon://open?e=</code> link</td></tr>
+</tbody></table></div>
+<h2 id="export">Exported files</h2>
+<dl>
+<div><dt>Dossier</dt><dd>A folder <code>dossier-&lt;first 16 hex of the case id&gt;-&lt;seconds&gt;</code> with the index <code>dossier.json</code> beside the listing, receipt, ruling entry and attachments, written under <code>eravon.dossier/1</code> so anyone can recompute it against the chain.</dd></div>
+<div><dt>Statement and compliance page</dt><dd><code>statement-&lt;16 hex&gt;-&lt;seconds&gt;.json</code> (<code>eravon.statement/1</code>); when the terms carry a compliance block, also <code>compliance-&lt;16 hex&gt;-&lt;seconds&gt;.json</code>, copying the buyer’s and the seller’s statements from the block and listing the conversion rates the chain recorded in <code>Priced</code> events at opening.</dd></div>
+<div><dt>Sealed evidence and delivery packages</dt><dd>Each file on the list and <code>manifest.json</code> sealed into its own <code>.age</code> file, encrypted to the judge’s recipient key; the list is a courtevidence/1 evidence list.</dd></div>
+<div><dt>Complaint file</dt><dd><code>complaint-&lt;first 8 hex of the instance&gt;-&lt;time&gt;.json</code>, format <code>eravon.complaint/1</code>: chain id, instance, case id, logic, judge, guild pointer, complainant and role, text, time and attachments, signed under EIP-191. The format is in <code>docs/complaint.md</code> and belongs to the app.</dd></div>
+<div><dt>QR code</dt><dd><code>&lt;product id&gt;-v&lt;version&gt;.png</code>, written into a folder you choose, never overwriting a file of the same name.</dd></div>
+</dl>
+<h2 id="refs">Product page and images</h2>
+<p>The goods text can end with a <code>```eravon.goods-refs/1</code> fenced block: at most one line <code>page &lt;URL&gt;</code> and any number of lines <code>image &lt;SHA-256 as 64 lowercase hex digits&gt; &lt;name&gt;</code>. It is hashed and frozen with the goods text; a block breaking its rules shows as plain text and is never refused. This is the app’s own convention.</p>
+<h2 id="local">Local files</h2>
+<ul>
+<li>Keybox <code>keys-anchor.json</code>, format <code>eravon-desk/keybox/3</code>.</li>
+<li>Locally encrypted files start with <code>eravon-local/2</code>; see <a href="eravon-security.html#local">Security</a>.</li>
+<li>Exported key files: Web3 Secret Storage version 3, named <code>UTC--…--&lt;address&gt;</code>.</li>
+<li>Whole-machine backup: <code>eravon-backup-YYYY-MM-DD.eravon</code>, format <code>eravon-backup/1</code>.</li>
+<li>Local door frames: a 4-byte big-endian length plus one canonical JSON value (<code>eravon-door/1</code>), at most 1 MiB.</li>
+</ul>

@@ -1,0 +1,22 @@
+<!--
+title: 发布
+-->
+<p class="lede">一个版本就是一次提交：从这次提交构建三个平台的包，算出发布清单，公开源码。工作区只有一个版本号，各个包都继承它。</p>
+<h2 id="version">版本号</h2>
+<p>版本号写在工作区的 <code>Cargo.toml</code> 里，当前为 0.1.0；程序的「关于」、macOS 的包信息与 MCP 的服务信息都取自它。包内的日期取被构建那次提交的时刻。</p>
+<h2 id="steps">步骤</h2>
+<ol>
+<li>在干净的提交上跑全部测试：<code>cargo test --workspace --locked --no-fail-fast --release</code>。</li>
+<li>macOS 上运行 <code>packaging/macos/build.sh --identity &lt;签名身份&gt;</code>，得到 dmg、pkg 与 <code>SHA256SUMS-macos-arm64.txt</code>。</li>
+<li>Linux 上运行 <code>packaging/linux/build.sh</code>，得到 deb、AppImage 与 <code>SHA256SUMS-linux-x86_64.txt</code>。</li>
+<li>Windows 上运行 <code>cargo run --release --locked -p galeed-pack -- windows --out dist</code>，把排出的文件夹压成发布用的压缩包。</li>
+<li>导出公开的源码树，扫描其中的绝对路径、邮箱与用户名，残留即停。</li>
+<li>发布：把各平台的清单连同 Windows 压缩包与源码包合成一份 <code>SHA256SUMS.txt</code>，与包、第三方许可一起放上发布页。</li>
+</ol>
+<p>持续集成里有一份手动触发的 Windows 打包工作流，排出的文件夹作为构建产物上传。</p>
+<h2 id="neutral">包里留什么</h2>
+<p>包里的路径、日期、属主与工具链字样都已中性化，见<a href="galeed-build.html#neutral">从源码构建</a>。每个包带一份按目标平台生成的 <code>THIRD-PARTY-LICENSES.txt</code>，含内嵌字体的许可；程序的「关于」里也嵌着一份。</p>
+<h2 id="sign">签名</h2>
+<p>macOS 的应用与 dmg 用发布者的证书签名，脚本里没有公证这一步；Linux 包与 Windows 程序没有签名，以 SHA-256 核对。</p>
+<h2 id="law">法与发布</h2>
+<p>法与程序的版本各走各的路：法冻结在摘要上，改动另立新版；程序可以随时发新版，只要与法的核逐字节一致。一个程序版本嵌着哪些法的核，写在「设置 › 关于」的详细信息里。</p>

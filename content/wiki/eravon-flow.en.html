@@ -1,0 +1,49 @@
+<!--
+title: An order, step by step
+-->
+<p class="lede">An order starts when the seller publishes a product and ends when the contract pays each side. Who does each step, how long each window is and what happens when it runs out are all fixed in the terms and the standard contract.</p>
+<h2 id="before">Before payment</h2>
+<ol>
+<li><b>The seller publishes.</b> The app writes a terms document for the product: price, settlement token, delivery window, confirmation window, refund tiers and candidate judges. The seller signs one offer per candidate and posts the terms with every offer on the on-chain board in one transaction.</li>
+<li><b>The payment link.</b> It looks like <code>eravon://open?e=…</code> and holds only the chain id, the board transaction and the digest of the posted listing. The seller sends the link or its QR code to the buyer.</li>
+<li><b>The buyer checks.</b> The buyer’s app reads the terms from the board and checks them one by one: the terms match the link, the seller posted them personally, the product is still on sale, the judge’s details and quote can be read, and the key that signed the offer is still the seller’s current key.</li>
+<li><b>Signing the order.</b> The buyer picks a candidate, fills in a refund address and signs the order. Once it is signed, the address of this order’s contract is fixed.</li>
+<li><b>Payment.</b> The buyer pays the order amount to that address. No contract code is there yet, and the money already belongs to this order alone.</li>
+</ol>
+<h2 id="open">Opening the case</h2>
+<p>Opening the case deploys the order’s contract instance at the order address and checks both signatures. The seller’s app opens it as soon as the money arrives; where the terms allow, the buyer can open it too. At opening the contract does three things:</p>
+<ul>
+<li>checks that the instance sits at exactly the address the order derives;</li>
+<li>works out the judge fee and the litigation fee from the judge’s quote and freezes them, converting a quote in a reference token into the settlement token through its price sources;</li>
+<li>pulls the deposit, the judge fee plus the litigation fee, from the seller’s vault.</li>
+</ul>
+<p>If the seller misses the opening window, or takes the product off sale first, the money the buyer paid goes back in full. Before opening, the buyer can also cancel and take the money back at any time.</p>
+<h2 id="judge">The judge accepts</h2>
+<p>On an order that names a judge, opening sets up a seat for that judge. If the judge’s quote says to accept automatically, opening counts as acceptance; otherwise the judge accepts within the acceptance window. If the judge declines or the window runs out, the buyer gets everything back and the deposit goes back to the seller.</p>
+<p>On an order that picks a guild, opening freezes the panel the guild registered, and from the next block anyone can trigger the draw that picks one judge from it. If the judge drawn does not accept, the next one is drawn, up to three seats. If nobody can be drawn, the buyer gets everything back.</p>
+<h2 id="deliver">Delivery and confirmation</h2>
+<ol>
+<li>The <b>delivery window</b> starts when the judge accepts. The seller delivers within it, and the chain records only the digest of the delivery file list. If the seller misses it, the order is refunded to the buyer.</li>
+<li>The <b>confirmation window</b> starts when the seller delivers. The buyer can confirm receipt, which pays the seller at once, or sign a confirmation and hand it to the seller to submit.</li>
+<li>Once the confirmation window has passed with neither a confirmation nor a refund request, anyone can use “Settle at deadline” to release the money to the seller.</li>
+</ol>
+<h2 id="dispute">Dispute and ruling</h2>
+<ol>
+<li>The buyer asks for a refund within the confirmation window and advances the litigation fee. The request names no tier; the judge rules over all the refund tiers in the terms.</li>
+<li>Each side submits evidence. The chain records only the digest of the evidence list; the originals are encrypted to the judge, and each party delivers them personally.</li>
+<li>The two sides can settle during the dispute: the seller offers a refund share, the buyer signs to accept, and the contract closes the order at that share.</li>
+<li>Within the ruling window the judge picks one tier and sends the ruling with the judge’s own key. The full text of the ruling goes on chain in that transaction and into the judge’s ledger, and the contract pays out by that tier.</li>
+</ol>
+<p>If the judge stays silent through the ruling window, or resigns during the dispute, the order closes by the “Resignation terms” in the judge’s quote: money to the seller, half each, or a full refund. The litigation fee the buyer advanced comes back in full, and the judge fee goes back to the seller.</p>
+<h2 id="end">Six endings</h2>
+<dl>
+<div><dt>Released</dt><dd>The buyer confirms receipt, or the confirmation window passes and the order is settled at deadline: the money goes to the seller.</dd></div>
+<div><dt>Settled</dt><dd>Both sides sign the same refund share, and the money is split by it.</dd></div>
+<div><dt>Ruled</dt><dd>The judge picks a tier and the money is split by it; the litigation fee falls on the side that tier names.</dd></div>
+<div><dt>Refunded</dt><dd>The seller refunds, misses the delivery window, the judge never accepts, or the buyer cancels or the order expires before opening: the money goes back to the buyer.</dd></div>
+<div><dt>Resigned</dt><dd>The judge declines the case, resigns before the seller delivers, or the guild cannot draw anyone: the buyer gets everything back, the deposit goes back to the seller, and the judge takes nothing.</dd></div>
+<div><dt>Lapsed</dt><dd>The judge does not rule within the ruling window, resigns during the dispute, or the buyer asks for a refund after the judge has resigned: the order closes by the resignation terms.</dd></div>
+</dl>
+<p>Each ending is a path in the contract; once its window has passed, anyone can give it a push to finish it. After the end, whatever is left of the deposit goes back to the seller’s vault, and the buyer can take back settlement tokens paid in excess and other tokens sent to the order address by mistake; native ETH sent there cannot be recovered.</p>
+<h2 id="series">Staged delivery</h2>
+<p>When one sale is delivered in several stages, each stage is its own product, order and contract, and each later order points to the one before it. A later stage can open only after the stage before it ended with a zero share to the buyer, meaning the seller received the whole amount; if the stage before refunded a share to the buyer, the money for the later stage goes back. Every stage uses the same judge.</p>

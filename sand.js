@@ -152,9 +152,10 @@
     var ident = { tx: 0, ty: 0, m00: 1, m01: 0, m10: 0, m11: 1, al: 1, m: 0, vR: 0, vx: 0, vy: 0, flags: 0 };
     return { P: P, Q: Q, actors: [ident], tick: function () {}, lay: [0, 0, 1, 1], vig: [-1, -1, -1, -1], drain: true };
   }
-  // 插画:先载入,载入之前这一幕等着
+  // 插画:先载入,载入之前这一幕等着;载不来的(画还没到、地址错了),这一幕改成只有细尘,字照常出来
   var IMG = {};
-  SCENES.forEach(function (sc) { if (sc.img && !IMG[sc.img]) { var im = new Image(), rec = IMG[sc.img] = { el: im, ok: false }; im.onload = function () { rec.ok = true; }; im.src = BASE + sc.img; } });
+  SCENES.forEach(function (sc) { if (sc.img && !IMG[sc.img]) { var im = new Image(), key = sc.img, rec = IMG[key] = { el: im, ok: false }; im.onload = function () { rec.ok = true; };
+    im.onerror = function () { SCENES.forEach(function (s) { if (s.img === key) { s.img = null; s.vanish = true; } }); }; im.src = BASE + sc.img; } });
   // 白底上的东西占哪一块:按离白的量,两头各去掉一点点零星的
   function inkBox(im, vw, vh) {
     var w = 256, h = Math.max(1, Math.round(256 * im.naturalHeight / im.naturalWidth)), c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -511,7 +512,7 @@
   var van = 0, vanTo = 0, gust = 0, wt = 0, atmo = 0, bed = null, obj = [.7, .6, .2, .2], objC = [.8, .7, .55], objA = 0, beach = 0, bedA = 1;
   // 海滩:浪边(最靠上处、往下涌多远)与海平线,屏幕比例;scenes.js 从 V 里取同一份来画沙滩和落日
   // 海平线(Zikaron 页末的立石,是那片原野的天边):海和沙滩合起来占页面略多于三分之一;无论窗口多矮,总在卡片下方留一段空
-  var toolsCap = caps.filter(function (x) { var c = x.getAttribute('data-cap'); return c === 'tools' || c === 'zend'; })[0], hzv = null;
+  var toolsCap = caps.filter(function (x) { return x.getAttribute('data-cap') === 'tools' || x.classList.contains('end-cap'); })[0], hzv = null;
   function horizon() {
     if (hzv == null) { var hz = portrait ? .6 : .63, b = toolsCap && toolsCap.offsetHeight ? toolsCap.offsetTop + toolsCap.offsetHeight : 0; hzv = b ? Math.min(.8, Math.max(hz, b / H + .06)) : hz; }
     return hzv;

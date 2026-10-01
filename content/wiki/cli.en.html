@@ -2,9 +2,14 @@
 title: Command line
 -->
 <p class="lede">The app comes with a command line, <code>zikaron</code>: one subcommand per operation, each printing one JSON value on standard output, with the outcome in its exit code. It works in three ways: through the desktop app, with a credential, or on its own.</p>
-<h2 id="setup">Putting it in the terminal</h2>
+<h2 id="setup">Where it is</h2>
+<dl>
+<div><dt>macOS</dt><dd>With the dmg, the command line sits inside the app: <code>ZIKARON.app/Contents/MacOS/zikaron</code>; the pkg installs it to <code>/usr/local/bin/zikaron</code>.</dd></div>
+<div><dt>Linux</dt><dd>The <code>.deb</code> installs the window program <code>zikaron-desk</code> and the command line <code>zikaron</code> into <code>/usr/bin</code>. The AppImage starts only the window program; for the command line, install the <code>.deb</code>.</dd></div>
+<div><dt>Windows</dt><dd>The unpacked folder holds <code>zikaron.exe</code>; run it in a terminal.</dd></div>
+</dl>
 <p>Turn on “Enable the zikaron command” under “Terminal” in Settings › Command line and AI control, and <code>zikaron</code> works in any terminal. Installed from the <code>.pkg</code> or <code>.deb</code>, it already does; with the AppImage, install the <code>.deb</code> for the command line. On Windows, <code>zikaron.exe</code> runs in a terminal.</p>
-<p>“Automation level” on the same page decides how the command line writes the desktop’s sealed data: “Through the desktop app” (on by default) is way one, and “With a credential” (off by default) is way two. While “With a credential” is on, “Through the desktop app” is greyed out, so one road is open at any time; with both off, the sealed data is written by the desktop alone. On its own, the command line writes a ledger folder of its own, whatever these two switches say.</p>
+<p>“Automation level” on the same page decides how the command line writes the desktop’s sealed data: “Through the desktop app” (on by default) is way one, and “With a credential” (off by default) is way two. While “With a credential” is on, “Through the desktop app” is grayed out, so one road is open at any time; with both off, the sealed data is written by the desktop alone. On its own, the command line writes a ledger folder of its own, whatever these two switches say.</p>
 <p>The “Terminal” group on the same page also has “Connect an AI app”: press “Copy config” and paste the config into an AI Agent’s MCP settings, and the AI Agent can call the command line without a terminal (<code>zikaron mcp</code>). Each write goes way one or way two as the switches on this page say; with “With a credential” on, “Copy config” asks for the passcode, adds a program key and copies it with the config. See <a href="ai.html#mcp">Connecting through MCP</a>.</p>
 <p>Run <code>zikaron contract</code> for every subcommand, its flags and the exit codes. How to write each command is in <a href="../dev/cli.html">Developer guide · Command line</a>.</p>
 <h2 id="desk">Way one: through the desktop app</h2>
@@ -80,7 +85,7 @@ title: Command line
 <tr><td>Checks and alerts</td><td>Run regularly by the desktop, with the Alerts page</td><td>As the desktop does while it is open; the command line can run <code>audit</code> too</td><td>You run <code>scan</code> and <code>audit</code></td></tr>
 <tr><td>Suits</td><td>Everyday use on your own computer</td><td>An identity kept by the desktop, written by an AI Agent or a script while the desktop is closed or locked</td><td>A dedicated key, a machine with no screen, automation in bulk</td></tr>
 </tbody></table></div>
-<h2 id="answers">What the command line answers</h2>
+<h2 id="answers">Reading the answer</h2>
 <div class="tw"><table>
 <thead><tr><th>Exit code</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -90,3 +95,15 @@ title: Command line
 <tr><td>3</td><td>A partial result (some checks still await an answer, a ledger not yet proven <code>UNPROVEN</code>, a kit with records not on chain), or queued (<code>E_QUEUED</code>) for you to send from the desktop</td></tr>
 <tr><td>4</td><td>No answer: none from the desktop (quit, locked, holding another data folder, or “With a credential” on), nodes unreachable, nodes disagreeing, the chain head not yet past the last anchor’s time (<code>E_TOO_EARLY</code>), or the transaction still outside a block</td></tr>
 </tbody></table></div>
+<h2 id="common">Common verbs</h2>
+<p><code>zikaron contract</code> lists all 32 verbs and their flags; details are in <a href="../dev/cli.html">Command line</a> in the developer guide.</p>
+<dl>
+<div><dt>The ledger</dt><dd><code>init</code> creates a ledger, <code>history</code> records content or a file, <code>annotate</code> writes a note, <code>retract</code> deletes a record, <code>show</code> reads one entry.</dd></div>
+<div><dt>Grants</dt><dd><code>grant</code> issues a grant, <code>revoke</code> revokes one, <code>grant-package</code> exports or checks a grant package, <code>check-grant</code> runs the six checks on a grant, <code>chain-check</code> checks a chain of grants hop by hop.</dd></div>
+<div><dt>Anchoring and auditing</dt><dd><code>anchor</code> puts entries on chain, <code>scan</code> reads anchors from the chain, <code>audit</code> audits a ledger against the chain.</dd></div>
+<div><dt>Record kits</dt><dd><code>kit-export</code> exports a record kit, <code>kit-verify</code> checks one record by record and can take the originals out, <code>clean</code> clears exports left in the open.</dd></div>
+<div><dt>Identity face</dt><dd><code>face-table</code> reads a face table, <code>face-account</code> links a platform account, <code>face-key</code> links an address, <code>face-name</code> sets the display name, <code>face-release</code> releases a link.</dd></div>
+<div><dt>Others</dt><dd><code>keygen</code> makes a key, <code>hand-over</code> and <code>take-over</code> hand a ledger between places, <code>migrate</code> moves an old-law plain ledger to the new law.</dd></div>
+</dl>
+<h2 id="desk-only">Only in the window</h2>
+<p>Setting and changing the passcode and auto-lock, creating, importing, switching and deleting identities, showing the recovery words and recovering, whole-machine backup and restore, key rotation, signing consent to a face link, fee bumps, upgrading the desktop’s ledger to the new law, adopting a plain ledger folder, exporting a ledger mirror, and settings such as language, appearance, nodes and proxy are all done in the window. The Command line and AI control group itself, its two switches, program keys and “Putting on chain from the command line”, is changed only in the window too.</p>

@@ -9,7 +9,9 @@ title: AI Agents and remote operation
 <li><b>Paste it into the AI Agent.</b> Paste the config into the AI Agent’s MCP server settings.</li>
 <li><b>Set the switches as usual.</b> For each write, with “With a credential” on it writes with the credential, using the program key in the config, and otherwise the desktop writes it (open and unlocked), so the two sections below apply as they stand; putting on chain follows “Putting on chain from the command line”, and “Send automatically” spends this identity’s gas.</li>
 </ol>
-<p>Tools that write take the data folder’s full path. Through MCP an AI Agent can record, grant, revoke, add notes, delete records, export and verify record kits and grant packages, clear plain exports, read and write identity faces, put entries on chain and run the read-only checks; making keys, moving to the new law, handing a ledger over and resending with higher fees stay on the desktop or in a terminal, and keys change on the desktop alone.</p>
+<p>Once connected, the AI Agent has 26 tools. 9 are read-only: reading a face table and whether two face tables are joined, reading an entry, auditing, scanning the chain, checking grants and chains of grants, decoding badges, reading the command line’s contract. The other 17 write: recording, granting, revoking, adding notes, deleting records, exporting and verifying record kits, exporting grant packages, clearing plain exports, writing identity faces, putting entries on chain; the anchoring tool is marked as sending a transaction, so the AI Agent knows before calling that it spends gas, and revoking a grant that carries the revocation member also sends a notice. Tools that write take the data folder’s full path.</p>
+<h2 id="kept">Left for you</h2>
+<p>These are out of reach through MCP and stay with you on the desktop or in a terminal: making keys, creating a ledger, moving an old-law ledger to the new law, and handing a ledger over. Fee bumps and key rotation are done on the desktop only, and consent to a face link is signed on the desktop only. No tool takes or returns a private key.</p>
 <h2 id="desk">Through the desktop app</h2>
 <p>The AI Agent’s commands are carried out by your running desktop. The private keys and the passcode stay in the desktop, the AI Agent only hands over requests, and everything it does shows in the window at once.</p>
 <ol>
@@ -66,7 +68,14 @@ Put on chain: zikaron anchor --ledger "<ledger folder>" --key-file "<key file>" 
 Each command prints one JSON value on standard output; the exit code gives the outcome: 0 done; 1 refused or failed; 2 the command is wrong; 3 a partial result; 4 no answer, such as nodes unreachable.
 When putting on chain is refused, tell me why; if the balance is short, ask me to top it up.
 }}
+<p>This way also works through MCP: the AI app starts <code>zikaron mcp --key-file "&lt;key file&gt;" --endpoint 1=&lt;node address&gt;</code>, the tools for recording, granting, revoking, notes, deleting records, face writes and anchoring take the ledger folder as <code>home</code> and go by that key; exporting, verifying and clearing record kits and exporting grant packages still go through the credential or the desktop.</p>
 <p>The AI Agent uses this key, and what is at stake is this dedicated ledger and the ETH at its address. The ledger can join the desktop later through “Import key” and “Adopt existing ledger folder”; to write it by turns on the remote machine and on your own computer, see <a href="cli.html#handover">Handing a ledger over</a>. How to keep the key file is under <a href="cli.html#plain">Plain files</a>. A dedicated ledger made under 0.1.x is carried over to the new law with <code>migrate</code> before new entries; see <a href="cli.html#standalone">The command line on its own</a>.</p>
+<h2 id="tasks">Work that suits an AI Agent</h2>
+<dl>
+<div><dt>Recorders</dt><dd>Record each new version of a work on schedule, tidy the notes, gather a few entries to put on chain together, export record kits, draft and issue grants and export grant packages, read the grantee’s identity face.</dd></div>
+<div><dt>Users</dt><dd>Check grant packages and record kits received, check chains of grants hop by hop, audit the author’s ledger, watch the windows of grants.</dd></div>
+<div><dt>Anyone</dt><dd>Check a record kit, check a grant, read an identity’s face table.</dd></div>
+</dl>
 <h2 id="remote">Remote operation</h2>
 <p>Put the app on a small computer at home or on a cloud server, and an AI Agent can work for you remotely. The command line deals with the same user on the same machine alone, so the AI Agent runs its commands on that machine: it logs in as that user over SSH, or is installed on the machine itself. Files to work on go to that machine first.</p>
 <dl>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Contributing · Developer guide</title>
+<meta name="description" content="Before changing anything, check which layer the change belongs to: the law only gains new versions, the tooling can change at any time. Changes to the tooling go in a pull request; objections to the law go in an issue.">
+<meta property="og:title" content="Contributing · Developer guide">
+<meta property="og:description" content="Before changing anything, check which layer the change belongs to: the law only gains new versions, the tooling can change at any time. Changes to the tooling go in a pull request; objections to the law go in an issue.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/en/docs/dev/galeed-contributing.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Decentralized Infrastructure of Right">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="zh" href="../../../docs/dev/galeed-contributing.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html">Wiki</a><a href="../dev/index.html" class=on>Developer<span class="xw"> guide</span></a><a href="../about/index.html">About</a></div></div>
+  <nav class="nav"><a href="../../index.html">Back to home</a><a class="lang" href="../../../docs/dev/galeed-contributing.html" lang="zh" hreflang="zh">中文</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="dev"><button class="side-t" type="button" aria-expanded="false" data-side><span>Contents</span><b>Contributing</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">Start</div><a href="index.html">Overview</a></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="verify.html">Checksums</a><a href="build.html">Building from source</a><a href="layout.html">Repository layout and layers</a><a href="cli.html">Command line</a><a href="law.html">The law and the conformance suite</a><a href="contract.html">The registry contract and anchoring</a><a href="formats.html">Files and formats</a><a href="integrate.html">Integration</a><div class="g2">Maintain</div><a href="contributing.html">Contributing</a><a href="compat.html">Compatibility and evolution</a><a href="security.html">Security</a><a href="release.html">Releasing</a><a href="fork.html">Forks and independent implementations</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="galeed-verify.html">Checksums</a><a href="galeed-build.html">Building from source</a><a href="galeed-layout.html">Repository layout and layers</a><a href="galeed-cli.html">Command line</a><a href="galeed-law.html">The law and the conformance suite</a><a href="galeed-contract.html">The registry contract and anchoring</a><a href="galeed-venue.html">Writing a venue</a><a href="galeed-formats.html">Files and formats</a><a href="galeed-integrate.html">Integration</a><div class="g2">Maintain</div><a href="galeed-contributing.html" class=on aria-current=page>Contributing</a><a href="galeed-compat.html">Compatibility and evolution</a><a href="galeed-security.html">Security</a><a href="galeed-release.html">Releasing</a><a href="galeed-fork.html">Forks and independent implementations</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><div class="g2">Build</div><a href="eravon-verify.html">Checksums</a><a href="eravon-build.html">Building from source</a><a href="eravon-layout.html">Repository layout and layers</a><a href="eravon-cli.html">Command line</a><a href="eravon-law.html">The law and the conformance suite</a><a href="eravon-contract.html">The standard contracts</a><a href="eravon-formats.html">Files and formats</a><a href="eravon-integrate.html">Integration</a><div class="g2">Maintain</div><a href="eravon-contributing.html">Contributing</a><a href="eravon-compat.html">Compatibility and evolution</a><a href="eravon-security.html">Security</a><a href="eravon-release.html">Releasing</a><a href="eravon-fork.html">Forks and independent implementations</a></div></div></div></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:dev')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="galeed-contributing" data-prev="galeed-integrate.html" data-next="galeed-compat.html"><div class="kick">Developer guide · <b class="zk">Galeed</b></div><h1>Contributing</h1><p class="lede">Before changing anything, check which layer the change belongs to: the law only gains new versions, the tooling can change at any time. Changes to the tooling go in a pull request; objections to the law go in an issue.</p>
+<h2 id="layers">Two layers</h2>
+<dl>
+<div><dt>The law</dt><dd>The five law texts under <code>base/docs/</code> and the frozen cores under <code>base/galeed-conformance/</code>. A frozen core stays as it is; the prose can be revised for clarity while the core’s digest stays the same. A change of rules belongs to the next version of the law.</dd></div>
+<div><dt>The tooling</dt><dd>Everything else: the law’s implementations in Rust, the command line, the desktop, tests, packaging and documents. It can be changed or rewritten, provided it shows zero divergences from the frozen cores on the conformance corpus.</dd></div>
+</dl>
+<h2 id="rules">Ground rules</h2>
+<div class="tw"><table><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>Building</td><td>The toolchain is pinned in <code>rust-toolchain.toml</code>; builds and tests run with <code>--locked</code>.</td></tr>
+<tr><td>Tests</td><td><code>cargo test --workspace --locked --no-fail-fast --release</code> all green.</td></tr>
+<tr><td>unsafe</td><td>Only in <code>galeed-os</code> and the window program’s platform module; every other package forbids it at its root, guarded by a test.</td></tr>
+<tr><td>The command-line contract</td><td>Verbs, flags, exit codes and refusal reasons live in closed tables in <code>galeed-cli</code>; change them together with <code>CLI-SCHEMA.md</code>, and a test checks the two agree.</td></tr>
+<tr><td>Interface strings</td><td>Written in pairs, Chinese and English, in one table, and changed in both languages at once.</td></tr>
+<tr><td>Contracts</td><td>Any change to source or compiler settings changes the code hash; update the hash pinned in the app with it, and say why.</td></tr>
+<tr><td>Venues</td><td>New venues are accepted with the replay test in <code>venue-replay/</code>; see <a href="galeed-venue.html#test">Writing a venue</a>.</td></tr>
+</tbody></table></div>
+<h2 id="issue">Issues</h2>
+<p>File issues in the repository with the version, platform, steps to reproduce, and the expected and actual results. For an objection to the law, cite the section and give a concrete input; two implementations diverging outside the corpus is exactly where the corpus should grow.</p>
+<h2 id="security">Security problems</h2>
+<p>Please report them privately; see <a href="galeed-security.html#report">Security</a>.</p>
+<div class="pn"><a href="galeed-integrate.html"><span>Previous</span>Integration</a><a class="nx" href="galeed-compat.html"><span>Next</span>Compatibility and evolution</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#layers">Two layers</a><a href="#rules">Ground rules</a><a href="#issue">Issues</a><a href="#security">Security problems</a></nav></div>
+<script src="../../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>付款 · Wiki</title>
+<meta name="description" content="买家把付款链接交给应用：点开或粘贴都可以。应用从公告板读出条款，逐项核验，你选定一位判官、签下订单，把货款付到这一单自己的地址。全程在应用里做，用不着网页。">
+<meta property="og:title" content="付款 · Wiki">
+<meta property="og:description" content="买家把付款链接交给应用：点开或粘贴都可以。应用从公告板读出条款，逐项核验，你选定一位判官、签下订单，把货款付到这一单自己的地址。全程在应用里做，用不着网页。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/wiki/eravon-pay.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/site.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/wiki/eravon-pay.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=a9a94979">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html" class=on>Wiki</a><a href="../dev/index.html">开发者<span class="xw">指南</span></a><a href="../about/index.html">关于</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/wiki/eravon-pay.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>付款</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">原理<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">导言</a><a href="principles-cost.html">代价高昂的秩序</a><a href="principles-failure.html">当国家不再履行职能</a><a href="principles-apart.html">法权的去中心化</a><a href="principles-now.html">为什么是现在？</a><a href="principles-truth.html">由每个人承担真相的责任</a><a href="principles-river.html">如水一般流动的秩序市场</a><a href="principles-rules.html">不可退让的原则</a><a href="principles-limits.html">秩序的现实边界</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">简介</a><a href="start.html">上手</a><a href="persona.html">身份</a><a href="ledger.html">存证与上链</a><a href="grants.html">授权</a><a href="kits.html">出示</a><a href="verify.html">核验</a><a href="evidence.html">一条记录证明什么</a><a href="keys.html">密钥与备份</a><a href="cli.html">命令行</a><a href="ai.html">AI 代理与远程操作</a><a href="alerts.html">设置与提醒</a></div></div></div></div><div class="sp" data-proj="galeed"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-galeed"><b class="zk">Galeed</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-galeed"><div class="sp-c"><div class="sp-i"><a href="galeed.html">简介</a><a href="galeed-start.html">上手</a><a href="galeed-cases.html">场所与案件</a><a href="galeed-judge.html">判官</a><a href="galeed-guild.html">行会</a><a href="galeed-verifier.html">验证人</a><a href="galeed-verify.html">核验</a><a href="galeed-ledger.html">账本与上链</a><a href="galeed-trust.html">一本账证明什么</a><a href="galeed-referral.html">分成与会费</a><a href="galeed-keys.html">密钥与备份</a><a href="galeed-cli.html">命令行</a><a href="galeed-ai.html">AI 代理</a><a href="galeed-alerts.html">提醒与设置</a></div></div></div></div><div class="sp" data-proj="eravon"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-eravon"><b class="zk">Eravon</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-eravon"><div class="sp-c"><div class="sp-i"><a href="eravon.html">简介</a><a href="eravon-start.html">上手</a><a href="eravon-flow.html">一笔订单</a><a href="eravon-goods.html">商品与付款链接</a><a href="eravon-sell.html">接单与交付</a><a href="eravon-pay.html" class=on aria-current=page>付款</a><a href="eravon-buy.html">收货与售后</a><a href="eravon-judges.html">判官与行会</a><a href="eravon-dispute.html">争议与和解</a><a href="eravon-deposit.html">押金与钱包</a><a href="eravon-export.html">卷宗与对账单</a><a href="eravon-keys.html">身份、钥与备份</a><a href="eravon-cli.html">命令行</a><a href="eravon-ai.html">AI 代理</a><a href="eravon-alerts.html">通知与设置</a></div></div></div></div><div class="sg"><div class="g">参考</div><a href="faq.html">常见问题</a><a href="glossary.html">词汇表</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){var v=s[g.getAttribute('data-proj')];if(v===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}else if(v===1){g.classList.remove('closed');g.firstChild.setAttribute('aria-expanded','true')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="eravon-pay" data-prev="eravon-sell.html" data-next="eravon-buy.html"><div class="kick">Wiki · <b class="zk">Eravon</b></div><h1>付款</h1><p class="lede">买家把付款链接交给应用：点开或粘贴都可以。应用从公告板读出条款，逐项核验，你选定一位判官、签下订单，把货款付到这一单自己的地址。全程在应用里做，用不着网页。</p>
+<h2 id="ready">付款之前</h2>
+<p>买家席的钱包使用当前的钥：往它的地址转入结算币，再转一点 ETH 付 gas。条款允许时，付款后应用随即替你开案，开案的两笔交易也由这把钥付 gas。</p>
+<h2 id="open">打开链接</h2>
+<p>在买家席的「付款链接」页，「付款」页签下粘贴 <code>eravon://open?e=…</code>，点「打开链接」。点开的链接会直接落到这里。</p>
+<h2 id="check">核验</h2>
+<p>「核验」一组逐项写「通过」或「未通过」及原因：</p>
+<ol>
+<li>链接内容、条款、条款匹配：链接读得懂，公告板上的条款合格式，与链接所指的那一份字节相同。</li>
+<li>换钥簿、卖家自己登板：清单出自卖家本人现行的钥。卖家交出记录之后才登的板不算。</li>
+<li>未撤下：卖家没有在链上下架这一版。</li>
+<li>这一段尚无订单：分段交付的商品，同一段还没有你的订单。</li>
+<li>判官资料、报价、标准：判官或行会的资料与报价读得到，标准合约的代码哈希相符。</li>
+<li>价格来源、卖家登记、要约钥现行：参考币报价的价源没有陈旧；要约以调用表示同意的，卖家已在合约上登记了这份同意；要约是卖家现行的钥签的。</li>
+<li>卖家押金、开案核验：卖家的金库够押这一单，开案前的各项核查都过得去。</li>
+</ol>
+<p>基本信息里的「全部历史」打开一页，列出卖家这把钥所在记录在链上的全部历史：已确认的钥、待认领的继任、发布过的文书、交出记录后的尝试与当事方的案。每位候选也各有一行「全部历史」。</p>
+<h2 id="read">读条款</h2>
+<dl>
+<div><dt>基本信息</dt><dd>商品名（条款只带说明的哈希时写「私密商品」）、金额、交付期限（判官接单后起算）、确认期限、付款来源与余额、卖家。余额不足时页上写明要充值的地址与差额。</dd></div>
+<div><dt>商品描述</dt><dd>商品说明与交付说明各一行，写「全文上板」「已核对」或「未持有」。只上了哈希的，把卖家另交的正文拖进来核对，相符的随订单存下。缺段照样可以签，签字卡上会写明这一单不带那一段的正文。</dd></div>
+<div><dt>退款档位</dt><dd>逐档写退给买家多少、卖家得多少、诉讼费由谁承担；其下是条款要点，条款全文折在下面。</dd></div>
+</dl>
+<h2 id="judge">选判官</h2>
+<p>在「判官」下点选一位候选。每行写判决期、判官费、诉讼费（只在你申请退款时预付）与卖家押金；不可选的一行变灰并写明原因。以参考币报价的候选标「开案时定价」。选的是行会时，下方出现行会约法：签下这一席即接受此约法，正文与报价都从链上读出。「辞任条款」一节逐位写出这一位不作为时货款往哪走。</p>
+<p>「退款地址」默认是当前钥的地址；填入别的地址后点「用这个地址」生效。退款与和解时退给你的钱都付到这里。</p>
+<h2 id="pay">付款</h2>
+<p>「付款」打开确认卡：商品名、金额、期限、所选判官、辞任条款、付款来源、判官费、诉讼费与卖家押金。点卡上的「付款」：</p>
+<ol>
+<li>先签下订单，存好回执与订单文件；</li>
+<li>做开案前的核查；</li>
+<li>从当前钥把货款付到订单地址；</li>
+<li>条款允许买家开案时，随即开案。</li>
+</ol>
+<p>结果写「已付款并开案」，或说明在哪一步停下，例如余额不足、卖家押金不足、价源陈旧或已下架。余额不足时订单已经签好，到「订单」里用别的钱包付款即可：那里给出所欠金额的二维码与地址，任何钱包都可以扫码付款。</p>
+<p>分段交付的后段照段序签：前一段还没结束时，页上写明这一段付款后要等前一段以你零份额结束才开案；前一段退了你份额，或者这一段到期，款退回。</p>
+<h2 id="import">导入订单</h2>
+<p>「导入」页签收订单文件：拖进框里，或点按选择文件，再点「导入」。订单的买家钥须在本机。买家席的窗口任何地方拖入订单文件，都会打开这里。</p>
+<div class="pn"><a href="eravon-sell.html"><span>上一页</span>接单与交付</a><a class="nx" href="eravon-buy.html"><span>下一页</span>收货与售后</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#ready">付款之前</a><a href="#open">打开链接</a><a href="#check">核验</a><a href="#read">读条款</a><a href="#judge">选判官</a><a href="#pay">付款</a><a href="#import">导入订单</a></nav></div>
+<script src="../../site.js?v=6895fc58" defer></script>
+</body>
+</html>

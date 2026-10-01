@@ -1,0 +1,36 @@
+<!--
+title: Notifications and settings
+-->
+<p class="lede">“Notifications” lists only what needs your action, with a system notification as each deadline nears. Settings come in sections: network and nodes, auto refresh, tokens, local data, language, appearance, and the link to {{Z}}.</p>
+<h2 id="notes">Notifications</h2>
+<dl>
+<div><dt>Seller</dt><dd>Delivery due, a buyer asking for a refund, a draw to make again, money arrived and waiting to open, a short seller deposit, a stale price source, a reminder to register a grant in {{Z}}, a payment link nearing expiry or needing re-signing, and a backup falling behind (never having made one counts too).</dd></div>
+<div><dt>Buyer</dt><dd>To pay, waiting to open, delivered and waiting for your confirmation, in dispute and waiting for the ruling, waiting for the judge to accept, a settlement offer received, a refund available after expiry, money to withdraw, and orders whose to-dos cannot be read.</dd></div>
+</dl>
+<p>Click a row to go where it is handled; “Mark handled” takes it off the list, and an empty list reads “Nothing needs your attention”. The number on “Notifications” in the sidebar counts what is pending. As each deadline nears, the app sends one system notification for it.</p>
+<h2 id="status">The status line</h2>
+<p>The very bottom of the sidebar says one thing at a time: a long action you started is running, syncing, no nodes set up, node error, nodes on another chain, sync failed, the time of the last sync, or not synced yet. The key beside it refreshes. When keys are grayed, a banner at the top of the page gives the reason, such as locked, no key yet, no nodes yet or not synced; when the cause is the nodes, a “Network” key at the right end of the banner goes straight to the setting.</p>
+<h2 id="network">Network</h2>
+<ul>
+<li><b>Network</b>: Ethereum mainnet or Sepolia. Each chain has its own node table; whichever chain you switch to is the one read, and only its products and orders are shown. The card shows the number of nodes, the contract version, and whether chain reading is “Agreed”, “Single node” or not synced yet.</li>
+<li><b>RPC nodes</b>: on first run each chain already has two or more factory nodes from different operators. Remove any row, or add your own (<code>https://…</code>, or <code>chain-id=address</code> to add to another chain). Every read and every transaction goes through this table alone.</li>
+<li><b>Most questions per node</b>: a whole number from 1 to 1000, the same number the command line and AI apps read.</li>
+<li><b>REST API mode</b>: when on, services such as Etherscan can be added (Base URL and API Key); the keys are kept only in this machine’s encrypted settings, with just the last four characters shown. Questions a REST service cannot answer are read from the other nodes.</li>
+<li><b>Proxy</b>: follow the system proxy (automatic configuration scripts included), off, or a custom proxy (HTTP, HTTPS, SOCKS5, SOCKS4). No password is stored in the clear.</li>
+<li><b>Show past contracts</b>: after the standard contract moves to a new generation, cases on past contracts are hidden by default; when on, they appear in the orders list marked “Past contract” and are acted on under their own generation’s contract, with steps that generation lacks grayed.</li>
+</ul>
+<h2 id="refresh">Auto refresh</h2>
+<p>“Auto refresh” under Settings › Notifications takes a period in seconds, every 60 seconds on a new install; empty or 0 means manual only. The period governs only the timed refresh: unlocking, rotating keys, changing nodes, your own actions landing and the refresh key all read the chain as before. Timed refreshes only read the chain, except that when a guild order is due for a draw, they send the draw transaction for you.</p>
+<h2 id="tokens">Tokens</h2>
+<p>Settings › Tokens lists the settlement tokens listed on this machine, marked “Built-in” or “Custom”; you can add a token, edit its decimals or remove it. Sellers choose the settlement token from here when writing a product; removing one takes it off this machine’s list and leaves assets on chain untouched.</p>
+<h2 id="local">Local data</h2>
+<p>Settings › Local data shows where the data folder is and how much space it uses, and lets you change the data folder; exporting, viewing and restoring whole-machine backups are here too, see <a href="eravon-keys.html#backup">Identity, keys and backup</a>. Copy your whole user folder to another disk or another user name, and the app reads and writes the copy, saying once, on first opening, where the data moved from.</p>
+<h2 id="zikaron">{{Z}}</h2>
+<p>{{Z}} is a separate app that keeps evidence as time records on chain. Once linked, its disclosure kits appear in the evidence sheets of both seats and can be submitted as evidence directly. Settings › ZIKARON turns the link on or off (on by default) and shows or changes its machine directory; the details say how it was found and how many disclosure kits it has.</p>
+<h2 id="other">Language, time zone and appearance</h2>
+<ul>
+<li><b>Language</b>: 中文 or English, applied at once.</li>
+<li><b>Time zone</b>: UTC or follow the system (the default). Every time shown in the app follows the chosen zone; signed documents, command line answers and exports use UTC as before.</li>
+<li><b>Theme</b>: light, dark or follow the system.</li>
+</ul>
+<p>Settings › About shows the version and the base the build rests on; “Setup check” lists whether the signing key, passcode and whole-machine backup are done, and “Run wizard again” opens this seat’s wizard at the first unfinished step.</p>

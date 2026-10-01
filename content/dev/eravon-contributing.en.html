@@ -1,0 +1,23 @@
+<!--
+title: Contributing
+-->
+<p class="lede">Before you start, check which layer the change belongs to: the law and the standard contracts only gain new versions, while tooling can change at any time. Send tooling changes as pull requests and objections to the law as issues.</p>
+<h2 id="layers">Two layers</h2>
+<dl>
+<div><dt>Law and standard</dt><dd>The three law texts and the venue document under <code>base/docs/</code>, the frozen cores under <code>base/eravon-conformance/</code>, and the standard contracts under <code>base/eravon-standard/</code>. Frozen cores and deployed contracts stay as they are; prose can be revised for clarity while the core’s digest stays the same. Rule changes go to the next version of the law, contract changes to a new generation.</dd></div>
+<div><dt>Tooling</dt><dd>Everything else: the Rust implementation of the law, the command line, the desktop, tests, packaging and docs. Change or rewrite it, provided it shows zero divergence from the frozen cores on the conformance corpus.</dd></div>
+</dl>
+<h2 id="rules">Rules</h2>
+<div class="tw"><table><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>Build</td><td>The toolchain is pinned in <code>rust-toolchain.toml</code>; builds and tests run with <code>--locked</code>.</td></tr>
+<tr><td>Tests</td><td><code>cargo test --workspace --locked --no-fail-fast</code> all green.</td></tr>
+<tr><td>Command line contract</td><td>Verbs, flags, exit codes and refusal reasons sit in <code>eravon-cli</code>’s closed tables; changing them means changing <code>CLI-SCHEMA.md</code> too, and answer shapes are frozen by tests.</td></tr>
+<tr><td>Interface strings</td><td>Chinese and English are written as pairs in one table and change together.</td></tr>
+<tr><td>Wiring</td><td>Every visible surface maps to the code doing its work, the code supplying what it shows and the code building what it needs; see <code>docs/wiring-audit.md</code>.</td></tr>
+<tr><td>Contracts</td><td>Any change to the source or compiler settings is a new generation; <code>identity.sh</code> recomputes the twelve identity values, and <code>CODEHASH.md</code> and the app’s network table are updated with it.</td></tr>
+<tr><td>Ablation features</td><td>Each <code>ablate-*</code> feature deliberately breaks one behavior, and the matching tests must fail with it on; a new behavior is best paired with one.</td></tr>
+</tbody></table></div>
+<h2 id="issue">Issues</h2>
+<p>Open an issue in the repository with the version, platform, chain, steps to reproduce, and the result you expected against the result you got. For an order, the instance address and transaction hashes are enough; never attach a private key or passcode. For an objection to the law, name the section and give one concrete input; implementations disagreeing outside the corpus is exactly where the corpus should grow.</p>
+<h2 id="security">Security issues</h2>
+<p>Report them privately; see <a href="eravon-security.html#report">Security</a>.</p>

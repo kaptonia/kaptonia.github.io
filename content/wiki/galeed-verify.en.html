@@ -1,0 +1,27 @@
+<!--
+title: Checking
+-->
+<p class="lede">Passes, reports, refusal records and judges’ ledgers can all be checked by anyone. The one used most is checking a pass at the door: no identity and no passcode, just open the app.</p>
+<h2 id="pass">Checking a pass</h2>
+<p>“Check a pass” is on the passcode screen (under “Forgot passcode”) and on the first step of the first-run wizard, kept apart from the data on this machine. You can also drag a pass PDF or image straight into the unlocked window.</p>
+<ol>
+<li><b>Pass</b>: paste the text starting with <code>galeed-pass:</code>, or drop in the pass PDF or image.</li>
+<li><b>Judge</b>: the judge’s address, typed in or read from a contract file. You always supply the judge’s address; the pass only proves it comes from that judge.</li>
+<li><b>Network</b>: the chain the pass’s case names, with the nodes, registry address and starting block used to read it, shown only. Two switches: “Check the verifier is on the bench” and “Use device time if the chain is unreadable”.</li>
+<li>Press “Verify”.</li>
+</ol>
+<p>The result lists each check as passed, failed or not found (gray means not found, kept apart from failed), followed by the verdict: “Passed”, “Partly passed” or “Failed”. “Partly passed” has its own color, and green is kept for a full pass. When the ledger holds no entry for this note and the remaining entries could change the verdict, it reads “Cannot decide”, in gray. “Offline: on-chain checks not made” means no node answered. With several nodes listed and only one able to read the judge’s ledger, the first try says only one node vouched, and pressing “Verify” again goes ahead on that node’s word.</p>
+<h2 id="papers">Reports and refusal records</h2>
+<p>A judge who receives a report or withdrawal report checks it under “Tools” › “Verifier” with “Check a returned report”: paper check, dispatch note and pairing, item by item, with the verifier’s current key read from the chain. Refusal records are checked with “Check a refusal record” on the verifier seat, with the pass as one more item. A guild does the same checks by importing notes and reports into its verifier ledger.</p>
+<h2 id="ledger">A judge’s ledger</h2>
+<p>Whether a ledger is whole is answered by an audit: read every entry anchored under this root from the chain, check each one’s signature, its link to the one before and where its anchor came from, and reach one of four verdicts.</p>
+<dl>
+<div><dt>Complete</dt><dd>Within the declared scan, the accounts agree: the ledger links up end to end, and every entry anchored on chain has its text.</dd></div>
+<div><dt>Has gaps</dt><dd>A sequence number is missing, or the chain anchors an entry whose text the ledger cannot produce.</dd></div>
+<div><dt>A node could not answer for past state</dt><dd>Proving an anchor means reading whether the sending address carried code at that moment; when nodes cannot answer for that past state, the anchor cannot be proved for now. Audit again with a node that answers for past state.</dd></div>
+<div><dt>Ledger forked</dt><dd>Two different entries were signed at the same position, or another hard fault shows. The fault belongs to the ledger owner’s lineage; when it is your own ledger, the app makes the seat read-only.</dd></div>
+</dl>
+<p>The audit’s rules are written in the law: whoever audits, with whatever program, the same two inputs give the same report. Junk anchored alongside by strangers frames no one, because membership is decided by signature alone.</p>
+<p>A guild’s admission review and member record, a judge’s own ledger check and a verifier checking a dispatch note all use this audit. An audit shows that the accounts are whole and consistent; how well a judge rules is for the reader to weigh; see <a href="galeed-trust.html">What a ledger proves</a>.</p>
+<h2 id="cli">Checking from the command line</h2>
+<p>Each of these checks has a command-line verb, suited to programs and AI agents checking in bulk; see <a href="galeed-cli.html">Command line</a>. The read-only checks need no key, and can also be called through MCP.</p>

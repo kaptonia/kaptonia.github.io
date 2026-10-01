@@ -1,0 +1,39 @@
+<!--
+title: Judges and guilds
+-->
+<p class="lede">The terms of every product list a few candidates: judges named by address, or guilds that pick a judge by lot. The seller chooses the candidates, and the buyer picks one of them at payment. Judges publish their covenants and quotes in {{G}}; Eravon only reads them.</p>
+<h2 id="two">Two kinds of candidate</h2>
+<dl>
+<div><dt>Judge</dt><dd>Added by address. The app reads the judge document the judge published on the {{G}} registry, the covenant in the judge’s ledger, and the quote that covenant gives for this standard and this settlement token.</dd></div>
+<div><dt>Guild</dt><dd>Added by pointer, <code>galeed:guild:1:0x…</code>. A guild whose roster carries a guild covenant is “Drawn by lot”: at opening the panel the guild registered is frozen and one judge is drawn from it. A guild whose roster carries no covenant is “Buyer picks”: the buyer names one judge from the roster.</dd></div>
+</dl>
+<p>The app ships with an empty candidate list; the seller adds every judge and guild. Eravon has no judge directory and never sorts judges by case count or amounts; for where to find a judge, see {{G}}’s <a href="galeed-trust.html">What a ledger proves</a>.</p>
+<h2 id="add">Adding and reading</h2>
+<p>On the seller’s Judges and guilds page, the “Judges” and “Guilds” segments each have “Add judge” or “Add guild”: enter the address or pointer and a label. Each row shows the label, a short address, a one-line summary and a status. Click a row for details:</p>
+<dl>
+<div><dt>Overview</dt><dd>The name, homepage and self-description the details give, the full address they were read from, and whether that address is a contract with code or a key without. Where the address has changed, “Addresses followed” lists each hop; succession declarations not yet in force or already replaced are listed as “Succession attempts”, verbatim, for you to judge.</dd></div>
+<div><dt>Covenant</dt><dd>The full text of the standard the judge or guild judges by.</dd></div>
+<div><dt>Quotes</dt><dd>Judge fee, litigation fee, acceptance window, ruling window, resignation terms, per-order cap and whether cases are accepted automatically, with sample amounts.</dd></div>
+<div><dt>Records or Members</dt><dd>The judge’s ledger records; each member on the guild’s roster with the address it succeeded to.</dd></div>
+</dl>
+<h2 id="status">Statuses</h2>
+<p>Only candidates marked “Selectable” can go into a product. The other statuses:</p>
+<ul>
+<li>“No quote”: no quote for this standard and this settlement token.</li>
+<li>“Order window too short”: the guild’s acceptance window is shorter than this chain needs for a draw.</li>
+<li>“Needs re-signing”: the candidate’s details changed, and links that use it will be signed again; when the quote changed, you confirm with “Confirm the new fees and re-sign” on the product page.</li>
+<li>“Malformed”, “Not verified”: the details were read but are badly formed or fail their checks.</li>
+<li>“Closed”, “Retired”: not accepting cases for now, or gone for good.</li>
+<li>“Handed to successor”: this address has handed its record to a successor key.</li>
+<li>“Unreachable”: the details cannot be read.</li>
+</ul>
+<h2 id="fees">How a quote works</h2>
+<dl>
+<div><dt>Judge fee</dt><dd>The price times the judge’s basis points. It is paid out of the seller deposit and goes to the judge only when the judge took the case and it closed in the judge’s hands; when the judge declines, resigns or lets the ruling window run out, it goes back to the seller.</dd></div>
+<div><dt>Litigation fee</dt><dd>A fixed part plus the price times basis points, kept between a floor and a ceiling. The buyer advances it when asking for a refund, and an equal amount sits in the seller deposit; the tier the judge picks says which side bears it.</dd></div>
+<div><dt>Reference-token quotes</dt><dd>A judge can quote the fixed part, the bounds and the per-order cap in a reference token; at opening they are converted into the settlement token through the price sources the quote names, then frozen. Such candidates are marked “priced at opening”.</dd></div>
+</dl>
+<h2 id="lapse">Resignation terms</h2>
+<p>Every quote says where the money goes when the judge fails to act, one of three: money to the seller, half each, or a full refund. It covers three cases: the judge stays silent through the ruling window, the judge resigns during the dispute, or the buyer asks for a refund after the judge has resigned. Every row the seller picks from, and every row the buyer sees before paying, shows that candidate’s resignation terms.</p>
+<h2 id="complaint">Complaints</h2>
+<p>When an order has a seated judge, the order page’s actions include “Complain about the judge”: write the complaint, attach what you have, pick a folder, and “Generate complaint file” signs a complaint file with this seat’s current key. Where it goes is read from the order itself: for a case drawn from a guild, that guild; for a named judge, the guild whose roster lists the judge. You send the file through the contacts on the guild’s card; the app sends nothing. The guild decides whether to discipline the judge. A judge in no guild gets no file.</p>
