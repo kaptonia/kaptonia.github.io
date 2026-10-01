@@ -388,12 +388,16 @@ EVER = "0.1.2"
 EAPP = "Eravon"                 # macOS 上是 Eravon.app;Linux 的窗口程序是 eravon-app,命令行是 eravon;Windows 的命令行是 eravon-cli.exe
 EDIR = "ERAVON"                 # 本机数据目录名照旧
 E_ANCHOR_TX = "https://etherscan.io/tx/0x4e0bb184a9656424c00251b57131aec25f2db7cb0e0e2dd6e5889a4d2cdd3a24"
+# 安卓另出构建时 APK 单独一个发布页(只含 APK 与它的 SHA256SUMS.txt),桌面各包与源码仍在 v{EVER}
+EAPK = f"ERAVON-{EVER}-android.2-arm64.apk"
+EAPK_TAG = f"v{EVER}-android.2"
+E_APK_ANCHOR_TX = "https://etherscan.io/tx/0xe788cebeab36bcffdaee74ae42c2c37d7ba52cecde0bc7f17504b32c213902a3"
 EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "34.9 MB", "4edec0e60f2cd882e4a2fe52d2ec8ba2c9632a1f6f9beae2360610d8f3d9e704", "dmg", E_ANCHOR_TX),
           (f"ERAVON-{EVER}-macos-arm64.pkg", "43.9 MB", "a217529be6b8ccacf865b51ee545859d0dcf0e57be0f8023efb9bb592e788927", "pkg", E_ANCHOR_TX),
           (f"ERAVON-{EVER}-windows-x86_64.zip", "56.5 MB", "1305c51f5b9619fdf79ae95edd84ee96b0b9ceb2553837251abaf21cb80cd212", "zip", E_ANCHOR_TX),
           (f"eravon-app_{EVER}_amd64.deb", "41.6 MB", "0058b551294b8cea4d9b608aae3593f2318e9640c09773185da36ab64bedc6a7", "deb", E_ANCHOR_TX),
           (f"ERAVON-{EVER}-x86_64.AppImage", "39.3 MB", "5c928beab7269c766ce290550126d9cea1bb93d5e260c2573dc58b22c916e994", "appimage", E_ANCHOR_TX),
-          (f"ERAVON-{EVER}-android-arm64.apk", "70.3 MB", "3f0077f3d2d0bde548343a878d5d0b8f77429a291469b19a899815ac641c0d15", "apk", E_ANCHOR_TX),
+          (EAPK, "70.4 MB", "9cde0051514e55ca81db73bc7daa012582e1f286f11efb0a1bc101f3a7181f02", "apk", E_APK_ANCHOR_TX),
           (f"eravon-{EVER}-src.tar.gz", "19.3 MB", "6d6c757155fa4571b621517ba68fdbebf7c7bd54adf978568ceba4d12a226b33", "src", E_ANCHOR_TX)]
 E_APK_CERT = "e4b071b90a428fd9fefead645897279fb16ac514eafdb8921bf7763252065f5d"   # 安卓 APK 签名证书的 SHA-256(apksigner verify --print-certs 所印;v2 与 v3 签名块里同一张)
 # GALEED 的发布物,照 v0.1.1 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
@@ -477,7 +481,8 @@ def download(prod):
     # 一个产品一页:D 是这个产品自己的发布物与文字;节的 id 前面加上 D["i"],两个产品的锚点各不相撞,data-s 写节的种类
     def pane(D):
         I, FS = D["i"], D["files"]
-        url = lambda f: f'{D["repo"]}/releases/download/v{D["ver"]}/{f}'
+        tag = lambda p: D.get("tags", {}).get(p, f'v{D["ver"]}')   # 某个系统的包另在一个发布页时,按系统取标签
+        url = lambda f, p=None: f'{D["repo"]}/releases/download/{tag(p or plat(next((x[3] for x in FS if x[0] == f), "")))}/{f}'
         plats = [p for p in ("macos", "windows", "linux", "android") if any(plat(x[3]) == p for x in FS)]
         first = plats[0]
         pkgs = lambda p: [x for x in FS if plat(x[3]) == p]
@@ -502,7 +507,7 @@ def download(prod):
                            for f, size, h, k, u in FS if plat(k) == p or k == "src")
         head_row = f'<div class="tr h"><span class="os">{t("类型", "Type")}</span><span class="fl">{t("文件", "File")}</span><span class="an">{t("Zikaron 证明", "Zikaron record")}</span><span class="r">{t("大小", "Size")}</span></div>'
         def sums_line(p):
-            if p == "android": return f'<p class="t sums">{t("发布清单:", "Release list: ")}<a href="{url("SHA256SUMS.txt")}">SHA256SUMS.txt</a>{t(" · 第三方许可在应用的「设置 › 关于 › 第三方组件许可」里", " · third-party licences are in the app under Settings › About › Third-party licences")}</p>'
+            if p == "android": return f'<p class="t sums">{t("发布清单:", "Release list: ")}<a href="{url("SHA256SUMS.txt", p)}">SHA256SUMS.txt</a>{t(" · 第三方许可在应用的「设置 › 关于 › 第三方组件许可」里", " · third-party licences are in the app under Settings › About › Third-party licences")}</p>'
             lic = f"THIRD-PARTY-LICENSES-{p}.txt"
             return f'<p class="t sums">{t("发布清单:", "Release list: ")}<a href="{url("SHA256SUMS.txt")}">SHA256SUMS.txt</a>{t(" · 第三方许可:", " · Third-party licences: ")}<a href="{url(lic)}">{lic}</a></p>'
         tables = "".join(panel(p, f'<div class="tbl">{head_row}{rows(p)}</div>{sums_line(p)}') for p in plats)
@@ -729,7 +734,7 @@ def download(prod):
         if p == "android":
             return (f'<div class="kv"><div><span class="k">{t("签名证书", "Signing certificate")}</span><span class="hash">{E_APK_CERT}</span></div></div>'
                     f'<p class="t">{t("APK 由这张证书签名。在装有 Android SDK 的电脑上运行下面这条,输出里证书的 SHA-256 应与上面相同:", "The APK is signed with this certificate. On a computer with the Android SDK, run this; the certificate’s SHA-256 in the output should match the one above:")}</p>'
-                    f'{cmd(f"apksigner verify --print-certs ~/Downloads/ERAVON-{EVER}-android-arm64.apk")}'
+                    f'{cmd(f"apksigner verify --print-certs ~/Downloads/{EAPK}")}'
                     f'<p class="t">{er_more}</p>')
         if p == "windows":
             return (f'<p class="t">{t("程序没有签名,以 SHA-256 核对。解压出的文件夹里有 eravon-app.exe、eravon-cli.exe、LICENSE.txt 与 THIRD-PARTY-LICENSES.txt。", "The program is unsigned; check it by its SHA-256. The unzipped folder holds eravon-app.exe, eravon-cli.exe, LICENSE.txt and THIRD-PARTY-LICENSES.txt.")}{er_more}</p>')
@@ -888,7 +893,7 @@ def download(prod):
                     t("想让私钥留在自己电脑上，装上", "To keep the private keys on your own computer, install the ") + '<button type="button" class="tomode" data-mode="desktop">' + t("桌面客户端", "desktop app") + "</button>" + t("，再让 AI Agent 经桌面或凭据替你做。提示词第 6 条写了它怎样带你换过去：把钥和账本带进桌面，再在桌面上换钥。", " and let the AI Agent work for you through the desktop or with a credential. Step 6 of the prompt has it walk you through the switch: bring the key and the ledger into the desktop, then change keys there."),
                     t("新版本发布时，AI Agent 照提示词第 5 条告诉你，经你同意后升级。", "When a new version comes out, the AI Agent tells you by step 5 of the prompt and upgrades once you agree.")),
           "next": (("docs/wiki/galeed-start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/galeed-verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (GREPO, t("源码", "Source"), "GitHub · kaptonia/galeed"))}
-    ER = {"p": "eravon", "i": "eravon-", "repo": EREPO, "ver": EVER, "files": EFILES, "dl": EAPP,
+    ER = {"p": "eravon", "i": "eravon-", "repo": EREPO, "ver": EVER, "files": EFILES, "dl": EAPP, "tags": {"android": EAPK_TAG},
           "name": '<span class="zk">Eravon</span>', "tag": t("托管交易基础设施", "Escrow trade infrastructure"),
           "install": er_install, "side": er_side, "prompts": {"cloud": rd("eravon-prompt"), "local": rd("eravon-prompt-local")},
           "needs": {"cloud": t("交给有云端电脑的 AI Agent，它会自己装好。", "Give it to an AI Agent with a cloud computer; it sets itself up."),
