@@ -66,6 +66,12 @@ FILES = [(f"ZIKARON-{VER}-macos-arm64.dmg", "23.3 MB", "7121cc01995b37a8f7586a22
          (f"zikaron-{VER}-linux-x86_64-musl.tar.gz", "8.4 MB", "18f93e597ced804c290415de13d8af33b6d3d0b56589adc258a68d49d0db2824", "srv", ANCHOR_TX),
          (f"zikaron-{VER}-linux-aarch64-musl.tar.gz", "7.8 MB", "2c53057e7afdc20496aca5dd75647b75f9fecd5140b8d0abb55d5b13039a2cc8", "srv:aarch64", ANCHOR_TX),
          (f"zikaron-{VER}-src.tar.gz", "14.9 MB", "9560bd6833310953ce50551d57727709815ba29cd3fd22912c2dbc937f5e9371", "src", ANCHOR_TX)]
+# 最新预览版:只在首屏下面放一条,正式版各处不动。每出一个预览版换版本号与各包;下一个正式版发布时整个改回 None
+MINOR = {"ver": "0.2.4.1",
+         "files": [("ZIKARON-0.2.4.1-macos-arm64.dmg", "23.6 MB", "dmg"), ("ZIKARON-0.2.4.1-macos-arm64.pkg", "29.4 MB", "pkg"),
+                   ("ZIKARON-0.2.4.1-windows-x86_64.msi", "33.9 MB", "msi"), ("ZIKARON-0.2.4.1-windows-x86_64.zip", "37.4 MB", "zip"),
+                   ("zikaron-desk_0.2.4.1_amd64.deb", "29.9 MB", "deb"), ("ZIKARON-0.2.4.1-x86_64.AppImage", "28.9 MB", "appimage"),
+                   ("zikaron-0.2.4.1-linux-x86_64-musl.tar.gz", "8.5 MB", "srv"), ("zikaron-0.2.4.1-linux-aarch64-musl.tar.gz", "7.9 MB", "srv:aarch64")]}
 # 登记合约的已知部署(应用内置,README 与手册附录 A):主网、Arbitrum One、OP Mainnet 同一个地址
 MAINNET = ("0x36Ea8A857a5FE813429d4D9947000C644A88809A", "26087229")
 SEPOLIA = ("0xC29410B882c4C3b77e33659d2f06ac563e7B08a3", "11715660")
@@ -510,6 +516,14 @@ def download(prod):
                         f'<div class="alt">{"<span>" + t("另有", "Also") + "</span>" + alt if alt else ""}<a href="#{I}files">{t("全部文件", "All files")}</a></div></div>')
             return out
         cards = '<div class="get rise" style="--k:3">' + "".join(panel(p, variants(p) + f'<p class="need">{D.get("need", {}).get(p, need[p])}</p>') for p in plats) + '</div>'
+        def minor():   # 最新预览版:首屏下面横着的一条,只在客户端那一面;包跟着所选的系统换
+            m = D.get("minor")
+            if not m: return ""
+            at = f'{D["repo"]}/releases/download/v{m["ver"]}/'
+            name = {"dmg": ".dmg", "pkg": ".pkg", "msi": ".msi", "zip": ".zip", "deb": ".deb", "appimage": "AppImage", "srv": t("服务器包 x86_64", "Server x86_64"), "srv:aarch64": t("服务器包 aarch64", "Server aarch64"), "apk": "APK"}
+            links = "".join(panel(p, '<div class="mv-f">' + "".join(f'<a href="{at}{f}" title="{f}">{name[k]}<i>{size}</i></a>' for f, size, k in m["files"] if plat(k) == p) + '</div>') for p in plats)
+            return (f'<div class="mlow" data-m="desktop"><div class="minor rise" style="--k:4"><div><p class="mv-h"><b>{t("最新预览版", "Latest preview")} {m["ver"]}</b><a href="{D["repo"]}/releases/tag/v{m["ver"]}">{t("发布说明", "Release notes")}</a></p></div>'
+                    f'<div>{links}<p>{t("未锚定，下载后只核对校验和：", "Not anchored on chain; after downloading, check the checksum only: ")}<a href="{at}SHA256SUMS.txt">SHA256SUMS.txt</a></p></div></div></div>')
         bar = (f'<div class="plats" style="--i:0;--n:{len(plats)}" role="tablist" aria-label="' + t("系统", "System") + '">'
                + '<span class="lens" aria-hidden="true"></span>'
                + "".join(f'<button type="button" role="tab" data-plat="{p}" aria-label="{PNAME[p]}" title="{PNAME[p]}" aria-selected="{"true" if p == first else "false"}">{PICON[p]}</button>' for p in plats) + '</div>')
@@ -581,7 +595,7 @@ def download(prod):
     </div>
     <div class="hero-r"><div data-m="agent">{agentcard}</div><div data-m="desktop">{cards}</div></div>
   </div>
-  {herotrio}
+  {herotrio}{minor()}
   </div>
   {agentsecs}
   <div class="mlow" data-m="desktop">
@@ -926,7 +940,7 @@ def download(prod):
         (t("书收到了，内容没问题，确认收货吧。", "The book arrived and it’s fine. Confirm I got it."), "",
          t("已确认收货，30 USDC 付给了卖家，这一单完成。", "Done. The 30 USDC went to the seller, and the order is complete."), ""),
     ]
-    ZK = {"p": "zikaron", "i": "", "repo": REPO, "ver": VER, "files": FILES, "dl": APP,
+    ZK = {"p": "zikaron", "i": "", "repo": REPO, "ver": VER, "minor": MINOR, "files": FILES, "dl": APP,
           "name": '<span class="zk">Zikaron</span>', "tag": t("留证基础设施", "Evidence infrastructure"),
           "install": zk_install, "side": zk_side, "prompts": {"cloud": rd("agent-prompt"), "local": rd("agent-prompt-local")},
           "need": {"linux": t("桌面版需要 x86_64 的 Linux，glibc 2.31 或更新（Ubuntu 20.04、Debian 11 起）。服务器包有 x86_64 与 aarch64 两种，静态链接，不依赖系统库。", "The desktop app needs x86_64 Linux with glibc 2.31 or later (Ubuntu 20.04, Debian 11 and up). The server package comes for x86_64 and aarch64, statically linked, with no system libraries to depend on.")},

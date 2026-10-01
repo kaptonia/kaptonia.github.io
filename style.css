@@ -113,6 +113,17 @@ a.tool:hover{border-color:var(--ink3)}
 .get .alt button:hover,.get .alt a:hover{color:var(--ink);border-bottom-color:var(--ink3)}
 .get .need{margin-top:14px;font-size:13px;line-height:1.7;color:var(--ink3)}
 .get .need a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+/* 最新预览版:首屏下面横着的一条,两栏与首屏对齐 */
+.minor{margin-top:56px;padding-top:20px;border-top:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:14px 64px;align-items:start;font-size:13.5px;line-height:1.7;color:var(--ink3)}
+.minor p+p,.minor .pl+p{margin-top:8px}
+.minor .mv-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.minor .mv-h b{font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--ink-strong)}
+.minor a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line);transition:color 140ms,border-color 140ms}
+.minor a:hover{color:var(--ink);border-bottom-color:var(--ink3)}
+.minor .mv-f{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+.minor .mv-f a{white-space:nowrap}
+.minor .mv-f i{margin-left:8px;font:12px var(--mono);font-style:normal;color:var(--ink3)}
+@media (max-width:980px){.minor{margin-top:40px;grid-template-columns:minmax(0,1fr)}}
 .dl .sums{margin-top:14px;font-size:13.5px;color:var(--ink3)}
 .dl .sums a{font:13px var(--mono);color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
 .dl .path{margin-top:24px;padding-left:48px;font-size:14px;color:var(--ink3)}
