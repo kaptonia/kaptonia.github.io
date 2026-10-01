@@ -412,6 +412,12 @@ EFILES = [(f"ERAVON-{EVER}-macos-arm64.dmg", "74.0 MB", "af9801a8c942c7cf3ff1a37
           (f"eravon-{EVER}-linux-aarch64-musl.tar.gz", "23.1 MB", "0f19d0877379c0b9e9bc1337d9c5c78aa427c241bf9cf1864c142c4336d5d9b6", "srv:aarch64", E_ANCHOR_TX),
           (EAPK, "88.0 MB", "f1be66b7c388a31cd76a6020f0603addddff13671931b5f6ac290653a5a637fd", "apk", E_ANCHOR_TX),
           (f"eravon-{EVER}-src.tar.gz", "20.6 MB", "117675ad64dfd49573eb758667eda45069151b501eea019791e7c1a2caf51a9d", "src", E_ANCHOR_TX)]
+EMINOR = {"ver": "0.1.5.1",
+          "files": [("ERAVON-0.1.5.1-macos-arm64.dmg", "76.6 MB", "dmg"), ("ERAVON-0.1.5.1-macos-arm64.pkg", "105.3 MB", "pkg"),
+                    ("ERAVON-0.1.5.1-windows-x86_64.msi", "74.6 MB", "msi"), ("ERAVON-0.1.5.1-windows-x86_64.zip", "83.4 MB", "zip"),
+                    ("eravon-app_0.1.5.1_amd64.deb", "76.1 MB", "deb"), ("ERAVON-0.1.5.1-x86_64.AppImage", "72.3 MB", "appimage"),
+                    ("eravon-0.1.5.1-linux-x86_64-musl.tar.gz", "25.5 MB", "srv"), ("eravon-0.1.5.1-linux-aarch64-musl.tar.gz", "24.3 MB", "srv:aarch64"),
+                    ("ERAVON-0.1.5.1-android-arm64.apk", "90.6 MB", "apk")]}
 E_APK_CERT = "e4b071b90a428fd9fefead645897279fb16ac514eafdb8921bf7763252065f5d"   # 安卓 APK 签名证书的 SHA-256(apksigner verify --print-certs 所印)
 # GALEED 的发布物,照 v0.1.4 的发布清单 SHA256SUMS.txt 与实物抄录;macOS 的应用与 dmg 也用这张 Kaptonia 自签证书
 # 七个包、zip 里的两个程序、发布清单与公开仓的提交,十一条记录同在一笔交易里上链(主网第 26622950 块)
@@ -974,7 +980,7 @@ def download(prod):
                     t("想让私钥留在自己电脑上，装上", "To keep the private keys on your own computer, install the ") + '<button type="button" class="tomode" data-mode="desktop">' + t("桌面客户端", "desktop app") + "</button>" + t("，再让 AI Agent 经桌面或凭据替你做。提示词第 6 条写了它怎样带你换过去：把钥和账本带进桌面，再在桌面上换钥。", " and let the AI Agent work for you through the desktop or with a credential. Step 6 of the prompt has it walk you through the switch: bring the key and the ledger into the desktop, then change keys there."),
                     t("新版本发布时，AI Agent 照提示词第 5 条告诉你，经你同意后升级。", "When a new version comes out, the AI Agent tells you by step 5 of the prompt and upgrades once you agree.")),
           "next": (("docs/wiki/galeed-start.html", t("上手", "Getting started"), "Wiki"), ("docs/dev/galeed-verify.html", t("校验", "Checksums"), t("开发者指南", "Developer guide")), (GREPO, t("源码", "Source"), "GitHub · kaptonia/galeed"))}
-    ER = {"p": "eravon", "i": "eravon-", "repo": EREPO, "ver": EVER, "files": EFILES, "dl": EAPP,
+    ER = {"p": "eravon", "i": "eravon-", "repo": EREPO, "ver": EVER, "minor": EMINOR, "files": EFILES, "dl": EAPP,
           "name": '<span class="zk">Eravon</span>', "tag": t("托管交易基础设施", "Escrow trade infrastructure"),
           "install": er_install, "side": er_side, "prompts": {"cloud": rd("eravon-prompt"), "local": rd("eravon-prompt-local")},
           "need": {"linux": t("桌面版需要 x86_64 的 Linux，glibc 2.31 或更新（Ubuntu 20.04、Debian 11 起）。服务器包有 x86_64 与 aarch64 两种，静态链接，不依赖系统库。", "The desktop app needs x86_64 Linux with glibc 2.31 or later (Ubuntu 20.04, Debian 11 and up). The server package comes for x86_64 and aarch64, statically linked, with no system libraries to depend on.")},
