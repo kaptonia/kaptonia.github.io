@@ -104,6 +104,6 @@
 </ul>
 <p>命令行经桌面 App 操作，或经凭据上链、扫链、找加密接收方的公钥时，用的也是这里的设置；设为「跟随系统代理」时只照系统的代理设置。纯命令行的 <code class="nw">--proxy system</code>（默认）先照终端的 <code class="nw">https_proxy</code>、<code class="nw">http_proxy</code>、<code class="nw">all_proxy</code> 走（连同 <code class="nw">no_proxy</code>），这三项都没设才照系统的代理设置。</p><h2 id="bridge">跨链存入 ETH</h2><p>在二层网络上付 gas，可以把以太坊主网上的 ETH 经官方桥存过去：以太坊主网存入 OP Mainnet 与 Arbitrum One，测试模式下 Sepolia 存入 OP Sepolia。「设置 › 网络」写入链那一组里，每条通往的链各有一行「存入 ETH 到 …」；目标链还没添进这个数据目录时，键写「存入 ETH」，旁边写「请先添加 …」。</p><ol><li>按「存入 ETH 到 …」，打开「跨链存入」单子：写着从哪条链到哪条链、路线（「… 官方桥」）、到账（OP「通常 30 分钟内」，Arbitrum「通常 60 分钟内 · 由 Arbitrum 自动执行」）、要签的那一笔与「费用上限」。</li><li>填「金额」，或按「全部」，存入余额扣掉费用上限后的数；「可用 …」写着余额。填了金额即试算。</li><li>按「存入」，签名发出。</li></ol><p>ETH 从这个身份的签名地址付出，到账在那条链上的同一个地址。那一组里每笔在途的存入一行：「签名中」「已发出 · 等待上链」「已上链 · 等待到账」，到了即出通知「存入已到账 · …」，那一行随之消失；窗口开着时每 30 秒重读一次。迟迟不到写「到账超时 · 请在区块浏览器中查看该交易」，到了而入账没完成写「已到 … · 入账未完成」，这两种行上有「复制交易哈希」；在目标链上执行回滚写「到账失败 · 在 … 上的执行已回滚」。同一路线上一笔到账之后，才收下一笔。命令行用 <code class="nw">chain-bridge</code> 与 <code class="nw">chain-bridge-list</code>，见<a href="cli.html#common">常用的动词</a>。</p>
 <div class="pn"><a href="persona.html"><span>上一页</span>身份</a><a class="nx" href="grants.html"><span>下一页</span>授权</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#history">存证</a><a href="#anchor">上链</a><a href="#states">状态</a><a href="#fix">写错了怎么办</a><a href="#networks">网络</a><a href="#bridge">跨链存入 ETH</a></nav></div>
-<script src="../../site.js?v=79b5c8e5" defer></script>
+<script src="../../site.js?v=0f2ee3c8" defer></script>
 </body>
 </html>

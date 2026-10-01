@@ -77,6 +77,6 @@
 <h2 id="data">数据放在哪里</h2>
 <p>账本、设置和收到的授权都加密存在你的电脑上，要有口令才读得到；口令门上要用的语言和外观以明文存在本机；导出的记录包、授权包和凭证，没加密的是普通文件，方便交给别人，用完可以在「设置 › 本机数据」的「清理明文导出」里删掉；REST API 的钥匙加密存在本机设置里。要把数据搬到别处，用「设置 › 本机数据」「高级选项」里的「迁移到空文件夹」。换电脑或搬过数据目录之后，别再用旧的那一份写：两边各写，会在同一序号各有一条，上链时被拦。要让应用整个改用另一处的本机数据（比如从源码构建的一份与装好的正式版各用各的），启动前把环境变量 <code class="nw">ZIKARON_DATA</code> 设成一个文件夹的完整路径，窗口与命令行设同一个值：窗口、命令行与 MCP 的本机数据都只放在那个文件夹里，文件夹不在即建。没设或设成空时照默认位置；写成相对路径时，窗口只说明原因，命令行答 <code class="nw">E_ARGS</code>。同一份数据放在同步盘上、两台电脑都开着时，只有一台能写；另一台的页顶有提示，按「改由本机写」换过来，账本与链上核对过，对上了即可写。同一个数据目录开着两个窗口时，后开的只读；先开的关掉后，切回后开的窗口即可写。</p>
 <div class="pn"><a href="evidence.html"><span>上一页</span>一条记录证明什么</a><a class="nx" href="cli.html"><span>下一页</span>命令行</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#keep">三样东西要保管好</a><a href="#pin">口令与锁定</a><a href="#forgot">忘了口令</a><a href="#backup">整机备份</a><a href="#identities">多个身份</a><a href="#handover">换钥</a><a href="#rules">身份密钥怎么用才安全</a><a href="#data">数据放在哪里</a></nav></div>
-<script src="../../site.js?v=79b5c8e5" defer></script>
+<script src="../../site.js?v=0f2ee3c8" defer></script>
 </body>
 </html>

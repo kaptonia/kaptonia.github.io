@@ -79,12 +79,16 @@ var pre=a.getAttribute('data-slug')+'--',fix=function(root){[].forEach.call(root
 fix(a);var t=d.querySelector('.toc');if(t)fix(t);var l=d.querySelector('.dtop .lang');
 a=document.adoptNode(a);a.__toc=t?t.innerHTML:'';a.__title=d.title;a.__lang=l?l.getAttribute('href'):null;return a})}
 function jump(y){try{scrollTo({top:y,behavior:'instant'})}catch(e){scrollTo(0,y)}}
+// 地址带小节的:先落到那一节,再接前后页;接页、字体载入与浏览器自己的那次滚动都会挪开,随即校回;读者一动手,或载入后两秒,就不再校。位置照版面量,不受入场动画的位移影响
+var goal=null;try{goal=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}if(goal&&!first.contains(goal))goal=null;
+function land(){if(!goal||!goal.getClientRects().length)return;var y=-(parseFloat(getComputedStyle(goal).scrollMarginTop)||0);for(var e=goal;e;e=e.offsetParent)y+=e.offsetTop;if(Math.abs(y-scrollY)>1)jump(y)}
+if(goal){['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){goal=null},{passive:true,once:true,capture:true})});addEventListener('scroll',land,{passive:true});addEventListener('load',function(){land();setTimeout(function(){goal=null},2000)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(land)}
 function more(){if(busy||done)return;var last=arts[arts.length-1],nx=last.getAttribute('data-next');if(!nx){done=true;return}busy=true;
-grab(nx).then(function(a){last.classList.add('gap');stream.insertBefore(a,sent);arts.push(a);pinit(a);psInit(a);psGeo();prelay();fade();busy=false;if(!a.getAttribute('data-next'))done=true;
+grab(nx).then(function(a){last.classList.add('gap');stream.insertBefore(a,sent);arts.push(a);pinit(a);psInit(a);psGeo();prelay();fade();land();busy=false;if(!a.getAttribute('data-next'))done=true;
 if(sent.getBoundingClientRect().top<innerHeight+1600)more()}).catch(function(){busy=false;done=true;last.classList.add('keep')})}
 // 前一页接在上方:插进去之后把滚动位置补回来,眼前的画面一动不动
 function less(){if(busyUp||doneUp)return;var f=arts[0],pv=f.getAttribute('data-prev');if(!pv){doneUp=true;return}busyUp=true;
-grab(pv).then(function(a){var k=f.querySelector('.kick'),ref=k.getBoundingClientRect().top;a.classList.add('gap');stream.insertBefore(a,f);arts.unshift(a);pinit(a);psInit(a);psGeo();prelay();var dy=k.getBoundingClientRect().top-ref;if(dy)jump(scrollY+dy);fade();busyUp=false;if(!a.getAttribute('data-prev'))doneUp=true;
+grab(pv).then(function(a){var k=f.querySelector('.kick'),ref=k.getBoundingClientRect().top;a.classList.add('gap');stream.insertBefore(a,f);arts.unshift(a);pinit(a);psInit(a);psGeo();prelay();var dy=k.getBoundingClientRect().top-ref;if(dy)jump(scrollY+dy);fade();land();busyUp=false;if(!a.getAttribute('data-prev'))doneUp=true;
 if(arts[0].getBoundingClientRect().top>-2*innerHeight)less()}).catch(function(){busyUp=false;doneUp=true})}
 new IntersectionObserver(function(es){if(es[0].isIntersecting)more()},{rootMargin:'0px 0px 1600px 0px'}).observe(sent);
 // 目录里点一节:平滑滚过去,地址写成那一页自己的锚点;侧栏里点已接上来的页,滚过去,不重新打开
@@ -93,7 +97,7 @@ if(tocEl)tocEl.addEventListener('click',function(e){var x=e.target.closest('a[hr
 // 点侧栏、卡片或正文里指向本空间别的页的链接:那一页已接在阅读流里,就平滑滚过去;还没接上的,照常打开,由页面过渡淡出淡入
 document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var x=e.target.closest&&e.target.closest('a[href]');if(!x||x.target)return;var h=x.getAttribute('href')||'';if(!h||h.charAt(0)==='#'||h.indexOf('/')>=0||h.indexOf(':')>=0)return;
 var q=h.split('#'),slug=q[0].replace('.html',''),frag=q[1]||'';for(var i=0;i<arts.length;i++)if(arts[i].getAttribute('data-slug')===slug){e.preventDefault();if(side)side.classList.remove('open');var el=frag?document.getElementById(arts[i]===first?frag:slug+'--'+frag):null;if(el)goTo(el);else if(i===0)scrollTo({top:0,behavior:'smooth'});else goTo(arts[i].querySelector('.kick'));return}});
-pick();
+land();pick();
 })();
 // 沙画的几页:一次手势翻一页,不论滑多滑少;同一次手势余下的惯性吞掉。页里只有固定在屏上的字与沙,翻页直接跳到下一页的位置。
 // 最后一页就是页面的底;拖滚动条停在两页之间的,落到最近的一页

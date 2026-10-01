@@ -66,6 +66,6 @@
 <p>机器目录由指针文件 <code class="nw">~/.galeed-desk-pointer</code> 给出，缺省为 <code class="nw">~/.galeed-desk.d/</code>；Windows 上在 <code>%LOCALAPPDATA%\galeed-desk\</code>。账本条目、设置、待上链队列、身份登记与已核对的链上事实，都用主钥派生的本机数据钥加密（XChaCha20-Poly1305），文件名也由本机钥算出。被替换下来或打不开的旧数据原样挪到机器目录的 <code class="nw">set-aside</code> 文件夹，不删除。</p><p>要让应用整个改用另一处的本机数据，启动前把环境变量 <code class="nw">GALEED_DATA</code> 设成一个文件夹的完整路径，窗口与命令行设同一个值：窗口、命令行与 MCP 的本机数据都只放在那个文件夹里，指针文件也在里面，文件夹不在即建。没设或设成空时照上面的位置；路径写得不完整时，窗口只说明原因，命令行答 <code class="nw">E_ARGS</code>。</p>
 <p>「设置 › 本机数据」里还可以更换数据目录、计算用量、设用量上限、迁移到空文件夹，以及「全部重新核对」。</p>
 <div class="pn"><a href="galeed-referral.html"><span>上一页</span>分成与会费</a><a class="nx" href="galeed-cli.html"><span>下一页</span>命令行</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#identity">身份</a><a href="#passcode">口令与锁定</a><a href="#forgot">忘记口令</a><a href="#backup">整机备份</a><a href="#export">导出密钥</a><a href="#rotate">更换签名密钥</a><a href="#consent">签入 Zikaron 身份</a><a href="#handover">移交账本</a><a href="#local">本机数据</a></nav></div>
-<script src="../../site.js?v=79b5c8e5" defer></script>
+<script src="../../site.js?v=0f2ee3c8" defer></script>
 </body>
 </html>
