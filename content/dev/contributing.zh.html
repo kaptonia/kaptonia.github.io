@@ -6,7 +6,7 @@ title: 参与贡献
 <div class="tw"><table>
 <thead><tr><th>改动内容</th><th>途径</th></tr></thead>
 <tbody>
-<tr><td>界面、文案、交互</td><td>合并请求，修改 <code>crates/app</code> 与 <code>crates/zikaron-ui</code>。</td></tr>
+<tr><td>界面、文案、交互</td><td>合并请求，修改 <code>crates/app</code> 与 <code>crates/zikaron-ui</code>。中英两种文字在 <code>crates/app/src/lang.rs</code>，桌面与手机共用。</td></tr><tr><td>安卓版</td><td>合并请求，修改 <code>android/</code>。改了手机库的接口，运行 <code>./gradlew bindingsWrite</code> 重写 Kotlin 绑定并一起提交，<code>bindingsCheck</code> 核对二者逐字节相同；加 Gradle 依赖时，把哈希一并记进 <code>android/gradle/verification-metadata.xml</code>。构建办法见<a href="build.html#android">从源码构建 · 安卓</a>。</td></tr>
 <tr><td>命令行</td><td>合并请求。输出格式、参数、退出码或拒因变化时，同步修改 <code>CLI-SCHEMA.md</code>；<code>zikaron contract</code> 由代码里的同一张表生成，两者不一致时以它的答为准。经桌面的动词表写在 <code>CLI-SCHEMA.md</code> 第 11 节，代码里在 <code>zikaron-glue</code> 的 <code>doorverbs.rs</code>；本机动词表是 <code>zikaron_cli::verbs_own::LOCAL</code>，它们到桌面动作的映射在 <code>crates/app/src/cli_local.rs</code>，接口在 <code>crates/zikaron-cli/src/deskport.rs</code> 与 <code>crates/app/src/cli_port.rs</code>，命令行入口是 <code>crates/app/src/bin/zikaron.rs</code>。<code>mcp</code> 的工具表由动词表与 <code>mcptools.rs</code> 的工具表读出，测试钉住工具清单，协议写在第 13 节。</td></tr>
 <tr><td>本机数据格式</td><td>合并请求，同步修改 <code>crates/app/local-data-standard.md</code>；测试向量在 <code>crates/app/tests/local_standard.rs</code>，逐字节核对。</td></tr>
 <tr><td>固定字面量</td><td>新增或改动文件魔数、格式名、通道名一类字面量时，登记在 <code>crates/app/family-literals.json</code>，测试双向对照每一项与代码里定义它的那一处。</td></tr>
