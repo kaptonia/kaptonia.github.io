@@ -6,9 +6,9 @@ title: 命令行
 <dl>
 <div><dt>macOS</dt><dd>dmg 版的命令行在应用包里：<code>Zikaron.app/Contents/MacOS/zikaron</code>；pkg 安装包把它装到 <code>/usr/local/bin/zikaron</code>。</dd></div>
 <div><dt>Linux</dt><dd><code>.deb</code> 把窗口程序 <code>zikaron-desk</code> 与命令行 <code>zikaron</code> 装进 <code>/usr/bin</code>。AppImage 只启动窗口程序，要用命令行请装 <code>.deb</code>。</dd></div>
-<div><dt>Windows</dt><dd>解压出的文件夹里有 <code>zikaron.exe</code>，在终端里运行。</dd></div>
+<div><dt>Windows</dt><dd>安装包把 <code>zikaron.exe</code> 装进程序所在的文件夹，勾了「添加到 PATH」的，新开的终端里直接敲 <code>zikaron</code>；zip 包解压出的文件夹里有 <code>zikaron.exe</code>，在终端里运行。</dd></div>
 </dl>
-<p>在「设置 › 命令行与 AI 控制」的「终端」里打开「启用 zikaron 命令」，之后在终端里直接敲 <code>zikaron</code> 就能用。用 <code>.pkg</code> 或 <code>.deb</code> 安装的，装完就已经可以；用 AppImage 的，要用命令行请装 <code>.deb</code>。Windows 上的 <code>zikaron.exe</code> 要在终端里运行。</p>
+<p>在「设置 › 命令行与 AI 控制」的「终端」里打开「启用 zikaron 命令」，之后在终端里直接敲 <code>zikaron</code> 就能用。用 <code>.pkg</code> 或 <code>.deb</code> 安装的，装完就已经可以；用 Windows 安装包装时勾了「添加到 PATH」的也一样，开关显示「已由安装包提供」，没勾的显示「命令没有加入 PATH,重新运行安装包可添加」；用 AppImage 的，要用命令行请装 <code>.deb</code>。Windows 上的 <code>zikaron.exe</code> 要在终端里运行。</p>
 <p>本机数据默认在平台的默认位置。设了环境变量 <code>ZIKARON_DATA</code>(一个文件夹的完整路径)时，命令行与窗口都只读写那个文件夹，两边设同一个值；写成相对路径即答 <code>E_ARGS</code>(退出码 2)，一字不写。见<a href="keys.html#data">数据放在哪里</a>。</p>
 <p>同一页的「自动控制等级」决定命令行怎样写桌面封存的数据：「经桌面 App 操作」(默认开)是用法一，「经凭据操作」(默认关)是用法二。「经凭据操作」开着时，「经桌面 App 操作」变灰，任何时候只有一条路开着；两个都关着时，封存的数据只由桌面自己写。纯命令行写它自己的账本目录，与这两个开关无关。</p>
 <p>同一页「终端」一组里还有「接入 AI 应用」：按「复制配置」，把配置贴进 AI 代理的 MCP 设置，AI 代理不经终端也能调用命令行(<code>zikaron mcp</code>)。每次写入照这一页的开关走用法一或用法二；「经凭据操作」开着时，按「复制配置」会过口令添一把程序钥，写进配置一并复制；窗口带着 <code>ZIKARON_DATA</code> 打开时，配置里也带上它。见<a href="ai.html#mcp">经 MCP 接入</a>。</p>

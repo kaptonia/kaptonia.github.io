@@ -36,10 +36,10 @@
 <p>法文自成体系，核验所需的每条判断都写在其中。依据法文，用你选择的语言编写实现，再用一致性套件验收；与冻结核零分歧，即为合规实现，与本仓库的实现地位相同。</p>
 <p>独立实现越多，法越稳固：每多一份依据文本独立写成的实现，文本中的歧义就多一次被发现的机会。在语料之外发现两份实现有分歧，请提交议题。</p>
 <h2 id="fork">分叉本应用</h2>
-<p>修改界面、增加功能、更换默认设置，都属工具层，尽可自由去做。请注意三点：</p>
+<p>修改界面、增加功能、更换默认设置，都属工具层，尽可自由去做。请注意四点：</p>
 <dl>
 <div><dt>另取名称</dt><dd>让用户能区分两个软件。</dd></div>
-<div><dt>另设机器目录</dt><dd>让两个软件的密钥库与数据分开存放：macOS 与 Linux 上换掉 <code class="nw">~/.zikaron-desk</code> 与 <code class="nw">~/.zikaron-desk.d/</code> 这两个名字，Windows 上换掉 <code class="nw">%LOCALAPPDATA%</code> 下的 <code class="nw">ZIKARON</code> 文件夹名。要换的字面都登记在 <code>crates/app/family-literals.json</code> 里，例如本机加密文件的格式字面、本机通道的名字、「启用 zikaron 命令」放的链接名、<code class="nw">User-Agent</code>、指针文件名、记录包与交接件的扩展名（<code class="nw">zkit</code>、<code class="nw">zkhand</code>）、交接件里说明文件的名字、交接清单的文件名、加密记录包的格式标记与密钥派生信息串（<code class="nw">zikaron-kit-addressed</code>、<code class="nw">zikaron-kit-addressed/1</code>）、程序钥的前缀与环境变量（<code class="nw">zkp_</code>、<code class="nw">ZIKARON_CLI_PASS</code>）、本机数据文件夹的环境变量（<code class="nw">ZIKARON_DATA</code>）、同意文本的前缀（<code class="nw">zikaron-consent:</code>）；不换的话，两个软件的本机通道与命令行链接会撞在一起。</dd></div>
+<div><dt>另设机器目录</dt><dd>让两个软件的密钥库与数据分开存放：macOS 与 Linux 上换掉 <code class="nw">~/.zikaron-desk</code> 与 <code class="nw">~/.zikaron-desk.d/</code> 这两个名字，Windows 上换掉 <code class="nw">%LOCALAPPDATA%</code> 下的 <code class="nw">ZIKARON</code> 文件夹名。要换的字面都登记在 <code>crates/app/family-literals.json</code> 里，例如本机加密文件的格式字面、本机通道的名字、「启用 zikaron 命令」放的链接名、<code class="nw">User-Agent</code>、指针文件名、记录包与交接件的扩展名（<code class="nw">zkit</code>、<code class="nw">zkhand</code>）、交接件里说明文件的名字、交接清单的文件名、加密记录包的格式标记与密钥派生信息串（<code class="nw">zikaron-kit-addressed</code>、<code class="nw">zikaron-kit-addressed/1</code>）、程序钥的前缀与环境变量（<code class="nw">zkp_</code>、<code class="nw">ZIKARON_CLI_PASS</code>）、本机数据文件夹的环境变量（<code class="nw">ZIKARON_DATA</code>）、同意文本的前缀（<code class="nw">zikaron-consent:</code>）；不换的话，两个软件的本机通道与命令行链接会撞在一起。</dd></div><div><dt>另设发布源</dt><dd>「检查更新」读 <code class="nw">crates/app/src/own.rs</code> 里的发布仓库（<code class="nw">UPDATE_REPO</code>），按包名表（<code class="nw">UPDATE_PACKAGES</code>）取包，再按钉定的发布者的根（<code class="nw">UPDATE_PUBLISHER</code>）在以太坊主网上核验；换成你自己的仓库、包名与发布账本的根，你的用户收到的就是你的版本。Windows 安装包的产品名、升级码、组件标识与注册表键在 <code>crates/zikaron-pack/src/own.rs</code>，另取一套，两个软件的安装包各装各的。</dd></div>
 <div><dt>保持对法合规</dt><dd>你的分叉写出的账本，原版可以读取；原版写出的账本，你的分叉也可以读取。</dd></div>
 </dl>
 <h2 id="rules">修改规则</h2>

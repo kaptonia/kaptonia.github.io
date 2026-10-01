@@ -59,8 +59,8 @@
 <tr><td class="nw"><code class="nw">E_DESKTOP</code>（4）</td><td>此刻没有桌面通道：桌面已退出、已锁定、窗停在另一个身份或角色上，或「经桌面 App 操作」关着。请用户打开并解锁 <b class="zk">Zikaron</b>、切到这个数据目录所属的身份与角色后重试；<code class="nw">detail</code> 为 <code class="nw">ALONE</code> 时，用户开着「经凭据操作」，去掉 <code class="nw">--home</code> 改走经凭据写入</td></tr>
 <tr><td class="nw"><code class="nw">E_QUEUED</code>（3）</td><td><code class="nw">anchor</code> 时用户把「命令行上链」设成了「仅加入队列」：条目已排进队列，等用户在桌面上发出</td></tr>
 <tr><td class="nw">具名拒绝（1 或 4）</td><td>被账本规则或桌面拒绝时，答命令行直接跑同一动词时的同一个名（如 <code class="nw">E_WOULD_BREAK</code>、<code class="nw">E_ISSUE_REFUSED</code>、<code class="nw">E_FACE_REFUSED</code>，<code class="nw">kit-verify</code> 取不出原件为 <code class="nw">E_EXTRACT</code>，加密包为 <code class="nw">E_ADDRESSED</code>，交来的是原件之类的普通文件为 <code class="nw">E_NOT_A_RECORD</code>）；命令行没有对应之名的，答桌面的代码前加 <code class="nw">E_</code>，<code class="nw">zikaron contract</code> 的 <code class="nw">reasons</code> 列全。网络方面为 4</td></tr>
-<tr><td><code class="nw">E_SEND_REFUSED</code>（1 或 4）</td><td><code class="nw">anchor</code> 在发出之前被拒，<code class="nw">token</code> 是桌面的码（如 <code class="nw">QUEUE_EMPTY</code>、<code class="nw">INSUFFICIENT_FUNDS</code>），网络方面为 4</td></tr>
-<tr><td><code class="nw">E_ON_CHAIN</code>（1）</td><td>链上已有这些哈希的锚，一笔未发；<code class="nw">names</code> 列出已有的</td></tr>
+<tr><td><code class="nw">E_SEND_REFUSED</code>（1 或 4）</td><td><code class="nw">anchor</code> 在发出之前被拒，<code class="nw">token</code> 是桌面的码（如 <code class="nw">QUEUE_EMPTY</code>、<code class="nw">INSUFFICIENT_FUNDS</code>；L1 数据费读不到为 <code class="nw">CHAIN_SHAPE</code>），网络方面为 4</td></tr>
+<tr><td><code class="nw">E_ON_CHAIN</code>（1）</td><td>链上已有这些哈希的锚，一笔未发；<code class="nw">names</code> 列出已有的；各台答了的节点都说在链上的那几条先移出队列，队列写不成时改答 <code class="nw">E_UNREADABLE</code></td></tr>
 <tr><td><code class="nw">E_NOT_NOTICED</code>（4）</td><td><code class="nw">revoke</code> 的撤销条目已写，撤销合约上的告示还没读回：同一条命令再跑即重发告示，不写第二条撤销条目</td></tr>
 <tr><td><code class="nw">E_ON_DESKTOP</code>（1）</td><td>在还没有条目的数据目录里创建账本，以及显示助记词、设主身份、重封金库，都只在桌面上做；导出钥、删身份、读金库、整机备份、重置金库只经凭据，带 <code class="nw">--home</code> 也答这一个</td></tr>
 </tbody></table></div>

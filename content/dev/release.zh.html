@@ -3,10 +3,10 @@ title: 发布
 -->
 <p class="lede">发布物须能由任何人逐字节核对：校验值、签名，以及源码包与标签的一致。本页是维护者发布版本的步骤。</p>
 <h2 id="version">版本号</h2>
-<p>采用 <code>主.次.修订</code> 三段。每个版本的变化都列进更新记录：新增、变更与修复，文件格式与命令行输出的变化，升级时用户要做的事。账本镜像、命令行的账本目录与记录包，新版照常读；0.2.2 沿用 0.2.1 的数据格式，两版互读；0.2.1 照读 0.2.0 的数据，头一次以写者打开时把链设置改写成链集合，0.2.0 读不了改写后的链设置与 0.2.1 做的整机备份；0.2.0 起照读 0.1.3 至 0.1.5 的机器目录与数据目录，0.1.2 及更早的形式不读，0.1.x 也读不了 0.2.0 改写过的文件；格式换代时，更新记录、发布说明与手册「从早先版本升级」写明怎样手工带过来。法的版本写在法的规格名中，与软件版本相互独立。</p>
+<p>采用 <code>主.次.修订</code> 三段。每个版本的变化都列进更新记录：新增、变更与修复，文件格式与命令行输出的变化，升级时用户要做的事。账本镜像、命令行的账本目录与记录包，新版照常读；0.2.1 至 0.2.3 沿用同一种数据格式，彼此互读；0.2.1 照读 0.2.0 的数据，头一次以写者打开时把链设置改写成链集合，0.2.0 读不了改写后的链设置与 0.2.1 做的整机备份；0.2.0 起照读 0.1.3 至 0.1.5 的机器目录与数据目录，0.1.2 及更早的形式不读，0.1.x 也读不了 0.2.0 改写过的文件；格式换代时，更新记录、发布说明与手册「从早先版本升级」写明怎样手工带过来。法的版本写在法的规格名中，与软件版本相互独立。</p>
 <h2 id="before">发布前</h2>
 <ul class="chk">
-<li>主干全部测试通过：持续集成在 macOS、Linux 与 Windows 上以发布构建构建并测试，macOS 与 Linux 两格还按发布的方式构建并核对二进制里只有中性的路径名；各平台的包再到真机上装一次、开一次。</li>
+<li>主干全部测试通过：持续集成在 macOS、Linux 与 Windows 上以发布构建构建并测试，macOS 与 Linux 两格还按发布的方式构建并核对二进制里只有中性的路径名；各平台的包再到真机上装一次、开一次。</li><li>Windows 安装包过 <code>package-windows.yml</code> 的安装核对，<code>windows-check.json</code> 各格都过。</li>
 <li>四个摘要脚本的结果与 <code>BASE-LOCK.json</code> 相符。</li>
 <li>三部法的比对器在种子 1 至 6 的语料上零分歧；链面录制用 <code>zikaron scan --fixture</code> 回放一致。</li>
 <li>登记合约与撤销合约的代码哈希重算无误，四条链上撤销合约与换钥簿的代码与钉定的哈希一致。</li>
@@ -22,23 +22,23 @@ title: 发布
 <dl>
 <div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity Kaptonia}}脚本先构建 <code>zikaron-pack</code>，由它给出路径映射的编译参数(<code>zikaron-pack rustflags</code>)，再以 <code>--locked</code> 构建应用与命令行，用 <code>zikaron-pack no-paths</code> 核对二进制里只有中性的路径名，有残留即停在出包之前；然后把窗口程序 <code>zikaron-desk</code>、命令行 <code>zikaron</code> 和第三方许可装进 <code>Zikaron.app</code>，逐个签名并校验，再做成 <code>dist/ZIKARON-&lt;版本&gt;-macos-&lt;架构&gt;.dmg</code>(带一个指向「应用程序」的链接)与 <code>.pkg</code>(应用进 <code>/Applications</code>，命令行进 <code>/usr/local/bin</code>)，并写出 <code>SHA256SUMS-macos-&lt;架构&gt;.txt</code>。包里去掉扩展属性，dmg 里的属主、日期与分区名、pkg 里的属主与日期都中性化。</dd></div>
 <div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}在 Linux 本机上构建，路径映射与路径核对同 macOS；在别的主机上改用 <code>cross-build.sh</code>，以 glibc 2.31 为目标。<code>build.sh</code> 用 <code>dpkg-deb</code> 打出 <code>.deb</code>，<code>cross-build.sh</code> 用 <code>packaging/linux/make_deb.py</code> 写出；AppImage 就是钉定的 AppImage 运行时接上 <code>mksquashfs</code> 做的镜像，只用这两样。运行时按字节钉定(x86_64 为 type2-runtime 8f39b89)，下载来的不符即停，这时把钉定的文件经 <code>APPIMAGE_RUNTIME</code> 交给脚本；aarch64 尚待钉定运行时，只出 <code>.deb</code>。第三方许可放在 <code>/usr/share/doc/zikaron-desk/</code>，二进制的 <code>.comment</code> 段清空，<code>zikaron-pack elf-needed</code> 核对每个程序只链接封闭表里的库，超出即不出包。</dd></div>
-<div><dt>Windows</dt><dd>{{cmd:cargo run --release --locked -p zikaron-pack -- windows --out dist}}在 Windows 上用 MSVC 排出 <code>dist/ZIKARON-&lt;版本&gt;-windows-x86_64/</code> 文件夹，再压成发布页上的 zip。</dd></div>
+<div><dt>Windows</dt><dd>{{cmd:cargo run --release --locked -p zikaron-pack -- windows --out dist}}在 Windows 上用 MSVC 排出 <code>dist/ZIKARON-&lt;版本&gt;-windows-x86_64/</code> 文件夹，并由它做出安装包 <code>dist/ZIKARON-&lt;版本&gt;-windows-x86_64.msi</code>(WiX 5.0.2 与它的 UI 扩展)；文件夹再压成发布页上的 zip。<code>.github/workflows/package-windows.yml</code> 手动触发时在 Windows 上跑这一条，再实装核对安装包(<code>windows-check</code>)。</dd></div>
 </dl>
 <p>二进制去除符号表；家目录、Cargo 与 rustup 的目录、源码目录与构建目录的路径在编译时映射掉，三个系统共用 <code>zikaron-pack</code> 里的同一张映射表，包里的日期一律取 <code>SOURCE_DATE_EPOCH</code>(默认为提交时刻)，产物独立于构建机器。</p>
 <h2 id="sums">校验值与 {{Z}} 证明</h2>
 <ol>
-<li>为每个发布物(各平台的包与源码包)计算 SHA-256，合成一份发布清单 <code>SHA256SUMS.txt</code>；三个平台的第三方许可单独发布。发布页上共十个文件：六个包、发布清单与三份许可。</li>
-<li>发布之前用项目的 Zikaron 账本记下十条存证，一并上链：六个包、Windows 包里的两个程序、发布清单，以及这次提交；交易、区块、记录者地址与各项指纹写在<a href="verify.html#anchored">校验</a>页。</li>
+<li>为每个发布物(各平台的包与源码包)计算 SHA-256，合成一份发布清单 <code>SHA256SUMS.txt</code>；三个平台的第三方许可单独发布。发布页上共十二个文件：七个包、发布清单、三份许可与记录包。</li>
+<li>发布之前用项目的 Zikaron 账本记下十一条存证，一并上链：七个包、Windows zip 里的两个程序、发布清单，以及这次提交；交易、区块、记录者地址与各项指纹写在<a href="verify.html#anchored">校验</a>页。</li><li>锚定入块之后，从这本账导出含这些存证的记录包，作为这次发布唯一的 <code>.zkit</code> 附上。应用检查更新时只认带 <code>SHA256SUMS.txt</code> 与恰好一个 <code>.zkit</code> 的正式版；下好的包先比发布清单，再在这份记录包里找发布者账本中名字与摘要都对的存证，确认它锚定在以太坊主网上。所以存证的记录名称与发布页上的文件名逐字相同；发布者的根钉在 <code>crates/app/src/own.rs</code>，就是项目账本的记录者地址。</li>
 <li>发布页、网站下载页与清单三处的校验值一致；下载页的「Zikaron 证明」一栏填入各文件的上链交易。</li>
 </ol>
 <p>用户的核对方法见<a href="verify.html">校验</a>。</p>
 <h2 id="sign">系统签名</h2>
-<p>应用与 dmg 用项目自己的证书签名，证书的公用名为 Kaptonia；这张证书由项目自签，发布包在 Apple 公证之外、由项目直接发出。每个版本用同一张证书、同一个标识符 <code>com.kaptonia.zikaron.app</code> 签名，系统据此把各版本认作同一个应用。pkg 以 SHA-256 核对。Windows 的 zip 与 Linux 的两个包不签名，以 SHA-256 核对。</p>
-<p>从浏览器下载的文件带着隔离标记，macOS 会拒绝打开；在较新的 macOS 上，「仍要打开」时常失灵。<a href="../../use/zikaron.html#install">下载页</a>与发布说明写明的做法是：先用 <code>shasum -a 256</code> 核对文件，再在终端里用 <code>xattr</code> 去掉隔离标记。Windows 首次打开时按「更多信息」再按「仍要运行」；Windows 11 开着「智能应用控制」时要先把它关掉。想确认文件来历的用户，可以核对签名者、证书指纹、校验值与 {{Z}} 证明，见<a href="verify.html">校验</a>。</p>
+<p>应用与 dmg 用项目自己的证书签名，证书的公用名为 Kaptonia；这张证书由项目自签，发布包在 Apple 公证之外、由项目直接发出。每个版本用同一张证书、同一个标识符 <code>com.kaptonia.zikaron.app</code> 签名，系统据此把各版本认作同一个应用。pkg 以 SHA-256 核对。Windows 的 msi 与 zip、Linux 的两个包不签名，以 SHA-256 核对。</p>
+<p>从浏览器下载的文件带着隔离标记，macOS 会拒绝打开；在较新的 macOS 上，「仍要打开」时常失灵。<a href="../../use/zikaron.html#install">下载页</a>与发布说明写明的做法是：先用 <code>shasum -a 256</code> 核对文件，再在终端里用 <code>xattr</code> 去掉隔离标记。Windows 首次打开时按「更多信息」再按「仍要运行」，为所有用户装 msi 时系统还要确认一次，发布者显示为「未知」；Windows 11 开着「智能应用控制」时要先把它关掉。想确认文件来历的用户，可以核对签名者、证书指纹、校验值与 {{Z}} 证明，见<a href="verify.html">校验</a>。</p>
 <h2 id="notes">发布说明</h2>
 <p>每个版本写明：新增、变更与修复；文件格式与命令行输出的变化；升级时用户需要做的事；已知限制。仓库里的 <code>CHANGELOG.md</code> 与 <code>CHANGELOG.en.md</code> 逐版记下，发布说明链到它们与这一版的手册。</p>
 <h2 id="contract">合约与网络</h2>
-<p>应用内置一张已知部署表，共四行，每行写链号、登记合约地址、起始区块与两个预置节点：以太坊主网供向导与新建身份，OP Mainnet 是「添加网络」的预置，Sepolia 测试网供测试模式，Arbitrum One 只为从前选过它的数据目录留着。新增一行之前：</p>
+<p>应用内置一张已知部署表，共四行，每行写链号、登记合约地址、起始区块与两个预置节点：以太坊主网供向导、新建身份与核验更新，OP Mainnet 是「添加网络」的预置，Sepolia 测试网供测试模式，Arbitrum One 只为从前选过它的数据目录留着。新增一行之前：</p>
 <ol>
 <li>读取链上代码，核对代码哈希。</li>
 <li>确认起始区块早于该合约上的第一条上链记录。</li>
@@ -51,6 +51,6 @@ title: 发布
 <h2 id="after">发布后</h2>
 <ul>
 <li>从发布页下载一份，按用户的步骤核对、安装、打开。</li>
-<li>确认网站下载页的拖放校验对每个文件都显示「与发布清单一致」。</li>
+<li>确认网站下载页的拖放校验对每个文件都显示「与发布清单一致」。</li><li>在装着上一版本的机器上，「设置 › 关于」查到这一版，下载后核验通过并给出「安装」。</li>
 <li>发现发布包有误时，发布新的修订版本；已发布的文件与校验值保持原样。</li>
 </ul>

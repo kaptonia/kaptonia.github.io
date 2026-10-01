@@ -18,7 +18,7 @@ title: Recording and anchoring
 <p>Putting entries on chain sends your new records in one transaction to the blockchain. From then on, anyone can check that they existed by that moment.</p>
 <ol>
 <li>New records wait under “Pending”. Click the “Pending” card on Home, which opens the “Put on chain” card; or press “Put all on chain” in the “Pending” segment of the Records page.</li>
-<li>The card shows the number of entries, the gas estimate and the gas cap.</li>
+<li>The card shows the number of entries, the gas estimate and the gas cap; on chains such as OP Mainnet that charge an L1 data fee, the estimate, the cap and the balance check include it.</li>
 <li>Press “Confirm and send”. A few minutes later the state turns “Confirmed”.</li>
 </ol>
 <p>All the records in a batch travel in one transaction for the price of one, so sending several together costs less. You can close the app meanwhile; it picks up the wait when you open it again. The pending queue follows the ledger and the chain: entries the chain already holds leave the queue as on chain, and entries the chain lacks (adopted ones, say) join it after the next ledger check.</p>
@@ -61,7 +61,7 @@ title: Recording and anchoring
 <li><b>When no node reads a range through:</b> the message says no node read it within the limit on questions; raise “Most questions per node” in the “Reading and anchoring” card (1 to 1000, 256 by default) and press “Set limit”, or add a node that reads the whole range.</li>
 <li><b>Move chain:</b> first add the new chain with “Add network”, then press “Make it the writing chain” in its group, which opens the “Move chain” card, and press “Move here”. Only this law’s successions and migrations go on chain again on the new chain; the other entries stay on the chain before, which becomes an earlier writing chain and is still read. You can move back the same way, and entries already anchored there are not sent again. A data folder made in test mode uses Sepolia alone and neither adds nor moves chains.</li>
 </ul>
-<p><b>VPN and proxy.</b> “Proxy” in Settings › Network decides how the app’s connections to nodes go out, one setting for every identity on this computer:</p>
+<p><b>VPN and proxy.</b> “Proxy” in Settings › Network decides how the app’s connections to nodes, and its update checks and downloads, go out, one setting for every identity on this computer:</p>
 <dl>
 <div><dt>System</dt><dd>The default. Follows the system’s proxy settings: an automatic configuration script (PAC) address set in the system comes first, then a proxy entered in the system. The script has to be at an https address or on this computer; for a script served over http from another machine, fill in “Custom proxy”, or have it served over https.</dd></div>
 <div><dt>Off</dt><dd>Always connects straight.</dd></div>
