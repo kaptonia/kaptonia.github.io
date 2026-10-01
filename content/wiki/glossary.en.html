@@ -56,7 +56,7 @@ title: Glossary
 </dl>
 <h2 id="key">Identities and backups</h2>
 <dl>
-<div><dt>Identity</dt><dd>A set of signing keys, with the ledgers and settings that go with them. A device can hold several; an identity writes on one device only.</dd></div>
+<div><dt>Identity</dt><dd>A set of signing keys, with the ledgers and settings that go with them. A device can hold several; an identity writes in one place only, a device or a browser.</dd></div>
 <div><dt>Recorder, User</dt><dd>The two roles of an identity, each with its own key, address and ledger.</dd></div>
 <div><dt>Identity address (root)</dt><dd>A role’s address that never changes. Others grant to it and encrypt for it.</dd></div>
 <div><dt>Key in office</dt><dd>The key that signs entries and sends transactions; Settings › Identity key calls its address the “Key address”. For a new identity it is the root.</dd></div>
@@ -70,7 +70,7 @@ title: Glossary
 <div><dt>Recovery words</dt><dd>12 English words that recreate your keys. Keep them on paper; after a key change to new recovery words, keep the new set.</dd></div>
 <div><dt>Passcode</dt><dd>8 letters or digits that open the keys and data on this computer.</dd></div><div><dt>Passcode file</dt><dd>On a machine with no window, the file holding the passcode, readable by you alone; the command line and MCP open the key store with it through <code>--passcode-file</code>.</dd></div>
 <div><dt>Key file</dt><dd>One key exported with a file password, readable by other wallets too.</dd></div>
-<div><dt>Whole-machine backup</dt><dd>One encrypted file with every identity, ledger and setting, opened with the backup password. Phone and computer restore each other’s; the originals a phone keeps are left out.</dd></div>
+<div><dt>Whole-machine backup</dt><dd>One encrypted file with every identity, ledger and setting, opened with the backup password. Phone and computer restore each other’s; the originals a phone keeps are left out.</dd></div><div><dt>Web client</dt><dd>Zikaron opened in a browser, hosted by sites on their own. Keys and ledger stay in that browser, and its encrypted backup and the desktop app’s whole-machine backup can be imported into each other.</dd></div>
 <div><dt>Command-line credential</dt><dd>A time-limited file the desktop writes in the machine folder when “With a credential” is turned on; with it the command line writes this computer’s sealed ledgers and sends their pending queues, and does this computer’s local work too, such as settings, identities and keys, and whole-machine backups. It ends when the switch goes off, it expires, or the master key changes.</dd></div>
 <div><dt>Program key</dt><dd>With a credential, one key per program, added in Settings › Command line and AI control and shown once; the program passes it in the environment variable <code>ZIKARON_CLI_PASS</code> when it runs the command line. Deleting one voids that one alone.</dd></div>
 <div><dt>ZIKARON_DATA</dt><dd>An environment variable. Set to a folder’s full path, it holds this machine’s data for the window, the command line and MCP; unset, the default place is used.</dd></div>

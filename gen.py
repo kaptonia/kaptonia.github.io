@@ -67,6 +67,7 @@ FILES = [(f"ZIKARON-{VER}-macos-arm64.dmg", "24.4 MB", "e01f4c095c7f28f0c04af726
          (ZAPK, "59.7 MB", "ff31107e3775196dc11dfff0a51480e89d6fef5ef2d34b1acd75caafcc47d484", "apk", ANCHOR_TX),
          (f"zikaron-{VER}-linux-x86_64-musl.tar.gz", "8.9 MB", "12138041cfe608e7d51156ac8a7f20436fe03741cbfe5c48e079e09ab8b27ae6", "srv", ANCHOR_TX),
          (f"zikaron-{VER}-linux-aarch64-musl.tar.gz", "8.2 MB", "92258d884b48869fb4648439f23e40ea62a7e98afc142956d291fcfb976cc562", "srv:aarch64", ANCHOR_TX),
+         (f"zikaron-{VER}-web.zip", "1.4 MB", "8dcbfbd006f2d2b9c37dcff92a36ba387185d5d906d9a52cf8e40a7aecb62673", "web", ANCHOR_TX),
          (f"zikaron-{VER}-src.tar.gz", "17.3 MB", "20fb106426201d5270b21c11402d3f57834f95f9aece97e6f16859e45c4a1bc2", "src", ANCHOR_TX)]
 # 最新预览版:只在首屏下面放一条,正式版各处不动。每出一个预览版换版本号与各包;下一个正式版发布时整个改回 None
 MINOR = None
@@ -384,6 +385,7 @@ def kind(k):   # 种类的说法:(类型, 小注, 挑这个包时的说法)
             "srv": (t("服务器包", "Server package"), "x86_64", t("服务器包,只有命令行", "Server package, command line only")),
             "srv:aarch64": (t("服务器包", "Server package"), "aarch64", t("服务器包,只有命令行", "Server package, command line only")),
             "apk": ("APK", "arm64", t("APK 安装包", "APK package")),
+            "web": (t("网页端", "Web client"), t("放到自己的网站上用", "for hosting on your own site"), t("网页端的静态文件包", "Web client package")),
             "src": (t("源码", "Source"), "tar.gz", t("源码包", "Source archive"))}[k]
 # 各系统的标志,只用图形,不带字(苹果与企鹅取自 Simple Icons,CC0;视窗是四块方格;安卓画一部手机)
 PICON = {"macos": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
@@ -548,7 +550,7 @@ def download(prod):
                + "".join(f'<button type="button" role="tab" data-plat="{p}" aria-label="{PNAME[p]}" title="{PNAME[p]}" aria-selected="{"true" if p == first else "false"}">{PICON[p]}</button>' for p in plats) + '</div>')
         def rows(p):
             return "".join(f'<div class="tr" data-file="{f}" data-sha="{h}"><span class="os">{kind(k)[0]}<i>{kind(k)[1]}</i></span><span class="fl"><a href="{url(f)}">{f}</a></span>{anchor(u)}<span class="r">{size}</span></div>'
-                           for f, size, h, k, u in FS if plat(k) == p or k == "src")
+                           for f, size, h, k, u in FS if plat(k) == p or k in ("web", "src"))
         head_row = f'<div class="tr h"><span class="os">{t("类型", "Type")}</span><span class="fl">{t("文件", "File")}</span><span class="an">{t("Zikaron 证明", "Zikaron record")}</span><span class="r">{t("大小", "Size")}</span></div>'
         def sums_line(p):
             if p == "android": return f'<p class="t sums">{t("发布清单:", "Release list: ")}<a href="{url("SHA256SUMS.txt", p)}">SHA256SUMS.txt</a>{t(" · 第三方许可在应用的「设置 › 关于 › 第三方组件许可」里", " · third-party licences are in the app under Settings › About › Third-party licences")}</p>'
@@ -564,7 +566,7 @@ def download(prod):
         def osp(k, inner, n): return f'<div class="osp" data-pk="{k}"{"" if n == 0 else " hidden"}>{inner}</div>'
         installs = "".join(panel(p, D["install"](p, {x[3]: x[0] for x in FS}, seg, osp)) for p in plats)
         def sums(p):
-            return "".join(f'<div><span class="k">{lab(k, 0)}</span><span class="hash">{h}</span></div>' for f, size, h, k, u in FS if plat(k) == p or k == "src")
+            return "".join(f'<div><span class="k">{lab(k, 0)}</span><span class="hash">{h}</span></div>' for f, size, h, k, u in FS if plat(k) == p or k in ("web", "src"))
         vmains = "".join(panel(p, f'<div class="kv sha">{sums(p)}</div>') for p in plats)
         vsides = "".join(panel(p, D["side"](p)) for p in plats)
         prompts = D["prompts"]   # 交给 AI Agent 的提示词:云端电脑一份,本机一份,各只此一份
