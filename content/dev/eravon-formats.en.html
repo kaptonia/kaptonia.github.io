@@ -33,6 +33,8 @@ title: Files and formats
 <tr><td>Case pack <code>eravon.pack/1</code></td><td>Buyer</td><td>Kept by the buyer: link, listing copy, receipt, and texts given only as digests; called the order file in the app</td></tr>
 <tr><td>Settlement offer <code>eravon.settle/1</code></td><td>Seller</td><td>Posted on the board under the case id, and can be passed on with the same <code>eravon://open?e=</code> link</td></tr>
 </tbody></table></div>
+<h2 id="launch">The call form</h2>
+<p>Another app or a web page calls Eravon to pay with <code>eravon://launch?e=&lt;the part of the payment link after e=&gt;&amp;back=&lt;the return address in base64url&gt;</code>; without <code>back</code> it means the plain payment link. Once the money lands, Eravon adds <code>eravon_status</code> (<code>opened</code> or <code>paid</code>), <code>eravon_receipt</code>, <code>eravon_chain</code>, <code>eravon_order</code> and, when this payment opened the case, <code>eravon_open_tx</code> to the return address’s query. It is an agreement between apps, with literals of the app’s own; see <a href="eravon-integrate.html#launch">Integration</a>.</p>
 <h2 id="export">Exported files</h2>
 <dl>
 <div><dt>Dossier</dt><dd>A folder <code>dossier-&lt;first 16 hex of the case id&gt;-&lt;seconds&gt;</code> with the index <code>dossier.json</code> beside the listing, receipt, ruling entry and attachments, written under <code>eravon.dossier/1</code> so anyone can recompute it against the chain.</dd></div>

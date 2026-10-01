@@ -44,7 +44,7 @@
 </ul>
 <p>The allowance is shared by every seller the vault has bound itself to; deposits returned at the end refill the balance, and the allowance stays where it was. When an order’s deposit is at least its order amount and buyers may open cases themselves, the card warns that any buyer opening a case pulls that deposit from the vault.</p>
 <h2 id="allow">Adjusting the allowance</h2>
-<p>Enter the allowance to the contract (in the token’s units, decimals allowed) and press “Adjust allowance”. With the built-in vault, the seller key sends that approval directly and says how much gas is missing if it cannot pay. With an external vault, the app works out the transactions the vault must send (approve, then register), each with a QR code and “Open in wallet”, for the vault’s own wallet to sign; after sending, press “Read the vault again after sending”, and the chain reading is what counts. To withdraw, set the allowance to zero.</p>
+<p>Enter the allowance to the contract (in the token’s units, decimals allowed) and press “Adjust allowance”. With the built-in vault, the seller key sends that approval directly and says how much gas is missing if it cannot pay; once it lands, the vault is read again and the row shows the new allowance. With an external vault, the app works out the transactions the vault must send (approve, then register), each with a QR code and “Open in wallet”, for the vault’s own wallet to sign; after sending, press “Read the vault again after sending”, and the chain reading is what counts. To withdraw, set the allowance to zero.</p>
 <p>When the standard contract moves to a new generation, the vault must approve and register again for the new contracts.</p>
 <h2 id="payout">Payout and seller key</h2>
 <dl>
@@ -62,6 +62,6 @@
 <p>The payout address and the vault are written into the terms, so a change applies only to newly signed versions: links already sent for earlier versions keep taking orders until they expire (90 days by default), and those orders still pay the old payout address and pull the deposit from the old vault; “Take off sale on chain” in the app takes down only the current version.</p>
 <p>The buyer seat’s wallet is in <a href="eravon-buy.html#wallet">After the purchase</a>.</p>
 <div class="pn"><a href="eravon-dispute.html"><span>Previous</span>Disputes and settlement</a><a class="nx" href="eravon-export.html"><span>Next</span>Dossiers and statements</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#vault">The vault</a><a href="#deposit">Deposits by chain</a><a href="#allow">Adjusting the allowance</a><a href="#payout">Payout and seller key</a><a href="#where">Where each sum sits</a></nav></div>
-<script src="../../../site.js?v=f6aaefca" defer></script>
+<script src="../../../site.js?v=bf1eb6ff" defer></script>
 </body>
 </html>

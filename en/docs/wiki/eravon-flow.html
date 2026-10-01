@@ -39,7 +39,7 @@
 <li><b>Payment.</b> The buyer pays the order amount to that address. No contract code is there yet, and the money already belongs to this order alone.</li>
 </ol>
 <h2 id="open">Opening the case</h2>
-<p>Opening the case deploys the order’s contract instance at the order address and checks both signatures. The seller’s app opens it as soon as the money arrives; where the terms allow, the buyer can open it too. At opening the contract does three things:</p>
+<p>Opening the case deploys the order’s contract instance at the order address and checks both signatures. The seller’s app opens it as soon as the money arrives (when the product has “Open on payment” on); where the terms allow, the buyer can open it too. At opening the contract does three things:</p>
 <ul>
 <li>checks that the instance sits at exactly the address the order derives;</li>
 <li>works out the judge fee and the litigation fee from the judge’s quote and freezes them, converting a quote in a reference token into the settlement token through its price sources;</li>
@@ -59,7 +59,7 @@
 <ol>
 <li>The buyer asks for a refund within the confirmation window and advances the litigation fee. The request names no tier; the judge rules over all the refund tiers in the terms.</li>
 <li>Each side submits evidence. The chain records only the digest of the evidence list; the originals are encrypted to the judge, and each party delivers them personally.</li>
-<li>The two sides can settle during the dispute: the seller offers a refund share, the buyer signs to accept, and the contract closes the order at that share.</li>
+<li>The two sides can settle during the dispute: the seller offers a refund share, the buyer accepts, and the contract closes the order at that share.</li>
 <li>Within the ruling window the judge picks one tier and sends the ruling with the judge’s own key. The full text of the ruling goes on chain in that transaction and into the judge’s ledger, and the contract pays out by that tier.</li>
 </ol>
 <p>If the judge stays silent through the ruling window, or resigns during the dispute, the order closes by the “Resignation terms” in the judge’s quote: money to the seller, half each, or a full refund. The litigation fee the buyer advanced comes back in full, and the judge fee goes back to the seller.</p>
@@ -76,6 +76,6 @@
 <h2 id="series">Installments</h2>
 <p>When one sale is delivered in installments, each installment is its own product, order and contract, and each later order points to the one before it. A later installment can open only after the one before it ended with a zero share to the buyer, meaning the seller received the whole amount; if the one before refunded a share to the buyer, the money for the later installment goes back. Every installment uses the same judge.</p>
 <div class="pn"><a href="eravon-start.html"><span>Previous</span>Getting started</a><a class="nx" href="eravon-goods.html"><span>Next</span>Goods and payment links</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#before">Before payment</a><a href="#open">Opening the case</a><a href="#judge">The judge accepts</a><a href="#deliver">Delivery and confirmation</a><a href="#dispute">Dispute and ruling</a><a href="#end">Six endings</a><a href="#series">Installments</a></nav></div>
-<script src="../../../site.js?v=f6aaefca" defer></script>
+<script src="../../../site.js?v=bf1eb6ff" defer></script>
 </body>
 </html>

@@ -61,6 +61,8 @@
 <tr><td>Case pack <code class="nw">eravon.pack/1</code></td><td class="nw">Buyer</td><td>Kept by the buyer: link, listing copy, receipt, and texts given only as digests; called the order file in the app</td></tr>
 <tr><td>Settlement offer <code class="nw">eravon.settle/1</code></td><td class="nw">Seller</td><td>Posted on the board under the case id, and can be passed on with the same <code class="nw">eravon://open?e=</code> link</td></tr>
 </tbody></table></div>
+<h2 id="launch">The call form</h2>
+<p>Another app or a web page calls Eravon to pay with <code>eravon://launch?e=&lt;the part of the payment link after e=&gt;&amp;back=&lt;the return address in base64url&gt;</code>; without <code class="nw">back</code> it means the plain payment link. Once the money lands, Eravon adds <code class="nw">eravon_status</code> (<code class="nw">opened</code> or <code class="nw">paid</code>), <code class="nw">eravon_receipt</code>, <code class="nw">eravon_chain</code>, <code class="nw">eravon_order</code> and, when this payment opened the case, <code class="nw">eravon_open_tx</code> to the return address’s query. It is an agreement between apps, with literals of the app’s own; see <a href="eravon-integrate.html#launch">Integration</a>.</p>
 <h2 id="export">Exported files</h2>
 <dl>
 <div><dt>Dossier</dt><dd>A folder <code>dossier-&lt;first 16 hex of the case id&gt;-&lt;seconds&gt;</code> with the index <code class="nw">dossier.json</code> beside the listing, receipt, ruling entry and attachments, written under <code class="nw">eravon.dossier/1</code> so anyone can recompute it against the chain.</dd></div>
@@ -82,7 +84,7 @@
 <li>Local door frames: a 4-byte big-endian length plus one canonical JSON value (<code class="nw">eravon-door/1</code>), at most 1 MiB.</li>
 <li>Each home’s settings keep its set of chains in a <code class="nw">chains</code> member: each chain’s id, name, judge registry, from block, nodes and REST rows. The first time 0.1.1 opens a home writable, it rewrites the older form into this one, which 0.1.0 cannot read right.</li>
 </ul>
-<div class="pn"><a href="eravon-contract.html"><span>Previous</span>The standard contracts</a><a class="nx" href="eravon-integrate.html"><span>Next</span>Integration</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#canon">Canonical JSON</a><a href="#terms">The terms document</a><a href="#quote">The quote</a><a href="#sig">Signatures</a><a href="#link">Traveling documents</a><a href="#export">Exported files</a><a href="#no">Order numbers</a><a href="#refs">Product page and images</a><a href="#local">Local files</a></nav></div>
-<script src="../../../site.js?v=f6aaefca" defer></script>
+<div class="pn"><a href="eravon-contract.html"><span>Previous</span>The standard contracts</a><a class="nx" href="eravon-integrate.html"><span>Next</span>Integration</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#canon">Canonical JSON</a><a href="#terms">The terms document</a><a href="#quote">The quote</a><a href="#sig">Signatures</a><a href="#link">Traveling documents</a><a href="#launch">The call form</a><a href="#export">Exported files</a><a href="#no">Order numbers</a><a href="#refs">Product page and images</a><a href="#local">Local files</a></nav></div>
+<script src="../../../site.js?v=bf1eb6ff" defer></script>
 </body>
 </html>

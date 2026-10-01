@@ -44,12 +44,13 @@
 <tr><td class="nw">Wiring</td><td>Every visible surface maps to the code doing its work, the code supplying what it shows and the code building what it needs; see <code class="nw">docs/wiring-audit.md</code>.</td></tr>
 <tr><td class="nw">Contracts</td><td>Any change to the source or compiler settings is a new generation; <code class="nw">identity.sh</code> recomputes the twelve identity values, and <code class="nw">CODEHASH.md</code> and the app’s preset chain table are updated with it.</td></tr>
 <tr><td>Ablation features</td><td>Each <code class="nw">ablate-*</code> feature deliberately breaks one behavior, and the matching tests must fail with it on; a new behavior is best paired with one.</td></tr>
+<tr><td class="nw">Android</td><td>Every Gradle dependency under <code class="nw">android/</code> has its hash pinned in <code>verification-metadata.xml</code>, so a new dependency is recorded there too; after changing the phone library’s interface, run <code class="nw">./gradlew bindingsWrite</code> to write the Kotlin bindings again and commit them with it, and <code class="nw">bindingsCheck</code> confirms the two match byte for byte; the Android cell of continuous integration must pass.</td></tr>
 </tbody></table></div>
 <h2 id="issue">Issues</h2>
 <p>Open an issue in the repository with the version, platform, chain, steps to reproduce, and the result you expected against the result you got. For an order, the instance address and transaction hashes are enough; never attach a private key or passcode. For an objection to the law, name the section and give one concrete input; implementations disagreeing outside the corpus is exactly where the corpus should grow.</p>
 <h2 id="security">Security issues</h2>
 <p>Report them privately; see <a href="eravon-security.html#report">Security</a>.</p>
 <div class="pn"><a href="eravon-integrate.html"><span>Previous</span>Integration</a><a class="nx" href="eravon-compat.html"><span>Next</span>Compatibility and evolution</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#layers">Two layers</a><a href="#rules">Rules</a><a href="#issue">Issues</a><a href="#security">Security issues</a></nav></div>
-<script src="../../../site.js?v=f6aaefca" defer></script>
+<script src="../../../site.js?v=bf1eb6ff" defer></script>
 </body>
 </html>

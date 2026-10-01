@@ -3,7 +3,7 @@ title: 分叉与另起实现
 -->
 <p class="lede">法文人人可读，标准合约没有所有者。欢迎用任何语言另写实现，欢迎另写客户端，欢迎在同一份标准上另做买家或卖家的工具。只有一项请求：让分歧可见。</p>
 <h2 id="license">许可</h2>
-<p>许可以仓库根的 <code>LICENSE</code> 与 README 的许可一节为准。控件库 <code>eravon-ui</code> 采用 MIT 许可，内嵌字体各按 SIL OFL 1.1，第三方包各按自己的许可，清单见每个包里的 <code>THIRD-PARTY-LICENSES.txt</code>。</p>
+<p>许可以仓库根的 <code>LICENSE</code> 与 README 的许可一节为准。控件库 <code>eravon-ui</code> 采用 MIT 许可，内嵌字体各按 SIL OFL 1.1，第三方包各按自己的许可，清单见每个桌面包里的 <code>THIRD-PARTY-LICENSES.txt</code>，安卓版的在应用的「设置 › 关于 › 第三方组件许可」里。</p>
 <h2 id="impl">另起一份实现</h2>
 <p>法文自成体系，读者需要的每条判断都写在其中。依据法文用你选择的语言编写实现，再用一致性套件验收；与冻结核零分歧，即为合规实现，与本仓库的实现地位相同。三部法冻结时已各有 Rust、Node.js 与 Python 三份独立实现；每多一份只凭文本写成的实现，文本里的歧义就多一次被发现的机会。</p>
 <h2 id="client">另写客户端</h2>
@@ -12,7 +12,7 @@ title: 分叉与另起实现
 <p>修改界面、增加功能、更换默认设置，都属工具层，尽可自由去做。请注意三点：</p>
 <dl>
 <div><dt>另取名称</dt><dd>让用户能区分两个软件。</dd></div>
-<div><dt>另设机器目录与本机字面</dt><dd>换掉数据文件夹 <code>ERAVON</code> 与 <code>.eravon-desk</code>、本地门的名字前缀(<code>eravon-door-</code>)、程序钥的前缀与环境变量(<code>evp_</code>、<code>ERAVON_CLI_PASS</code>)、命令行的链接名，以及 <code>eravon://</code> 链接的登记；否则两个软件的钥匣、本地门、命令行与链接会撞在一起。</dd></div>
+<div><dt>另设机器目录与本机字面</dt><dd>换掉数据文件夹 <code>ERAVON</code> 与 <code>.eravon-desk</code>、本地门的名字前缀(<code>eravon-door-</code>)、程序钥的前缀与环境变量(<code>evp_</code>、<code>ERAVON_CLI_PASS</code>)、命令行的链接名，以及 <code>eravon://</code> 链接的登记；安卓上另换应用编号 <code>com.kaptonia.eravon.app</code>，用你自己的钥签名；否则两个软件的钥匣、本地门、命令行、链接与安装会撞在一起。</dd></div>
 <div><dt>保持对法合规</dt><dd>你的分叉签出的订单与文书，原版可以读取；原版签出的，你的分叉也可以读取。</dd></div>
 </dl>
 <h2 id="rules">修改规则</h2>

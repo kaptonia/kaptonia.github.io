@@ -33,7 +33,7 @@
 <h2 id="start">Asking for a refund</h2>
 <p>The buyer uses “Request refund” within the confirmation window and advances the litigation fee at the same time. The request names no tier; the judge rules over every tier in the terms. After the request, the seller’s order page shows a “Dispute” tab, which the buyer’s order page has all along; it gives the time of the request, the ruling deadline and the litigation fee the buyer advanced. Each key appears only while the contract will take that step, and none remain once the case is over.</p>
 <h2 id="evidence">Submitting evidence</h2>
-<p>“Submit evidence”: pick one of the <b class="zk">Zikaron</b> disclosure kits on this machine, or drop in files and folders, and optionally write a note to the judge (“Note (the buyer does not see it)” on the seller seat, “Note” on the buyer seat). Only the digest of the evidence list goes on chain; hand the originals to the judge and to the other side. The evidence list shows every item both sides submitted, and your own can be opened with “Open original”.</p>
+<p>“Submit evidence”: pick one of the <b class="zk">Zikaron</b> disclosure kits on this machine (offered while <b class="zk">Zikaron</b> is linked), or drop in files and folders, and optionally write a note to the judge (“Note (the buyer does not see it)” on the seller seat, “Note” on the buyer seat). Only the digest of the evidence list goes on chain; hand the originals to the judge and to the other side. The evidence list shows every item both sides submitted, and your own can be opened with “Open original”.</p>
 <h2 id="deliver">Delivering evidence</h2>
 <p>The originals are encrypted to the recipient key the judge published in the judge’s own ledger and reach the judge through your own channel; the app neither delivers nor relays them.</p>
 <ol>
@@ -45,7 +45,7 @@
 <h2 id="settle">Settling</h2>
 <ol>
 <li><b>The seller makes an offer.</b> “Settle” on the Dispute tab: enter the share refunded to the buyer (0 to 100, up to two decimals) and how long it holds (1 to 7 days), then “Make offer”. The offer is posted on the board under the case id, with gas paid by the seller’s key, and the card gives a link to the offer. At 100%: within the ruling window it still closes as a settlement, and once the judge has accepted, the judge fee is still paid to the judge; past the ruling window, or outside a dispute, it becomes a full refund and the judge fee goes back to the seller.</li>
-<li><b>The buyer accepts.</b> The buyer presses “Read from the board” to read the seller’s latest offer, or pastes the link the seller sent and presses “Read offer”. The page shows the refund share, how long it holds and how the seller consented. When the buyer presses “Sign and accept” or “Accept by call”, the app submits the settlement on chain at once, with gas paid by the buyer.</li>
+<li><b>The buyer accepts.</b> The buyer presses “Read from the board” to read the seller’s latest offer, or pastes the link the seller sent and presses “Read offer”. The page shows the refund share, how long it holds and how the seller consented. The buyer presses “Accept settlement”, and the settlement goes on chain and takes effect at once, with gas paid by the buyer.</li>
 <li><b>A signature made elsewhere.</b> When the buyer signed elsewhere, such as on the command line, without submitting, the seller pastes the signature under “Settle proposal” on the Dispute tab and presses “Verify and settle”.</li>
 </ol>
 <p>A settlement splits the money by the share both signed. When the judge has accepted and the settlement comes within the judge’s ruling window, the judge fee is still paid to the judge.</p>
@@ -56,6 +56,6 @@
 <h2 id="complaint">Complaints</h2>
 <p>If you have a complaint about the seated judge, “Complain about the judge” among the order’s actions produces a signed complaint file for you to hand to the guild that takes the judge, which decides whether to discipline the judge. See <a href="eravon-judges.html#complaint">Judges and guilds</a>.</p>
 <div class="pn"><a href="eravon-judges.html"><span>Previous</span>Judges and guilds</a><a class="nx" href="eravon-deposit.html"><span>Next</span>Deposit and wallet</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#start">Asking for a refund</a><a href="#evidence">Submitting evidence</a><a href="#deliver">Delivering evidence</a><a href="#settle">Settling</a><a href="#ruling">The ruling</a><a href="#lapse">When the judge fails to act</a><a href="#complaint">Complaints</a></nav></div>
-<script src="../../../site.js?v=f6aaefca" defer></script>
+<script src="../../../site.js?v=bf1eb6ff" defer></script>
 </body>
 </html>

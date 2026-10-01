@@ -16,7 +16,7 @@ title: Deposit and wallet
 </ul>
 <p>The allowance is shared by every seller the vault has bound itself to; deposits returned at the end refill the balance, and the allowance stays where it was. When an order’s deposit is at least its order amount and buyers may open cases themselves, the card warns that any buyer opening a case pulls that deposit from the vault.</p>
 <h2 id="allow">Adjusting the allowance</h2>
-<p>Enter the allowance to the contract (in the token’s units, decimals allowed) and press “Adjust allowance”. With the built-in vault, the seller key sends that approval directly and says how much gas is missing if it cannot pay. With an external vault, the app works out the transactions the vault must send (approve, then register), each with a QR code and “Open in wallet”, for the vault’s own wallet to sign; after sending, press “Read the vault again after sending”, and the chain reading is what counts. To withdraw, set the allowance to zero.</p>
+<p>Enter the allowance to the contract (in the token’s units, decimals allowed) and press “Adjust allowance”. With the built-in vault, the seller key sends that approval directly and says how much gas is missing if it cannot pay; once it lands, the vault is read again and the row shows the new allowance. With an external vault, the app works out the transactions the vault must send (approve, then register), each with a QR code and “Open in wallet”, for the vault’s own wallet to sign; after sending, press “Read the vault again after sending”, and the chain reading is what counts. To withdraw, set the allowance to zero.</p>
 <p>When the standard contract moves to a new generation, the vault must approve and register again for the new contracts.</p>
 <h2 id="payout">Payout and seller key</h2>
 <dl>

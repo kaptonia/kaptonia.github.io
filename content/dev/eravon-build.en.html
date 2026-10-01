@@ -8,6 +8,7 @@ title: Building from source
 <li>macOS: the Xcode command line tools.</li>
 <li>Linux: <code>build-essential pkg-config libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev libegl1-mesa-dev xdg-desktop-portal xdg-desktop-portal-gtk</code>, that is xkbcommon, Wayland, X11 with its cursor, randr and input extensions, GL and EGL, and the desktop portal with a backend.</li>
 <li>Windows: the MSVC toolchain.</li>
+<li>Android: see <a href="#android">Android</a> below.</li>
 <li>Running the standard contracts’ tests and recomputing their identity also needs Foundry’s <code>forge</code>; see <a href="eravon-contract.html">The standard contracts</a>.</li>
 </ul>
 <h2 id="build">Building</h2>
@@ -24,18 +25,39 @@ cargo build --release --locked -p app -p eravon-cli --features app/real-notify
 {{code:
 target/release/eravon-app window --data <data folder> [--lang en] [--url <link>]
 }}
-<p><code>--data</code> is the folder holding the vault, keys, settings, orders and logs; use the same one each time. <code>--url</code> hands it an <code>eravon://open?e=</code> link, and if a window on the same data folder is already open, the link goes to that one. On macOS, <code>eravon-app bundle --at &lt;folder&gt; --data &lt;data folder&gt;</code> writes an unsigned <code>Eravon.app</code> for local use that remembers the data folder and registers <code>eravon://</code> links.</p>
+<p><code>--data</code> is the folder holding the vault, keys, settings, orders and logs; use the same one each time. <code>--url</code> hands it an <code>eravon://open?e=</code> payment link, or a call form <code>eravon://launch?e=…&amp;back=…</code> from another app, and if a window on the same data folder is already open, the link goes to that one. On macOS, <code>eravon-app bundle --at &lt;folder&gt; --data &lt;data folder&gt;</code> writes an unsigned <code>Eravon.app</code> for local use that remembers the data folder and registers <code>eravon://</code> links.</p>
 <h2 id="test">Testing</h2>
 {{code:
 cargo test --workspace --locked --no-fail-fast
 }}
-<p>The workspace tests use recorded chain readings and need no local chain. Continuous integration must pass on macOS and Ubuntu, and runs on Windows too; when one test fails on a commit, the test workflow can be started by hand to run just that test again on a chosen platform.</p>
+<p>The workspace tests use recorded chain readings and need no local chain. Continuous integration must pass on macOS and Ubuntu, and runs on Windows too; when one test fails on a commit, the test workflow can be started by hand to run just that test again on a chosen platform. An Android cell must pass as well: on Ubuntu it installs the SDK and NDK, builds the phone library and the Kotlin host from source into an unsigned release package, and checks that the <code>app</code> crate builds with its <code>desktop</code> feature off.</p>
 <h2 id="pack">Packaging</h2>
 <dl>
 <div><dt>macOS</dt><dd>{{cmd:packaging/macos/build.sh --identity <signing identity>}}Without <code>--identity</code>, the signature is ad hoc. The script builds <code>Eravon.app</code> (macOS 11 or later), signs it, then makes the <code>.dmg</code> and <code>.pkg</code>: the pkg installs the app into <code>/Applications</code> and the command line into <code>/usr/local/bin/eravon</code>. Outputs: <code>dist/ERAVON-&lt;version&gt;-macos-&lt;arch&gt;.dmg</code>, <code>.pkg</code> and <code>SHA256SUMS-macos-&lt;arch&gt;.txt</code>.</dd></div>
 <div><dt>Linux</dt><dd>{{cmd:packaging/linux/build.sh}}Builds the <code>.deb</code> and AppImage on Linux; the AppImage uses a runtime pinned by hash, pinned for x86_64 only. Outputs: <code>dist/eravon-app_&lt;version&gt;_&lt;arch&gt;.deb</code>, <code>dist/ERAVON-&lt;version&gt;-&lt;arch&gt;.AppImage</code> and <code>SHA256SUMS-linux-&lt;arch&gt;.txt</code>. Before packaging, <code>eravon-pack elf-needed</code> checks that both binaries need only libraries on a closed table. On a Mac, <code>packaging/linux/cross-build.sh</code> cross-builds x86_64 packages through zig, for glibc 2.31 and later.</dd></div>
 <div><dt>Windows</dt><dd>{{cmd:cargo run --release --locked -p eravon-pack -- windows --out dist}}Builds with MSVC on Windows and lays out the folder <code>ERAVON-&lt;version&gt;-windows-x86_64/</code>: <code>eravon-app.exe</code>, <code>eravon-cli.exe</code>, <code>LICENSE.txt</code> and <code>THIRD-PARTY-LICENSES.txt</code>; the zip on the releases page is packed from this folder.</dd></div>
 </dl>
+<h2 id="android">Android</h2>
+<p>The Android app is the buyer side: a Kotlin host (Jetpack Compose, Material 3) and a Rust phone library, joined through UniFFI. It is built for arm64-v8a only, from Android 11 (API 30), targeting API 35. Build it on macOS or Linux with:</p>
+<ul>
+<li>JDK 17.</li>
+<li>The Android SDK’s platform 35 and build-tools 35.0.1, and NDK r27c (27.2.12479018).</li>
+<li>Rust’s <code>aarch64-linux-android</code> target: <code>rustup target add aarch64-linux-android</code>.</li>
+<li>The environment variables <code>JAVA_HOME</code>, <code>ANDROID_HOME</code> and <code>ANDROID_NDK_HOME</code>.</li>
+</ul>
+{{code:
+cd android
+./gradlew --no-daemon assembleRelease
+}}
+<div class="tw"><table><thead><tr><th>Task</th><th>Output</th></tr></thead><tbody>
+<tr><td><code>assembleRelease</code></td><td>The unsigned <code>android/target/gradle/app/outputs/apk/release/app-release-unsigned.apk</code></td></tr>
+<tr><td><code>assembleDebug</code></td><td><code>android/target/gradle/app/outputs/apk/debug/app-debug.apk</code>, signed with the local debug key, ready to install on a phone and try</td></tr>
+<tr><td><code>bindingsCheck</code></td><td>Checks that the Kotlin bindings in the tree, <code>uniffi/eravon_mobile/eravon_mobile.kt</code>, are byte for byte what the phone library writes; after changing the library’s interface, <code>bindingsWrite</code> writes them again</td></tr>
+</tbody></table></div>
+<p>The Gradle wrapper fetches Gradle 8.9 and checks it against a pinned SHA-256, and every Gradle dependency’s hash is recorded in <code>android/gradle/verification-metadata.xml</code>, so a mismatch stops the build. Before packaging, Gradle builds the phone library <code>eravon-mobile</code> for <code>aarch64-linux-android</code> in <code>android/rust/</code> with <code>--locked</code>, mapping the home, Cargo, rustup, repository and target folders to neutral paths and linking for 16 KB pages; <code>eravon-pack elf-needed</code> then checks that <code>liberavon_mobile.so</code> needs only the system’s <code>libc.so</code>, <code>libdl.so</code> and <code>libm.so</code> before it goes into the package.</p>
+<p>Android installs signed packages only. For your own use, install the debug package, or sign the release package with your own key using the Android SDK’s <code>apksigner</code>:</p>
+{{cmd:apksigner sign --ks <keystore> --out <signed APK> app-release-unsigned.apk}}
+<p>The APK on the releases page is the unsigned package from <code>assembleRelease</code>, signed with the project’s release key (APK Signature Scheme v2 and v3); the release key is kept outside the repository. Android lets only a package signed by the same certificate replace an installed app: to switch between debug, self-signed and release-signed packages, uninstall first, which deletes the app’s data, so export a whole-machine backup under Settings › Local data before. To check the signature, see <a href="eravon-verify.html#sign">Checksums</a>.</p>
 <h2 id="neutral">Neutralizing</h2>
 <p>Packages carry no trace of the build machine:</p>
 <ul>
@@ -44,4 +66,4 @@ cargo test --workspace --locked --no-fail-fast
 <li><b>Owners</b>: the dmg’s file system owners and volume names, and the toolchain strings in the comment section of Linux binaries, are set to neutral values.</li>
 </ul>
 <h2 id="notices">Third-party licenses</h2>
-<p><code>eravon-pack notices</code> reads the dependency closure for the target from <code>Cargo.lock</code>, lists each package’s license expression with the license files it ships, and writes them, with the embedded fonts’ licenses, into <code>THIRD-PARTY-LICENSES.txt</code>. Every package carries one and the program’s About embeds one too; on macOS on Apple silicon the dependencies come to 307 packages.</p>
+<p><code>eravon-pack notices</code> reads the dependency closure for the target from <code>Cargo.lock</code>, lists each package’s license expression with the license files it ships, and writes them, with the embedded fonts’ licenses, into <code>THIRD-PARTY-LICENSES.txt</code>. Every desktop package carries one and the program’s About embeds one too; on macOS on Apple silicon the dependencies come to 307 packages. The Android app’s list is put together at build time from the phone library’s Cargo dependency closure, the licenses the Gradle libraries name in their POMs, and the licenses of QuickJS and the embedded fonts; it is built into the app and read under Settings › About › Third-party licences.</p>

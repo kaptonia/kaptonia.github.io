@@ -61,6 +61,8 @@
 <tr><td>案件包 <code class="nw">eravon.pack/1</code></td><td class="nw">买家</td><td>买家自己留存：链接、清单副本、回执，以及只上了哈希的正文；应用里叫订单文件</td></tr>
 <tr><td>和解要约 <code class="nw">eravon.settle/1</code></td><td class="nw">卖家</td><td>以案号为键发上公告板，也可以用同样的 <code class="nw">eravon://open?e=</code> 链接递交</td></tr>
 </tbody></table></div>
+<h2 id="launch">调起形</h2>
+<p>别的应用或网页调起 Eravon 付款用 <code>eravon://launch?e=&lt;付款链接 e= 之后那一段&gt;&amp;back=&lt;回跳地址的 base64url&gt;</code>，不带 <code class="nw">back</code> 时与付款链接同义。钱落定后，Eravon 把 <code class="nw">eravon_status</code>（<code class="nw">opened</code> 或 <code class="nw">paid</code>）、<code class="nw">eravon_receipt</code>、<code class="nw">eravon_chain</code>、<code class="nw">eravon_order</code> 与这一次付款开了案时的 <code class="nw">eravon_open_tx</code> 并进回跳地址的查询串。这是应用之间的约定，字面属应用自己，见<a href="eravon-integrate.html#launch">接入</a>。</p>
 <h2 id="export">导出的文件</h2>
 <dl>
 <div><dt>卷宗</dt><dd>目录 <code class="nw">dossier-&lt;案号前 16 位&gt;-&lt;秒数&gt;</code>，索引 <code class="nw">dossier.json</code>，旁边是清单、回执、判决条目与附件，按 <code class="nw">eravon.dossier/1</code> 写成，任何人都能对着链复算。</dd></div>
@@ -82,7 +84,7 @@
 <li>本地门的帧：4 字节大端长度加一个规范 JSON（<code class="nw">eravon-door/1</code>），至多 1 MiB。</li>
 <li>每个家的设置用 <code class="nw">chains</code> 成员记着它的链集合：每条链的链号、名称、判官登记簿、起始区块、节点与 REST 行。0.1.1 第一次以可写方式打开一个家时把旧形改写成这一形，0.1.0 读不对。</li>
 </ul>
-<div class="pn"><a href="eravon-contract.html"><span>上一页</span>标准合约</a><a class="nx" href="eravon-integrate.html"><span>下一页</span>接入</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#canon">规范 JSON</a><a href="#terms">条款文档</a><a href="#quote">报价</a><a href="#sig">签名</a><a href="#link">随身文书</a><a href="#export">导出的文件</a><a href="#no">订单号</a><a href="#refs">商品页面与图片</a><a href="#local">本机文件</a></nav></div>
-<script src="../../site.js?v=f6aaefca" defer></script>
+<div class="pn"><a href="eravon-contract.html"><span>上一页</span>标准合约</a><a class="nx" href="eravon-integrate.html"><span>下一页</span>接入</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#canon">规范 JSON</a><a href="#terms">条款文档</a><a href="#quote">报价</a><a href="#sig">签名</a><a href="#link">随身文书</a><a href="#launch">调起形</a><a href="#export">导出的文件</a><a href="#no">订单号</a><a href="#refs">商品页面与图片</a><a href="#local">本机文件</a></nav></div>
+<script src="../../site.js?v=bf1eb6ff" defer></script>
 </body>
 </html>

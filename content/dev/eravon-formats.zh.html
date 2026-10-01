@@ -33,6 +33,8 @@ title: 文件与格式
 <tr><td>案件包 <code>eravon.pack/1</code></td><td>买家</td><td>买家自己留存：链接、清单副本、回执，以及只上了哈希的正文；应用里叫订单文件</td></tr>
 <tr><td>和解要约 <code>eravon.settle/1</code></td><td>卖家</td><td>以案号为键发上公告板，也可以用同样的 <code>eravon://open?e=</code> 链接递交</td></tr>
 </tbody></table></div>
+<h2 id="launch">调起形</h2>
+<p>别的应用或网页调起 Eravon 付款用 <code>eravon://launch?e=&lt;付款链接 e= 之后那一段&gt;&amp;back=&lt;回跳地址的 base64url&gt;</code>，不带 <code>back</code> 时与付款链接同义。钱落定后，Eravon 把 <code>eravon_status</code>(<code>opened</code> 或 <code>paid</code>)、<code>eravon_receipt</code>、<code>eravon_chain</code>、<code>eravon_order</code> 与这一次付款开了案时的 <code>eravon_open_tx</code> 并进回跳地址的查询串。这是应用之间的约定，字面属应用自己，见<a href="eravon-integrate.html#launch">接入</a>。</p>
 <h2 id="export">导出的文件</h2>
 <dl>
 <div><dt>卷宗</dt><dd>目录 <code>dossier-&lt;案号前 16 位&gt;-&lt;秒数&gt;</code>，索引 <code>dossier.json</code>，旁边是清单、回执、判决条目与附件，按 <code>eravon.dossier/1</code> 写成，任何人都能对着链复算。</dd></div>

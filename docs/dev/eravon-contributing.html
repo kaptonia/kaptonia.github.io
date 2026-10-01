@@ -44,12 +44,13 @@
 <tr><td class="nw">接线</td><td>每个可见面都要对得到做事的代码、供数的代码与建立前提的代码，见 <code class="nw">docs/wiring-audit.md</code>。</td></tr>
 <tr><td class="nw">合约</td><td>源码或编译设置改动任何一处，就是新的一代；<code class="nw">identity.sh</code> 复算十二个身份值，<code class="nw">CODEHASH.md</code> 与应用的预置链表要一并更新。</td></tr>
 <tr><td class="nw">消融特性</td><td>每个 <code class="nw">ablate-*</code> 特性故意弄坏一处行为，开着它时相应的测试必须失败；新加的行为最好配一个。</td></tr>
+<tr><td class="nw">安卓</td><td><code class="nw">android/</code> 下每个 Gradle 依赖的哈希钉在 <code>verification-metadata.xml</code>，加依赖时一并记下；改了手机库的接口，运行 <code class="nw">./gradlew bindingsWrite</code> 重写 Kotlin 绑定并一起提交，<code class="nw">bindingsCheck</code> 核对二者逐字节相同；持续集成的安卓一格要过。</td></tr>
 </tbody></table></div>
 <h2 id="issue">议题</h2>
 <p>在仓库里提交议题，写明版本、平台、所在的链、复现步骤，以及期望的结果与实际的结果。涉及一笔订单的，附上实例地址与交易号即可，不必附私钥或口令。对法的异议请指明法文的节号与一个具体的输入；几份实现在语料之外出现分歧，这正是语料应当补充之处。</p>
 <h2 id="security">安全问题</h2>
 <p>请私下报告，见<a href="eravon-security.html#report">安全</a>。</p>
 <div class="pn"><a href="eravon-integrate.html"><span>上一页</span>接入</a><a class="nx" href="eravon-compat.html"><span>下一页</span>兼容与演进</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#layers">两层</a><a href="#rules">守则</a><a href="#issue">议题</a><a href="#security">安全问题</a></nav></div>
-<script src="../../site.js?v=f6aaefca" defer></script>
+<script src="../../site.js?v=bf1eb6ff" defer></script>
 </body>
 </html>
