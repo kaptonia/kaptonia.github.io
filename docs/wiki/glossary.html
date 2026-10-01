@@ -54,7 +54,7 @@
 <div><dt>写入链</dt><dd>记录发到的那条链。每个数据目录一条。</dd></div>
 <div><dt>先前的写入链</dt><dd>换链之后留下的原来那条写入链，照样读，也可以换回去。</dd></div>
 <div><dt>添来看的链</dt><dd>只读不写的链，选网络时随写入链铺下，或用「添加网络」添进来，用来核验别人锚在那条链上的记录。每个数据目录各记一份。</dd></div>
-<div><dt>换链</dt><dd>把一条已添的链设为写入链。新链上只上链换钥与迁移条目，别的条目留在原链，原链成为先前的写入链。</dd></div><div><dt>跨链存入</dt><dd>在「设置 › 网络」把以太坊主网上的 ETH 经官方桥存入 OP Mainnet 或 Arbitrum One（测试模式下从 Sepolia 存入 OP Sepolia），给二层网络上的 gas 用。</dd></div>
+<div><dt>换链</dt><dd>把一条已添的链设为写入链。新链上只上链换钥与迁移条目，别的条目留在原链，原链成为先前的写入链。</dd></div><div><dt>跨链存入</dt><dd>在「设置 › 网络」把以太坊主网上的 ETH 经官方桥存入 OP Mainnet、Base 或 Arbitrum One（测试模式下从 Sepolia 存入 OP Sepolia 或 Base Sepolia），给二层网络上的 gas 用。</dd></div>
 <div><dt>测试模式</dt><dd>新建身份时的一个开关，打开即用测试网，用测试币免费试用：Sepolia 写入，OP Sepolia 与 Base Sepolia 来看。这样建的数据目录里这三条固定，写入链不换，可以另添自己的链来看。</dd></div>
 <div><dt>节点</dt><dd>应用用来读链、发交易的服务器。应用自带公共节点，预置的链每条四台；打开「REST API 模式」后，Etherscan、Blockscout 的 API 也各算一台。</dd></div><div><dt>日志索引节点</dt><dd>只用来读日志的节点，每条链可另配；读日志先问它，它给的日志直接使用；其余事实照旧问各节点。以太坊主网、OP Mainnet、Base 与三条测试网各预置一个。</dd></div>
 <div><dt>账本检查</dt><dd>应用定期把账本和链对一遍，「已确认」以它为准。</dd></div>
@@ -66,7 +66,7 @@
 <div><dt>授权包</dt><dd><code class="nw">.zkgrant</code> 文件，带着核验要用的那几条账本条目，能做完整核验；可以带上原件，也可以加密给被授权方。0.1.x 导出的授权文件照读。</dd></div>
 <div><dt>授权码</dt><dd>以 <code class="nw">zikaron-grant:</code> 开头的一段文字，能核对签名和有效期。</dd></div>
 <div><dt>撤销</dt><dd>收回一份授权的条目，最终有效。0.2.0 起签的授权，撤销时向链上的撤销合约发一笔告示，核验只看这份告示。</dd></div>
-<div><dt>转授权</dt><dd>使用方凭手里的授权，再授给别人。</dd></div>
+<div><dt>转授权</dt><dd>收到授权的人凭它再授给别人，由这份授权授给的那个角色签发。</dd></div>
 <div><dt>凭证</dt><dd>给第三方看的授权证明，一段文字加一张二维码。</dd></div>
 </dl>
 <h2 id="verify">出示与核验</h2>
