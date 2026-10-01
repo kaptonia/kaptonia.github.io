@@ -17,7 +17,7 @@ title: An order, step by step
 <li>works out the judge fee and the litigation fee from the judge’s quote and freezes them, converting a quote in a reference token into the settlement token through its price sources;</li>
 <li>pulls the deposit, the judge fee plus the litigation fee, from the seller’s vault.</li>
 </ul>
-<p>If the seller misses the opening window, or takes the product off sale first, the money the buyer paid goes back in full. Before opening, the buyer can also cancel and take the money back at any time.</p>
+<p>If the seller misses the opening window, or takes the product off sale first, the money the buyer paid goes back in full. Before opening, the buyer can also cancel and take the money back at any time.</p><p>Once the case opens, the order has three message lines: “Everyone”, for the buyer, the seller and the seated judge, and a private line from each of buyer and seller to the judge; see <a href="eravon-messages.html">Case messages</a>.</p>
 <h2 id="judge">The judge accepts</h2>
 <p>On an order that names a judge, opening sets up a seat for that judge. If the judge’s quote says to accept automatically, opening counts as acceptance; otherwise the judge accepts within the acceptance window. If the judge declines or the window runs out, the buyer gets everything back and the deposit goes back to the seller.</p>
 <p>On an order that picks a guild, opening freezes the panel the guild registered, and from the next block anyone can trigger the draw that picks one judge from it. If the judge drawn does not accept, the next one is drawn, up to three seats. If nobody can be drawn, the buyer gets everything back.</p>
@@ -27,10 +27,10 @@ title: An order, step by step
 <li>The <b>confirmation window</b> starts when the seller delivers. The buyer can confirm receipt, which pays the seller at once, or sign a confirmation and hand it to the seller to submit.</li>
 <li>Once the confirmation window has passed with neither a confirmation nor a refund request, anyone can use “Settle at deadline” to release the money to the seller.</li>
 </ol>
-<h2 id="dispute">Dispute and ruling</h2>
+<p>When a deadline passes and nobody moves the order on, it reads “Acceptance overdue”, “Delivery overdue”, “Confirmation closed” or “Ruling overdue” by the chain’s time, and says which step the chain still takes. Past the confirmation window the buyer can still confirm receipt and can no longer request a refund.</p><h2 id="dispute">Dispute and ruling</h2>
 <ol>
 <li>The buyer asks for a refund within the confirmation window and advances the litigation fee. The request names no tier; the judge rules over all the refund tiers in the terms.</li>
-<li>Each side submits evidence. The chain records only the digest of the evidence list; the originals are encrypted to the judge, and each party delivers them personally.</li>
+<li>Each side submits evidence. The chain records only the digest of the evidence list; the originals, encrypted, reach the judge by themselves on each party’s private line with the judge.</li>
 <li>The two sides can settle during the dispute: the seller offers a refund share, the buyer accepts, and the contract closes the order at that share.</li>
 <li>Within the ruling window the judge picks one tier and sends the ruling with the judge’s own key. The full text of the ruling goes on chain in that transaction and into the judge’s ledger, and the contract pays out by that tier.</li>
 </ol>

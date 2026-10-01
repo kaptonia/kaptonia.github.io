@@ -200,9 +200,9 @@ def write_guides(p, ver, tag, url, base, deb, server, d, docs, head, meta):
     alldocs = f"curl -fLO {base}docs.tar.gz\ntar xzf docs.tar.gz"
     rows = "\n".join(f"| [{f}]({f}) | {size(v['size'])} | `{v['sha256']}` |" for f, v in meta["files"].items())
     srvzh = (f"## 安装（Linux 服务器，没有窗口）\n\n服务器包只有命令行 `{p}`，静态链接，不依赖系统库，有 {archs} 两种；解开即用，不用 sudo。"
-             f"在这类机器上建密钥库、给口令，见使用手册里「没有窗口的机器」一段。\n\n```\n{srv}\n```\n\n") if server else ""
+             f"在这类机器上建密钥库、凭口令文件开库，见使用手册与 CLI-SCHEMA.md 里的 `vault-init` 与 `--passcode-file`。\n\n```\n{srv}\n```\n\n") if server else ""
     srven = (f"## Install (Linux server, no window)\n\nThe server package holds only the `{p}` command line, statically linked with no system libraries to depend on, for {archs.replace(' / ', ' and ')}; unpack it and it runs, with no sudo. "
-             f"For building the vault and giving the passcode on such a machine, see the user manual's section on machines with no window.\n\n```\n{srv}\n```\n\n") if server else ""
+             f"For building the vault and opening it with a passcode file on such a machine, see `vault-init` and `--passcode-file` in the user manual and CLI-SCHEMA.md.\n\n```\n{srv}\n```\n\n") if server else ""
     for lg in ("zh", "en"):
         read = [rp for rp in sorted(docs, key=order) if lang(rp) in ("", lg)]
         lines = "\n".join(f"{i}. [{rp}]({rp})" + (f"：{head[rp]}" if lg == "zh" else f": {head[rp]}") * bool(head[rp])

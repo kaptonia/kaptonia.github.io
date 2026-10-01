@@ -1,0 +1,47 @@
+<!--
+title: Case messages
+-->
+<p class="lede">From the moment a case opens, every order carries messages: one group for the buyer, the seller and the seated judge, and a private line from each of buyer and seller to the judge. Each message is signed by its sender, and messages and files are end-to-end encrypted; submitted evidence reaches the judge on the private line too.</p>
+<h2 id="lines">Three lines</h2>
+<p>At the top of an order’s “Messages” tab, “Everyone” and “Judge” switch between the lines: “Everyone” is the group of buyer, seller and seated judge, and “Judge” is your private line with the judge. The buyer and the seller each have a line of their own.</p>
+<ul>
+<li>Members are worked out from each party’s current key as read on chain and from the seated judge. A message from a key that has since been replaced is neither taken in nor shown.</li>
+<li>When the judge joins or changes, the line says “The judge joined · Earlier messages are not visible to the judge” or “The judge changed · Earlier messages are not visible to the new judge”.</li>
+<li>Before there is a judge, the private line reads “No judge yet; the judge line cannot be used”.</li>
+</ul>
+<h2 id="setup">Setting up</h2>
+<p>Case messages are set up first: press “Set up” on an order’s “Messages” tab, or turn on “Receive case messages” under Settings › Messages and notifications. Once set up, the order’s other two parties can send you messages and files; setting up publishes your messaging address and links it to your identity.</p>
+<dl>
+<div><dt>Receive case messages</dt><dd>The master switch. With it off, no order receives messages, and an order’s “Messages” tab says “Receiving case messages is off” with “Open settings”.</dd></div>
+<div><dt>Relays</dt><dd>Messages pass through them, three out of the box: nos.lol, relay.damus.io and relay.primal.net. Enter a <code>wss://</code> address in the “Add a relay” cell to add one, and remove one with the key at the row’s end; at least one stays.</dd></div>
+<div><dt>File servers</dt><dd>They keep the encrypted files, two out of the box: nostr.download and files.sovbit.host. Enter an <code>https://</code> address in the “Add a file server” cell to add one.</dd></div>
+</dl>
+<p>Each server’s row shows its check: “Checked at …”, “Could not connect”, “The file server refused it” or “Takes only images, audio and video; cannot hold encrypted files”. Relays and file servers hold only ciphertext.</p>
+<h2 id="send">Sending and receiving</h2>
+<p>Write in the “Message” cell at the foot of the tab and press “Send message”; “Attach a file” adds a file. Before sending, the app checks that you are still this seat’s current key; after a rotation it says “This key is no longer the current key; the message was not sent”.</p>
+<ul>
+<li>Delivery shows for each recipient on their own: click a message of yours for its “Delivery status”, one row per person, reading “Reached the inbox” or why it did not arrive, such as the person not having set up, having closed receiving, or their relay being out of reach; a failed row has “Resend”.</li>
+<li>Text has no receipt. A file is marked as received once the other side has fetched it and checked its hash.</li>
+<li>A file sent to you comes in with “Download” and is kept in the Downloads folder of your user folder once its hash matches the one in the message.</li>
+<li>The member bar sits at the top, you first, each member marked “Receiving”, “Not set up”, “Receiving closed” or “Could not connect”. A member with a name in the address book shows by that name; open a member, the judge included, to save a name into the address book.</li>
+</ul>
+<h2 id="quiet">Mute and Close receiving</h2>
+<dl>
+<div><dt>Mute</dt><dd>“Mute” at the top of the tab: the order still receives messages, with no reminders; “Unmute” brings the reminders back.</dd></div>
+<div><dt>Close receiving</dt><dd>“More › Close receiving…” asks “Close receiving for this order?”: messages sent while it is closed are not kept and cannot be recovered, the judge’s notices included, and the other members see that you closed it. The foot of the tab then reads “Receiving closed”, and “Reopen receiving” opens it again at any time.</dd></div>
+</dl>
+<h2 id="alerts">Reminders and read state</h2>
+<p>New messages of each order gather into one item under “Notifications” in the sidebar. The “Messages” column at the top of the Notifications page counts the conversations with new messages; open it for the list, and a click takes you to that line of that order. A message counts as read once it is on screen in its line. While the desktop is locked no messages are received; they are fetched after unlocking, and the line says “… received while locked”.</p>
+<h2 id="evidence">Evidence</h2>
+<dl>
+<div><dt>Submitted evidence reaches the judge</dt><dd>“Submit evidence” puts the digest of the list on chain; once that submission is read on chain, each original goes, encrypted, to the judge on your private line with the judge. An evidence card on that line shows “Waiting to land”, “Recorded on chain”, “Reached the inbox” and “The judge has it” in turn, and the judge’s side sends its receipt only when the hashes match. The originals are encrypted into a send record on this machine at submission, so sending goes on after closing the window or restarting. When delivery fails the card says why, and sends again by itself once the condition clears; when the judge changes, delivery stops with “The judge changed · Delivery stopped; please submit again to the new judge”. See <a href="eravon-dispute.html#deliver">Disputes and settlement</a>.</dd></div>
+<div><dt>Messages as evidence</dt><dd>“More › Submit as evidence…”: tick some messages on one line and press “Submit evidence”. The app makes a conversation transcript and submits it with the files in the chosen messages, one transaction on chain, the originals going to the judge on the private line. The transcript is one HTML page with no scripts and no outside resources, the signed originals inside, so the judge’s side can verify them. Files in the chosen messages not yet fetched are fetched first.</dd></div>
+<div><dt>Evidence lines in the group</dt><dd>When a member submits evidence, “Everyone” shows a line such as “Buyer submitted evidence to the judge”, following the submission records on chain.</dd></div>
+<div><dt>Deliveries</dt><dd>A delivery is not sent to the judge. Once a dispute opens, the delivery’s sealed package goes to the seated judge on the seller’s private line by itself.</dd></div>
+</dl>
+<h2 id="company">Company sellers</h2>
+<p>On an order where a company is the seller, the company stays out of the messages, and the “Messages” tab says “A company seat cannot send or receive case messages”; evidence goes to the judge with “Export sealed package”, see <a href="eravon-dispute.html#deliver">Disputes and settlement</a>.</p>
+<h2 id="phone">On the phone</h2>
+<p>A “Messages” floating button at the bottom right of an order’s detail, with its unread count, opens that order’s messages on a full page; the messages icon next to the bell in the home page’s top bar opens the “Messages” page, listing the conversations of all open orders, newest first, with unread ones marked. Submitting as evidence and Settings › Messages and notifications work as on the desktop. The phone receives messages while the app is open and stops once it goes to the background.</p>
+<h2 id="cli">Command line and AI apps</h2>
+<p>Each seat has 17 message verbs; see <a href="eravon-cli.html#common">Command line</a>. What goes out in your own name, sending messages and files, resending, closing and reopening receiving, setting up and the master switch, waits on the desktop’s approval card when “Putting on chain from the command line” is set to “Queue only”.</p>
