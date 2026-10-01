@@ -24,7 +24,7 @@ title: Recording and anchoring
 <p>All the records in a batch travel in one transaction for the price of one, so sending several together costs less. You can close the app meanwhile; it picks up the wait when you open it again. The pending queue follows the ledger and the chain: entries the chain already holds leave the queue as on chain, and entries the chain lacks (adopted ones, say) join it after the next ledger check.</p>
 <ul>
 <li><b>When the balance falls short</b>, the message at the top says how much is needed and how much is there; press “Copy address” on it and send a little ETH.</li>
-<li><b>When a batch stays out of a block for long</b>, “Resend with higher fees” appears on the “Last batch” row of the ledger status card at the top of the Ledger page; it sends the batch again with higher fees, and the batch is paid for once.</li>
+<li><b>When a batch stays out of a block for long</b>, “Resend with higher fees” appears on the “Last batch” row of the ledger status card at the top of the Ledger page; it sends the batch again with higher fees, and the batch is paid for once. When the batch has dropped from the nodes, the row offers “Send again at the price now”, which sends it once more at today’s price.</li>
 <li><b>When some records in the batch are already on chain</b> (sent by the command line, say), the app sends nothing and says “Some records in this batch are already on chain; nothing was sent this time.”; once the ledger check takes those off the queue, send the rest.</li>
 <li><b>To send after every write</b>, turn on “Auto put on chain” in Settings › Network.</li>
 </ul>
@@ -47,7 +47,7 @@ title: Recording and anchoring
 <li><b>Delete the record:</b> press “Delete record” at the bottom of the record’s detail page. The record is struck through and leaves the list of records you can grant; the original entry and grants already issued stay as they are.</li>
 </ul>
 <h2 id="networks">Networks</h2>
-<p>Each identity uses one network, and its records go to that chain:</p>
+<p>Each identity picks a network when it is made, and its records go to that chain:</p>
 <div class="tw"><table>
 <thead><tr><th>Network</th><th>Use</th></tr></thead>
 <tbody>
@@ -55,7 +55,12 @@ title: Recording and anchoring
 <tr><td>Arbitrum One, OP Mainnet</td><td>Fees usually a small fraction of mainnet’s</td></tr>
 <tr><td>Sepolia testnet</td><td>Free to try, with test coins</td></tr>
 </tbody></table></div>
-<p>Choose it in the “Network” field when you make an identity. The app comes with public nodes; to use nodes of your own, press “Edit nodes” in Settings › Network, make the change in “Edit nodes and chain” and press “Save”. To verify other people’s records anchored on another chain, add that chain under “Read-only networks” in Settings › Network.</p>
+<p>Choose it in the “Network” field when you make an identity. The app comes with public nodes; to use a node of your own, write its address in the “Add node” cell at the foot of the “RPC nodes” card in Settings › Network and press “Add”, and remove one you have stopped using with the key at its row’s end. To verify other people’s records anchored on another chain, add that chain under “Read-only networks” in Settings › Network.</p>
+<ul>
+<li><b>REST API:</b> turn on “REST API mode” and, in the “REST API” card, fill in an Etherscan or Blockscout “Base URL” with your own “API Key” and press “Add”; it takes part in the agreement just as a node does. The key stays on this machine and stays out of the ledger.</li>
+<li><b>When no node reads a range through:</b> the message says no node read it within the limit on questions; raise “Most questions per node” (1 to 1000, 256 by default) and press “Set limit”, or add a node that reads the whole range.</li>
+<li><b>Move chain:</b> “Move chain” in Settings › Network moves this ledger’s anchoring to another chain. Fill in the new chain’s “Chain ID”, “Registry contract”, “Start block” and “Nodes” and press “Move here”: the whole ledger is anchored again on the new chain, paying gas for those transactions, and the chain before stays under “Earlier chains” and is still read.</li>
+</ul>
 <p><b>VPN and proxy.</b> “Proxy” in Settings › Network decides how the app’s connections to nodes go out, one setting for every identity on this computer:</p>
 <dl>
 <div><dt>System</dt><dd>The default. Follows the system’s proxy settings: an automatic configuration script (PAC) address set in the system comes first, then a proxy entered in the system. The script has to be at an https address or on this computer; for a script served over http from another machine, fill in “Custom proxy”, or have it served over https.</dd></div>

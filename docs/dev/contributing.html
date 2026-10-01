@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="../../en/docs/dev/contributing.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="../../style.css?v=1787b408">
+<link rel="stylesheet" href="../../style.css?v=d91b4877">
 <style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
 <body class="doc-page">
 <header class="top dtop"><div class="frame-w">
@@ -35,7 +35,7 @@
 <thead><tr><th>改动内容</th><th>途径</th></tr></thead>
 <tbody>
 <tr><td>界面、文案、交互</td><td>合并请求，修改 <code>crates/app</code> 与 <code>crates/zikaron-ui</code>。</td></tr>
-<tr><td>命令行</td><td>合并请求。输出格式、参数、退出码或拒因变化时，同步修改 <code>CLI-SCHEMA.md</code>，测试会逐项对照；<code>zikaron contract</code> 由代码里的同一张表生成。经桌面的动词表在三处：<code>CLI-SCHEMA.md</code> 第 11 节、桌面的通道表与命令行的动词表，测试互相对照。<code>mcp</code> 的工具表由动词表读出，测试钉住工具清单，协议写在第 13 节。</td></tr>
+<tr><td>命令行</td><td>合并请求。输出格式、参数、退出码或拒因变化时，同步修改 <code>CLI-SCHEMA.md</code>；<code>zikaron contract</code> 由代码里的同一张表生成，两者不一致时以它的答为准。经桌面的动词表写在 <code>CLI-SCHEMA.md</code> 第 11 节，代码里在 <code>zikaron-glue</code> 的 <code>doorverbs.rs</code>。<code>mcp</code> 的工具表由动词表与 <code>mcptools.rs</code> 的工具表读出，测试钉住工具清单，协议写在第 13 节。</td></tr>
 <tr><td>本机数据格式</td><td>合并请求，同步修改 <code>crates/app/local-data-standard.md</code>；测试向量在 <code>crates/app/tests/local_standard.rs</code>，逐字节核对。</td></tr>
 <tr><td>固定字面量</td><td>新增或改动文件魔数、格式名、通道名一类字面量时，登记在 <code>crates/app/family-literals.json</code>，测试双向对照每一项与代码里定义它的那一处。</td></tr>
 <tr><td>打包与持续集成</td><td>合并请求，修改 <code>packaging/</code>、<code>crates/zikaron-pack</code> 或 <code>.github/workflows/</code>。</td></tr>
@@ -43,7 +43,7 @@
 <tr><td>新的条目读法</td><td>先在讨论区确定约定，再实现。</td></tr>
 <tr><td>法文措辞</td><td>议题。散文可以修订，核的摘要保持不变。</td></tr>
 <tr><td>法的规则</td><td>议题，其归宿是下一版法。</td></tr>
-<tr><td>冻结核与登记合约</td><td>议题。它们由摘要与代码哈希钉住。<code>base/</code> 里其余的工装可以直接提合并请求。</td></tr>
+<tr><td>冻结核与合约</td><td>议题。三部法的核、内嵌的 zikaron/1 核、登记合约与撤销合约，由摘要与代码哈希钉住，记在仓库根的 <code>BASE-LOCK.json</code>。<code>base/</code> 里其余的工装可以直接提合并请求。</td></tr>
 </tbody></table></div>
 <h2 id="flow">流程</h2>
 <ol>
@@ -56,9 +56,9 @@
 <ul class="chk">
 <li>工具链由 <code>rust-toolchain.toml</code> 钉在 Rust 1.97.1。<code>cargo test --workspace --locked --no-fail-fast --release</code> 全部通过；合并请求上的持续集成在 macOS、Linux 与 Windows 上以发布构建构建并测试，macOS 与 Linux 两格必须通过，这两格还按发布的方式构建两个程序，并用 <code>zikaron-pack no-paths</code> 确认二进制里只有中性的路径名。</li>
 <li><code>cargo build --release --locked</code> 通过；依赖有增减时，一并提交 <code>Cargo.lock</code>，第三方许可清单在构建时随之重生成。</li>
-<li>修改了 <code>zikaron</code> 或 <code>zikaron-kit</code>：比对器在至少三个种子的语料上零分歧，语料在仓库之外的副本中生成。</li>
-<li>修改了 <code>zikaron-anchor</code>：全部链面录制回放一致。</li>
-<li>两部法的摘要与合约代码哈希重算相符。</li>
+<li>修改了 <code>zikaron</code>、<code>zikaron-kit</code> 或 <code>zikaron-face</code>：比对器在种子 1 至 6 的语料上零分歧，语料在仓库之外的副本中生成。</li>
+<li>修改了 <code>zikaron-anchor</code>：用 <code>zikaron scan --fixture</code> 回放链面录制，结果一致。</li>
+<li>四个摘要脚本与两份合约的代码哈希重算，与 <code>BASE-LOCK.json</code> 相符。</li>
 <li>界面新增的每句文字都有中英两个版本。</li>
 <li>新增的每个控件都接通真实操作，失败时有明确提示。</li>
 <li>手册中对应段落同步更新，中英文逐句对应。</li>
@@ -75,7 +75,7 @@
 </dl>
 <h2 id="ui">界面约定</h2>
 <ul>
-<li>写账本、写链的动作先弹出确认卡，列明写到哪里、写什么、花费多少；真正写入的红色实心键只出现在确认卡上。经桌面（<code>--home</code>）的请求由命令行一方发起，桌面直接照做，上链照「命令行上链」的设置。打开「经凭据操作」先输口令、定有效期，卡上写明「命令行上链」为「自动发送」时命令行可花这个身份的 gas。</li>
+<li>写账本、写链的动作先弹出确认卡，列明写到哪里、写什么、花费多少；真正写入的红色实心键只出现在确认卡上。经桌面（<code>--home</code>）的请求由命令行一方发起，桌面直接照做，上链照「命令行上链」的设置。打开「经凭据操作」先输口令、定有效期，再为每个程序添一把程序钥；「命令行上链」为「自动发送」时，命令行发出的交易花这个身份的 gas。</li>
 <li>每屏至多一个蓝色主按钮。</li>
 <li>前台使用日常用语；地址、哈希、类型名、判定词收在「详细信息」中。</li>
 <li>每次失败都说明两件事：发生了什么，下一步怎么做。</li>

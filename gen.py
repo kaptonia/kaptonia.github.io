@@ -9,18 +9,26 @@ HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/kaptonia/zikaron"
 CORE = "0xbecfb6f0d0f8b71c314f1b2efef414abfb6df74b711ca8f81efdef685d0132fc"
 KIT = "0x3f8368ebc8b5b7c97e4b5c4240f57f6fc06421b4effbd5a7446d128434a20535"
+# 0.2.0 的三部现行法:账本法 zikaron/2(§12.5)、客户端文书法 zikaron.kit/2(§10.5)、身份的面 zikaron.face/1(§10.5);上面两个是内嵌的旧核与已退场的 kit/1
+CORE2 = "0x2a6564e126c632c70b51c602b92bdee47ab2a86118b955d32e2dd5c0f1af567a"
+KIT2 = "0x5905333068c04ec2c4b096269f8baa0f2864925dc31910ae4e528e0c0899125d"
+FACE1 = "0xc82c356c829fd0f88b543fc15a49deeb8088bc57635523372822e18b8ae53e8d"
+# 撤销合约与换钥簿:应用内置,按代码哈希钉住
+REVOKE = ("0x0Af771f809358FcC2afd13Bdff98fb7cd6c9Fe42", "0x506E536d4b463f48BB053Fe7C3DF265BC21B02Fe")   # 主网、Arbitrum One、OP Mainnet 同址;Sepolia
+REVOKE_HASH = "0x07a2fef228662aa2adc0a273a304ac4372898138ee1a8a8531760207988ddec2"
+BOOK = "0x3db7c505dd25361f1a66f6c5bd96b48df27f668c"   # 四条链同址
+BOOK_HASH = "0xdb3293b42187b8b7270e62d5eaafee45af02c9caf3a0c8fe376cb4195f2f6aca"
 CODEHASH = "0xfa97a1d9b22fab2b52f4e27c9a965b32734c40001b565ab365d05c887118f57d"
-VER = "0.1.5"
+VER = "0.2.0"
 # 当前版本的发布物,照发布清单 SHA256SUMS.txt 与实物抄录:(文件名, 大小, SHA-256, 种类, 指纹上链的那笔交易)
 # 最后一项是这个版本记入项目的 Zikaron 账本、上链的那笔交易在区块浏览器上的地址;没有时这一格写一道横线
-ANCHOR_TX = "https://etherscan.io/tx/0xa11f64f739412a68861ef5761f88627b0798bd13290170ae603001284f9c7209"   # 这个版本的指纹上链的那笔交易:一笔锚定十条存证
-ANCHOR_TX_DEB = "https://etherscan.io/tx/0x42b27849976bb6d2306211d51f40c04faf440ce24d901b2dedb542e4bea378ba"   # deb 那一条删除后重记(#83),由第二笔交易锚定
-FILES = [(f"ZIKARON-{VER}-macos-arm64.dmg", "13.5 MB", "35bbd7df4bd89845ee63786b1339fed0a5ce564f0dbd890a5281e3957ef68751", "dmg", ANCHOR_TX),
-         (f"ZIKARON-{VER}-macos-arm64.pkg", "15.0 MB", "fbeb29373dc40877ebd3531810e0e5447b2fbf0517dde4631c66af54e11d9d3e", "pkg", ANCHOR_TX),
-         (f"ZIKARON-{VER}-windows-x86_64.zip", "19.1 MB", "6347110c57bfd7aa6d6c941ef6a4f030d9f2c79a371e8a0dced475e2eca62062", "zip", ANCHOR_TX),
-         (f"zikaron-desk_{VER}_amd64.deb", "19.9 MB", "426ee6cd23fa4813fcd85995f54c343714f658c1daa88284f11912b95fbfd0c0", "deb", ANCHOR_TX_DEB),
-         (f"ZIKARON-{VER}-x86_64.AppImage", "19.7 MB", "80a24e2b25bcc8178f0643ab528541684fc7905bfe731f07a01ae5b4b633b37f", "appimage", ANCHOR_TX),
-         (f"zikaron-{VER}-src.tar.gz", "11.7 MB", "b30c7a2d7f0af2493e513ca06a06a7260d01b348bf60ead6e31909e4604523ef", "src", ANCHOR_TX)]
+ANCHOR_TX = "https://etherscan.io/tx/0x3d83c1e2c54aae18fe637cbddd4a1ca97a42876e131d08df62071a6604839ded"   # 这个版本的指纹上链的那笔交易:一笔锚定十条存证
+FILES = [(f"ZIKARON-{VER}-macos-arm64.dmg", "18.5 MB", "ad5ed460eaa90833cbf33759aa7964c538ff36e88cbbcc793aa1215f94112fb0", "dmg", ANCHOR_TX),
+         (f"ZIKARON-{VER}-macos-arm64.pkg", "21.3 MB", "b8d89275f4a096355ce18d3b55944c7fc80c55ccd27401f575b17c802f83fa34", "pkg", ANCHOR_TX),
+         (f"ZIKARON-{VER}-windows-x86_64.zip", "24.0 MB", "41766ce209fdef2e24cef37801c063feb06d5b966e92e642765df4b4463f24ea", "zip", ANCHOR_TX),
+         (f"zikaron-desk_{VER}_amd64.deb", "24.9 MB", "3743aacb49cf36610bfe8f4e249938716add259f00fa61f739f5b82b9c13bb7f", "deb", ANCHOR_TX),
+         (f"ZIKARON-{VER}-x86_64.AppImage", "24.2 MB", "adfa78e4002c085bf985f040a150a5db97352186cf8b1c9a7316d735d81c493a", "appimage", ANCHOR_TX),
+         (f"zikaron-{VER}-src.tar.gz", "14.4 MB", "e983550d63ab685998166164ec687fe52b567fd0640b7ed42b7ec5bfb42c0da4", "src", ANCHOR_TX)]
 # 登记合约的已知部署(应用内置,README 与手册附录 A):主网、Arbitrum One、OP Mainnet 同一个地址
 MAINNET = ("0x36Ea8A857a5FE813429d4D9947000C644A88809A", "26087229")
 SEPOLIA = ("0xC29410B882c4C3b77e33659d2f06ac563e7B08a3", "11715660")
@@ -58,7 +66,7 @@ def Z(s): return s.replace("Zikaron", '<b class="zk">Zikaron</b>')
 # 标签页上的小图标:三块垒起的河石
 # 站不留标志:标签页给一个透明的空图标,只剩标题文字
 SITE = "https://kaptonia.github.io/"   # 站的公开地址,转发预览图与页面地址要写全
-ZPAGES_REL = ("zikaron", "start", "ledger", "grants", "kits", "verify", "evidence", "keys", "cli", "ai", "alerts")
+ZPAGES_REL = ("zikaron", "start", "persona", "ledger", "grants", "kits", "verify", "evidence", "keys", "cli", "ai", "alerts")
 def card(rel):   # 转发预览图:Zikaron 的页面用河石堆那张,其余用首屏的锚
     z = rel == "zikaron.html" or (rel.startswith("docs/dev/") and rel != "docs/dev/index.html") or \
         (rel.startswith("docs/wiki/") and rel[len("docs/wiki/"):-5] in ZPAGES_REL)
@@ -220,14 +228,14 @@ FEATS = [
      ("把文件、文件夹或代码仓库用 Zikaron 记下它此刻的指纹。多条记录可以一笔锚上链，证明这份内容最迟在那一刻已经存在，gas 费用由你自己的地址支付。",
       "Record with Zikaron the fingerprint of a file, a folder or a code repository as it stands at this moment. Several records can be anchored on chain in a single transaction, proving that the content existed by that moment at the latest; the gas is paid from your own address.")),
     (("授权", "Grant"), "grant",
-     ("按一份条款，把一件作品授权给他人。写明期限与范围，可以随时撤销，对方也可以转授权。对方的授权凭证可以通过文字和二维码提供给任何人核验。",
-      "Grant rights in a work to someone else under a set of terms. State the period and the scope; the grant can be revoked at any time, and the grantee can sublicense it. The grantee’s credential can be given to anyone for checking, as text or as a QR code.")),
+     ("按一份条款，把一件作品授权给他人。写明期限与范围，可以随时撤销，对方也可以转授权。授权包可以带上作品原件、只给对方打开；对方的授权凭证可以通过文字和二维码提供给任何人核验。",
+      "Grant rights in a work to someone else under a set of terms. State the period and the scope; the grant can be revoked at any time, and the grantee can sublicense it. A grant package can carry the original work and open for the grantee alone; the grantee’s credential can be given to anyone for checking, as text or as a QR code.")),
     (("出示", "Present"), "kit",
-     ("需要拿出证据时，将提前留证的几条记录导出一个记录包。包里是这几条、它们的原文件和上链证明。",
-      "When evidence is called for, export the records kept in advance as a record kit. The kit holds those records, their original files and their on-chain proofs.")),
+     ("需要拿出证据时，将提前留证的几条记录导出一个记录包。包里是这几条、它们的原文件和各自的上链位置。",
+      "When evidence is called for, export the records kept in advance as a record kit. The kit holds those records, their original files and where each is anchored.")),
     (("核验", "Verify"), "check",
-     ("任何收到授权凭证或记录包的人都可以亲自核验。签名、账本、上链、期限与撤销均可核验，也可以读链查看任意地址的整本账本记录。",
-      "Anyone who receives a credential or a record kit can check it for themselves. Signature, ledger, anchoring, validity and revocation can all be checked, and the chain can be read to see the whole ledger of any address.")),
+     ("任何收到授权凭证或记录包的人都可以亲自核验。签名、账本、上链、期限与撤销均可核验，也可以凭链读出任何身份公开的名字、账号与地址。",
+      "Anyone who receives a credential or a record kit can check it for themselves. Signature, ledger, anchoring, validity and revocation can all be checked, and the chain alone gives any identity’s public name, accounts and addresses.")),
 ]
 
 def zikaron():
@@ -355,7 +363,7 @@ def download():
     </ol>"""
             why = t(f"为什么有这一步:应用由 {SIGNER} 的自签证书签名,在 Apple 公证之外发出。从浏览器下载的文件带着 macOS 的隔离标记,系统会拒绝打开;在较新的 macOS 上,「系统设置 › 隐私与安全性」里的「仍要打开」时常失灵。先核对文件,再去掉隔离标记,就是向系统确认你信任这份核对过的文件。",
                     f"Why this step: the app is signed with {SIGNER}’s self-signed certificate and is outside Apple’s notarization. Files downloaded in a browser carry macOS’s quarantine flag, and macOS refuses to open them; on recent macOS, Open Anyway in System Settings › Privacy & Security works only some of the time. Checking the file and then removing the flag tells the system you trust the file you have checked.")
-            up = t("升级时,用新版覆盖安装即可,0.1.4、0.1.3 的机器目录与数据目录照用。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 ~/.zikaron-desk.d/ 连同指针文件 ~/.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。", "To upgrade, install the new version over the old one; the machine folder and data folders of 0.1.4 and 0.1.3 carry on as they are. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder ~/.zikaron-desk.d/ aside together with the pointer file ~/.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
+            up = t("升级时,用新版覆盖安装即可,0.1.5、0.1.4、0.1.3 的机器目录与数据目录照用;第一次打开时照提示把账本升级到新法,升级之后请一直用新版打开。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 ~/.zikaron-desk.d/ 连同指针文件 ~/.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。", "To upgrade, install the new version over the old one; the machine folder and data folders of 0.1.5, 0.1.4 and 0.1.3 carry on as they are; on first opening, move the ledger to the new law as the app asks, and keep opening it with the new version from then on. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder ~/.zikaron-desk.d/ aside together with the pointer file ~/.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
             return (seg(p, t("安装包", "Package")) + osp("dmg", dmg, 0) + osp("pkg", pkg, 1)
                     + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>')
         if p == "windows":
@@ -368,8 +376,8 @@ def download():
     </ol>"""
             why = t("为什么有这一步:程序没有签名。Windows 11 开着「智能应用控制」时,未签名的程序会被直接拦下,没有「仍要运行」,也不能单独放行这一个程序;要用就先在「Windows 安全中心 › 应用和浏览器控制 › 智能应用控制设置」里把它关掉。",
                     "Why this step: the program is unsigned. On Windows 11 with Smart App Control on, unsigned programs are blocked outright, with no Run anyway and no way to allow this one program; to use it, first turn Smart App Control off under Windows Security › App & browser control › Smart App Control settings.")
-            up = t("本机数据在 %LOCALAPPDATA%\\ZIKARON\\,与解压的文件夹分开存放。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 zikaron,打开应用「设置 › 命令行与 AI 控制」的「启用 zikaron 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.4、0.1.3 的机器目录与数据目录照用。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk.d\\ 连同指针文件 %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。",
-                   "Local data lives in %LOCALAPPDATA%\\ZIKARON\\, apart from the unzipped folder. Start menu entries and desktop shortcuts are up to you; to type zikaron in any terminal, turn on “Enable the zikaron command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; the machine folder and data folders of 0.1.4 and 0.1.3 carry on as they are. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk.d\\ aside together with the pointer file %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
+            up = t("本机数据在 %LOCALAPPDATA%\\ZIKARON\\,与解压的文件夹分开存放。开始菜单项与桌面快捷方式要自己加;要在任何终端里直接敲 zikaron,打开应用「设置 › 命令行与 AI 控制」的「启用 zikaron 命令」,它把命令行所在的文件夹加进本用户的 PATH。升级时,用新版的文件夹替换旧的,0.1.5、0.1.4、0.1.3 的机器目录与数据目录照用;第一次打开时照提示把账本升级到新法,升级之后请一直用新版打开。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk.d\\ 连同指针文件 %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。",
+                   "Local data lives in %LOCALAPPDATA%\\ZIKARON\\, apart from the unzipped folder. Start menu entries and desktop shortcuts are up to you; to type zikaron in any terminal, turn on “Enable the zikaron command” in the app’s Settings › Command line and AI control, which adds the command line’s folder to this user’s PATH. To upgrade, replace the old folder with the new one; the machine folder and data folders of 0.1.5, 0.1.4 and 0.1.3 carry on as they are; on first opening, move the ledger to the new law as the app asks, and keep opening it with the new version from then on. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk.d\\ aside together with the pointer file %LOCALAPPDATA%\\ZIKARON\\.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
             return steps + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{up}</p>'
         d, a = f["deb"], f["appimage"]
         def sumstep(g): return f'<li><b>{t("核对 SHA-256,结果应与下方「核对」里列出的一致:", "Check the SHA-256; it should match the value listed under Check below:")}</b>{cmd(f"sha256sum ~/Downloads/{g}")}</li>'
@@ -383,9 +391,9 @@ def download():
       <li><b>{t("加上可执行权限,再运行:", "Make it executable, then run it:")}</b>{cmd(f"chmod +x ~/Downloads/{a}" + chr(10) + f"~/Downloads/{a}", True)}
         <p class="t">{t("不用安装,打开的是窗口程序。系统没有 FUSE 时,在命令后面加 --appimage-extract-and-run。包里的命令行不能直接调用,要用命令行请装 .deb。", "There is nothing to install; it opens the window program. If the system lacks FUSE, add --appimage-extract-and-run to the command. The command line inside cannot be called directly; for the command line, install the .deb.")}</p></li>
     </ol>"""
-        why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk;没有门户时,可以把文件直接拖进窗口。拖放要经 X11:有 X 显示时(包括 Wayland 桌面上的 XWayland)照常可用,没有 X 显示的纯 Wayland 会话收不到拖进来的文件。",
-                "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; without a portal, drag files straight into the window. Dropping files needs X11: with an X display (XWayland on a Wayland desktop included) it works as usual, and a pure Wayland session with no X display receives no dropped files.")
-        upl = t("升级时,装新版即可,0.1.4、0.1.3 的机器目录与数据目录照用。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 ~/.zikaron-desk.d/ 连同指针文件 ~/.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。", "To upgrade, install the new version; the machine folder and data folders of 0.1.4 and 0.1.3 carry on as they are. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder ~/.zikaron-desk.d/ aside together with the pointer file ~/.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
+        why = t("两个包都没有签名,以 SHA-256 核对。系统的选档框经由桌面门户,需要装 xdg-desktop-portal 和一个后端,如 xdg-desktop-portal-gtk;没有门户时,可以把文件直接拖进窗口。Wayland 会话里窗口自己收拖进来的文件和文件夹;只有关掉 XWayland 的 GNOME 上拖放到不了窗口,请用选档框。",
+                "Neither package is signed; check them by their SHA-256. The system file dialog goes through the desktop portal, so install xdg-desktop-portal and a backend such as xdg-desktop-portal-gtk; without a portal, drag files straight into the window. In a Wayland session the window takes dropped files and folders itself; only on GNOME with XWayland turned off do drops miss the window, so use the file dialog there.")
+        upl = t("升级时,装新版即可,0.1.5、0.1.4、0.1.3 的机器目录与数据目录照用;第一次打开时照提示把账本升级到新法,升级之后请一直用新版打开。从 0.1.2 或更早的版本升级,早先版本的账本照下面几步带过来:先在旧版里「导出账本镜像」到机器目录之外的文件夹,然后退出;把旧的机器目录 ~/.zikaron-desk.d/ 连同指针文件 ~/.zikaron-desk 一起挪开;启动本版,设口令,用同一组助记词导入身份;向导走到「创建账本」时点「收编已有账本目录」,选镜像里的 author 文件夹,按「原位收编」;最后在账本页跑一趟账本检查,看它答「正常」。", "To upgrade, install the new version; the machine folder and data folders of 0.1.5, 0.1.4 and 0.1.3 carry on as they are; on first opening, move the ledger to the new law as the app asks, and keep opening it with the new version from then on. Upgrading from 0.1.2 or earlier, a ledger from an earlier version comes across in these steps: in the old version, “Export ledger mirror” to a folder outside the machine folder, then quit; move the old machine folder ~/.zikaron-desk.d/ aside together with the pointer file ~/.zikaron-desk; start this version, set a passcode and import the identity with the same recovery words; when the wizard reaches “Create the ledger”, press “Adopt existing ledger folder”, choose the author folder inside the mirror and press “Adopt in place”; last, run a ledger check on the Ledger page and see that it reads “OK”.")
         other = t('别的架构或发行版:按<a href="docs/dev/build.html">开发者指南 · 从源码构建</a>构建。', 'Other architectures or distributions: build from source; see <a href="docs/dev/build.html">Developer guide · Building from source</a>.')
         return (seg(p, t("安装包", "Package")) + osp("deb", deb, 0) + osp("appimage", app, 1)
                 + f'<p class="t path">{path}</p><p class="why">{why}</p><p class="t">{upl}</p><p class="t">{other}</p>')
@@ -461,18 +469,18 @@ def download():
         (t("有人说我抄了他的图。这张图最早什么时候已经存在？", "Someone says I copied their picture. When did mine already exist?"), ill(),
          t("它是你账本的第 3 条，2026-09-14 08:21 UTC 上的链（第 26,101,377 块），那一刻它已经存在。要导出记录包给对方吗？", "It is entry 3 in your ledger, anchored at 2026-09-14 08:21 UTC (block 26,101,377), so it already existed then. Shall I export a record kit for them?"), ""),
         (t("导出吧。", "Yes, export it."), "",
-         t("好了，对方用 kit-verify 就能逐条核对，原件和上链证明都在里面。", "Here it is. They can check it item by item with kit-verify; the original and the proof of anchoring are inside."),
+         t("好了，对方用 kit-verify 就能逐条核对，原件和各条的上链位置都在里面。", "Here it is. They can check it item by item with kit-verify; the original and where each record is anchored are inside."),
          filechip(BOX, "kit-3fa9c2e1.zkit", t("记录包 · 1 件 · 2.4 MB", "Record kit · 1 item · 2.4 MB"))),
     ]
     grt = [
         (t("这张插画授权给 0x7d2e…19b4 商用，期限一年。", "Grant this illustration to 0x7d2e…19b4 for commercial use, for a year."), ill(),
-         t("授权签好写进账本了，把下面的授权码转给对方就行。", "The grant is signed and in the ledger. Pass this grant code on."), gcode(G1)),
+         t("授权签好写进账本了，下面是授权码；要连作品一起交给对方，我再导出一个授权包。", "The grant is signed and in the ledger; here is the grant code. To hand over the work with it, I can export a grant package too."), gcode(G1)),
         (t("这张插画现在授权给了哪些人？", "Who holds grants for this illustration now?"), "",
          t("两份：给 0x7d2e…19b4 的商用授权，到 2027-10-21，有效；给 0x51ac…e0f3 的展示授权，9 月 30 日已到期。", "Two: a commercial grant to 0x7d2e…19b4, valid until 2027-10-21; a display grant to 0x51ac…e0f3, which expired on 30 September."), ""),
         (t("对方发来一份授权码，帮我核验一下。", "Someone sent me a grant code. Check it for me."), gcode(G2),
          t("六项核验全部通过：签名对得上，签发者账本完整，授权在他的账本里，已上链，在有效期内，没有撤销。可以放心用。", "All six checks pass: the signature holds, the issuer’s ledger is intact, the grant is in it, it is on chain, within its period and unrevoked. It is good to use."), ""),
         (t("撤销给 0x7d2e…19b4 的那份授权。", "Revoke the grant to 0x7d2e…19b4."), "",
-         t("已撤销，撤销是第 15 条，下次上链一起发。对方再核验时会看到这份授权已撤销。", "Revoked. The revocation is entry 15 and goes on chain with the next batch; the next check on their side shows the grant as revoked."), ""),
+         t("已撤销，撤销是第 15 条，撤销告示已经上链。对方再核验时会看到这份授权已撤销。", "Revoked. The revocation is entry 15, and its notice is on chain; the next check on their side shows the grant as revoked."), ""),
     ]
     import json as _json
     def bub(u, ua, r, ra): return (f'<div class="msg me in"><p>{u}</p>{ua}</div>'
@@ -495,7 +503,7 @@ def download():
   <div class="sec rise" id="safety" style="--k:6"><h2>{t("密钥与升级", "Keys and upgrades")}</h2>
     <ul class="notes">
       <li>{t("云端电脑上，AI Agent 用一把专用的密钥写账本，地址里只放够付 gas 的少量 ETH。", "On a cloud computer, the AI Agent writes the ledger with a dedicated key; keep only enough ETH for gas at its address.")}</li>
-      <li>{t("你电脑上，私钥留在客户端的密钥库里，AI Agent 凭「经凭据操作」的凭据工作。有效期由你自己选；这台电脑上以你的系统账户运行的程序都能用上这份凭据，用不着时到「设置 › 命令行与 AI 控制」关掉。", "On your own computer, the private key stays in the app’s key store and the AI Agent works with the “With a credential” credential. You choose how long it lasts; any program running as your system account can use it, so turn it off in Settings › Command line and AI control once you are done with it.")}</li>
+      <li>{t("你电脑上，私钥留在客户端的密钥库里，AI Agent 凭「经凭据操作」的凭据和你给它的一把程序钥工作。有效期由你自己选；拿到程序钥的程序都能用上这份凭据，用不着时到「设置 › 命令行与 AI 控制」删掉那一把，或关掉开关。", "On your own computer, the private key stays in the app’s key store and the AI Agent works with the “With a credential” credential and a program key you give it. You choose how long it lasts; any program holding the program key can use the credential, so once you are done, delete that key or turn the switch off in Settings › Command line and AI control.")}</li>
       <li>{t("想让私钥留在自己电脑上，装上", "To keep the private key on your own computer, install the ")}<button type="button" class="tomode" data-mode="desktop">{t("桌面客户端", "desktop app")}</button>{t("，再让 AI Agent 经「经凭据操作」或 --home 替你做。提示词第 6 条写了它怎样一步步带你换过去。", " and let the AI Agent work for you through “With a credential” or --home. Step 6 of the prompt has it walk you through the switch.")}</li>
       <li>{t("新版本发布时，AI Agent 照提示词第 5 条自己校验并升级。", "When a new version comes out, the AI Agent checks and upgrades by step 5 of the prompt.")}</li>
     </ul>
@@ -538,7 +546,7 @@ def download():
 </section>"""
     body = f"""<main class="dl" data-scene="dl" data-mode="agent" data-low="agent" data-pv="cloud"><div class="frame-w">
 <h1 class="rise" style="--k:0">{t("使用", "Use")}</h1>
-{projtabs(f'<div class="proj">{zk}</div><!--/proj-->').replace('class="ptabs"', 'class="ptabs pline"')}
+{projtabs(f'<div class="proj">{zk}</div><!--/proj-->')}
 </div></main>
 """
     return head(f'{t("使用", "Use")} · {t(*TITLE)}', rel, 0, canvas=canvas("download", 0), desc=t("通过 AI Agent 使用，或下载桌面客户端。", "Use it through an AI Agent, or download the desktop app.")) + top(rel, 0, "download") + body + close(0, ("paint.js", "scenes.js", "sand.js", "site.js"))
@@ -550,7 +558,7 @@ PROJ = {"zikaron": "Zikaron"}
 NAV = {
     "wiki": [{"label": ("开始", "Start"), "pages": ["index"]},
              {"fold": "principles", "label": ("原理", "Principles"), "parts": [(None, ["principles"] + [f"principles-{x}" for x in ("cost", "failure", "apart", "now", "truth", "river", "rules", "limits")])]},
-             {"proj": "zikaron", "parts": [(None, ["zikaron", "start", "ledger", "grants", "kits", "verify", "evidence", "keys", "cli", "ai", "alerts"])]},
+             {"proj": "zikaron", "parts": [(None, ["zikaron", "start", "persona", "ledger", "grants", "kits", "verify", "evidence", "keys", "cli", "ai", "alerts"])]},
              {"label": ("参考", "Reference"), "pages": ["faq", "glossary"]}],
     "dev": [{"label": ("开始", "Start"), "pages": ["index"]},
             {"proj": "zikaron", "parts": [(("开发", "Build"), ["verify", "build", "layout", "cli", "law", "contract", "formats", "integrate"]),
@@ -583,10 +591,10 @@ def projtabs(body):
         inner = m.group(1); ids = re.findall(r'<section data-p="(\w+)">', inner)
         tabs = "".join(f'<button type="button" role="tab" id="t-{x}" aria-controls="p-{x}" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}" data-p="{x}">{Z(PROJ[x])}</button>' for k, x in enumerate(ids))
         inner = re.sub(r'<section data-p="(\w+)">', lambda y: f'<section class="pane" role="tabpanel" id="p-{y.group(1)}" aria-labelledby="t-{y.group(1)}" data-p="{y.group(1)}"{"" if y.group(1) == ids[0] else " hidden"}>', inner)
-        return f'<div class="proj"><div class="ptabs" role="tablist" aria-label="{t("产品", "Product")}"><span class="pind" aria-hidden="true"></span>{tabs}</div>{inner}</div>'
+        return f'<div class="proj"><div class="ptabs pline" role="tablist" aria-label="{t("产品", "Product")}"><span class="pind" aria-hidden="true"></span>{tabs}</div>{inner}</div>'
     return re.sub(r'<div class="proj">(.*?)</div><!--/proj-->', rep, body, flags=re.S)
 SPACE = {"wiki": ("Wiki", "Wiki"), "dev": ("开发者指南", "Developer guide")}
-VARS = {"REPO": REPO, "CORE": CORE, "KIT": KIT, "CODEHASH": CODEHASH, "VER": VER, "FILE0": FILES[0][0], "MAINNET": MAINNET[0], "SEPOLIA": SEPOLIA[0],
+VARS = {"REPO": REPO, "CORE": CORE, "KIT": KIT, "CORE2": CORE2, "KIT2": KIT2, "FACE1": FACE1, "REVOKE": REVOKE[0], "REVOKE_SEP": REVOKE[1], "REVOKE_HASH": REVOKE_HASH, "BOOK": BOOK, "BOOK_HASH": BOOK_HASH, "CODEHASH": CODEHASH, "VER": VER, "FILE0": FILES[0][0], "MAINNET": MAINNET[0], "SEPOLIA": SEPOLIA[0],
         "Z": '<b class="zk">Zikaron</b>'}
 
 def load(space, slug):

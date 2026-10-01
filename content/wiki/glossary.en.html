@@ -13,6 +13,8 @@ title: Glossary
 <div><dt>Deleting a record</dt><dd>Marks a record as deleted; the original entry stays as it was.</dd></div>
 <div><dt>Ledger mirror</dt><dd>A copy of a ledger written by “Export ledger mirror”, for other tools to read and for bringing a ledger to a new version.</dd></div>
 <div><dt>Adopt in place</dt><dd>Checks a ledger’s folder or mirror entry by entry and seals it into a desktop data folder; the folder itself stays as it was.</dd></div>
+<div><dt>New law, old law</dt><dd>From 0.2.0 ledgers are written under the new law, <code>zikaron/2</code>; what 0.1.x wrote is the old law. An old-law ledger, once upgraded, has two segments, and the old segment’s anchors stay valid.</dd></div>
+<div><dt>Upgrade to the new law</dt><dd>The one upgrade that carries an old-law ledger over: old entries go on chain, “Moved to the new law” is written, then the new law’s “Create the ledger”. One confirmation sees it through.</dd></div>
 <div><dt>Handoff file</dt><dd>The <code>.zkhand</code> file <code>hand-over</code> writes: the whole ledger, passing the writing of it from one place to another.</dd></div>
 </dl>
 <h2 id="chain">On chain</h2>
@@ -21,7 +23,8 @@ title: Glossary
 <div><dt>Pending</dt><dd>Entries written to your ledger and waiting for you to send them.</dd></div>
 <div><dt>Gas</dt><dd>The fee a chain charges for a transaction, paid in ETH.</dd></div>
 <div><dt>Network</dt><dd>The chain your records go to: Ethereum mainnet, Arbitrum One, OP Mainnet or the Sepolia testnet.</dd></div>
-<div><dt>Node</dt><dd>A server the app uses to read the chain and send transactions. The app comes with public ones.</dd></div>
+<div><dt>Move chain</dt><dd>Moving the ledger’s anchoring to another chain: the whole ledger is anchored again there, and the chain before is still read.</dd></div>
+<div><dt>Node</dt><dd>A server the app uses to read the chain and send transactions. The app comes with public ones; with “REST API mode” on, an Etherscan or Blockscout API counts as one too.</dd></div>
 <div><dt>Read-only network</dt><dd>Another chain, added only to verify other people’s records.</dd></div>
 <div><dt>Ledger check</dt><dd>The app’s regular comparison of your ledger with the chain; “Confirmed” rests on it.</dd></div>
 </dl>
@@ -29,31 +32,42 @@ title: Glossary
 <dl>
 <div><dt>Grant</dt><dd>An entry that lets an address use a work for a period of time, with a terms file attached.</dd></div>
 <div><dt>Terms file</dt><dd>The file that says what a grant means: exclusivity, use, price, breach.</dd></div>
-<div><dt>Grant file</dt><dd>A <code>.zkgrant</code> file carrying the issuer’s ledger, for the full check.</dd></div>
+<div><dt>Grant package</dt><dd>A <code>.zkgrant</code> file carrying the ledger entries the check needs, for the full check; it can carry the original and can be encrypted for the grantee. Grant files exported by 0.1.x are still read.</dd></div>
 <div><dt>Grant code</dt><dd>A line of text starting with <code>zikaron-grant:</code>, for checking the signature and the validity.</dd></div>
-<div><dt>Revocation</dt><dd>An entry that takes a grant back, for good.</dd></div>
+<div><dt>Revocation</dt><dd>An entry that takes a grant back, for good. For a grant signed by 0.2.0, revoking also sends a notice to the revocation contract on chain, and the check looks at that notice alone.</dd></div>
 <div><dt>Sublicense</dt><dd>A grant a User passes on to someone else on the strength of one they hold.</dd></div>
 <div><dt>Credential</dt><dd>Proof of a grant for a third party: a line of text and a QR code.</dd></div>
 </dl>
 <h2 id="verify">Presenting and verifying</h2>
 <dl>
-<div><dt>Record kit</dt><dd>One <code>.zkit</code> file (or a folder) exported from a ledger, with the chosen records, their original files and their on-chain proofs, for someone else to verify.</dd></div>
+<div><dt>Record kit</dt><dd>One <code>.zkit</code> file (or a folder) exported from a ledger, with the chosen records, their original files and where each is anchored (chain and transaction), for someone else to verify.</dd></div>
 <div><dt>The six checks</dt><dd>What verifying a grant checks: signature, issuer ledger intact, in the issuer’s ledger, on chain, within validity, not revoked.</dd></div>
-<div><dt>All passed, Has gaps, Failed</dt><dd>The three verdicts on a grant in “My grants”. “Has gaps” means some checks have not come through yet, for example confirmation on chain is pending or the issuer’s ledger is missing. On the Verify grant page the conclusion reads “All match”, “Not everything could be checked” or “N do not match”.</dd></div>
+<div><dt>All passed, Has gaps, Failed</dt><dd>The verdicts on a grant in “My grants”; a revoked one reads “Revoked by issuer”, and an old 0.1.x grant reads “Undecided” until audited. “Has gaps” means some checks have not come through yet, for example confirmation on chain is pending or the issuer’s ledger is missing. On the Verify grant page the conclusion reads “All match”, “Not everything could be checked”, “N do not match” or “Cannot decide”.</dd></div>
+<div><dt>Audit</dt><dd>Reading an issuer’s or another party’s whole ledger in the background, giving its state, entry count and the verdict on old grants.</dd></div>
 <div><dt>Encrypted record kit</dt><dd>A record kit that opens for one recipient alone, exported to that recipient’s address or public key.</dd></div>
-<div><dt>Public key</dt><dd>A shareable number worked out from your key, under “Details” in Settings › Identity key; others use it to encrypt a record kit to you.</dd></div>
-<div><dt>Taking out originals</dt><dd>After a record kit is verified, copying the originals that match their records, under their own names, to a folder you choose.</dd></div>
+<div><dt>Public key</dt><dd>A shareable number worked out from the key in office, under “Details” in Settings › Identity key; others use it to encrypt a record kit to you. It changes with a key change.</dd></div>
+<div><dt>Taking out originals</dt><dd>After a record kit or grant package is verified, copying the originals that match their records, under their own names, to a folder you choose.</dd></div>
+<div><dt>Clear plain exports</dt><dd>Deleting the unchanged plain record kits, grant packages and ledger mirrors this computer wrote.</dd></div>
 <div><dt>Published address</dt><dd>The https address where you place a record kit in folder form online.</dd></div>
 </dl>
 <h2 id="key">Identities and backups</h2>
 <dl>
 <div><dt>Identity</dt><dd>A set of signing keys, with the ledgers and settings that go with them. A computer can hold several.</dd></div>
 <div><dt>Recorder, User</dt><dd>The two roles of an identity, each with its own key, address and ledger.</dd></div>
+<div><dt>Identity address (root)</dt><dd>A role’s address that never changes. Others grant to it and encrypt for it.</dd></div>
+<div><dt>Key in office</dt><dd>The key that signs entries and sends transactions; Settings › Identity key calls its address the “Key address”. For a new identity it is the root.</dd></div>
+<div><dt>Change key</dt><dd>Replacing the key in office while the root stays. Two ways: “Key made on this computer” and “Key at a given address”.</dd></div>
+<div><dt>Succession book</dt><dd>A contract on chain that records, under each root, the identity’s key in office right now; others find your current key there.</dd></div>
+<div><dt>Entering the book</dt><dd>The root key declares the key in office in a chain’s succession book, and the key in office takes it up. It needs the root key.</dd></div>
+<div><dt>Identity faces</dt><dd>The display name, platform accounts and linked addresses a Recorder writes to the ledger and publishes in full on the home chain. Anyone can read them from the root with the chain.</dd></div>
+<div><dt>Home chain</dt><dd>The chain where the faces are seated, separate from the chain records are anchored on.</dd></div>
+<div><dt>Move to a new root</dt><dd>Moving the faces to a brand new root when the root key is lost or has leaked; ledger and grants stay with the old root.</dd></div>
 <div><dt>Primary identity</dt><dd>The identity whose recovery words, or a key file it exported, set a new passcode when you forget yours. By default the first one made on this computer; change it in Settings › Identity key.</dd></div>
-<div><dt>Recovery words</dt><dd>12 English words that recreate your keys. Keep them on paper.</dd></div>
+<div><dt>Recovery words</dt><dd>12 English words that recreate your keys. Keep them on paper; after a key change to new recovery words, keep the new set.</dd></div>
 <div><dt>Passcode</dt><dd>8 letters or digits that open the keys and data on this computer.</dd></div>
 <div><dt>Key file</dt><dd>One key exported with a file password, readable by other wallets too.</dd></div>
 <div><dt>Whole-machine backup</dt><dd>One encrypted file with every identity, ledger and setting, opened with the backup password.</dd></div>
 <div><dt>Command-line credential</dt><dd>A time-limited file the desktop writes in the machine folder when “With a credential” is turned on; with it the command line writes this computer’s sealed ledgers and sends their pending queues. It ends when the switch goes off, it expires, or the master key changes.</dd></div>
+<div><dt>Program key</dt><dd>With a credential, one key per program, added in Settings › Command line and AI control and shown once; the program passes it in the environment variable <code>ZIKARON_CLI_PASS</code> when it runs the command line. Deleting one voids that one alone.</dd></div>
 </dl>
 </section></div><!--/proj-->

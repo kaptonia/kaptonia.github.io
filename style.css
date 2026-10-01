@@ -585,6 +585,7 @@ body.doc-page{background:var(--paper)}
 .zd-field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .zd-field+.zd-field{margin-top:16px}
 .zd-field label{font-size:14px;font-weight:500;color:var(--z-ink)}
+.zd-field label .opt{margin-left:8px;font-size:12px;font-weight:400;color:var(--z-ink3)}
 .zd-field.dim{opacity:.45}
 .zd-in{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:0;border-radius:10px;background:var(--z-tone);font-size:14px;min-width:0;width:100%;outline:none;transition:background-color 84ms,box-shadow 84ms}
 .zd-in.mono{font-family:var(--mono);font-size:13px}
@@ -913,16 +914,17 @@ html[lang="en"] .art .pt p{font-size:20px;line-height:1.8;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){
   .ps-js .ps .ps-i,.ps-js .fr-m{transition:none;opacity:1;transform:none;filter:none}
 }
-/* 使用页:最上面一条产品线,选中的产品实,其余淡;下面两种用法的开关,与系统切换同一种玻璃 */
-.dl .ptabs.pline{display:flex;gap:48px;padding:0;border-radius:0;background:none;isolation:auto;width:100%}
-.dl .ptabs.pline::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--line) 40%,transparent) 60%,transparent)}
-.dl .ptabs.pline .pind{display:none}
-.dl .ptabs.pline button{padding:20px 0 0;border-radius:0;font:500 12.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink3);opacity:.6;transition:opacity 220ms,color 220ms}
-.dl .ptabs.pline button::before{content:"";position:absolute;left:0;top:1px;width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:1px solid var(--ink3);background:var(--paper);transition:background-color 220ms,border-color 220ms}
-.dl .ptabs.pline button:hover{opacity:.9}
-.dl .ptabs.pline button[aria-selected="true"]{color:var(--ink);opacity:1;background:none}
-.dl .ptabs.pline button[aria-selected="true"]::before{background:var(--ink);border-color:var(--ink)}
-.dl .ptabs.pline button .zk{font-weight:700}
+/* 产品线:使用页与文档页切换产品都用这一条线,选中的产品实,其余淡;使用页下面两种用法的开关,与系统切换同一种玻璃 */
+.ptabs.pline{display:flex;gap:48px;padding:0;border-radius:0;background:none;isolation:auto;width:100%}
+.ptabs.pline::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--line) 40%,transparent) 60%,transparent)}
+.ptabs.pline .pind{display:none}
+.ptabs.pline button{padding:20px 0 0;border-radius:0;font:500 12.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink3);opacity:.6;transition:opacity 220ms,color 220ms}
+.ptabs.pline button::before{content:"";position:absolute;left:0;top:1px;width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:1px solid var(--ink3);background:var(--paper);transition:background-color 220ms,border-color 220ms}
+.ptabs.pline button:hover{opacity:.9}
+.ptabs.pline button[aria-selected="true"]{color:var(--ink);opacity:1;background:none}
+.ptabs.pline button[aria-selected="true"]::before{background:var(--ink);border-color:var(--ink)}
+.ptabs.pline button .zk{font-weight:700}
+.ptabs.pline~.pane{margin-top:30px}
 .dl .proj .pane{margin-top:44px}
 .modes{position:relative;isolation:isolate;margin-top:28px;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:15px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);background:color-mix(in srgb,var(--paper) 38%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),0 10px 28px -20px rgba(60,45,30,.35)}
 .modes .lens{position:absolute;z-index:-1;top:4px;left:4px;width:calc(50% - 4px);bottom:4px;border-radius:11px;border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 96%,transparent),color-mix(in srgb,var(--paper) 78%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 90%,transparent),0 6px 16px -8px rgba(60,45,30,.32);transform:translateX(calc(var(--i) * 100%));transition:transform 460ms cubic-bezier(.32,.72,.2,1)}

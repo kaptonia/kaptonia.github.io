@@ -1,41 +1,44 @@
 <!--
 title: The law and the conformance suite
 -->
-<p class="lede">The rules are written as two law texts, each with a frozen core. One run shows whether an implementation conforms.</p>
-<h2 id="two">Two laws</h2>
+<p class="lede">The rules are written as three law texts, each with a frozen core. One run shows whether an implementation conforms.</p>
+<h2 id="two">Three laws</h2>
 <dl>
-<div><dt>zikaron/1</dt><dd>The law of the ledger: the byte format of an entry, signatures, how entries link, the audit report, the two forms of anchoring. The text is <code>base/zikaron-v1.md</code>.</dd></div>
-<div><dt>zikaron.kit/1</dt><dd>The law of the client’s documents: fingerprint manifests and acknowledgements, credential payloads, record kits, readings, the six checks on a grant. It builds on zikaron/1. The text is <code>base/zikaron-kit-v1.md</code>.</dd></div>
+<div><dt>zikaron/2</dt><dd>The law of the ledger: the byte format of an entry, signatures, how entries link, the audit report, the form of anchoring, and how an old-law ledger carries over to the new law. The text is <code>base/docs/zikaron-v2.md</code>.</dd></div>
+<div><dt>zikaron.kit/2</dt><dd>The law of the client’s documents: credential payloads, record kits, grant packages, how revocation notices are read, the six checks on a grant. It builds on zikaron/2. The text is <code>base/docs/zikaron-kit-v2.md</code>.</dd></div>
+<div><dt>zikaron.face/1</dt><dd>The law of identity faces: the shapes of face entries, the consent signature for an address, and how the faces that hold right now are read from a root with the chain alone. The text is <code>base/docs/zikaron-face-v1.md</code>.</dd></div>
 </dl>
-<p>Every rule in the law is a machine decision defined over all inputs. The rules fall into three classes: those decided from one entry alone; those decided from a set of entries together with the audit inputs; and those decided against a chain. The first two are decided offline, and they are exactly what the freeze covers.</p>
+<p>zikaron/1 and zikaron.kit/1, used by 0.1.x, are retired, their texts archived by SHA-256 (see the “The law” section of the repository README). Their cores stay embedded in the product to read the ledgers, record kits and grant files 0.1.x wrote; the zikaron/1 core’s digest is named in zikaron/2 §12.6.</p>
+<p>Every rule in the law is a machine decision defined over all inputs. The rules fall into three classes: those decided from one entry alone; those decided from a set of entries together with the audit inputs; and those decided against a chain. The first two are decided offline, and they are exactly what a freeze covers.</p>
 <h2 id="core">The frozen cores</h2>
-<p>Each law has a reference implementation in pure Python over the standard library: the zikaron/1 core is five files under <code>impl-py/</code>, and the zikaron.kit/1 core is four files under <code>kit-py/</code>. List the SHA-256 of each file with its name, one per line, take the SHA-256 of that listing, and you have the release digest named in the law text.</p>
-<div class="kv"><div><span class="k">zikaron/1 · §12.5</span><span class="hash">{{CORE}}</span></div><div><span class="k">zikaron.kit/1 · §13.5</span><span class="hash">{{KIT}}</span></div></div>
-<p>Once the digest is written into the law text, the core is the criterion and the text expounds it. Both say the same thing; where readings differ, run the core on that input and take its output.</p>
+<p>Each law has a reference implementation in pure Python over the standard library: the zikaron/2 core is three files under <code>impl2-py/</code>, the zikaron.kit/2 core four files under <code>kit2-py/</code>, and the zikaron.face/1 core three files under <code>face-py/</code>. List the SHA-256 of each file with its name, one per line, add a line with the digest of the core it builds on, and take the SHA-256 of that: the release digest written in the law text.</p>
+<div class="kv"><div><span class="k">zikaron/2 · §12.5</span><span class="hash">{{CORE2}}</span></div><div><span class="k">zikaron.kit/2 · §10.5</span><span class="hash">{{KIT2}}</span></div><div><span class="k">zikaron.face/1 · §10.5</span><span class="hash">{{FACE1}}</span></div><div><span class="k">zikaron/1 (embedded)</span><span class="hash">{{CORE}}</span></div></div>
+<p>Once the digest is written into the law text, the core is the criterion and the text expounds it. Both say the same thing; where readings differ, run the core on that input and take its output. All four digests, with each file’s SHA-256, are recorded in <code>BASE-LOCK.json</code> at the root of the repository.</p>
 <h2 id="freeze">Conditions for a freeze</h2>
-<p>Freezing a core first takes an implementation written from the law text alone that agrees with it byte for byte on a generated corpus; then at least a hundred thousand fuzz samples with zero panics, zero hangs and zero wrong accepts, the same input always getting the same answer. Under every seed, the corpus has to cover both sides of every closed boundary in the two offline classes. Once all conditions are met, the digest is written into the law text and the freeze is complete.</p>
+<p>Freezing a core first takes three implementations written independently (Rust, Node and Python) that agree with it byte for byte, with zero divergences, on corpora generated from seeds 1 to 6; then at least a hundred thousand fuzz samples with zero panics, zero hangs and zero wrong accepts, the same input always getting the same answer. Under every seed, each closed boundary of the two offline classes must be met on both sides. Once every condition holds, the digest is written into the law text and the freeze is done. The whole revision process and its thresholds are in <code>base/docs/law-revision-standard.md</code>.</p>
 <h2 id="run">Testing an implementation</h2>
-<p>Your implementation must expose the agreed command-line interface: <code>zk1</code> for zikaron/1 and <code>zkk</code> for zikaron.kit/1. Each command reads its agreed inputs (mostly one file) and writes one canonical JSON value to standard output. The full contracts are <code>HARNESS.md</code> and <code>HARNESS-KIT.md</code>.</p>
-<p>The corpus generator rewrites files in its directory, so copy <code>base/zikaron-conformance</code> out of the repository first and work in the copy.</p>
+<p>Your implementation must expose the agreed command-line interface: <code>zk2</code> for zikaron/2, <code>zkk2</code> for zikaron.kit/2 and <code>zkf</code> for zikaron.face/1. Each command reads its agreed inputs (mostly one file) and writes one canonical JSON value to standard output. The full contracts are <code>HARNESS2.md</code>, <code>HARNESS-KIT2.md</code> and <code>HARNESS-FACE.md</code>.</p>
+<p>The corpus generators rewrite files in their directories, so copy the whole of <code>base</code> out of the repository first and work in the copy; the digest scripts read the law texts beside them, so <code>base/docs</code> comes along. The generators need pycryptodome. The kit corpus does not ship and is generated first.</p>
 {{code:
-cp -R base/zikaron-conformance /tmp/conformance
-cd /tmp/conformance
+cp -R base /tmp/base
+cd /tmp/base/zikaron-conformance
+python3 -m pip install pycryptodome
 
-# Generate a corpus (any seed; every seed should agree)
-python3 corpus/gen.py --seed 1
+# Generate a corpus and compare your zk2 with the core on it (seeds 1 to 6 should all show zero divergences)
+python3 corpus2/gen.py --seed 1
+ZK2_CANDIDATE=/path/to/zk2 python3 compare2.py
 
-# Compare your zk1 with the core on the corpus, file by file
-ZK1_CANDIDATE=/path/to/zk1 python3 compare.py
-
-# The same for the kit law
-python3 kit-corpus/gen.py --seed 1
-ZKK_CANDIDATE=/path/to/zkk python3 compare-kit.py
+# The same for the kit and face laws
+python3 kit-corpus2/gen.py --seed 1
+ZKK2_CANDIDATE=/path/to/zkk2 python3 compare-kit2.py
+python3 face-corpus/gen.py --seed 1
+ZKF_CANDIDATE=/path/to/zkf python3 compare-face.py
 }}
-<p>The comparer lists every divergence. Zero divergences is evidence of conformance; conformance is defined as agreement on every input, so a divergence found outside the corpus belongs in an issue, as a place where the corpus should grow.</p>
+<p>The comparer first prints the corpus’s seed and manifest digest, then lists every divergence. Zero divergences is evidence of conformance; conformance is defined as agreement on every input, so a divergence found outside the corpus belongs in an issue, as a place where the corpus should grow.</p>
 <h2 id="chainface">The chain-facing reference</h2>
-<p>For the rules decided against a chain, the reference is the recordings under <code>base/zikaron-core/fixtures/</code>: each records a stretch of chain data with the expected scan result. A scanner replays every recording and should reproduce the expected result byte for byte. <code>scan-py/</code> is an independently written Python scanner that agrees with every recording.</p>
+<p>For the rules decided against a chain, the reference is the recordings under <code>base/zikaron-core/fixtures/</code>: each records a stretch of chain data with the expected scan result, replayed with <code>zikaron scan --fixture</code>. These recordings date from zikaron/1.</p>
 <h2 id="change">Changing the law</h2>
-<p>A frozen core stays as it is. Changing the rules takes zikaron/2: a new spec name, a new signing-domain literal, a new core and a new digest. Ledgers written under zikaron/1 stay valid for good.</p>
-<p>The prose of a law text is the core’s textbook and may be revised for clarity; while the core’s digest keeps its value, the law is still zikaron/1.</p>
+<p>A published core stays as it is. Changing the rules takes the next version, zikaron/3, zikaron.kit/3 or zikaron.face/2, each with a new spec name, a new signing-domain literal, a new core and a new digest. Ledgers written under zikaron/1 stay valid for good: with one migration entry signed by the same key, they carry on under zikaron/2.</p>
+<p>The prose of a law text is the core’s textbook and may be revised for clarity; while the core’s digest keeps its value, it is still the same law.</p>
 <h2 id="outside">Outside the law</h2>
-<p>The law expressly leaves some matters to readers, arbiters and terms: money, the meaning of a grant, the weight of evidence, whether a record has to be anchored. Code that implements such features belongs to the tooling layer; see law §11.</p>
+<p>The law expressly leaves some matters to readers, arbiters and terms: money, the meaning of a grant, the weight of evidence, whether a record has to be anchored. Code that implements such features belongs to the tooling layer; see zikaron/2 §11.</p>

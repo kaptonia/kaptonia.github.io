@@ -1,0 +1,29 @@
+<!--
+title: Persona
+-->
+<p class="lede">A Recorder can write a display name, platform accounts and chain addresses into the ledger and publish them on chain. With the chain alone, anyone can read from your identity address the faces that hold right now, and which key you are using.</p>
+<h2 id="page">The Persona page</h2>
+<p>On the Recorder’s sidebar, “Persona” sits below “Home”, with three tabs:</p>
+<dl>
+<div><dt>Overview</dt><dd>The display name, the identity address with its marker <code>zikaron:0x…</code>, the generation of the key in office, the home chain, and how many accounts and addresses hold under the root. “Read again” at the right of the toolbar reads the face table and each chain’s succession book once more.</dd></div>
+<div><dt>Name and faces</dt><dd>Set the display name and bind accounts and addresses.</dd></div>
+<div><dt>Home chain</dt><dd>Open the home chain, enter the books, move home and move to a new root.</dd></div>
+</dl>
+<p>The User’s sidebar has no such page.</p>
+<h2 id="home">Opening a home chain</h2>
+<p>Faces live on one chain, the home chain. On the “Home chain” tab press “Open home”: only chains whose succession book holds your key in office under the root can be chosen, and the others read “Enter the book first”. While the start of the ledger is not on chain yet, the first confirmation card sends that batch first. The home chain and the chain your records are anchored on are separate, and “Move chain” in Settings › Network moves the latter alone.</p>
+<h2 id="faces">Name, accounts and addresses</h2>
+<ul>
+<li><b>Display name:</b> “Set name” or “Change name”, 1 to 32 characters. Anyone may take the same name, so grant cards and verification results give the identity address alone.</li>
+<li><b>Accounts:</b> “Bind account” takes the platform and account name. The row is your side’s word; the other half is the marker the page gives you, shown on your profile on that platform, and a reader counts it once both sides line up.</li>
+<li><b>Addresses:</b> “Bind address” takes the address, its role, a note (optional) and that key’s “Consent signature”. The other side signs consent in their own ZIKARON with “Sign this address into a Zikaron identity” under Settings › Identity key, and you paste the whole text into the address cell; a key on this computer signs there and then with your passcode.</li>
+</ul>
+<p>Press “Write and anchor” and send it from the “Put on chain” card; read again once the block is out to see it. One sent and not yet read in the face table is marked “Not seated”; an entry readers refuse says why, and “Sign again and anchor” has the key in office sign it again. A face you no longer use ends with “Release”.</p>
+<p>Face entries go on chain in full, notes included, and stay public for good; releasing one only ends it there. Think before you write.</p>
+<h2 id="book">Entering the books</h2>
+<p>“Succession books” lists, for each chain, the key its book holds under your name, and whether that is the key in office. On a chain marked “Not entered”, press “Enter”: the root key declares the key in office in the book, and the key in office takes it up, paying that chain’s gas. Entering needs the root key; once it is out of your hands, chains not yet entered stay that way, so enter every chain you will use while the root key is on this computer. Signing grants and changing keys both read this book.</p>
+<h2 id="reroot">Moving to a new root</h2>
+<p>If the root key is lost or has leaked, press “Move to a new root” on the “Home chain” tab to move your faces to a brand new root. It runs in two parts, each in its own identity: on the old root, make the new identity, write the move and put it on chain, and send the new root its fees; then with “Switch to the new identity”, open the home chain on the new root, write the succession and put it on chain. Once each root points at the other, it reads “Checked”. Then “To carry over from the old root” in the new root’s Overview lists the old display name, accounts and addresses one by one, to bind again: accounts need the new root’s marker on the platform page, and addresses need the other side to sign consent for the new root.</p>
+<p>The move carries the faces alone and cannot be undone. The old root’s ledger, grants, revocations and key changes go on as before, and its Persona page shows only the “Moved to root” block.</p>
+<h2 id="others">Reading someone else’s faces</h2>
+<p>When you read another ledger under Verify › Look up a ledger, an “Identity faces” block below gives the display name, accounts and addresses that hold for them right now. When they have moved to a new root and both roots point at each other, it reads “Moved to root” with “Open the new root”; a claim from one side alone reads “Says it moved to root”. On the command line, <code>face-table</code> reads the same face table.</p>

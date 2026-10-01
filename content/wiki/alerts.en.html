@@ -19,28 +19,29 @@ title: Settings and alerts
 <div class="tw"><table>
 <thead><tr><th>Section</th><th>Contains</th></tr></thead>
 <tbody>
-<tr><td>Language and time</td><td>中文 or English; times shown in UTC or following the system</td></tr>
+<tr><td>Language and time</td><td>中文 or English; the time zone follows the system by default, or UTC</td></tr>
 <tr><td>Appearance</td><td>Light, Dark or Follow the system</td></tr>
-<tr><td>Identity key</td><td>Identities, passcode, recovery words, key file and auto-lock; see <a href="keys.html">Keys and backups</a></td></tr>
-<tr><td>Network</td><td>Nodes, auto put on chain, proxy, publish address and read-only networks</td></tr>
+<tr><td>Identity key</td><td>Identities, passcode, recovery words, key file, auto-lock and key change, and “Sign this address into a Zikaron identity”; see <a href="keys.html">Keys and backups</a></td></tr>
+<tr><td>Network</td><td>RPC nodes, the most questions per node, REST API, chain and moving chain, auto put on chain, proxy, publish address and read-only networks; see <a href="ledger.html#networks">Networks</a></td></tr>
 <tr><td>Notifications</td><td>How often the automatic checks run</td></tr>
-<tr><td>Local data</td><td>Whole-machine backup and restore, ledger mirror, where data lives, adopting a ledger</td></tr>
-<tr><td>Command line and AI control</td><td>Enabling the zikaron command; connecting an AI app; whether the command line works through the desktop app or with a credential; putting on chain from the command line. See <a href="cli.html">Command line</a> and <a href="ai.html">AI Agents and remote operation</a></td></tr>
+<tr><td>Local data</td><td>Whole-machine backup, viewing a backup and restoring, clearing plain exports, ledger mirror, where data lives, adopting a ledger</td></tr>
+<tr><td>Command line and AI control</td><td>Enabling the zikaron command; connecting an AI app; whether the command line works through the desktop app or with a credential and program keys; putting on chain from the command line. See <a href="cli.html">Command line</a> and <a href="ai.html">AI Agents and remote operation</a></td></tr>
 <tr><td>About</td><td>Version, setup check, running the wizard again, self-check, third-party licences</td></tr>
 </tbody></table></div>
 <p>“Setup check” under About has a row per item: done items are ticked, and an open item carries a key at its right to finish it, such as “Export backup” or “Edit nodes”.</p>
 <h2 id="buttons">Buttons</h2>
 <dl>
 <div><dt>Blue key</dt><dd>The main action on this screen.</dd></div>
-<div><dt>Solid red key</dt><dd>Writes to your ledger or sends to the chain the moment you press it; it appears on the card that writes alone.</dd></div>
+<div><dt>Solid red key</dt><dd>Writes to your ledger or sends to the chain the moment you press it: the key on the card that writes, and the steps of a key change that go on chain at the press.</dd></div>
 <div><dt>Red delete key</dt><dd>The last step of deleting an identity or a record, and the second confirmation when removing a local copy or a read-only network.</dd></div>
-<div><dt>Other keys</dt><dd>Other actions, or opening the confirmation card or the next step. Writing to the ledger or the chain happens with the solid red key on a card.</dd></div>
+<div><dt>White key with red text</dt><dd>Opens a confirmation card or the next step, and writes nothing itself.</dd></div>
+<div><dt>Other keys</dt><dd>Other actions; frameless keys (such as “Later” and “Exit setup”) are the lesser ways on.</dd></div>
 </dl>
 <h2 id="keys">Shortcuts</h2>
 <div class="tw"><table>
 <thead><tr><th>Mac</th><th>Windows and Linux</th><th>Does</th></tr></thead>
 <tbody>
-<tr><td>⌘1, ⌘2…</td><td>Ctrl+1, Ctrl+2…</td><td>Open the sidebar items in order</td></tr>
+<tr><td>⌘1 to ⌘6</td><td>Ctrl+1 to Ctrl+6</td><td>Open the first six sidebar items in order</td></tr>
 <tr><td>⌘[, ⌘]</td><td>Ctrl+[, Ctrl+]</td><td>Back, forward</td></tr>
 <tr><td>⌘,</td><td>Ctrl+,</td><td>Settings</td></tr>
 <tr><td>⌘L</td><td>Ctrl+L</td><td>Lock</td></tr>

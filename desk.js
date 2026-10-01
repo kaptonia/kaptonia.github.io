@@ -1,6 +1,6 @@
-/* 功能四块:照 Zikaron Desk 0.1.4 的界面重做的片段,四块共用一本示例账本。
+/* 功能四块:照 Zikaron Desk 0.2.0 的界面重做的片段,四块共用一本示例账本。
    全是示例:不连链,不用钥匙。唯一真算的是拖入文件的指纹,在浏览器里算 SHA-256,文件不离开本机。
-   界面上的话两语都在这里,按页面的 lang 取;字照应用的 lang.rs。控件、圆角、高度照 0.1.4 的 zikaron-ui。 */
+   界面上的话两语都在这里,按页面的 lang 取;字照应用的 lang.rs。控件、圆角、高度照 0.2.0 的 zikaron-ui。 */
 (() => {
 'use strict';
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -62,7 +62,7 @@ const byseq = s => E.find(e => e.seq === +s);
 const queue = () => E.filter(e => e.lamp === 'q');
 const later = (ms, fn) => { const g = gen; setTimeout(() => { if (g === gen) fn(); }, ms); };
 const gstate = g => g.revokedBy != null ? ['grey', T('已撤销', 'Revoked')] : now() > g.until ? ['warn', T('已到期', 'Expired')] : ['ok', T('有效', 'Active')];
-const six = g => ['ok', 'ok', 'ok', g.lamp === 'ok' ? 'ok' : g.lamp === 'q' ? 'bad' : 'warn', now() <= g.until ? 'ok' : 'bad', g.revokedBy != null ? 'bad' : 'ok'];
+const six = g => ['ok', 'ok', 'ok', g.lamp === 'ok' ? 'ok' : 'warn', now() <= g.until ? 'ok' : 'bad', g.revokedBy != null ? 'bad' : 'ok'];
 const verdict = v => { const bad = v.filter(x => x === 'bad').length; return bad ? ['bad', T(`${bad} 项不符`, `${bad} do not match`)] : v.includes('warn') ? ['warn', T('未全部核成', 'Not everything could be checked')] : ['ok', T('全部相符', 'All match')]; };
 
 function reset() {
@@ -135,7 +135,8 @@ function sign() {
 function revoke(seq) {
   const g = byseq(seq);
   if (!g || g.revokedBy != null) return;
-  const r = { seq: E.length, type: 'revocation', target: g.seq, lamp: 'q', at: null };
+  // 0.2.0 签的授权：撤销时在任钥当场向撤销合约发一笔告示，这一条随告示上链
+  const r = { seq: E.length, type: 'revocation', target: g.seq, lamp: 'ok', at: now() };
   E.push(r);
   g.revokedBy = r.seq;
   S.chk.seq = g.seq;
@@ -380,24 +381,19 @@ function drawGrant() {
     <div class="zd-card list">${rows.length ? rows.map(g => { const st = gstate(g); return `<button class="zd-tr zd-g4 click" data-act="grow" data-seq="${g.seq}" data-k="g${g.seq}|1"><span class="el">${esc(byseq(g.rec).name)}</span><span class="mono t">${day(g.from).slice(5)}${TO}${day(g.until).slice(5)}</span><span data-k="gs${g.seq}|${st[1]}">${pill(st[0], st[1])}</span><span data-k="gl${g.seq}|${g.lamp}">${mark(LAMP[g.lamp][3])}</span></button>`; }).join('') : `<div class="zd-empty">${T('还没有授权', 'No grants yet')}</div>`}</div>
   </div>`);
 }
-function depth(r) {
-  const H = recs().filter(e => e.h === r.h), A = H.filter(e => e.lamp === 'ok'), s0 = Math.min(...H.map(e => e.seq)), s1 = Math.max(...H.map(e => e.seq));
-  return { earliest: A.length ? Math.min(...A.map(e => e.at)) : null, deepest: A.length, span: s1 - s0 + 1, anchored: E.filter(e => e.seq >= s0 && e.seq <= s1 && e.lamp === 'ok').length };
-}
 const tog = (on, act, dis) => `<button class="zd-tog ${on ? 'on' : ''}" role="switch" aria-checked="${on}" data-act="${act}" ${dis ? 'disabled' : ''}></button>`;
 function drawKit() {
-  const sel = kitSel(), un = sel.filter(e => e.lamp !== 'ok'), first = sel[0], d = first ? depth(first) : null, m = S.made;
+  const sel = kitSel(), un = sel.filter(e => e.lamp !== 'ok'), m = S.made;
   put('kit', title(T('导出记录包', 'Export record kit')) + `<div class="zd-body">
     ${m ? `<div class="zd-okline big" data-k="made|${m.name}" data-fx="toast">${mark('ok')}<span>${T(`记录包已导出 · ${m.entries} 个条目 · ${m.files} 个文件`, `Record kit exported · ${m.entries} entries · ${m.files} files`)}</span></div>` : ''}
     <div class="zd-card form">
       <div class="zd-row act"><span class="k">${T('条目范围', 'Entry range')}</span><span class="v" data-k="n|${sel.length}">${sel.length ? T(`已选 ${sel.length} 条`, `${sel.length} selected`) : T(`全部 ${E.length} 条`, `All ${E.length}`)}</span>${key(T('选择', 'Select'), '', 'data-act="kitpick"')}</div>
-      ${un.length ? `<div class="zd-callout" data-k="un|${un.length}">${gl('info', 16)}<div><p>${T(`所选里有 ${un.length} 条还没上链:包里没有这几条的上链证明`, `${un.length} selected entries are not on chain yet: the package holds no on-chain proof for them`)}</p>${key(T('现在上链', 'Put on chain now'), `guide ${S.send ? 'is-busy' : fst('send')}`, 'data-act="send" data-zdo="kit"')}</div></div>` : ''}
+      ${un.length ? `<div class="zd-callout" data-k="un|${un.length}">${gl('info', 16)}<div><p>${T(`所选里有 ${un.length} 条还没上链:包里没有这几条的上链位置`, `${un.length} selected entries are not on chain yet: the package does not say where they are anchored`)}</p>${key(T('现在上链', 'Put on chain now'), `guide ${S.send ? 'is-busy' : fst('send')}`, 'data-act="send" data-zdo="kit"')}</div></div>` : ''}
       <div class="zd-row act"><span class="k">${T('导出为文件夹', 'Export as a folder')}</span>${tog(S.folder && !S.sealed, 'kfolder', S.sealed)}</div>
       <div class="zd-row act"><span class="k">${T('启用记录包加密', 'Encrypt the record package')}</span>${tog(S.sealed, 'ksealed')}</div>
     </div>
-    <div class="zd-gh">${T('读数与基准(不进包)', 'Readings and reference (not in the package)')}</div>
-    <div class="zd-card form">${d ? row(T('读的是', 'Reading for'), `#${first.seq} · ${esc(first.name)}`) + row(T('首次存证', 'First recorded'), `<span class="mono" data-k="d1|${d.earliest}">${day(d.earliest)}</span>`) + row(T('最大深度', 'Max depth'), `<span data-k="d2|${d.deepest}">${d.deepest}</span>`) + row(T('连续上链', 'Continuity'), `<span data-k="d3|${d.anchored}/${d.span}">${d.anchored} / ${d.span}</span>`)
-      : row(T('读的是', 'Reading for'), '<span class="ph">—</span>')}</div>
+    <div class="zd-gh">${T('所选记录的原件', 'Originals of the selected records')}</div>
+    <div class="zd-card form">${sel.length ? sel.map(e => `<div class="zd-row" data-k="o${e.seq}|1">${gl('doc', 15)}<span class="k el">${esc(e.name)}</span><span class="v mono">#${e.seq}</span></div>`).join('') : row(T('原件', 'Originals'), `<span class="ph">${T('无', 'None')}</span>`)}</div>
     <div class="zd-foot end">${key(T('核验并导出', 'Verify and export'), 'primary', `data-act="kitgo" ${sel.length ? '' : 'disabled'}`)}</div>
   </div>`);
 }
@@ -407,7 +403,7 @@ function drawCheck() {
 }
 function summary(tone, icon, head, sub, cells, right = '', k = 'sum|1') {
   return `<div class="zd-card form sum" data-k="${k}"><div class="zd-sumh"><span class="zd-ico ${tone}">${gl(icon, 21)}</span><div class="tx"><b>${head}</b>${sub ? `<span>${sub}</span>` : ''}</div>${right}</div>
-    <div class="zd-cells">${cells.map(([k, v]) => `<div><i>${k}</i><b>${v}</b></div>`).join('')}</div>`;
+    ${cells.length ? `<div class="zd-cells">${cells.map(([k, v]) => `<div><i>${k}</i><b>${v}</b></div>`).join('')}</div>` : ''}`;
 }
 function checkGrant() {
   const c = S.chk, g = byseq(c.seq), v = six(g), done = c.step >= 6, vd = verdict(v), code = 'zikaron-grant:' + btoa(hex(9000 + g.seq, 40)).replace(/=+$/, '');
@@ -424,13 +420,12 @@ function checkKit() {
   const drop = `<button class="zd-drop tall" data-act="vkit">${gl('box', 26)}<b>${T('拖入记录包或记录文件', 'Drop a record kit or record file')}</b><span>${T('或点按选择', 'or click to choose')}${S.made ? '' : ''}</span></button>`;
   if (!vk) return drop + `<div class="zd-hintline">${T('点按即核验「导出记录包」里那一包', 'Click to verify the package from “Export record kit”')}</div>`;
   if (!vk.step) return drop + `<div class="zd-card form sum" data-k="sum|skel"><div class="zd-sumh"><span class="zd-skel" style="width:40px;height:40px;border-radius:12px"></span><div class="tx"><span class="zd-skel" style="width:160px"></span><span class="zd-skel" style="width:90px;margin-top:6px"></span></div></div></div>`;
-  if (vk.kit.sealed) return drop + `<div class="zd-okline" data-k="deny|${vk.id}" data-fx="toast">${mark('bad')}<span>${T('本机的身份都不是这份记录包的接收方', 'No identity on this machine is the recipient of this record package')}</span></div>`;
-  const items = vk.kit.seqs.map(byseq).filter(Boolean), un = items.filter(e => e.lamp !== 'ok'), first = items[0], d = first ? depth(first) : null;
-  const tone = un.length ? 'warn' : 'ok', took = S.took;
-  return drop + summary(tone, un.length ? 'info' : 'shield', T('记录包完整,签名有效', 'Record kit intact, signatures valid'), esc(vk.kit.name),
-      [[T('首次存证', 'First recorded'), `<span class="mono">${d ? day(d.earliest) : '—'}</span>`], [T('最大深度', 'Max depth'), d ? d.deepest : '—'], [T('连续上链', 'Continuity'), d ? `${d.anchored} / ${d.span}` : '—']],
-      key(T('取出原件', 'Take out originals'), '', `data-act="extract" ${items.length ? '' : 'disabled'}`), `sum|${vk.id}`)
-    + (un.length ? `<div class="zd-row">${mark('warn')}<span class="k">${T('上链状态', 'On-chain state')}</span><span class="v">${T(`${un.length} 条未上链`, `${un.length} not on chain`)}</span></div>` : '') + '</div>'
+  if (vk.kit.sealed) return drop + `<div class="zd-okline" data-k="deny|${vk.id}" data-fx="toast">${mark('bad')}<span>${T('这份加密包不是给本机身份的', 'This encrypted package is not for an identity on this machine')}</span></div>`;
+  // 没上链的记录各算一处不符
+  const items = vk.kit.seqs.map(byseq).filter(Boolean), un = items.filter(e => e.lamp !== 'ok'), took = S.took;
+  return drop + summary(un.length ? 'bad' : 'ok', un.length ? 'info' : 'shield', un.length ? T(`有 ${un.length} 处不符。`, `${un.length} mismatches.`) : T('记录包完整,签名有效', 'Record kit intact, signatures valid'),
+      un.length ? T('查看错误详情,与对方核实后再接收。', 'See the error details and confirm with the sender before accepting.') : esc(vk.kit.name), [],
+      key(T('取出原件', 'Take out originals'), '', `data-act="extract" ${items.length ? '' : 'disabled'}`), `sum|${vk.id}`) + '</div>'
     + (took ? `<div class="zd-okline" data-k="took|${took}" data-fx="toast">${mark('ok')}<span>${T(`已取出 ${took} 份原件`, `Took out ${took} originals`)}</span></div>` : '')
     + `<div class="zd-gh">${T('逐条记录', 'Record by record')}</div><div class="zd-card form">${items.map(e => `<div class="zd-row"><span class="k el">${esc(e.name)}</span><span class="v">${e.lamp === 'ok' ? T('已上链', 'On chain') : T('未上链', 'Not on chain')}</span>${mark(e.lamp === 'ok' ? 'ok' : 'warn')}</div>`).join('')}</div>`;
 }
@@ -448,7 +443,7 @@ const SH = {
     body: `<div class="zd-rows">${row(T('被授权方', 'Grantee'), `<span class="mono">${sa(HE)}</span>`)}${row(T('记录', 'Entry'), `#${r.seq} · ${esc(r.name)}`)}${row(T('有效期', 'Validity'), `${day(t)}${TO}${day(t + [7, 30, 90][S.gf.win] * DAY)}`)}${row(T('所附条款文件', 'Attached terms file'), TERMS[0])}${row(T('独占、转授权与范围', 'Exclusivity, sublicense and scope'), T('非独占 · 无上游 · 未写范围', 'Non-exclusive · No upstream · No scope'))}</div>`,
     keys: key(T('加入账本', 'Add to ledger'), `commit ${kst()}`, 'data-sa="sign"') }; },
   revoke: s => { const g = byseq(s.seq); return { zd: 'grant', w: 460, title: T('撤销这份授权', 'Revoke this grant'),
-    body: `<div class="zd-rows">${row(T('记录', 'Entry'), esc(byseq(g.rec).name))}${row(T('原有效期', 'Original validity'), `${day(g.from)}${TO}${day(g.until)}`)}${row(T('被授权方', 'Grantee'), `<span class="mono">${sa(g.to)}</span>`)}</div>${g.revokedBy != null ? '' : `<div class="zd-field"><label>${T('裁决文件指纹(可选)', 'Ruling file fingerprint (optional)')}</label><input class="zd-in mono" placeholder="0x"></div>`}`,
+    body: `<div class="zd-rows">${row(T('记录', 'Entry'), esc(byseq(g.rec).name))}${row(T('原有效期', 'Original validity'), `${day(g.from)}${TO}${day(g.until)}`)}${row(T('被授权方', 'Grantee'), `<span class="mono">${sa(g.to)}</span>`)}</div>${g.revokedBy != null ? '' : `<div class="zd-field"><label>${T('裁决文件指纹', 'Ruling file fingerprint')}<span class="opt">${T('可选', 'Optional')}</span></label><input class="zd-in mono" placeholder="0x"></div>`}`,
     keys: g.revokedBy != null ? '' : key(T('确认撤销', 'Revoke'), `commit ${kst()}`, `data-sa="revoke" data-seq="${g.seq}"`) }; },
   kitpick: () => ({ zd: 'kit', w: 460, title: T('条目范围', 'Entry range'),
     body: `<div class="zd-rows">${recs().map(e => `<div class="zd-row"><span class="n mono">#${e.seq}</span><span class="k el">${esc(e.name)}</span>${pillOf(e.lamp)}${tog(S.kit.has(e.seq), 'kpick" data-seq="' + e.seq)}</div>`).join('')}</div>`, keys: '' }),

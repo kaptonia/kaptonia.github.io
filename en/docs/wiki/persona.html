@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Persona · Wiki</title>
+<meta name="description" content="A Recorder can write a display name, platform accounts and chain addresses into the ledger and publish them on chain. With the chain alone, anyone can read from your identity address the faces that hold right now, and which key you are using.">
+<meta property="og:title" content="Persona · Wiki">
+<meta property="og:description" content="A Recorder can write a display name, platform accounts and chain addresses into the ledger and publish them on chain. With the chain alone, anyone can read from your identity address the faces that hold right now, and which key you are using.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/en/docs/wiki/persona.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/zikaron.en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Decentralized Infrastructure of Right">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="zh" href="../../../docs/wiki/persona.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../../style.css?v=d91b4877">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html" class=on>Wiki</a><a href="../dev/index.html">Developer<span class="xw"> guide</span></a></div></div>
+  <nav class="nav"><a href="../../index.html">Back to home</a><a class="lang" href="../../../docs/wiki/persona.html" lang="zh" hreflang="zh">中文</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>Contents</span><b>Persona</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">Start</div><a href="index.html">Overview</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">Principles<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">Introduction</a><a href="principles-cost.html">The high price of order</a><a href="principles-failure.html">When the state no longer does its job</a><a href="principles-apart.html">Decentralizing right</a><a href="principles-now.html">Why now?</a><a href="principles-truth.html">Each person bears the burden of truth</a><a href="principles-river.html">A market of order that flows like water</a><a href="principles-rules.html">Non-negotiable principles</a><a href="principles-limits.html">The real-world limits of order</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">Introduction</a><a href="start.html">Getting started</a><a href="persona.html" class=on aria-current=page>Persona</a><a href="ledger.html">Recording and anchoring</a><a href="grants.html">Grants</a><a href="kits.html">Presenting records</a><a href="verify.html">Verifying</a><a href="evidence.html">What a record proves</a><a href="keys.html">Keys and backups</a><a href="cli.html">Command line</a><a href="ai.html">AI Agents and remote operation</a><a href="alerts.html">Settings and alerts</a></div></div></div></div><div class="sg"><div class="g">Reference</div><a href="faq.html">Common questions</a><a href="glossary.html">Glossary</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){if(s[g.getAttribute('data-proj')]===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="persona" data-prev="start.html" data-next="ledger.html"><div class="kick">Wiki · <b class="zk">Zikaron</b></div><h1>Persona</h1><p class="lede">A Recorder can write a display name, platform accounts and chain addresses into the ledger and publish them on chain. With the chain alone, anyone can read from your identity address the faces that hold right now, and which key you are using.</p>
+<h2 id="page">The Persona page</h2>
+<p>On the Recorder’s sidebar, “Persona” sits below “Home”, with three tabs:</p>
+<dl>
+<div><dt>Overview</dt><dd>The display name, the identity address with its marker <code>zikaron:0x…</code>, the generation of the key in office, the home chain, and how many accounts and addresses hold under the root. “Read again” at the right of the toolbar reads the face table and each chain’s succession book once more.</dd></div>
+<div><dt>Name and faces</dt><dd>Set the display name and bind accounts and addresses.</dd></div>
+<div><dt>Home chain</dt><dd>Open the home chain, enter the books, move home and move to a new root.</dd></div>
+</dl>
+<p>The User’s sidebar has no such page.</p>
+<h2 id="home">Opening a home chain</h2>
+<p>Faces live on one chain, the home chain. On the “Home chain” tab press “Open home”: only chains whose succession book holds your key in office under the root can be chosen, and the others read “Enter the book first”. While the start of the ledger is not on chain yet, the first confirmation card sends that batch first. The home chain and the chain your records are anchored on are separate, and “Move chain” in Settings › Network moves the latter alone.</p>
+<h2 id="faces">Name, accounts and addresses</h2>
+<ul>
+<li><b>Display name:</b> “Set name” or “Change name”, 1 to 32 characters. Anyone may take the same name, so grant cards and verification results give the identity address alone.</li>
+<li><b>Accounts:</b> “Bind account” takes the platform and account name. The row is your side’s word; the other half is the marker the page gives you, shown on your profile on that platform, and a reader counts it once both sides line up.</li>
+<li><b>Addresses:</b> “Bind address” takes the address, its role, a note (optional) and that key’s “Consent signature”. The other side signs consent in their own ZIKARON with “Sign this address into a Zikaron identity” under Settings › Identity key, and you paste the whole text into the address cell; a key on this computer signs there and then with your passcode.</li>
+</ul>
+<p>Press “Write and anchor” and send it from the “Put on chain” card; read again once the block is out to see it. One sent and not yet read in the face table is marked “Not seated”; an entry readers refuse says why, and “Sign again and anchor” has the key in office sign it again. A face you no longer use ends with “Release”.</p>
+<p>Face entries go on chain in full, notes included, and stay public for good; releasing one only ends it there. Think before you write.</p>
+<h2 id="book">Entering the books</h2>
+<p>“Succession books” lists, for each chain, the key its book holds under your name, and whether that is the key in office. On a chain marked “Not entered”, press “Enter”: the root key declares the key in office in the book, and the key in office takes it up, paying that chain’s gas. Entering needs the root key; once it is out of your hands, chains not yet entered stay that way, so enter every chain you will use while the root key is on this computer. Signing grants and changing keys both read this book.</p>
+<h2 id="reroot">Moving to a new root</h2>
+<p>If the root key is lost or has leaked, press “Move to a new root” on the “Home chain” tab to move your faces to a brand new root. It runs in two parts, each in its own identity: on the old root, make the new identity, write the move and put it on chain, and send the new root its fees; then with “Switch to the new identity”, open the home chain on the new root, write the succession and put it on chain. Once each root points at the other, it reads “Checked”. Then “To carry over from the old root” in the new root’s Overview lists the old display name, accounts and addresses one by one, to bind again: accounts need the new root’s marker on the platform page, and addresses need the other side to sign consent for the new root.</p>
+<p>The move carries the faces alone and cannot be undone. The old root’s ledger, grants, revocations and key changes go on as before, and its Persona page shows only the “Moved to root” block.</p>
+<h2 id="others">Reading someone else’s faces</h2>
+<p>When you read another ledger under Verify › Look up a ledger, an “Identity faces” block below gives the display name, accounts and addresses that hold for them right now. When they have moved to a new root and both roots point at each other, it reads “Moved to root” with “Open the new root”; a claim from one side alone reads “Says it moved to root”. On the command line, <code>face-table</code> reads the same face table.</p>
+<div class="pn"><a href="start.html"><span>Previous</span>Getting started</a><a class="nx" href="ledger.html"><span>Next</span>Recording and anchoring</a></div></article></div><nav class="toc" aria-label="On this page"><div class="g">On this page</div><a href="#page">The Persona page</a><a href="#home">Opening a home chain</a><a href="#faces">Name, accounts and addresses</a><a href="#book">Entering the books</a><a href="#reroot">Moving to a new root</a><a href="#others">Reading someone else’s faces</a></nav></div>
+<script src="../../../site.js?v=8107366f" defer></script>
+</body>
+</html>

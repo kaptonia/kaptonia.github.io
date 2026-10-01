@@ -7,39 +7,42 @@ title: 文件与格式
 <div class="tw"><table>
 <thead><tr><th>成员</th><th>内容</th></tr></thead>
 <tbody>
-<tr><td><code>spec</code></td><td>规格名，<code>zikaron/1</code></td></tr>
-<tr><td><code>entryType</code></td><td>类型：<code>genesis</code>、<code>history</code>、<code>grant</code>、<code>revocation</code>、<code>adoption</code>、<code>succession</code>、<code>annotation</code>，或任何约定的新类型</td></tr>
+<tr><td><code>spec</code></td><td>规格名，<code>zikaron/2</code>；0.1.x 账本的旧段为 <code>zikaron/1</code></td></tr>
+<tr><td><code>entryType</code></td><td>类型：<code>genesis</code>、<code>history</code>、<code>grant</code>、<code>revocation</code>、<code>succession</code>、<code>migration</code>、<code>annotation</code>、<code>retraction</code>，身份的面 <code>zikaron.face/1</code>，或任何约定的新类型</td></tr>
 <tr><td><code>author</code></td><td>作者地址，小写十六进制</td></tr>
 <tr><td><code>seq</code></td><td>序号，从 0 起</td></tr>
 <tr><td><code>prev</code></td><td>前一条的编号；第一条为 <code>null</code></td></tr>
 <tr><td><code>body</code></td><td>正文，按类型而定</td></tr>
 <tr><td><code>sig</code></td><td>65 字节的 EIP-191 签名</td></tr>
 </tbody></table></div>
-<p>条目编号是它全部字节的 SHA-256。规范格式：紧凑书写，成员按字节序排列，整数按十进制书写，十六进制一律小写。详见法 §3 与 §4。</p>
+<p>条目编号是它全部字节的 SHA-256。规范格式：紧凑书写，成员按字节序排列，整数按十进制书写，十六进制一律小写。签名的消息是 <code>zikaron/2</code>、换行与签名前摘要的 64 位十六进制相接，共 76 字节。详见 <code>zikaron/2</code> §3 至 §5。</p>
 <h2 id="ledgerdir">命令行的账本目录</h2>
-<p>一个明文文件夹，每条条目一个文件，文件名为条目编号的 64 位十六进制加 <code>.entry</code>，从建起就只有本人能读写。<code>zikaron</code> 写的就是这种目录；读的子命令另外也收桌面数据目录里的账本(经凭据)、账本镜像与记录包(<code>.zkit</code> 文件或文件夹)，见<a href="cli.html#sealed">命令行</a>。严格读取时，长度为零的条目文件具名报出。</p>
+<p>一个明文文件夹，每条条目一个文件，文件名为条目编号的 64 位十六进制加 <code>.entry</code>，从建起就只有本人能读写。<code>zikaron</code> 写的就是这种目录；读的子命令另外也收桌面数据目录里的账本(经凭据)、账本镜像与记录包(<code>.zkit</code> 文件或文件夹)，见<a href="cli.html#sealed">命令行</a>。严格读取时，长度为零的条目文件具名报出。<code>migrate</code> 之后，同一个目录里有 <code>zikaron/1</code> 与 <code>zikaron/2</code> 两段条目。</p>
 <h2 id="machine">机器目录</h2>
-<p>每台机器一个。在 macOS 与 Linux 上，默认位置是 <code>~/.zikaron-desk.d/</code>，指针文件 <code>~/.zikaron-desk</code> 可以把它指到别处：一行绝对路径，以一个换行结尾，只本人可读写。在 Windows 上，指针文件与默认机器目录都在 <code>%LOCALAPPDATA%\ZIKARON\</code> 里：<code>.zikaron-desk</code> 与 <code>.zikaron-desk.d\</code>。应用每次启动时把指针写成所用的机器目录，已指向它时原样留着。机器目录只在这两处找：先看指针，再看默认位置；命令行按同样的次序找。</p>
+<p>每台机器一个。在 macOS 与 Linux 上，默认位置是 <code>~/.zikaron-desk.d/</code>，指针文件 <code>~/.zikaron-desk</code> 可以把它指到别处：一行路径，以一个换行结尾，只本人可读写；机器目录在指针所在文件夹之内时写相对那个文件夹的路径，之外时写绝对路径。在 Windows 上，指针文件与默认机器目录都在 <code>%LOCALAPPDATA%\ZIKARON\</code> 里：<code>.zikaron-desk</code> 与 <code>.zikaron-desk.d\</code>。应用每次启动时把指针写成所用的机器目录，已指向它且写法相符时原样留着，早先版本写的绝对路径即改写成相对路径。机器目录是从别处拷来的时，窗口提示「数据从 … 搬来,今读写在此处」。机器目录只在这两处找：先看指针，再看默认位置；命令行按同样的次序找。</p>
 <div class="tw"><table>
 <thead><tr><th>文件</th><th>内容</th></tr></thead>
 <tbody>
 <tr><td><code>keys-anchor.json</code></td><td>密钥库，格式 <code>zikaron-desk/keybox/3</code>，只本人可读写；错误次数也记在这里</td></tr>
-<tr><td><code>identities-anchor.json</code></td><td>身份登记，加密；每个身份选的网络也记在这里</td></tr>
+<tr><td><code>identities-anchor.json</code></td><td>身份登记，格式 <code>zikaron-desk/identities/2</code>，加密：每个身份每种角色记根、在任钥与它的世代，换过钥的另记原先的钥，换过根的记来自哪个根；每个身份选的网络也记在这里。0.2.0 首次打开时把旧形改写，0.1.x 读不了改写后的</td></tr>
 <tr><td><code>machine.json</code></td><td>机器设置，格式 <code>zikaron-desk/machine/1</code>，明文，开锁前要读，只有语言 <code>lang</code> 与外观 <code>appearance</code> 两项；别的成员不读，下次保存即去掉</td></tr>
-<tr><td><code>machine-anchor.sealed</code></td><td>加密的机器设置(种类 <code>machine-sealed</code>，格式 <code>zikaron-desk/machine/1</code>)，开锁后才读：自动锁定、新建身份时默认选中的网络 <code>network</code>、代理 <code>proxy</code>(<code>system</code>、<code>none</code> 或一处代理地址，连同用户名与密码)、命令行上链 <code>cli_anchor</code>(<code>queue</code> 为仅加入队列，缺省即自动发送)、经桌面 App 操作 <code>cli_desktop</code>(缺省开)、经凭据操作 <code>cli_alone</code>(凭据的有效秒数或 <code>never</code>，缺省关)、用过的数据目录 <code>homes</code>、上次整机备份 <code>backup</code> 与上次备份失败的时刻 <code>backup_failed</code>；其余成员原样保留</td></tr>
+<tr><td><code>machine-anchor.sealed</code></td><td>加密的机器设置(种类 <code>machine-sealed</code>，格式 <code>zikaron-desk/machine/1</code>)，开锁后才读：自动锁定、新建身份时默认选中的网络 <code>network</code>、代理 <code>proxy</code>(<code>system</code>、<code>none</code> 或一处代理地址，连同用户名与密码)、命令行上链 <code>cli_anchor</code>(<code>queue</code> 为仅加入队列，缺省即自动发送)、经桌面 App 操作 <code>cli_desktop</code>(缺省开)、经凭据操作 <code>cli_alone</code>(凭据的有效秒数或 <code>never</code>，缺省关)、用过的数据目录 <code>homes</code>、上次整机备份 <code>backup</code> 与上次备份失败的时刻 <code>backup_failed</code>、REST API 的钥 <code>rest_keys</code>(按服务)；其余成员原样保留</td></tr>
 <tr><td><code>machine-mark</code></td><td>本机的机器标，32 位小写十六进制加一个换行，明文，首次用到时生成；数据目录的写者标拿它比对</td></tr>
 <tr><td><code>read-networks.json</code></td><td>只读网络，格式 <code>zikaron.read-networks/1</code>，明文，所有身份共用，一个也没有时不留文件；命令行经凭据找接收方公钥时也读它</td></tr>
-<tr><td><code>checked/facts.json</code></td><td>已核对事实，格式 <code>zikaron.checked-facts/1</code>，加密，不进任何镜像、备份或导出件</td></tr>
+<tr><td><code>checked/</code></td><td>已核对事实 <code>facts.json</code>(格式 <code>zikaron.checked-facts/2</code>)、已读定的链上日志 <code>logs.json</code> 与 <code>logs-&lt;段&gt;.json</code>(记到链头往下 64 块)、已读回的撤销告示 <code>noticed.json</code>、账本检查的结果 <code>audit-&lt;十六进制&gt;.json</code>，都加密，不进任何镜像、备份或导出件</td></tr>
 <tr><td><code>kits/index.json</code></td><td>记录包索引，明文，见下文</td></tr>
 <tr><td><code>kits/links.json</code></td><td>手填的记录包取处，加密</td></tr>
 <tr><td><code>kits/verified/</code></td><td>核验结果档，明文，见下文</td></tr>
+<tr><td><code>kits/exports.json</code></td><td>这台机器写过的明文导出件名单 <code>{"exports":[{"at","digest","kind","path"}]}</code>，<code>kind</code> 为 <code>kit</code>、<code>grant</code> 或 <code>mirror</code>，加密；「清理明文导出」与 <code>clean</code> 照它删</td></tr>
 <tr><td><code>records/index.json</code></td><td>签入时的文件名与位置，加密；命令行经凭据 <code>history --file</code> 写进来的文件也记在这里</td></tr>
 <tr><td><code>backup/index.json</code></td><td>上次整机备份收了哪些条目与授权，格式 <code>zikaron-desk/backup-index/1</code>，加密；备份灯据它数出备份之后新增的条数；不进备份，恢复时另写一份</td></tr>
-<tr><td><code>cli-sent/</code></td><td>命令行自持私钥运行 <code>anchor</code> 时签过的交易，明文：每次锚定一个文件夹，名为链号、发送账户、去处(登记合约，自转账时即发送账户本身)与调用数据合起来的 SHA-256 前 16 字节(32 位十六进制)；里面按 <code>0</code>、<code>1</code>、<code>2</code> 编号，每个文件是 <code>{"nonce","tx"}</code>，或标记作废的 <code>{"void"}</code>；只记 nonce 与交易哈希，文件只增</td></tr>
-<tr><td><code>cli-credential-anchor.json</code></td><td>命令行的凭据，「经凭据操作」开着时才有，只本人可读写；规范 JSON，恰有四个成员：<code>expires</code>(到期的 Unix 秒，不过期为 <code>null</code>)、<code>issued</code>(签发的 Unix 秒)、<code>key</code>(一把随机的 32 字节钥)、<code>master</code>(随机数加以这把钥经 XChaCha20-Poly1305 封起来的主钥，附加数据 <code>zikaron/cli-credential/1</code>)；有效期一分钟到一年或不过期，每次用都核期限；关掉开关、到期、换主钥即删，改口令照用，不进备份</td></tr>
+<tr><td><code>cli-sent/</code></td><td>命令行自持私钥运行 <code>anchor</code>、<code>revoke</code> 时签过的交易：每次锚定一个文件夹，名为链号、发送账户、去处与调用数据合起来的 SHA-256 前 16 字节(32 位十六进制)；里面按 <code>0</code>、<code>1</code>、<code>2</code> 编号，每个文件解开后是 <code>{"nonce","tx"}</code>，或标记作废的 <code>{"void"}</code>；只记 nonce 与交易哈希，文件只增。每个文件以发送那把钥导出的钥加密，只有持这把钥的人读得懂；旁边的 <code>logs-&lt;32 位十六进制&gt;</code> 是直发读过的日志，同样加密</td></tr>
+<tr><td><code>cli-read/</code></td><td>命令行不带凭据也不带钥的读(<code>scan --endpoint</code>、<code>check-grant</code>、<code>chain-check</code>、<code>grant-package --package</code> 等)所记的链上日志，明文，只本人可读写；只有链上公开之事，节点地址只记摘要</td></tr>
+<tr><td><code>cli-credential-anchor.json</code></td><td>命令行的凭据，「经凭据操作」开着时才有，只本人可读写；规范 JSON，恰有三个成员：<code>expires</code>(到期的 Unix 秒，不过期为 <code>null</code>)、<code>issued</code>(签发的 Unix 秒)、<code>passes</code>(程序钥的列表，至多 16 行，每行恰有 <code>added</code> 添加时刻、<code>master</code> 以那把程序钥经 XChaCha20-Poly1305 封起来的主钥(附加数据 <code>zikaron/cli-credential/2</code>)、<code>note</code> 备注)。文件里没有钥；程序钥是 <code>zkp_</code> 加 64 位十六进制，只在添的那一刻显示一次。有效期一分钟到一年或不过期，每次用都核期限；删一把钥即删那一行，关掉开关、到期、换主钥即整份删去，改口令照用，不进备份。0.1.x 留下的旧凭据档不认，遇到即删</td></tr>
 <tr><td><code>adopted-salt</code>、<code>adopted-list</code></td><td>收编清单，明文：盐文件是 64 位小写十六进制加一个换行；清单每本收编的账一行，内容是盐加根条目号的 SHA-256，不含账本名、路径或条目号；命令行写明文账本目录之前据它判 <code>E_ADOPTED</code></td></tr>
 <tr><td><code>handed-pens</code></td><td>交接清单，明文：每本交出或收下的账一行，以同一把盐盲化的根条目号为键；命令行与桌面写之前都先读它</td></tr>
 <tr><td><code>zikaron-door-0x…</code></td><td>桌面应用为打开的数据目录开的本机通道，名字取机器目录与数据目录两条规范路径的 SHA-256 前 8 字节(<code>0x</code> 加 16 位十六进制)；macOS 与 Linux 上是机器目录里的本机套接字文件，只本人可读写；Windows 上是命名管道 <code>\\.\pipe\zikaron-door-0x…</code>，只本用户可连、拒收别的机器；锁定、关闭数据目录或退出时关上，「经凭据操作」开着时不开</td></tr>
+<tr><td><code>keys-anchor.lock</code></td><td>密钥库的锁文件</td></tr>
 <tr><td><code>set-aside/</code></td><td>主钥已失、永久封存的文件，字节原样，按 1、2、3 编号平铺；目录已有时为 <code>set-aside-2</code>、<code>-3</code></td></tr>
 </tbody></table></div>
 <p>在 macOS 与 Linux 上，机器目录从 <code>HOME</code> 算起；在 Windows 上从 <code>USERPROFILE</code> 算起(未设时取系统的用户配置文件夹)：它就是系统的用户配置文件夹时在 <code>%LOCALAPPDATA%\ZIKARON\</code>，否则在它下面的 <code>AppData\Local\ZIKARON\</code>。应用只用自己的密钥库，系统钥匙串保持原样。</p>
@@ -47,9 +50,9 @@ title: 文件与格式
 <p>每个身份的每种角色一个，默认放在机器目录下，角色子目录为 <code>author</code>(记录者)或 <code>grantee</code>(使用方)。数据目录里不存任何绝对路径，整个复制到别处或别台机器，原样读回。里面四个子目录：</p>
 <dl>
 <div><dt><code>ledger/</code></dt><dd>账本，每条条目一个加密文件。</dd></div>
-<div><dt><code>kits/</code></dt><dd>导出的记录包、授权文件、凭证、快照，以及签发时留存的条款文件(<code>kits/terms/</code>)。</dd></div>
-<div><dt><code>grants-held/</code></dt><dd>收到的授权，每份附上次复核的结论；收下的授权文件在 <code>grants-held/files/</code>。</dd></div>
-<div><dt><code>settings/</code></dt><dd>设置 <code>desk.json</code>(含这个数据目录的网络、自动上链与「隐藏本机删除的条目」)、待上链队列 <code>queue.json</code>、上次账本检查 <code>last-audit.json</code>、加密的目录标签 <code>home-label.json</code>(这个数据目录的随机编号，以及它属于哪个身份的哪种角色)、明文的写者标 <code>writer-mark</code>(一行，写着由哪台机器写入)，以及只让一处写入的锁 <code>writer.lock</code>(「经凭据操作」开着时，桌面与命令行每写一笔各拿一次，写完即放)。</dd></div>
+<div><dt><code>kits/</code></dt><dd>导出的记录包与包旁的 <code>&lt;包名&gt;.proofs/</code>、旧段的 <code>&lt;名&gt;-kit1.zkit</code>、授权包、凭证、快照，以及签发时留存的条款文件(<code>kits/terms/</code>)。</dd></div>
+<div><dt><code>grants-held/</code></dt><dd>收到的授权，每份附上次复核的结论；收下的授权包与授权文件在 <code>grants-held/files/</code>。</dd></div>
+<div><dt><code>settings/</code></dt><dd>设置 <code>desk.json</code>(含这个数据目录的网络与换链前的链 <code>earlier</code>、REST API 行 <code>restApis</code> 与开关 <code>restApiMode</code>、节点最大问数 <code>logAsks</code>、自动上链与「隐藏本机删除的条目」)、待上链队列 <code>queue.json</code>、上次账本检查 <code>last-audit.json</code>、加密的目录标签 <code>home-label.json</code>(这个数据目录的随机编号，以及它属于哪个身份的哪种角色)、明文的写者标 <code>writer-mark</code>(一行，写着由哪台机器写入)，以及只让一处写入的锁 <code>writer.lock</code>(「经凭据操作」开着时，桌面与命令行每写一笔各拿一次，写完即放)。</dd></div>
 </dl>
 <p>数据目录的文件夹名和账本里的文件名，都由一把本机名钥转写，地址与条目编号由此从文件名上隐去；内容逐文件加密。要给别的工具读，导出账本镜像。</p>
 <p>写入锁由系统内核持有，进程一结束即放开，断电与强行结束也一样；它只归应用自己的进程，从应用里启动的程序另起自己的进程。内核锁只管一台机器，所以另有写者标：打开一个数据目录时，写者标写着别台机器，或这一版读不成，这个窗口就只读，等你选「改由本机写」才改写写者标并接管。打开时还先读目录标签，标签属于别的身份或角色即拒，这个数据目录原样留着。数据目录的标签由第一个以写者打开或写进它的窗口写下，只读打开不写。</p>
@@ -76,24 +79,21 @@ title: 文件与格式
 <p>标准以太坊 keystore(V3)：scrypt(N=262144、r=8、p=1)、aes-128-ctr，文件名为 <code>UTC--&lt;时间&gt;--&lt;40 位十六进制地址&gt;</code>，权限 0600，以导出时设定的文件密码(至少 8 位)加密。写出后应用读回核对格式与地址，相符才算导出成功。</p>
 <p>导入时两种派生都认：scrypt，以及 pbkdf2(hmac-sha256，轮数 1 至 2<sup>24</sup>)。scrypt 参数须在界内：内存 128·r·N 至多 2<sup>30</sup> 字节，p 为 1 至 16，总工作量 128·r·N·p 至多 2<sup>32</sup> 字节；密钥库与整机备份读参数时用同一组界限。坏的或超界的文件在派生之前即拒。</p>
 <h2 id="kit">记录包</h2>
-<p>格式由 zikaron.kit/1 §7 规定。导出缺省是一个 <code>.zkit</code> 文件，要发布到网址时导出为文件夹；核验时两种都收。展开后是：</p>
+<p>格式由 <code>zikaron.kit/2</code> §4 规定。导出缺省是一个 <code>.zkit</code> 文件，要发布到网址时导出为文件夹；核验时两种都收。展开后是：</p>
 {{code:
 kit-3fa9c2e1/
   manifest.json            清单
   entries/<64 位十六进制>.zk1   条目，每条一个文件
   files/<路径>              原文件与附件
   files/verify.md          给收件方的核验说明
-  proofs/<路径>             上链证明
 }}
-<p>清单列出每个条目的编号，每个文件的路径、大小与 SHA-256，以及每份证明对应的交易；包里出现清单之外的文件，核验即失败。记录包编号是清单字节的 SHA-256。包内路径只用 <code>a-z</code>、<code>0-9</code>、<code>.</code>、<code>_</code>、<code>-</code>；有附件改过名时，<code>files/zikaron-names.json</code> 记下原名与包内名的对照，改名规则为 <code>&lt;转写名&gt;-&lt;原名 SHA-256 前八位&gt;.&lt;扩展名&gt;</code>。</p>
+<p>清单 <code>manifest.json</code> 是规范 JSON，恰有这些成员：<code>spec</code>(<code>zikaron.kit/2</code>)、<code>root</code>(账本的根，或 <code>null</code>)、<code>entries</code>(条目编号)、<code>files</code>(每个文件的 <code>path</code>、<code>sha256</code>、<code>size</code>，改过名的另有原名 <code>name_md</code>)、<code>contents</code>(每件原件的内容指纹 <code>content</code> 与它在包里的 <code>path</code>，可以是一个文件，也可以是一个文件夹)、可选的 <code>anchoredOn</code>(<code>chainId</code>、<code>registry</code>、<code>fromBlock</code>)与 <code>anchors</code>(每行 <code>entry_id</code>、<code>chainId</code>、<code>tx</code>)，以及附言 <code>note_md</code>。包里出现清单之外的文件，核验即失败。记录包编号是清单字节的 SHA-256。包内路径只用 <code>a-z</code>、<code>0-9</code>、<code>.</code>、<code>_</code>、<code>-</code>，改名规则为 <code>&lt;转写名&gt;-&lt;原名 SHA-256 前八位&gt;.&lt;扩展名&gt;</code>，原名记在那一行的 <code>name_md</code> 里。</p>
 <p>导出的记录包名为 <code>kit-</code> 加所选里序号最小的那件记录的内容指纹前八位，单个文件再加 <code>.zkit</code>；所选只含其他条目时为 <code>kit</code>，同名已有即编号为 <code>-2</code>、<code>-3</code>。加密记录包缺省名为 <code>kit.zkit</code>，不取包里的任何内容，同名已有即顺延编号。</p>
-<p>导出时，清单里附言 <code>note_md</code> 的末尾自动加一行，写明锚在哪条链：</p>
-{{code:
-anchored-on: eip155:<链号> · registry <小写合约地址> · from <起始区块>
-}}
-<p>分隔符是「空格、<code>·</code>(U+00B7)、空格」，不随界面语言变，取自导出那一刻这个数据目录的网络；没配网络就不加，附言原本以这样一行结尾时先去掉再加。这一行属工具层的约定，法照旧只读链上的锚：核验时据它提示要添加的网络。</p>
+<p>导出时，清单的 <code>anchoredOn</code> 写明锚在哪条链，取自导出那一刻这个数据目录的网络，没配网络就不写；<code>anchors</code> 列出锚定各条目的交易。两项都是给读者的数据，法照旧只读链上的锚：核验时据它提示要添加的网络。0.1.x 的 kit/1 包把这件事写在附言末尾的一行 <code>anchored-on: eip155:&lt;链号&gt; · registry &lt;小写合约地址&gt; · from &lt;起始区块&gt;</code>，读旧包时照读。</p>
+<p>不加密的记录包导出时，包旁另写一个文件夹 <code>&lt;包名&gt;.proofs/</code>：一个所锚哈希一份 <code>0x&lt;哈希&gt;.json</code>，内容 <code>{"form":"zikaron.anchor-proofs/1","proofs":[…],"root":"0x…"}</code>，每条证明带 <code>chainId</code>、<code>emitter</code>、<code>hash</code>、<code>header</code>、<code>index</code>、<code>parent</code>、<code>receipt</code>、<code>receiptProof</code>、<code>senderProof</code>、<code>tx</code>、<code>txProof</code>，即块头、交易与回执及它们在块里的证明、发送钥的账户证明，有了它们可以离线核锚。发布到网址时也放在包旁。加密的包不写。</p>
+<p>账本有 0.1.x 的旧段时，同一处另写一份 <code>&lt;名&gt;-kit1.zkit</code>：<code>zikaron.kit/1</code> 的包，只载旧段条目及其原件，给还在用 0.1.x 的人读；改过名的附件在这种包里记在 <code>files/zikaron-names.json</code>。</p>
 <h2 id="addressed">加密记录包</h2>
-<p>加密给一个接收方的记录包是单个文件，扩展名照用 <code>.zkit</code>，里面是逐字节原样的普通单文件记录包：</p>
+<p>加密给一个接收方(封给那个根的在任钥)的记录包是单个文件，扩展名照用 <code>.zkit</code>，里面是逐字节原样的普通单文件记录包：</p>
 {{code:
 "zikaron-kit-addressed\n" · 版本(1 字节，现为 1) · 一次性公钥(33 字节，压缩)
 段 0 · 段 1 · …        每段 64 KiB 明文加 16 字节标签，末段较短
@@ -120,32 +120,32 @@ anchored-on: eip155:<链号> · registry <小写合约地址> · from <起始区
 <tr><td><code>oneTimeKey</code></td><td>加密记录包的一次性公钥(十六进制)，用来认出本机那一份；普通包没有这一项。行里不记接收方，其余各项读自加密前的明文包</td></tr>
 </tbody></table></div>
 <h2 id="verified">核验结果档</h2>
-<p>每核验一个记录包、授权文件或发布地址，应用在机器目录的 <code>kits/verified/</code> 里写一份结果，文件名是 <code>0x&lt;包清单文件的 sha256&gt;.json</code>，再核整份替换。格式名 <code>zikaron.kit-verification/1</code>，明文、只本人可读写，规范 JSON：</p>
+<p>每核验一个记录包、授权包或发布地址，应用在机器目录的 <code>kits/verified/</code> 里写一份结果，文件名是 <code>0x&lt;包清单文件的 sha256&gt;.json</code>，再核整份替换。格式名 <code>zikaron.kit-verification/1</code>，明文、只本人可读写，规范 JSON：</p>
 {{code:
-{"anchors":[…],"at":<秒>,"basis":{…}?,"core":<hex32>,"form":"zikaron.kit-verification/1",
- "kit":<hex32>?,"kitVerdict":{"subject":"…"?,"verdict":"…"},"manifestSha256":<hex32>,
- "missed":[{"chainId":…,"reading":"down"|"fingerprint","registry":"0x…"}],
+{"at":<秒>,"basis":{"chains":[{"chainId","fromBlock","toBlock"}]}?,"form":"zikaron.kit-verification/1",
+ "kit":<hex32>?,"kitVerdict":{"verdict":"…"},"manifestSha256":<hex32>,
  "records":[{"anchor":{"blockNumber","blockTimestamp","chainId","registry","tx"}|null,"content":<hex32>}]}
 }}
 <dl>
-<div><dt><code>records</code></dt><dd>包里每件记录一行：内容指纹，以及最早计入的那一枚锚；没上链的，或有链没读成而读成的链上找不到锚的，写 <code>null</code>。</dd></div>
-<div><dt><code>anchors</code></dt><dd>这一次扫到的锚，各带它的登记合约。</dd></div>
-<div><dt><code>basis</code>、<code>missed</code></dt><dd>这一次读成的链，与没读成的网络及其读法代码：<code>down</code> 不通，<code>fingerprint</code> 指纹不符。</dd></div>
-<div><dt><code>core</code></dt><dd>判这一次的核的摘要。</dd></div>
+<div><dt><code>records</code></dt><dd>包里每件记录一行：内容指纹，以及最早计入的那一枚锚；没上链的，或有链没读成而读成的链上找不到锚的，写 <code>null</code>。包不成立时为空。</dd></div>
+<div><dt><code>basis</code></dt><dd>这一次读成的各条链与读到的区块窗，只在包成立且读了链时有。</dd></div>
+<div><dt><code>kit</code>、<code>kitVerdict</code></dt><dd>包成立时的记录包编号，与包的判定。</dd></div>
 </dl>
-<p>包不成立也写，只写判定；包成立而这一次一条链也没读成时不写。应用自己只写不读，这份档也不改任何判定，见<a href="integrate.html#kits">接入</a>。</p>
+<p>包不成立也写，只写判定与清单指纹；包成立而这一次一条链也没读成时不写。应用自己只写不读，这份档也不改任何判定，见<a href="integrate.html#kits">接入</a>。</p>
 <h2 id="code">授权码与凭证</h2>
-<p>文本 <code>zikaron-grant:</code> 后接一段或多段，段间以 <code>.</code> 连接。每段是一条授权条目的规范字节，经 base64url 编码(省去填充)；多段时，从最初作者的授权依次排到当前这一份。全长上限 2,953 字节，恰为一个二维码的容量(版本 40、字节模式、纠错等级 L)。格式见 zikaron.kit/1 §6。粘贴进来的授权码，先去掉换行、空格与看不见的字符(零宽字符、软连字符、字节序标记)，再判形：形不对的具名拒收。</p>
+<p>文本 <code>zikaron-grant:</code> 后接一段或多段，段间以 <code>.</code> 连接。每段是一条授权条目的规范字节，经 base64url 编码(省去填充)；多段时，从最初作者的授权依次排到当前这一份。全长上限 2,953 字节，恰为一个二维码的容量(版本 40、字节模式、纠错等级 L)。格式见 <code>zikaron.kit/2</code> §3；每段可以是两部法之下的授权条目。粘贴进来的授权码，先去掉换行、空格与看不见的字符(零宽字符、软连字符、字节序标记)，再判形：形不对的具名拒收。</p>
 <p>凭证文件夹名为 <code>badge-</code> 加授权编号前十位，里面的 <code>badge.txt</code> 是原样的文本，<code>badge.svg</code> 是它的二维码。</p>
-<h2 id="zkgrant">授权文件</h2>
-<p>扩展名 <code>.zkgrant</code>，文件名为 <code>grant-</code> 加授权编号前十位。它是一个容器：第一行 <code>zikaron-kit-file/1</code>，之后每一项写成「包内路径、换行、十进制长度、换行、字节、换行」，清单在前，其余按字节序。长度只认编码器的写法：十进制数字，零写作 <code>0</code>，其余以 1 至 9 开头。读进内存的读法(授权文件、从发布地址取来的记录包)上限为总长 64 MiB、4096 项；记录包文件逐项写、逐项读，总长不设上限。它的读法只有一处（<code>zikaron_glue::grantfile</code>），应用与命令行的 <code>check-grant</code> 共用。里面装着：</p>
+<h2 id="zkgrant">授权包</h2>
+<p>扩展名 <code>.zkgrant</code>，格式由 <code>zikaron.kit/2</code> §5 规定。文件名为 <code>grant-</code> 加授权编号前十位；桌面导出时带原件的再加 <code>-original</code>，加密给被授权方的再加 <code>-sealed</code>。它是一个容器：第一行 <code>zikaron-kit-file/1</code>，之后每一项写成「包内路径、换行、十进制长度、换行、字节、换行」，清单在前，其余按字节序。长度只认编码器的写法：十进制数字，零写作 <code>0</code>，其余以 1 至 9 开头。读进内存的读法(授权包、从发布地址取来的记录包)上限为总长 64 MiB、4096 项；记录包文件逐项写、逐项读，总长不设上限。它的读法只有一处（<code>zikaron_glue::grantfile</code>），应用与命令行的 <code>check-grant</code> 共用。里面装着：</p>
 <ul>
 <li><code>manifest.json</code>；</li>
-<li><code>entries/*.zk1</code>：授权链各跳的条目，授权在本角色账本里时，连同签发者账本；</li>
-<li><code>files/zikaron-grant.txt</code>(授权码)、<code>files/terms/…</code>(条款文件)、<code>files/verify.md</code>，以及可选的 <code>files/publish.txt</code>(导出这份授权文件的数据目录所设的发布地址)。</li>
+<li><code>entries/*.zk1</code>：授权链的每一跳，以及签发者账本里核验要用的部分。带撤销成员的那一跳只带它所名的记录与账本的创世、换钥、迁移(旧段亦然)，撤没撤以链上的告示为准；不带成员的旧授权带整本账；</li>
+<li><code>files/zikaron-grant.txt</code>(授权码)、<code>files/terms/…</code>(条款文件)、<code>files/verify.md</code>，以及可选的 <code>files/publish.txt</code>(导出这份授权包的数据目录所设的发布地址)；</li>
+<li>带原件时，所授作品的原件列在清单的 <code>contents</code> 里。</li>
 </ul>
+<p>清单的 <code>root</code> 是第一跳签发者的根。包的判定为 <code>GP_OK</code>，或 <code>E_GP_NO_CODE</code>(没有授权码)、<code>E_GP_ROOT</code>(定不出根)、<code>E_GP_UNCARRIED</code>(有一跳没带)、<code>E_GP_CONTENT</code>(原件与所授作品不符)、<code>E_GP_TERMS</code>(条款文件对不上)。加密给被授权方时，外层与加密记录包相同。0.1.x 导出的授权文件照读。</p>
 <h2 id="zkhand">交接件</h2>
-<p>扩展名 <code>.zkhand</code>，由 <code>hand-over</code> 写出：与授权文件同一个容器的单文件记录包，装着整本账的条目与 <code>files/zikaron-handoff.txt</code>。后者三行：<code>handoff/1</code>、<code>id</code> 加 32 位十六进制的交接编号、<code>after</code> 加交出方当初收下这本账所凭的那份交接件的编号(一直自己持有时写 <code>-</code>)。<code>take-over</code> 先按记录包的法核一遍，再读其中任何一项。</p>
+<p>扩展名 <code>.zkhand</code>，由 <code>hand-over</code> 写出：与授权包同一个容器的单文件记录包，装着整本账的条目与 <code>files/zikaron-handoff.txt</code>。后者三行：<code>handoff/1</code>、<code>id</code> 加 32 位十六进制的交接编号、<code>after</code> 加交出方当初收下这本账所凭的那份交接件的编号(一直自己持有时写 <code>-</code>)。<code>take-over</code> 先按记录包的法核一遍，再读其中任何一项。</p>
 <h2 id="mirror">账本镜像</h2>
 {{code:
 <所选文件夹>/ZIKARON-backup/<40 位十六进制地址>/<author|grantee>/
@@ -155,11 +155,17 @@ anchored-on: eip155:<链号> · registry <小写合约地址> · from <起始区
 }}
 <p>同一文件夹里已有较早的镜像时，只补上新增的条目。命令行读的子命令可以直接指向含 <code>mirror.json</code> 的那一层。镜像里的 <code>author</code> 文件夹可以在桌面上用「收编已有账本目录」「原位收编」收进数据目录。</p>
 <h2 id="derive">派生路径</h2>
-<div class="kv"><div><span class="k">记录者</span><span class="hash">m/44'/60'/0'/0/0</span></div><div><span class="k">使用方</span><span class="hash">m/44'/60'/0'/0/1</span></div></div>
+<div class="kv"><div><span class="k">记录者</span><span class="hash">m/44'/60'/0'/&lt;世代&gt;/0</span></div><div><span class="k">使用方</span><span class="hash">m/44'/60'/0'/&lt;世代&gt;/1</span></div></div>
+<p>新身份是第 0 代。以「同一组助记词的下一代」换钥，世代加一；换成一组新助记词，从第 0 代起。从助记词恢复时搜到第 64 代。</p>
 <h2 id="conv">约定的字面量</h2>
 <dl>
 <div><dt><code>bytes-sha256/1</code></dt><dd>存证的方式标记，文件、文件夹与 Git 仓库共用这一个，表示内容指纹是一串字节的 SHA-256。对文件，这串字节是文件的全部字节；对文件夹，是按相对路径排序的规范 JSON <code>{"files":[{"path":…,"sha256":…}…]}</code>(符号链接与特殊文件略过并计数，空文件夹拒收)；路径里的各级名字在任何系统上都以 <code>/</code> 连接，同一棵树在哪里算都是同一个指纹；核对时也认早先版本在 Windows 上以 <code>\</code> 连接写下的记录，签名只写 <code>/</code> 这一种；对 Git 仓库，是当前提交对象去掉 <code>commit &lt;长度&gt;\0</code> 头之后的字节，与 <code>git cat-file commit HEAD | shasum -a 256</code> 相同。与之配对的 <code>toolchain</code> 是这个字面量本身的 SHA-256：<code>0xb7f3c4a226684d6da684b0ac82d36ed5bcba7bb61d09c955bff9437f84a52a4d</code>。</dd></div>
-<div id="retraction"><dt><code>retraction</code></dt><dd>删除条目的类型名。正文中 <code>subject</code> 必填，为本账本里一条存证的编号，<code>0x</code> 加 64 位小写十六进制；<code>note_md</code> 可选。别的工具把它列为未知类型(<code>UNKNOWN_TYPE</code>)，账本结论照旧；本应用的读法写在 <code>zikaron_glue::retraction</code>，应用与命令行共用。</dd></div>
-<div><dt><code>for</code></dt><dd>存证正文里的附加成员：<code>app</code>、<code>identity</code>(hex20)、<code>ref</code>，另有可选的 <code>seat</code>。填了任一项，前三项都要有。</dd></div>
-<div><dt><code>upstream</code></dt><dd>授权正文里的附加成员，值为上游授权的编号，zikaron.kit/1 把它读作转授权。</dd></div>
+<div id="retraction"><dt><code>retraction</code></dt><dd>删除条目的类型名，在 <code>zikaron/2</code> 里是法定类型(§6.8)。正文中 <code>subject</code> 必填，为本账本里一条存证的编号，<code>0x</code> 加 64 位小写十六进制；<code>note_md</code> 可选。<code>zikaron/1</code> 旧段里的仍是约定类型，别的工具把它列为未知类型(<code>UNKNOWN_TYPE</code>)，账本结论照旧；本应用的读法写在 <code>zikaron_glue::retraction</code>，应用与命令行共用。</dd></div>
+<div><dt><code>for</code></dt><dd>存证正文的可选成员，<code>zikaron/2</code> §6.2 法定：<code>app</code>、<code>identity</code>(hex20)、<code>ref</code>，另有可选的 <code>seat</code>。</dd></div>
+<div><dt><code>upstream</code>、<code>ledger</code></dt><dd>授权正文的可选成员，<code>zikaron/2</code> §6.3 法定：<code>upstream</code> 为上游授权的编号，<code>zikaron.kit/2</code> 据它读转授权链；<code>ledger</code> 为签发者账本的根。</dd></div>
+<div><dt><code>revocation</code></dt><dd>授权正文的附加成员 <code>{"chain":&lt;链号&gt;,"at":&lt;撤销合约地址&gt;}</code>，<code>zikaron.kit/2</code> §7.1 读它：带它的授权，撤没撤以那个合约上的告示为准，在任钥以换钥簿为准。</dd></div>
+<div><dt><code>supersedes</code></dt><dd>授权正文的附加成员，值为它替代的旧授权的编号；应用约定，法不读它。</dd></div>
+<div><dt><code>continues</code></dt><dd>创世正文的可选成员 <code>{"root","entry_id"}</code>，<code>zikaron/2</code> 法定：这本账续接的 <code>zikaron/1</code> 旧账的根与它的末条。</dd></div>
+<div><dt><code>zikaron.face/1</code></dt><dd>身份的面条目类型，七形 <code>home</code>、<code>account</code>、<code>key</code>、<code>persona</code>、<code>release</code>、<code>reroot</code>、<code>origin</code>。地址的同意写成文本 <code>zikaron-consent:&lt;根&gt;:&lt;地址&gt;:&lt;角色&gt;:&lt;签名&gt;</code>，身份的标记写成 <code>zikaron:&lt;根&gt;</code>。</dd></div>
+<div><dt><code>#rest=</code></dt><dd>REST API 节点写成 <code>&lt;Base URL&gt;#rest=&lt;链号&gt;</code>；Base URL 须为 https，不带 <code>?</code> 与 <code>#</code>。服务按主机认 <code>etherscan</code>、<code>blockscout</code>，其余为 <code>etherscan-like</code>。</dd></div>
 </dl>

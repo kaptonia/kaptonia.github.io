@@ -1,7 +1,7 @@
 <!--
 title: Presenting records
 -->
-<p class="lede">When you need to prove something, pick the records that bear on it and export a record kit: one <code>.zkit</code> file holding those records, the original files and the on-chain proofs. Whoever receives it can verify it on their own computer.</p>
+<p class="lede">When you need to prove something, pick the records that bear on it and export a record kit: one <code>.zkit</code> file holding those records, the original files and where each record is anchored (chain and transaction). Whoever receives it can verify it on their own computer.</p>
 <h2 id="export">Exporting a record kit</h2>
 <ol>
 <li>Press “Export record kit” on a record’s detail page; that record is already selected.</li>
@@ -10,22 +10,21 @@ title: Presenting records
 <li>Write a note and press “Verify and export”; on the “Export record kit” card check where it is saved and press “Export”. The app checks the kit itself first and writes it once it passes, with “Record kit exported to …”.</li>
 </ol>
 <p>A record kit is one <code>.zkit</code> file with no size limit: attach it to an email, copy it to a USB stick, or hand it to an arbiter; it carries verification notes for the recipient in Chinese and English. For a folder, turn on “Export as a folder” before exporting. Before handing it over, glance at what the chosen entries say: record names and notes are inside.</p>
+<ul>
+<li>When some chosen entries are not on chain yet, the page says “N selected entries are not on chain yet: the package does not say where they are anchored”, with “Put on chain now”. The recipient’s check counts a record not on chain as a mismatch, so put them on chain before exporting.</li>
+<li>A deleted record’s entry goes in the kit and its original stays out, marked “Record deleted; its original stays out” before and after export.</li>
+<li>An unencrypted kit is written with a <code>&lt;kit name&gt;.proofs</code> folder beside it, holding each record’s evidence on chain. A recipient who has it checks those anchors on their own computer; one without it asks the nodes, with the same result.</li>
+<li>When the ledger has an old segment written by 0.1.x, the export page shows “Add a package for 0.1.x”, on by default: it writes a <code>&lt;name&gt;-kit1.zkit</code> beside the kit, holding the old segment alone, for people still on 0.1.x.</li>
+<li>Once done with an unencrypted kit, “Clear plain exports” in Settings › Local data deletes it.</li>
+</ul>
 <h2 id="sealed">For one person’s eyes</h2>
 <p>On the export page, turn on “Encrypt the record package”; on the “Export record kit” card, fill in either “Recipient address” or “Recipient public key” and press “Export”. The .zkit it writes opens for the recipient alone, and anyone else who gets it cannot even verify it. An encrypted kit is always one file, so “Export as a folder” greys out while encryption is on. “Encrypted record package exported” means it is done.</p>
 <ul>
-<li><b>By address:</b> the app looks on your network and your read-only networks for an anchoring transaction that address signed, and works out its public key from it. When the address has never anchored on chain, the app says “Encrypted record package not exported: this address has not anchored on chain”; ask the recipient for their public key and fill that in.</li>
+<li><b>By address:</b> fill in the recipient’s identity address. The app first finds their key in office, then looks on your network and your read-only networks for an anchoring transaction that key signed, and works out the public key from it. When the address has never anchored on chain, the app says “Encrypted record package not exported: this address has not anchored on chain”; ask the recipient for their public key and fill that in.</li>
 <li><b>By public key:</b> the recipient presses the copy key beside “Public key” under “Details” in Settings › Identity key and sends it to you.</li>
 <li>Once the recipient opens it, they can still pass the contents on; the encryption covers the way to them.</li>
 </ul>
 <h2 id="publish">Putting it online</h2>
-<p>You can also place a record kit at any https address for others to fetch. What goes online is a kit in folder form: turn on “Export as a folder” when exporting. You do the upload; in Settings › Network, press “Edit” on the “Published address” row, fill it in and press “Save published address”; then press “Check publication” and “Check” in the dialog, and the app checks that the copy online matches the one here.</p>
-<h2 id="depth">Early and steady records weigh more</h2>
-<p>In “Readings and reference (not in the package)” in the export page’s side column, press “Calculate” for three numbers:</p>
-<dl>
-<div><dt>First recorded</dt><dd>The earliest moment the content can be shown to have existed.</dd></div>
-<div><dt>Max depth</dt><dd>How many on-chain records hold this content.</dd></div>
-<div><dt>Continuity</dt><dd>How steadily it went on chain from the first record to the last.</dd></div>
-</dl>
-<p>A ledger that records the drafts, revisions and final version along the way convinces more than one with the final version alone.</p>
+<p>You can also place a record kit at any https address for others to fetch. What goes online is a kit in folder form: turn on “Export as a folder” when exporting. You do the upload; in Settings › Network, press “Edit” on the “Published address” row, fill it in and press “Save published address”; then press “Check publication” and “Check” in the dialog, and the app checks that the copy online matches the one here. Upload the <code>.proofs</code> folder of on-chain evidence beside the kit as well.</p>
 <h2 id="recv">On receiving a record kit</h2>
 <p>Open Verify › Verify record and drop the kit in; see <a href="verify.html#record">Verifying a record kit</a>. A kit encrypted to you opens here too, and once it passes you can <a href="verify.html#originals">take out its originals</a>.</p>

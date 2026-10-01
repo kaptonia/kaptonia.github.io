@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>身份 · Wiki</title>
+<meta name="description" content="记录者可以把显示名、平台账号和链上地址写进账本、公开发到链上。任何人只凭链，就能从你的身份地址读出此刻有效的这些面，以及你在用哪一把钥。">
+<meta property="og:title" content="身份 · Wiki">
+<meta property="og:description" content="记录者可以把显示名、平台账号和链上地址写进账本、公开发到链上。任何人只凭链，就能从你的身份地址读出此刻有效的这些面，以及你在用哪一把钥。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaptonia.github.io/docs/wiki/persona.html">
+<meta property="og:image" content="https://kaptonia.github.io/ill/og/zikaron.zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="去中心化法权基础设施">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg?v=e2bb0490" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=7645d0f6" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=c218dafc">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="alternate" hreflang="en" href="../../en/docs/wiki/persona.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../style.css?v=d91b4877">
+<style>@view-transition{navigation:auto}</style><script>(function(){var R=document.documentElement;R.classList.add('enter','ps-js');setTimeout(function(){if(!R.classList.contains('ps-live'))R.classList.remove('ps-js')},3000);addEventListener('pagereveal',function(e){if(e.viewTransition)R.classList.remove('enter')})})()</script></head>
+<body class="doc-page">
+<header class="top dtop"><div class="frame-w">
+  <div class="dleft"><a class="handle" href="../../index.html">@kaptonia</a><div class="dtabs"><a href="../wiki/index.html" class=on>Wiki</a><a href="../dev/index.html">开发者指南</a></div></div>
+  <nav class="nav"><a href="../../index.html">回到首页</a><a class="lang" href="../../en/docs/wiki/persona.html" lang="en" hreflang="en">EN</a></nav>
+</div></header>
+<div class="dwrap"><aside class="side" data-space="wiki"><button class="side-t" type="button" aria-expanded="false" data-side><span>目录</span><b>身份</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="side-in"><div class="side-ii"><div class="sg"><div class="g">开始</div><a href="index.html">概览</a></div><div class="sp fold" data-proj="principles"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-principles">原理<svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-principles"><div class="sp-c"><div class="sp-i"><a href="principles.html">导言</a><a href="principles-cost.html">代价高昂的秩序</a><a href="principles-failure.html">当国家不再履行职能</a><a href="principles-apart.html">法权的去中心化</a><a href="principles-now.html">为什么是现在？</a><a href="principles-truth.html">由每个人承担真相的责任</a><a href="principles-river.html">如水一般流动的秩序市场</a><a href="principles-rules.html">不可退让的原则</a><a href="principles-limits.html">秩序的现实边界</a></div></div></div></div><div class="sp" data-proj="zikaron"><button class="sp-h" type="button" aria-expanded="true" aria-controls="sp-zikaron"><b class="zk">Zikaron</b><svg class="cv" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><div class="sp-b" id="sp-zikaron"><div class="sp-c"><div class="sp-i"><a href="zikaron.html">简介</a><a href="start.html">上手</a><a href="persona.html" class=on aria-current=page>身份</a><a href="ledger.html">存证与上链</a><a href="grants.html">授权</a><a href="kits.html">出示</a><a href="verify.html">核验</a><a href="evidence.html">一条记录证明什么</a><a href="keys.html">密钥与备份</a><a href="cli.html">命令行</a><a href="ai.html">AI 代理与远程操作</a><a href="alerts.html">设置与提醒</a></div></div></div></div><div class="sg"><div class="g">参考</div><a href="faq.html">常见问题</a><a href="glossary.html">词汇表</a></div></div></div></aside><script>(function(){try{var s=JSON.parse(localStorage.getItem('side:wiki')||'{}');document.querySelectorAll('.side .sp').forEach(function(g){if(s[g.getAttribute('data-proj')]===0&&!g.querySelector('a.on')){g.classList.add('closed');g.firstChild.setAttribute('aria-expanded','false')}})}catch(e){}})()</script>
+<div class="stream"><article class="art" data-slug="persona" data-prev="start.html" data-next="ledger.html"><div class="kick">Wiki · <b class="zk">Zikaron</b></div><h1>身份</h1><p class="lede">记录者可以把显示名、平台账号和链上地址写进账本、公开发到链上。任何人只凭链，就能从你的身份地址读出此刻有效的这些面，以及你在用哪一把钥。</p>
+<h2 id="page">「身份」页</h2>
+<p>记录者左栏「首页」下面是「身份」，三个页签：</p>
+<dl>
+<div><dt>概览</dt><dd>显示名、身份地址和它的标记 <code>zikaron:0x…</code>、在任钥是第几代、世系链，以及名下有效的账号与地址各有几个。工具栏右端的「重读」把面表和各链的换钥簿重读一遍。</dd></div>
+<div><dt>名字与面</dt><dd>设显示名，关联账号与地址。</dd></div>
+<div><dt>世系链</dt><dd>立链、入簿、换世系链与换根。</dd></div>
+</dl>
+<p>使用方的左栏没有这一页。</p>
+<h2 id="home">先立链</h2>
+<p>面要落在一条链上，这条链叫世系链。在「世系链」页签按「立链」：只能选换钥簿已把你的在任钥记在根名下的链，没入簿的写「先入簿」。账本的开端还没上链时，头一张确认卡先把开端那一批发出去。世系链和存证上链用的链各是各的，「设置 › 网络」的「换链」只换后者。</p>
+<h2 id="faces">显示名、账号与地址</h2>
+<ul>
+<li><b>显示名：</b>「设显示名」或「改显示名」，1 至 32 个字。谁都能取同一个名字，所以授权卡、核验结果这些地方只写身份地址。</li>
+<li><b>账号：</b>「关联账号」填平台与账号名。这一行只是你这一侧的话，另一半要在平台的个人页上挂出页面给的标记，读的人两边对上才算数。</li>
+<li><b>地址：</b>「关联地址」填地址、角色、附言（可不填）和那把钥的「同意签名」。对方在自己 ZIKARON 的「设置 › 身份密钥」里用「将地址签入 Zikaron 身份」签出同意，把整段文字贴进地址一格即可；钥就在本机的，输口令当场签。</li>
+</ul>
+<p>按「写入并上链」，在「上链」卡上按键发出，出块之后重读即见。已发出而面表还没读到的标「未落座」；读的人不认的条目写明原因，按「重签并上链」由在任钥重签。不用的面按「解除」，止于那一刻。</p>
+<p>面条目连附言一起原文上链，永久公开，抹不掉；解除只让它到此为止。写之前想好。</p>
+<h2 id="book">入簿</h2>
+<p>「各链的换钥簿」列出每条链的换钥簿上记在你名下的钥，与在任钥是否一致。「未入簿」的链按「入簿」：根钥在簿上宣告在任钥，在任钥接任，要付这条链的 gas。入簿要用根钥；根钥不在手了，没入簿的链就入不了，所以趁根钥还在本机时，把要用的链都入簿。签发授权、换钥都要读这本簿。</p>
+<h2 id="reroot">换根</h2>
+<p>根钥丢了或泄露了，在「世系链」页签按「换根」，把面搬到一个全新的根上。分两段，各在自己的身份里做：在原根这边，生成新身份、写换根并上链、给新根转入手续费；按「切到新身份继续」，在新根这边立链、写承根并上链。两个根互相指向，即「已核」。之后在新根的「概览」里，「从原根搬来」逐条列出原来的显示名、账号与地址，逐条重新关联：账号要在平台页上换成新根的标记，地址要对方就新根重签同意。</p>
+<p>换根只搬面，撤不回。原根的账本、授权、撤销与换钥照常，原根的「身份」页只剩「已换根至」一块。</p>
+<h2 id="others">看别人的面</h2>
+<p>在「核验 › 查看他人账本」读对方的账本时，下面有「身份的面」一块，写着对方此刻有效的显示名、账号与地址。对方换过根、两个根互相指向时写「已换根至」，可按「查看新根的面」；只有一方的说法时写「声称换根至」。命令行用 <code>face-table</code> 读同一张面表。</p>
+<div class="pn"><a href="start.html"><span>上一页</span>上手</a><a class="nx" href="ledger.html"><span>下一页</span>存证与上链</a></div></article></div><nav class="toc" aria-label="本页"><div class="g">本页</div><a href="#page">「身份」页</a><a href="#home">先立链</a><a href="#faces">显示名、账号与地址</a><a href="#book">入簿</a><a href="#reroot">换根</a><a href="#others">看别人的面</a></nav></div>
+<script src="../../site.js?v=8107366f" defer></script>
+</body>
+</html>
